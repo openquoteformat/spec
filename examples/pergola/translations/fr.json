@@ -1,0 +1,9 @@
+{
+  "oqf": "0.1",
+  "language": "fr",
+  "messages": {
+    "tables.fabrics.rows.s5_grey.name": "Toile micro-perforée 5 % grise",
+    "tables.fabrics.rows.s5_anthracite.name": "Toile micro-perforée 5 % anthracite",
+    "tables.fabrics.rows.s1_black.name": "Toile occultante, noire"
+  }
+}

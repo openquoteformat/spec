@@ -676,6 +676,40 @@
           }
         ]
       }
+    },
+    {
+      "id": "w11-french-labels",
+      "description": "Market FR, language fr (inline French texts, no catalogue needed): the line and certification labels are French. The price is the one of w1.",
+      "input": {
+        "product": "pvc_1",
+        "market": "FR",
+        "language": "fr"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "412.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "412.00",
+            "label": "Châssis PVC, 1 vantail"
+          },
+          {
+            "id": "eco_pmcb",
+            "label": "Éco-contribution, produits du bâtiment"
+          }
+        ],
+        "certifications": [
+          {
+            "id": "ce",
+            "label": "Marquage CE"
+          },
+          {
+            "id": "nf",
+            "label": "Marque NF menuiseries (fictive)"
+          }
+        ]
+      }
     }
   ]
 }

@@ -34,8 +34,8 @@ Check them out side by side (`spec/`, `tools/`, `agent-kit/`): the tools and the
 
 | Path | Content |
 |---|---|
-| [spec/0.1/](spec/0.1/) | **The specification**, in three parts, normative: [0 Foundations](spec/0.1/part-0-foundations.md), [1 Core](spec/0.1/oqf-0.1.md), [2 Order](spec/0.1/part-2-order.md) |
-| [spec/0.1/notes/](spec/0.1/notes/) | Design notes and open issues, module by module (not normative) |
+| [spec/0.1/](spec/0.1/) | **The specification**, in three parts, normative: [0 Foundations](spec/0.1/en/part-0-foundations.md), [1 Core](spec/0.1/en/oqf-0.1.md), [2 Order](spec/0.1/en/part-2-order.md) |
+| [spec/0.1/en/notes/](spec/0.1/en/notes/) | Design notes and open issues, module by module (not normative) |
 | [schemas/0.1/](schemas/0.1/) | JSON Schemas (draft 2020-12) of the documents |
 | [examples/](examples/) | Complete tariffs with conformance cases whose expected results were computed by hand |
 | [conformance/0.1/](conformance/0.1/) | Conformance suite: tariffs a reader must accept and evaluate, tariffs a validator must refuse |

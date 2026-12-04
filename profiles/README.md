@@ -1,6 +1,6 @@
 # Product profiles
 
-A profile is the shared model of a product type: elements, slots, semantic codes, key characteristics, and what a visual generator needs. See the specification (§2.1 semantic codes, §4 products) and the design note [07](../spec/0.1/notes/07-semantics-profiles.md).
+A profile is the shared model of a product type: elements, slots, semantic codes, key characteristics, and what a visual generator needs. See the specification (§2.1 semantic codes, §4 products) and the design note [07](../spec/0.1/en/notes/07-semantics-profiles.md).
 
 | Profile | File | Status | Terminology base | Visual descriptor |
 |---|---|---|---|---|

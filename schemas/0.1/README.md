@@ -1,6 +1,6 @@
 # OpenQuote Format 0.1 - JSON Schemas
 
-JSON Schema draft 2020-12. Normative text: `../oqf-0.1.md`. The schemas describe exactly that text; where the text is ambiguous the simplest reading was taken.
+JSON Schema draft 2020-12. Normative text: `../../spec/0.1/en/oqf-0.1.md`. The schemas describe exactly that text; where the text is ambiguous the simplest reading was taken.
 
 | File | Describes | Spec |
 |---|---|---|

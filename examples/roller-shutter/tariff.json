@@ -2,34 +2,35 @@
   "oqf": "0.1",
   "tariff": {
     "id": "demo_shutters", "version": "2026.1",
-    "label": "Demo shutters 2026 (fictitious supplier, fictitious prices)",
-    "currency": "EUR", "defaultLanguage": "en", "languages": ["en"],
+    "label": { "en": "Demo shutters 2026 (fictitious supplier, fictitious prices)", "fr": "Démo volets roulants 2026 (fournisseur fictif, prix fictifs)" },
+    "currency": "EUR", "defaultLanguage": "en", "languages": ["en", "fr"],
+    "translations": { "fr": "translations/fr.json" },
     "defaultDiscountCode": "vr"
   },
   "supplier": {
     "id": "demo", "name": "Demo Shutters (fictitious)",
     "certifications": [
-      { "id": "iso_9001", "scheme": "ISO-9001", "label": "Quality management system", "reference": "ISO 9001:2015", "validTo": "2028-06-30" }
+      { "id": "iso_9001", "scheme": "ISO-9001", "label": { "en": "Quality management system", "fr": "Système de management de la qualité" }, "reference": "ISO 9001:2015", "validTo": "2028-06-30" }
     ]
   },
   "discountCodes": [
-    { "id": "vr", "label": "Roller shutters" },
-    { "id": "motor", "label": "Motorisation" },
-    { "id": "color", "label": "Colours" },
-    { "id": "logistics", "label": "Logistics" },
-    { "id": "eco", "label": "Eco-contribution" }
+    { "id": "vr", "label": { "en": "Roller shutters", "fr": "Volets roulants" } },
+    { "id": "motor", "label": { "en": "Motorisation", "fr": "Motorisation" } },
+    { "id": "color", "label": { "en": "Colours", "fr": "Couleurs" } },
+    { "id": "logistics", "label": { "en": "Logistics", "fr": "Logistique" } },
+    { "id": "eco", "label": { "en": "Eco-contribution", "fr": "Éco-contribution" } }
   ],
   "ranges": [
-    { "id": "renovation", "label": "Renovation roller shutters", "products": ["vr_alu37", "vr_alu46"] }
+    { "id": "renovation", "label": { "en": "Renovation roller shutters", "fr": "Volets roulants de rénovation" }, "products": ["vr_alu37", "vr_alu46"] }
   ],
   "blocks": {
     "vr_common": {
       "groups": [
-        { "id": "dimensions", "label": "Dimensions" },
-        { "id": "operation", "label": "Operation" },
-        { "id": "colors", "label": "Colours" },
-        { "id": "extras", "label": "Options" },
-        { "id": "manufacturing", "label": "Manufacturing" }
+        { "id": "dimensions", "label": { "en": "Dimensions", "fr": "Dimensions" } },
+        { "id": "operation", "label": { "en": "Operation", "fr": "Manœuvre" } },
+        { "id": "colors", "label": { "en": "Colours", "fr": "Couleurs" } },
+        { "id": "extras", "label": { "en": "Options", "fr": "Options" } },
+        { "id": "manufacturing", "label": { "en": "Manufacturing", "fr": "Fabrication" } }
       ],
       "visual": {
         "width": "width", "height": "height", "open": "0",
@@ -39,92 +40,92 @@
         "guideColor": { "hex": "'#f1f0ea'" }
       },
       "properties": [
-        { "id": "width", "type": "number", "label": "Width", "group": "dimensions", "semantic": "dimension.width",
+        { "id": "width", "type": "number", "label": { "en": "Width", "fr": "Largeur" }, "group": "dimensions", "semantic": "dimension.width",
           "unit": "MMT", "integer": true, "min": 400, "max": "max_width", "default": 1200, "required": true },
-        { "id": "height", "type": "number", "label": "Height", "group": "dimensions", "semantic": "dimension.height",
+        { "id": "height", "type": "number", "label": { "en": "Height", "fr": "Hauteur" }, "group": "dimensions", "semantic": "dimension.height",
           "unit": "MMT", "integer": true, "min": 400, "max": "max_height", "default": 1500, "required": true },
         { "id": "operation", "type": "choice", "group": "operation", "semantic": "operation",
-          "label": { "en": { "simple": "How to open the shutter", "technical": "Operation" } },
+          "label": { "en": { "simple": "How to open the shutter", "technical": "Operation" }, "fr": { "simple": "Comment ouvrir le volet", "technical": "Manœuvre" } },
           "required": true, "discountCode": "motor",
           "default": [ { "when": "area > 6", "value": "radio" }, "strap" ],
           "values": [
             { "id": "strap", "code": "SA", "semantic": "operation.strap", "allowedWhen": "area <= 4",
-              "label": { "en": { "simple": "Strap to pull", "technical": "Strap" } } },
+              "label": { "en": { "simple": "Strap to pull", "technical": "Strap" }, "fr": { "simple": "Sangle à tirer", "technical": "Sangle" } } },
             { "id": "crank", "code": "TR", "semantic": "operation.crank", "price": "45.00",
-              "label": { "en": { "simple": "Handle to turn", "technical": "Winch and crank" } } },
+              "label": { "en": { "simple": "Handle to turn", "technical": "Winch and crank" }, "fr": { "simple": "Manivelle à tourner", "technical": "Treuil et manivelle" } } },
             { "id": "wired", "code": "MF", "semantic": "operation.motor.wired", "data": { "torque": 10 }, "price": "129.00",
-              "label": { "en": { "simple": "Motor with a switch", "technical": "Wired motor" } } },
+              "label": { "en": { "simple": "Motor with a switch", "technical": "Wired motor" }, "fr": { "simple": "Moteur avec interrupteur", "technical": "Moteur filaire" } } },
             { "id": "radio", "code": "MR", "semantic": "operation.motor.radio", "data": { "torque": 20 }, "price": "189.00",
-              "label": { "en": { "simple": "Motor with a remote control", "technical": "Radio motor" } } },
+              "label": { "en": { "simple": "Motor with a remote control", "technical": "Radio motor" }, "fr": { "simple": "Moteur avec télécommande", "technical": "Moteur radio" } } },
             { "id": "solar", "code": "MS", "semantic": "operation.motor.solar", "allowedWhen": "solar_allowed", "price": { "amount": "349.00" },
-              "label": { "en": { "simple": "Solar motor, no cable to run", "technical": "Solar motor" } } }
+              "label": { "en": { "simple": "Solar motor, no cable to run", "technical": "Solar motor" }, "fr": { "simple": "Moteur solaire, sans câble à tirer", "technical": "Moteur solaire" } } }
           ] },
-        { "id": "remote", "type": "choice", "label": "Remote control", "group": "operation", "discountCode": "motor",
+        { "id": "remote", "type": "choice", "label": { "en": "Remote control", "fr": "Télécommande" }, "group": "operation", "discountCode": "motor",
           "visibleWhen": "operation in ['radio', 'solar']", "default": "one",
           "values": [
-            { "id": "one", "label": "1 channel" },
-            { "id": "five", "label": "5 channels", "price": "39.00" }
+            { "id": "one", "label": { "en": "1 channel", "fr": "1 canal" } },
+            { "id": "five", "label": { "en": "5 channels", "fr": "5 canaux" }, "price": "39.00" }
           ] },
-        { "id": "slat_color", "type": "choice", "label": "Curtain colour", "group": "colors", "semantic": "color.curtain",
+        { "id": "slat_color", "type": "choice", "label": { "en": "Curtain colour", "fr": "Couleur du tablier" }, "group": "colors", "semantic": "color.curtain",
           "discountCode": "color", "default": "white",
           "valuesFrom": { "table": "colors", "id": "ref", "label": "name", "code": "ref",
                           "where": "row.ref in colors",
                           "price": { "percent": "row.surcharge_pct", "of": "base" } } },
-        { "id": "insect_screen", "type": "boolean", "label": "Built-in insect screen", "group": "extras",
+        { "id": "insect_screen", "type": "boolean", "label": { "en": "Built-in insect screen", "fr": "Moustiquaire intégrée" }, "group": "extras",
           "price": { "rate": "38.00", "quantity": "area", "unit": "MTK", "quantityStep": "0.5", "minQuantity": "1" } },
-        { "id": "cable_side", "type": "choice", "label": "Cable exit", "group": "manufacturing", "semantic": "cable.exit",
+        { "id": "cable_side", "type": "choice", "label": { "en": "Cable exit", "fr": "Sortie de câble" }, "group": "manufacturing", "semantic": "cable.exit",
           "stage": "order", "required": true, "visibleWhen": "operation in ['wired', 'radio']",
-          "values": [ { "id": "left", "label": "Left" }, { "id": "right", "label": "Right" } ] },
-        { "id": "reinforced_pallet", "type": "boolean", "label": "Reinforced pallet", "group": "manufacturing",
+          "values": [ { "id": "left", "label": { "en": "Left", "fr": "Gauche" } }, { "id": "right", "label": { "en": "Right", "fr": "Droite" } } ] },
+        { "id": "reinforced_pallet", "type": "boolean", "label": { "en": "Reinforced pallet", "fr": "Palette renforcée" }, "group": "manufacturing",
           "stage": "order", "discountCode": "logistics", "lineVisibility": "dealer", "price": "25.00" }
       ],
       "computed": [
-        { "id": "area", "expr": "width * height / 1000000", "label": "Area (m²)" }
+        { "id": "area", "expr": "width * height / 1000000", "label": { "en": "Area (m²)", "fr": "Surface (m²)" } }
       ],
       "performances": {
-        "wind_class": { "label": "Wind resistance class", "standard": "EN 13659",
+        "wind_class": { "label": { "en": "Wind resistance class", "fr": "Classe de résistance au vent" }, "standard": "EN 13659",
                         "value": "if width > wind_limit then '2' else '3'" },
-        "thermal_delta_r": { "label": "Additional thermal resistance ΔR", "unitText": "m²·K/W", "standard": "EN 13125",
+        "thermal_delta_r": { "label": { "en": "Additional thermal resistance ΔR", "fr": "Résistance thermique additionnelle ΔR" }, "unitText": "m²·K/W", "standard": "EN 13125",
                              "value": "delta_r" }
       },
       "certifications": [
-        { "id": "ce", "scheme": "CE", "label": "CE marking", "reference": "EN 13659" },
-        { "id": "qualicoat", "scheme": "QUALICOAT", "label": "Qualicoat powder coating", "level": "Class 1",
+        { "id": "ce", "scheme": "CE", "label": { "en": "CE marking", "fr": "Marquage CE" }, "reference": "EN 13659" },
+        { "id": "qualicoat", "scheme": "QUALICOAT", "label": { "en": "Qualicoat powder coating", "fr": "Thermolaquage Qualicoat" }, "level": "Class 1",
           "when": "slat_color != 'oak'" }
       ],
       "rules": [
         { "id": "max_area", "when": "area > max_area", "effect": "forbid", "on": "width",
-          "message": { "en": "Maximum area {max_area} m² for this curtain." } },
+          "message": { "en": "Maximum area {max_area} m² for this curtain.", "fr": "Surface maximale de {max_area} m² pour ce tablier." } },
         { "id": "crank_heavy", "when": "operation == 'crank' and area > 5", "effect": "warn", "on": "operation", "showOnQuote": true,
-          "message": { "en": "Above 5 m², the crank takes a lot of effort: a motor is advised." } },
+          "message": { "en": "Above 5 m², the crank takes a lot of effort: a motor is advised.", "fr": "Au-delà de 5 m², la manivelle demande beaucoup d'effort : un moteur est conseillé." } },
         { "id": "oak_not_solar", "effect": "forbid", "on": "slat_color",
           "combination": { "of": ["slat_color", "operation"], "forbidden": [ ["oak", "solar"] ] },
-          "message": { "en": "The golden oak colour is not made with the solar motor." } }
+          "message": { "en": "The golden oak colour is not made with the solar motor.", "fr": "La teinte chêne doré n'est pas réalisable avec le moteur solaire." } }
       ],
       "lines": [
-        { "id": "eco", "kind": "eco", "scheme": "FR-REP-PMCB", "label": "Eco-contribution", "price": "2.10", "discountCode": "eco" }
+        { "id": "eco", "kind": "eco", "scheme": "FR-REP-PMCB", "label": { "en": "Eco-contribution", "fr": "Éco-contribution" }, "price": "2.10", "discountCode": "eco" }
       ]
     }
   },
   "products": {
     "vr_alu37": {
-      "label": { "en": { "simple": "Roller shutter for an existing window, 37 mm slats", "technical": "Renovation roller shutter alu 37 slats" } },
+      "label": { "en": { "simple": "Roller shutter for an existing window, 37 mm slats", "technical": "Renovation roller shutter alu 37 slats" }, "fr": { "simple": "Volet roulant pour une fenêtre existante, lames de 37 mm", "technical": "Volet roulant de rénovation, lames alu 37" } },
       "profile": "roller-shutter",
       "use": ["vr_common"],
       "constants": { "max_width": 3100, "max_height": 3300, "max_area": 7, "wind_limit": 2000, "delta_r": 0.19, "solar_allowed": true, "colors": ["white", "grey", "oak"] },
       "lines": [
-        { "id": "base", "kind": "base", "label": "Roller shutter, alu 37 slats", "price": { "grid": "alu37_base", "at": ["height", "width"] } }
+        { "id": "base", "kind": "base", "label": { "en": "Roller shutter, alu 37 slats", "fr": "Volet roulant, lames alu 37" }, "price": { "grid": "alu37_base", "at": ["height", "width"] } }
       ],
       "orderCode": "VR37-{width}x{height}-{operation.code}",
       "visual": { "type": "roller-shutter/renovation" }
     },
     "vr_alu46": {
-      "label": { "en": { "simple": "Roller shutter for an existing window, 46 mm slats", "technical": "Renovation roller shutter alu 46 slats" } },
+      "label": { "en": { "simple": "Roller shutter for an existing window, 46 mm slats", "technical": "Renovation roller shutter alu 46 slats" }, "fr": { "simple": "Volet roulant pour une fenêtre existante, lames de 46 mm", "technical": "Volet roulant de rénovation, lames alu 46" } },
       "profile": "roller-shutter",
       "use": ["vr_common"],
       "constants": { "max_width": 2400, "max_height": 2500, "max_area": 6, "wind_limit": 1800, "delta_r": 0.23, "solar_allowed": false, "colors": ["white", "grey"] },
       "lines": [
-        { "id": "base", "kind": "base", "label": "Roller shutter, alu 46 slats", "price": { "grid": "alu46_base", "at": ["height", "width"] } }
+        { "id": "base", "kind": "base", "label": { "en": "Roller shutter, alu 46 slats", "fr": "Volet roulant, lames alu 46" }, "price": { "grid": "alu46_base", "at": ["height", "width"] } }
       ],
       "orderCode": "VR46-{width}x{height}-{operation.code}",
       "visual": { "type": "roller-shutter/renovation" }

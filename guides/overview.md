@@ -2,7 +2,7 @@
 
 > Guide, not normative.
 
-A summary of the normative text: [oqf-0.1.md](../spec/0.1/oqf-0.1.md).
+A summary of the normative text: [oqf-0.1.md](../spec/0.1/en/oqf-0.1.md).
 
 ## What a tariff contains
 
@@ -64,7 +64,7 @@ The same package also carries what a program needs around the price. None of it 
 
 | Item | Where | Status |
 |---|---|---|
-| Specification text | `spec/0.1/oqf-0.1.md` | working draft 0.1 |
+| Specification text | `spec/0.1/en/oqf-0.1.md` | working draft 0.1 |
 | JSON Schemas | `schemas/0.1/` | written, checked against the examples and 54 faulty documents |
 | Roller shutter example | [examples/roller-shutter](../examples/roller-shutter/) | 8 cases computed by hand |
 | Pergola with screens example | [examples/pergola](../examples/pergola/) | 8 cases computed by hand |
@@ -79,4 +79,4 @@ node ../tools/reader/bin/oqf.js test examples/pergola/tariff.json examples/pergo
 
 ## What is not there yet
 
-See §16 of the [specification](../spec/0.1/oqf-0.1.md).
+See §16 of the [specification](../spec/0.1/en/oqf-0.1.md).

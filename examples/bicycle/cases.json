@@ -65,6 +65,13 @@
         "lines": [ { "id": "base", "amount": "495.00" } ],
         "messages": [],
         "components": { "bags": [] }
+      } },
+    { "id": "n5-french-labels",
+      "description": "Same bike as n1, asked in French: the line labels come from the inline French texts of the tariff. Prices do not change.",
+      "input": { "product": "city_bike", "language": "fr" },
+      "expect": {
+        "status": "ok", "unitTotal": "705.00",
+        "lines": [ { "id": "base", "amount": "495.00", "label": "Vélo de ville" }, { "id": "mudguards", "amount": "22.00", "label": "Garde-boue" } ]
       } }
   ]
 }

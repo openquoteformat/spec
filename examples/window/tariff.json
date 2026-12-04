@@ -3,11 +3,15 @@
   "tariff": {
     "id": "demo_windows",
     "version": "2026.1",
-    "label": "Demo windows 2026 (fictitious supplier, fictitious prices)",
+    "label": {
+      "en": "Demo windows 2026 (fictitious supplier, fictitious prices)",
+      "fr": "Démo fenêtres 2026 (fournisseur fictif, prix fictifs)"
+    },
     "currency": "EUR",
     "defaultLanguage": "en",
     "languages": [
       "en",
+      "fr",
       "fr-BE",
       "nl-BE"
     ],
@@ -29,7 +33,10 @@
       {
         "id": "iso_9001",
         "scheme": "ISO-9001",
-        "label": "Quality management system",
+        "label": {
+          "en": "Quality management system",
+          "fr": "Système de management de la qualité"
+        },
         "reference": "ISO 9001:2015",
         "validTo": "2028-06-30"
       }
@@ -38,41 +45,68 @@
   "discountCodes": [
     {
       "id": "window",
-      "label": "Windows"
+      "label": {
+        "en": "Windows",
+        "fr": "Fenêtres"
+      }
     },
     {
       "id": "shutter",
-      "label": "Roller shutters"
+      "label": {
+        "en": "Roller shutters",
+        "fr": "Volets roulants"
+      }
     },
     {
       "id": "color",
-      "label": "Colours"
+      "label": {
+        "en": "Colours",
+        "fr": "Couleurs"
+      }
     },
     {
       "id": "glazing",
-      "label": "Glazing"
+      "label": {
+        "en": "Glazing",
+        "fr": "Vitrage"
+      }
     },
     {
       "id": "motor",
-      "label": "Motorisation"
+      "label": {
+        "en": "Motorisation",
+        "fr": "Motorisation"
+      }
     }
   ],
   "ranges": [
     {
       "id": "windows",
-      "label": "Windows",
+      "label": {
+        "en": "Windows",
+        "fr": "Fenêtres"
+      },
       "ranges": [
         {
           "id": "pvc",
-          "label": "PVC casement windows",
+          "label": {
+            "en": "PVC casement windows",
+            "fr": "Fenêtres PVC à battants"
+          },
           "display": "list",
           "products": [
             "pvc_1",
             "pvc_2"
           ],
           "description": {
-            "default": "PVC windows with one or two sashes.",
-            "simple": "Windows that open to the inside."
+            "default": {
+              "en": "PVC windows with one or two sashes.",
+              "fr": "Fenêtres PVC à un ou deux vantaux."
+            },
+            "simple": {
+              "en": "Windows that open to the inside.",
+              "fr": "Des fenêtres qui s'ouvrent vers l'intérieur."
+            }
           }
         }
       ]
@@ -83,26 +117,41 @@
       "groups": [
         {
           "id": "dimensions",
-          "label": "Dimensions"
+          "label": {
+            "en": "Dimensions",
+            "fr": "Dimensions"
+          }
         },
         {
           "id": "opening",
-          "label": "Opening"
+          "label": {
+            "en": "Opening",
+            "fr": "Ouverture"
+          }
         },
         {
           "id": "colors",
-          "label": "Colours"
+          "label": {
+            "en": "Colours",
+            "fr": "Couleurs"
+          }
         },
         {
           "id": "glass",
-          "label": "Glazing and handle"
+          "label": {
+            "en": "Glazing and handle",
+            "fr": "Vitrage et poignée"
+          }
         }
       ],
       "properties": [
         {
           "id": "width",
           "type": "number",
-          "label": "Width",
+          "label": {
+            "en": "Width",
+            "fr": "Largeur"
+          },
           "group": "dimensions",
           "semantic": "dimension.width",
           "unit": "MMT",
@@ -115,7 +164,10 @@
         {
           "id": "height",
           "type": "number",
-          "label": "Height",
+          "label": {
+            "en": "Height",
+            "fr": "Hauteur"
+          },
           "group": "dimensions",
           "semantic": "dimension.height",
           "unit": "MMT",
@@ -128,22 +180,34 @@
         {
           "id": "opening",
           "type": "choice",
-          "label": "Opening type",
+          "label": {
+            "en": "Opening type",
+            "fr": "Type d'ouverture"
+          },
           "group": "opening",
           "semantic": "sash.opening",
           "default": "tilt_turn",
           "values": [
             {
               "id": "tilt_turn",
-              "label": "Tilt and turn"
+              "label": {
+                "en": "Tilt and turn",
+                "fr": "Oscillo-battant"
+              }
             },
             {
               "id": "casement",
-              "label": "Casement"
+              "label": {
+                "en": "Casement",
+                "fr": "Ouvrant à la française"
+              }
             },
             {
               "id": "fixed",
-              "label": "Fixed",
+              "label": {
+                "en": "Fixed",
+                "fr": "Fixe"
+              },
               "price": "-25.00"
             }
           ]
@@ -151,7 +215,10 @@
         {
           "id": "hinge",
           "type": "choice",
-          "label": "Hinge side (seen from outside)",
+          "label": {
+            "en": "Hinge side (seen from outside)",
+            "fr": "Côté des paumelles (vu de l'extérieur)"
+          },
           "group": "opening",
           "semantic": "hinge.side",
           "default": "left",
@@ -159,18 +226,27 @@
           "values": [
             {
               "id": "left",
-              "label": "Left"
+              "label": {
+                "en": "Left",
+                "fr": "Gauche"
+              }
             },
             {
               "id": "right",
-              "label": "Right"
+              "label": {
+                "en": "Right",
+                "fr": "Droite"
+              }
             }
           ]
         },
         {
           "id": "interior",
           "type": "choice",
-          "label": "Inside colour",
+          "label": {
+            "en": "Inside colour",
+            "fr": "Couleur intérieure"
+          },
           "group": "colors",
           "semantic": "color.inside",
           "discountCode": "color",
@@ -178,18 +254,27 @@
           "values": [
             {
               "id": "white",
-              "label": "White RAL 9016"
+              "label": {
+                "en": "White RAL 9016",
+                "fr": "Blanc RAL 9016"
+              }
             },
             {
               "id": "anthracite",
-              "label": "Anthracite grey RAL 7016"
+              "label": {
+                "en": "Anthracite grey RAL 7016",
+                "fr": "Gris anthracite RAL 7016"
+              }
             }
           ]
         },
         {
           "id": "exterior",
           "type": "choice",
-          "label": "Outside colour",
+          "label": {
+            "en": "Outside colour",
+            "fr": "Couleur extérieure"
+          },
           "group": "colors",
           "semantic": "color.outside",
           "discountCode": "color",
@@ -197,11 +282,17 @@
           "values": [
             {
               "id": "white",
-              "label": "White RAL 9016"
+              "label": {
+                "en": "White RAL 9016",
+                "fr": "Blanc RAL 9016"
+              }
             },
             {
               "id": "anthracite",
-              "label": "Anthracite grey RAL 7016",
+              "label": {
+                "en": "Anthracite grey RAL 7016",
+                "fr": "Gris anthracite RAL 7016"
+              },
               "price": {
                 "percent": "8",
                 "of": "base"
@@ -212,7 +303,10 @@
         {
           "id": "glazing_type",
           "type": "choice",
-          "label": "Glazing type",
+          "label": {
+            "en": "Glazing type",
+            "fr": "Type de vitrage"
+          },
           "group": "glass",
           "semantic": "glazing.type",
           "discountCode": "glazing",
@@ -220,11 +314,17 @@
           "values": [
             {
               "id": "double",
-              "label": "Double glazing"
+              "label": {
+                "en": "Double glazing",
+                "fr": "Double vitrage"
+              }
             },
             {
               "id": "triple",
-              "label": "Triple glazing",
+              "label": {
+                "en": "Triple glazing",
+                "fr": "Triple vitrage"
+              },
               "price": {
                 "rate": "42.00",
                 "quantity": "width * height / 1000000",
@@ -233,7 +333,10 @@
             },
             {
               "id": "acoustic",
-              "label": "Acoustic double glazing",
+              "label": {
+                "en": "Acoustic double glazing",
+                "fr": "Double vitrage acoustique"
+              },
               "price": {
                 "rate": "55.00",
                 "quantity": "width * height / 1000000",
@@ -245,7 +348,8 @@
                 ],
                 "mode": "warn",
                 "message": {
-                  "en": "Acoustic glazing is made in France: a longer lead time applies in Belgium."
+                  "en": "Acoustic glazing is made in France: a longer lead time applies in Belgium.",
+                  "fr": "Le vitrage acoustique est fabriqué en France : un délai supplémentaire s'applique en Belgique."
                 }
               }
             }
@@ -254,7 +358,10 @@
         {
           "id": "glass",
           "type": "choice",
-          "label": "Glass",
+          "label": {
+            "en": "Glass",
+            "fr": "Verre"
+          },
           "group": "glass",
           "semantic": "glazing.privacy",
           "discountCode": "glazing",
@@ -262,11 +369,17 @@
           "values": [
             {
               "id": "clear",
-              "label": "Clear"
+              "label": {
+                "en": "Clear",
+                "fr": "Clair"
+              }
             },
             {
               "id": "frosted",
-              "label": "Frosted (obscured)",
+              "label": {
+                "en": "Frosted (obscured)",
+                "fr": "Dépoli (opaque)"
+              },
               "price": {
                 "rate": "28.00",
                 "quantity": "width * height / 1000000",
@@ -284,7 +397,10 @@
         {
           "id": "handle_height",
           "type": "number",
-          "label": "Handle height from the bottom",
+          "label": {
+            "en": "Handle height from the bottom",
+            "fr": "Hauteur de poignée depuis le bas"
+          },
           "group": "glass",
           "semantic": "handle.height",
           "unit": "MMT",
@@ -300,19 +416,28 @@
         {
           "id": "own_kg",
           "expr": "frame_kg_m * 2 * (width + height) / 1000 + glass_kg_m2 * width * height / 1000000 + 1.5",
-          "label": "Weight without shutter (kg)"
+          "label": {
+            "en": "Weight without shutter (kg)",
+            "fr": "Poids sans volet (kg)"
+          }
         }
       ],
       "components": [
         {
           "id": "shutter",
-          "label": "Roller shutter",
+          "label": {
+            "en": "Roller shutter",
+            "fr": "Volet roulant"
+          },
           "semantic": "shutter",
           "accepts": [
             "rs_box"
           ],
           "max": 1,
-          "description": "Box above the window, in the colour of the outside joinery.",
+          "description": {
+            "en": "Box above the window, in the colour of the outside joinery.",
+            "fr": "Coffre au-dessus de la fenêtre, dans la teinte de la menuiserie extérieure."
+          },
           "bind": {
             "width": {
               "expr": "width",
@@ -328,30 +453,45 @@
       "measures": {
         "weight": {
           "unit": "KGM",
-          "label": "Weight",
+          "label": {
+            "en": "Weight",
+            "fr": "Poids"
+          },
           "value": "own_kg"
         }
       },
       "performances": {
         "uw": {
-          "label": "Thermal transmittance Uw",
+          "label": {
+            "en": "Thermal transmittance Uw",
+            "fr": "Transmission thermique Uw"
+          },
           "unitText": "W/(m²·K)",
           "standard": "EN ISO 10077-1",
           "value": "match glazing_type { 'double' => 1.3; 'triple' => 1.1; 'acoustic' => 1.3 }"
         },
         "sw": {
-          "label": "Solar factor Sw",
+          "label": {
+            "en": "Solar factor Sw",
+            "fr": "Facteur solaire Sw"
+          },
           "standard": "EN 410",
           "value": "match glazing_type { 'double' => 0.62; 'triple' => 0.5; 'acoustic' => 0.6 }"
         },
         "acoustic": {
-          "label": "Acoustic insulation Rw+Ctr",
+          "label": {
+            "en": "Acoustic insulation Rw+Ctr",
+            "fr": "Isolement acoustique Rw+Ctr"
+          },
           "unit": "2N",
           "standard": "EN ISO 10140",
           "value": "match glazing_type { 'double' => 30; 'triple' => 33; 'acoustic' => 37 }"
         },
         "aev": {
-          "label": "Air, water, wind classification",
+          "label": {
+            "en": "Air, water, wind classification",
+            "fr": "Classement air, eau, vent"
+          },
           "standard": "EN 12207, EN 12208, EN 12210",
           "value": "'A*4 E*7B V*A2'"
         }
@@ -360,13 +500,19 @@
         {
           "id": "ce",
           "scheme": "CE",
-          "label": "CE marking",
+          "label": {
+            "en": "CE marking",
+            "fr": "Marquage CE"
+          },
           "reference": "EN 14351-1"
         },
         {
           "id": "nf",
           "scheme": "NF",
-          "label": "NF joinery mark (fictitious)",
+          "label": {
+            "en": "NF joinery mark (fictitious)",
+            "fr": "Marque NF menuiseries (fictive)"
+          },
           "level": "Th11 AC1",
           "when": "width <= 1800 and height <= 1600"
         }
@@ -377,7 +523,10 @@
           "kind": "eco",
           "scheme": "FR-REP-PMCB",
           "taxCategory": "standard",
-          "label": "Eco-contribution, building products",
+          "label": {
+            "en": "Eco-contribution, building products",
+            "fr": "Éco-contribution, produits du bâtiment"
+          },
           "price": {
             "rate": "0.018",
             "quantity": "own_kg",
@@ -391,7 +540,10 @@
           "id": "pallet_be",
           "effect": "info",
           "when": "market == 'BE' and width >= 1000",
-          "message": "Width {width} mm, {sashes, plural, one {# sash} other {# sashes}}: delivered on a pallet."
+          "message": {
+            "en": "Width {width} mm, {sashes, plural, one {# sash} other {# sashes}}: delivered on a pallet.",
+            "fr": "Largeur {width} mm, {sashes, plural, one {# vantail} other {# vantaux}} : livraison sur palette."
+          }
         }
       ]
     }
@@ -402,13 +554,29 @@
         "en": {
           "simple": "Window with one sash",
           "technical": "PVC window, 1 sash"
+        },
+        "fr": {
+          "simple": "Fenêtre à un vantail",
+          "technical": "Châssis PVC, 1 vantail"
         }
       },
       "description": {
-        "default": "PVC window, one sash, double glazing.",
-        "simple": "A window with one opening part, easy to clean and to ventilate.",
-        "detailed": "PVC profile, 5 chambers, double glazing 4/16/4, Ug 1.1.",
-        "factory": "Hardware: tilt and turn set, 2 hinges; frame cut to the order size.",
+        "default": {
+          "en": "PVC window, one sash, double glazing.",
+          "fr": "Châssis PVC à un vantail, double vitrage."
+        },
+        "simple": {
+          "en": "A window with one opening part, easy to clean and to ventilate.",
+          "fr": "Une fenêtre à une seule partie ouvrante, facile à nettoyer et à aérer."
+        },
+        "detailed": {
+          "en": "PVC profile, 5 chambers, double glazing 4/16/4, Ug 1.1.",
+          "fr": "Profilé PVC 5 chambres, double vitrage 4/16/4, Ug 1,1."
+        },
+        "factory": {
+          "en": "Hardware: tilt and turn set, 2 hinges; frame cut to the order size.",
+          "fr": "Quincaillerie : jeu oscillo-battant, 2 paumelles ; dormant coupé aux dimensions de la commande."
+        },
         "supplier": false
       },
       "profile": "window",
@@ -429,7 +597,10 @@
         {
           "id": "base",
           "kind": "base",
-          "label": "PVC window, 1 sash",
+          "label": {
+            "en": "PVC window, 1 sash",
+            "fr": "Châssis PVC, 1 vantail"
+          },
           "price": {
             "grid": "pvc1_base",
             "at": [
@@ -472,13 +643,29 @@
         "en": {
           "simple": "Window with two sashes",
           "technical": "PVC window, 2 sashes"
+        },
+        "fr": {
+          "simple": "Fenêtre à deux vantaux",
+          "technical": "Châssis PVC, 2 vantaux"
         }
       },
       "description": {
-        "default": "PVC window, two sashes, double glazing.",
-        "simple": "A wide window with two opening parts.",
-        "detailed": "PVC profile, 5 chambers, double glazing 4/16/4, Ug 1.1, centre post-free tilt and turn.",
-        "factory": "Hardware: two tilt and turn sets; the right sash is the main one.",
+        "default": {
+          "en": "PVC window, two sashes, double glazing.",
+          "fr": "Châssis PVC à deux vantaux, double vitrage."
+        },
+        "simple": {
+          "en": "A wide window with two opening parts.",
+          "fr": "Une grande fenêtre à deux parties ouvrantes."
+        },
+        "detailed": {
+          "en": "PVC profile, 5 chambers, double glazing 4/16/4, Ug 1.1, centre post-free tilt and turn.",
+          "fr": "Profilé PVC 5 chambres, double vitrage 4/16/4, Ug 1,1, oscillo-battant sans montant central."
+        },
+        "factory": {
+          "en": "Hardware: two tilt and turn sets; the right sash is the main one.",
+          "fr": "Quincaillerie : deux jeux oscillo-battants ; le vantail droit est le vantail principal."
+        },
         "supplier": false
       },
       "profile": "window",
@@ -499,7 +686,10 @@
         {
           "id": "base",
           "kind": "base",
-          "label": "PVC window, 2 sashes",
+          "label": {
+            "en": "PVC window, 2 sashes",
+            "fr": "Châssis PVC, 2 vantaux"
+          },
           "price": {
             "grid": "pvc2_base",
             "at": [
@@ -546,9 +736,16 @@
         "en": {
           "simple": "Roller shutter above the window",
           "technical": "Roller shutter, external box"
+        },
+        "fr": {
+          "simple": "Volet roulant au-dessus de la fenêtre",
+          "technical": "Volet roulant, coffre extérieur"
         }
       },
-      "description": "Aluminium roller shutter with an external box.",
+      "description": {
+        "en": "Aluminium roller shutter with an external box.",
+        "fr": "Volet roulant aluminium à coffre extérieur."
+      },
       "profile": "roller-shutter",
       "discountCode": "shutter",
       "constants": {
@@ -558,7 +755,10 @@
         {
           "id": "width",
           "type": "number",
-          "label": "Width",
+          "label": {
+            "en": "Width",
+            "fr": "Largeur"
+          },
           "semantic": "dimension.width",
           "unit": "MMT",
           "integer": true,
@@ -570,7 +770,10 @@
         {
           "id": "height",
           "type": "number",
-          "label": "Height",
+          "label": {
+            "en": "Height",
+            "fr": "Hauteur"
+          },
           "semantic": "dimension.height",
           "unit": "MMT",
           "integer": true,
@@ -582,21 +785,33 @@
         {
           "id": "box_shape",
           "type": "choice",
-          "label": "Box shape",
+          "label": {
+            "en": "Box shape",
+            "fr": "Forme du coffre"
+          },
           "default": "round",
           "values": [
             {
               "id": "round",
-              "label": "Round"
+              "label": {
+                "en": "Round",
+                "fr": "Arrondi"
+              }
             },
             {
               "id": "chamfered",
-              "label": "Chamfered",
+              "label": {
+                "en": "Chamfered",
+                "fr": "Pan coupé"
+              },
               "price": "14.00"
             },
             {
               "id": "square",
-              "label": "Square",
+              "label": {
+                "en": "Square",
+                "fr": "Carré"
+              },
               "price": "9.00"
             }
           ]
@@ -604,23 +819,35 @@
         {
           "id": "slat_color",
           "type": "choice",
-          "label": "Slat colour",
+          "label": {
+            "en": "Slat colour",
+            "fr": "Couleur des lames"
+          },
           "semantic": "color.curtain",
           "discountCode": "color",
           "default": "white",
           "values": [
             {
               "id": "white",
-              "label": "White RAL 9016"
+              "label": {
+                "en": "White RAL 9016",
+                "fr": "Blanc RAL 9016"
+              }
             },
             {
               "id": "anthracite",
-              "label": "Anthracite grey RAL 7016",
+              "label": {
+                "en": "Anthracite grey RAL 7016",
+                "fr": "Gris anthracite RAL 7016"
+              },
               "price": "22.00"
             },
             {
               "id": "oak",
-              "label": "Golden oak",
+              "label": {
+                "en": "Golden oak",
+                "fr": "Chêne doré"
+              },
               "price": "31.00"
             }
           ]
@@ -628,18 +855,27 @@
         {
           "id": "motor",
           "type": "choice",
-          "label": "Operation",
+          "label": {
+            "en": "Operation",
+            "fr": "Manœuvre"
+          },
           "semantic": "operation",
           "discountCode": "motor",
           "default": "strap",
           "values": [
             {
               "id": "strap",
-              "label": "Strap"
+              "label": {
+                "en": "Strap",
+                "fr": "Sangle"
+              }
             },
             {
               "id": "radio",
-              "label": "Radio motor",
+              "label": {
+                "en": "Radio motor",
+                "fr": "Moteur radio"
+              },
               "semantic": "operation.motor.radio",
               "price": "189.00"
             }
@@ -655,7 +891,10 @@
       "measures": {
         "weight": {
           "unit": "KGM",
-          "label": "Weight",
+          "label": {
+            "en": "Weight",
+            "fr": "Poids"
+          },
           "value": "own_kg"
         }
       },
@@ -663,7 +902,10 @@
         {
           "id": "base",
           "kind": "base",
-          "label": "Roller shutter, external box",
+          "label": {
+            "en": "Roller shutter, external box",
+            "fr": "Volet roulant, coffre extérieur"
+          },
           "price": {
             "grid": "rs_base",
             "at": [
@@ -677,7 +919,10 @@
           "kind": "eco",
           "scheme": "FR-REP-PMCB",
           "taxCategory": "standard",
-          "label": "Eco-contribution, building products",
+          "label": {
+            "en": "Eco-contribution, building products",
+            "fr": "Éco-contribution, produits du bâtiment"
+          },
           "price": {
             "rate": "0.018",
             "quantity": "own_kg",
@@ -690,7 +935,10 @@
           "kind": "eco",
           "scheme": "FR-DEEE",
           "taxCategory": "standard",
-          "label": "Eco-contribution, electrical equipment",
+          "label": {
+            "en": "Eco-contribution, electrical equipment",
+            "fr": "Éco-contribution, équipements électriques"
+          },
           "when": "market == 'FR' and motor == 'radio'",
           "price": "0.35"
         },
@@ -699,7 +947,10 @@
           "kind": "eco",
           "scheme": "BE-WEEE",
           "taxCategory": "standard",
-          "label": "Eco-contribution, electrical equipment (Belgium)",
+          "label": {
+            "en": "Eco-contribution, electrical equipment (Belgium)",
+            "fr": "Éco-contribution, équipements électriques (Belgique)"
+          },
           "when": "market == 'BE' and motor == 'radio'",
           "price": "0.40"
         }

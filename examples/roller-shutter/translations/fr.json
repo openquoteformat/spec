@@ -1,0 +1,9 @@
+{
+  "oqf": "0.1",
+  "language": "fr",
+  "messages": {
+    "tables.colors.rows.white.name": "Blanc",
+    "tables.colors.rows.grey.name": "Gris anthracite",
+    "tables.colors.rows.oak.name": "Chêne doré"
+  }
+}

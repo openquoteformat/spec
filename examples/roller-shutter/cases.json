@@ -145,6 +145,14 @@
         "status": "ok", "unitTotal": "535.13",
         "performances": [ { "id": "wind_class", "value": "2" }, { "id": "thermal_delta_r", "value": 0.19 } ],
         "certifications": [ { "id": "ce", "scheme": "CE" } ]
+      } },
+    { "id": "k-french-labels",
+      "description": "The default shutter asked in French: line labels and certification labels come from the inline French texts of the tariff. The price is the one of case a.",
+      "input": { "product": "vr_alu37", "language": "fr" },
+      "expect": {
+        "status": "ok", "unitTotal": "199.00",
+        "lines": [ { "id": "base", "amount": "199.00", "label": "Volet roulant, lames alu 37" }, { "id": "eco", "amount": "2.10", "label": "Éco-contribution" } ],
+        "certifications": [ { "id": "ce", "label": "Marquage CE" }, { "id": "qualicoat", "label": "Thermolaquage Qualicoat" } ]
       } }
   ]
 }

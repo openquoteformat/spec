@@ -16,7 +16,7 @@ Contents: 1 Parts · 2 Normative references · 3 Terms and definitions · 4 Conf
 | 1 | `oqf-0.1.md` | Core: tariff document, expressions, evaluation, result, dealer conditions, conformance cases |
 | 2 | `part-2-order.md` | Order and acknowledgement |
 
-Profiles (`profiles/`), guides (`guides/`) and design notes (`spec/0.1/notes/`) are not normative.
+Profiles (`profiles/`), guides (`guides/`) and design notes (`spec/0.1/en/notes/`) are not normative.
 
 ---
 

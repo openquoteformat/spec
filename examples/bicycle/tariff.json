@@ -2,114 +2,114 @@
   "oqf": "0.1",
   "tariff": {
     "id": "demo_cycles", "version": "2026.1",
-    "label": "Demo cycles 2026 (fictitious supplier, fictitious prices)",
-    "currency": "EUR", "defaultLanguage": "en", "languages": ["en", "de"],
+    "label": { "en": "Demo cycles 2026 (fictitious supplier, fictitious prices)", "fr": "Démo cycles 2026 (fournisseur fictif, prix fictifs)" },
+    "currency": "EUR", "defaultLanguage": "en", "languages": ["en", "fr", "de"],
     "defaultDiscountCode": "bike"
   },
   "supplier": { "id": "demo", "name": "Demo Cycles (fictitious)" },
   "discountCodes": [
-    { "id": "bike", "label": { "en": "Bicycles", "de": "Fahrräder" } },
-    { "id": "wheel", "label": { "en": "Wheels", "de": "Räder" } },
-    { "id": "tyre", "label": { "en": "Tyres", "de": "Reifen" } },
-    { "id": "accessory", "label": { "en": "Accessories", "de": "Zubehör" } }
+    { "id": "bike", "label": { "en": "Bicycles", "fr": "Vélos", "de": "Fahrräder" } },
+    { "id": "wheel", "label": { "en": "Wheels", "fr": "Roues", "de": "Räder" } },
+    { "id": "tyre", "label": { "en": "Tyres", "fr": "Pneus", "de": "Reifen" } },
+    { "id": "accessory", "label": { "en": "Accessories", "fr": "Accessoires", "de": "Zubehör" } }
   ],
   "ranges": [
-    { "id": "bikes", "label": { "en": "Bicycles", "de": "Fahrräder" }, "products": ["city_bike"] },
-    { "id": "parts", "label": { "en": "Parts", "de": "Teile" }, "products": ["wheel", "tyre", "pannier"] }
+    { "id": "bikes", "label": { "en": "Bicycles", "fr": "Vélos", "de": "Fahrräder" }, "products": ["city_bike"] },
+    { "id": "parts", "label": { "en": "Parts", "fr": "Pièces", "de": "Teile" }, "products": ["wheel", "tyre", "pannier"] }
   ],
   "products": {
     "tyre": {
-      "label": { "en": "Tyre", "de": "Reifen" },
+      "label": { "en": "Tyre", "fr": "Pneu", "de": "Reifen" },
       "discountCode": "tyre",
       "properties": [
         { "id": "diameter", "type": "number", "integer": true, "min": 20, "max": 29, "default": 28, "required": true,
-          "label": { "en": "Diameter (inches)", "de": "Durchmesser (Zoll)" } },
+          "label": { "en": "Diameter (inches)", "fr": "Diamètre (pouces)", "de": "Durchmesser (Zoll)" } },
         { "id": "model", "type": "choice", "required": true, "default": "touring",
-          "label": { "en": "Model", "de": "Modell" },
+          "label": { "en": "Model", "fr": "Modèle", "de": "Modell" },
           "values": [
-            { "id": "road", "label": { "en": "Road", "de": "Straße" }, "price": "18.00" },
-            { "id": "touring", "label": { "en": "Touring", "de": "Trekking" }, "price": "24.00" },
-            { "id": "studded", "label": { "en": "Studded (winter)", "de": "Spikes (Winter)" }, "allowedWhen": "diameter >= 26", "price": "39.00" }
+            { "id": "road", "label": { "en": "Road", "fr": "Route", "de": "Straße" }, "price": "18.00" },
+            { "id": "touring", "label": { "en": "Touring", "fr": "Trekking", "de": "Trekking" }, "price": "24.00" },
+            { "id": "studded", "label": { "en": "Studded (winter)", "fr": "Cloutés (hiver)", "de": "Spikes (Winter)" }, "allowedWhen": "diameter >= 26", "price": "39.00" }
           ] },
         { "id": "puncture_protection", "type": "boolean", "price": "6.50",
-          "label": { "en": "Puncture protection", "de": "Pannenschutz" } }
+          "label": { "en": "Puncture protection", "fr": "Protection anti-crevaison", "de": "Pannenschutz" } }
       ],
       "rules": [
         { "id": "no_studs_on_race", "when": "parent.parent.usage == 'race' and model == 'studded'", "effect": "forbid", "on": "model",
-          "message": { "en": "Studded tyres are not fitted on the racing version.", "de": "Spikereifen werden an der Rennversion nicht montiert." } }
+          "message": { "en": "Studded tyres are not fitted on the racing version.", "fr": "Les pneus cloutés ne sont pas montés sur la version course.", "de": "Spikereifen werden an der Rennversion nicht montiert." } }
       ]
     },
     "wheel": {
-      "label": { "en": "Wheel", "de": "Rad" },
+      "label": { "en": "Wheel", "fr": "Roue", "de": "Rad" },
       "discountCode": "wheel",
       "properties": [
         { "id": "diameter", "type": "number", "integer": true, "min": 20, "max": 29, "default": 28, "required": true,
-          "label": { "en": "Diameter (inches)", "de": "Durchmesser (Zoll)" } },
+          "label": { "en": "Diameter (inches)", "fr": "Diamètre (pouces)", "de": "Durchmesser (Zoll)" } },
         { "id": "wheel_position", "type": "choice", "default": "front",
-          "label": { "en": "Position", "de": "Position" },
-          "values": [ { "id": "front", "label": { "en": "Front", "de": "Vorne" } }, { "id": "rear", "label": { "en": "Rear", "de": "Hinten" } } ] },
+          "label": { "en": "Position", "fr": "Position", "de": "Position" },
+          "values": [ { "id": "front", "label": { "en": "Front", "fr": "Avant", "de": "Vorne" } }, { "id": "rear", "label": { "en": "Rear", "fr": "Arrière", "de": "Hinten" } } ] },
         { "id": "rim", "type": "choice", "default": "alu",
-          "label": { "en": "Rim", "de": "Felge" },
+          "label": { "en": "Rim", "fr": "Jante", "de": "Felge" },
           "values": [
-            { "id": "alu", "label": { "en": "Aluminium", "de": "Aluminium" }, "price": "45.00" },
-            { "id": "carbon", "label": { "en": "Carbon", "de": "Carbon" }, "allowedWhen": "diameter >= 26", "price": "210.00" }
+            { "id": "alu", "label": { "en": "Aluminium", "fr": "Aluminium", "de": "Aluminium" }, "price": "45.00" },
+            { "id": "carbon", "label": { "en": "Carbon", "fr": "Carbone", "de": "Carbon" }, "allowedWhen": "diameter >= 26", "price": "210.00" }
           ] },
         { "id": "dynamo", "type": "boolean", "visibleWhen": "wheel_position == 'front'", "discountCode": "accessory", "price": "59.00",
-          "label": { "en": "Hub dynamo", "de": "Nabendynamo" } }
+          "label": { "en": "Hub dynamo", "fr": "Dynamo de moyeu", "de": "Nabendynamo" } }
       ],
       "components": [
-        { "id": "tyre", "label": { "en": "Tyre", "de": "Reifen" }, "accepts": ["tyre"], "presentWhen": true,
+        { "id": "tyre", "label": { "en": "Tyre", "fr": "Pneu", "de": "Reifen" }, "accepts": ["tyre"], "presentWhen": true,
           "bind": { "diameter": { "expr": "diameter", "locked": true } } }
       ],
       "lines": [
-        { "id": "build", "kind": "base", "label": { "en": "Wheel building", "de": "Laufradaufbau" }, "price": "25.00" }
+        { "id": "build", "kind": "base", "label": { "en": "Wheel building", "fr": "Montage de la roue", "de": "Laufradaufbau" }, "price": "25.00" }
       ]
     },
     "pannier": {
-      "label": { "en": "Pannier", "de": "Gepäcktasche" },
+      "label": { "en": "Pannier", "fr": "Sacoche", "de": "Gepäcktasche" },
       "discountCode": "accessory",
       "properties": [
         { "id": "volume", "type": "choice", "default": "20l", "required": true,
-          "label": { "en": "Volume", "de": "Volumen" },
-          "values": [ { "id": "20l", "label": "20 L", "price": "35.00" }, { "id": "40l", "label": "40 L", "price": "55.00" } ] }
+          "label": { "en": "Volume", "fr": "Volume", "de": "Volumen" },
+          "values": [ { "id": "20l", "label": { "en": "20 L", "fr": "20 L" }, "price": "35.00" }, { "id": "40l", "label": { "en": "40 L", "fr": "40 L" }, "price": "55.00" } ] }
       ]
     },
     "city_bike": {
-      "label": { "en": "City bike", "de": "Stadtrad" },
+      "label": { "en": "City bike", "fr": "Vélo de ville", "de": "Stadtrad" },
       "discountCode": "bike",
       "properties": [
         { "id": "usage", "type": "choice", "default": "city",
-          "label": { "en": "Version", "de": "Version" },
-          "values": [ { "id": "city", "label": { "en": "City", "de": "Stadt" } }, { "id": "race", "label": { "en": "Racing", "de": "Rennen" } } ] },
+          "label": { "en": "Version", "fr": "Version", "de": "Version" },
+          "values": [ { "id": "city", "label": { "en": "City", "fr": "Ville", "de": "Stadt" } }, { "id": "race", "label": { "en": "Racing", "fr": "Course", "de": "Rennen" } } ] },
         { "id": "frame_size", "type": "choice", "default": "m", "required": true,
-          "label": { "en": "Frame size", "de": "Rahmengröße" },
+          "label": { "en": "Frame size", "fr": "Taille du cadre", "de": "Rahmengröße" },
           "values": [
-            { "id": "s", "label": "S", "data": { "wheel": 26 } },
-            { "id": "m", "label": "M", "data": { "wheel": 28 } },
-            { "id": "l", "label": "L", "data": { "wheel": 28 } }
+            { "id": "s", "label": { "en": "S", "fr": "S" }, "data": { "wheel": 26 } },
+            { "id": "m", "label": { "en": "M", "fr": "M" }, "data": { "wheel": 28 } },
+            { "id": "l", "label": { "en": "L", "fr": "L" }, "data": { "wheel": 28 } }
           ] },
         { "id": "colour", "type": "choice", "default": "black",
-          "label": { "en": "Colour", "de": "Farbe" },
-          "values": [ { "id": "black", "label": { "en": "Black", "de": "Schwarz" } }, { "id": "red", "label": { "en": "Red", "de": "Rot" }, "price": "30.00" } ] },
+          "label": { "en": "Colour", "fr": "Couleur", "de": "Farbe" },
+          "values": [ { "id": "black", "label": { "en": "Black", "fr": "Noir", "de": "Schwarz" } }, { "id": "red", "label": { "en": "Red", "fr": "Rouge", "de": "Rot" }, "price": "30.00" } ] },
         { "id": "mudguards", "type": "boolean", "discountCode": "accessory", "price": "22.00",
           "default": [ { "when": "usage == 'city'", "value": true }, false ],
-          "label": { "en": "Mudguards", "de": "Schutzbleche" } }
+          "label": { "en": "Mudguards", "fr": "Garde-boue", "de": "Schutzbleche" } }
       ],
       "computed": [
         { "id": "wheel_diameter", "expr": "frame_size.wheel" }
       ],
       "components": [
-        { "id": "front_wheel", "label": { "en": "Front wheel", "de": "Vorderrad" }, "accepts": ["wheel"], "presentWhen": true,
+        { "id": "front_wheel", "label": { "en": "Front wheel", "fr": "Roue avant", "de": "Vorderrad" }, "accepts": ["wheel"], "presentWhen": true,
           "bind": { "diameter": { "expr": "wheel_diameter", "locked": true }, "wheel_position": { "expr": "'front'", "locked": true } } },
-        { "id": "rear_wheel", "label": { "en": "Rear wheel", "de": "Hinterrad" }, "accepts": ["wheel"], "presentWhen": true,
+        { "id": "rear_wheel", "label": { "en": "Rear wheel", "fr": "Roue arrière", "de": "Hinterrad" }, "accepts": ["wheel"], "presentWhen": true,
           "bind": { "diameter": { "expr": "wheel_diameter", "locked": true }, "wheel_position": { "expr": "'rear'", "locked": true } } },
-        { "id": "bags", "label": { "en": "Panniers", "de": "Gepäcktaschen" }, "accepts": ["pannier"], "max": 2,
+        { "id": "bags", "label": { "en": "Panniers", "fr": "Sacoches", "de": "Gepäcktaschen" }, "accepts": ["pannier"], "max": 2,
           "visibleWhen": "usage == 'city'" }
       ],
       "lines": [
-        { "id": "base", "kind": "base", "label": { "en": "City bike", "de": "Stadtrad" },
+        { "id": "base", "kind": "base", "label": { "en": "City bike", "fr": "Vélo de ville", "de": "Stadtrad" },
           "price": "match frame_size { 's' => 480.00; 'm' => 495.00; 'l' => 510.00 }" },
-        { "id": "rack", "kind": "fee", "label": { "en": "Rack fitting", "de": "Montage des Gepäckträgers" },
+        { "id": "rack", "kind": "fee", "label": { "en": "Rack fitting", "fr": "Pose du porte-bagages", "de": "Montage des Gepäckträgers" },
           "discountCode": "accessory", "when": "count(bags) > 0", "price": "15.00 * count(bags)" }
       ],
       "orderCode": "CB-{frame_size}-{colour}"

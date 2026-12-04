@@ -13,7 +13,7 @@ Let any software know **what** a property or value is, regardless of the supplie
 - A profile (e.g. `pergola`, `roller-shutter`, `awning`, `window`, `gate`, `garage-door`, `screen`) lists expected elements, slots, properties and semantic codes; some are **key characteristics** shown first on documents.
 - A product MAY declare `profile` and MUST then satisfy its required elements (validator check).
 - A product without profile is still valid and rendered generically.
-- Profiles live in [profiles](../../../profiles/).
+- Profiles live in [profiles](../../../../profiles/).
 
 ## Open issues
 - Who maintains the vocabulary (governance body working group)?

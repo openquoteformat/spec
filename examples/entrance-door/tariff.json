@@ -3,11 +3,15 @@
   "tariff": {
     "id": "demo_doors",
     "version": "2026.1",
-    "label": "Demo entrance doors 2026 (fictitious supplier, fictitious prices)",
+    "label": {
+      "en": "Demo entrance doors 2026 (fictitious supplier, fictitious prices)",
+      "fr": "Démo portes d'entrée 2026 (fournisseur fictif, prix fictifs)"
+    },
     "currency": "EUR",
     "defaultLanguage": "en",
     "languages": [
-      "en"
+      "en",
+      "fr"
     ],
     "defaultDiscountCode": "door"
   },
@@ -18,7 +22,10 @@
       {
         "id": "iso_9001",
         "scheme": "ISO-9001",
-        "label": "Quality management system",
+        "label": {
+          "en": "Quality management system",
+          "fr": "Système de management de la qualité"
+        },
         "reference": "ISO 9001:2015",
         "validTo": "2028-06-30"
       }
@@ -27,26 +34,41 @@
   "discountCodes": [
     {
       "id": "door",
-      "label": "Entrance doors"
+      "label": {
+        "en": "Entrance doors",
+        "fr": "Portes d'entrée"
+      }
     },
     {
       "id": "color",
-      "label": "Colours"
+      "label": {
+        "en": "Colours",
+        "fr": "Couleurs"
+      }
     },
     {
       "id": "lock",
-      "label": "Locks"
+      "label": {
+        "en": "Locks",
+        "fr": "Serrures"
+      }
     }
   ],
   "ranges": [
     {
       "id": "doors",
-      "label": "Entrance doors",
+      "label": {
+        "en": "Entrance doors",
+        "fr": "Portes d'entrée"
+      },
       "products": [
         "door_alu"
       ],
       "description": {
-        "default": "Aluminium entrance doors with a choice of panels."
+        "default": {
+          "en": "Aluminium entrance doors with a choice of panels.",
+          "fr": "Portes d'entrée en aluminium, au choix parmi plusieurs panneaux."
+        }
       }
     }
   ],
@@ -56,13 +78,29 @@
         "en": {
           "simple": "Aluminium entrance door",
           "technical": "Entrance door, aluminium, one leaf"
+        },
+        "fr": {
+          "simple": "Porte d'entrée en aluminium",
+          "technical": "Porte d'entrée aluminium, un vantail"
         }
       },
       "description": {
-        "default": "Aluminium entrance door, one leaf, 68 mm leaf.",
-        "simple": "A strong front door that keeps the heat in.",
-        "detailed": "Aluminium leaf and frame with thermal break, leaf 68 mm, 5-point lock available.",
-        "factory": "Hinge cut-outs follow the hand; lock cylinder is ordered separately.",
+        "default": {
+          "en": "Aluminium entrance door, one leaf, 68 mm leaf.",
+          "fr": "Porte d'entrée aluminium, un vantail, ouvrant de 68 mm."
+        },
+        "simple": {
+          "en": "A strong front door that keeps the heat in.",
+          "fr": "Une porte d'entrée solide qui garde la chaleur à l'intérieur."
+        },
+        "detailed": {
+          "en": "Aluminium leaf and frame with thermal break, leaf 68 mm, 5-point lock available.",
+          "fr": "Ouvrant et dormant aluminium à rupture de pont thermique, ouvrant de 68 mm, serrure 5 points disponible."
+        },
+        "factory": {
+          "en": "Hinge cut-outs follow the hand; lock cylinder is ordered separately.",
+          "fr": "Les entailles de paumelles suivent le sens de la porte ; le cylindre de serrure se commande séparément."
+        },
         "supplier": false
       },
       "profile": "entrance-door",
@@ -74,26 +112,41 @@
       "groups": [
         {
           "id": "dimensions",
-          "label": "Dimensions"
+          "label": {
+            "en": "Dimensions",
+            "fr": "Dimensions"
+          }
         },
         {
           "id": "model",
-          "label": "Model"
+          "label": {
+            "en": "Model",
+            "fr": "Modèle"
+          }
         },
         {
           "id": "colors",
-          "label": "Colours"
+          "label": {
+            "en": "Colours",
+            "fr": "Couleurs"
+          }
         },
         {
           "id": "fitting",
-          "label": "Fitting"
+          "label": {
+            "en": "Fitting",
+            "fr": "Quincaillerie"
+          }
         }
       ],
       "properties": [
         {
           "id": "width",
           "type": "number",
-          "label": "Width",
+          "label": {
+            "en": "Width",
+            "fr": "Largeur"
+          },
           "group": "dimensions",
           "semantic": "dimension.width",
           "unit": "MMT",
@@ -106,7 +159,10 @@
         {
           "id": "height",
           "type": "number",
-          "label": "Height",
+          "label": {
+            "en": "Height",
+            "fr": "Hauteur"
+          },
           "group": "dimensions",
           "semantic": "dimension.height",
           "unit": "MMT",
@@ -119,28 +175,43 @@
         {
           "id": "model",
           "type": "choice",
-          "label": "Panel model",
+          "label": {
+            "en": "Panel model",
+            "fr": "Modèle de panneau"
+          },
           "group": "model",
           "semantic": "leaf.model",
           "default": "plain",
           "values": [
             {
               "id": "plain",
-              "label": "Plain"
+              "label": {
+                "en": "Plain",
+                "fr": "Lisse"
+              }
             },
             {
               "id": "grooves",
-              "label": "Grooved",
+              "label": {
+                "en": "Grooved",
+                "fr": "Rainuré"
+              },
               "price": "120.00"
             },
             {
               "id": "glazed_strip",
-              "label": "Glazed strip",
+              "label": {
+                "en": "Glazed strip",
+                "fr": "Bandeau vitré"
+              },
               "price": "260.00"
             },
             {
               "id": "glazed_half",
-              "label": "Half glazed",
+              "label": {
+                "en": "Half glazed",
+                "fr": "Semi-vitré"
+              },
               "price": "340.00"
             }
           ]
@@ -148,7 +219,10 @@
         {
           "id": "privacy",
           "type": "choice",
-          "label": "Glass",
+          "label": {
+            "en": "Glass",
+            "fr": "Verre"
+          },
           "group": "model",
           "semantic": "glazing.privacy",
           "visibleWhen": "model in ['glazed_strip', 'glazed_half']",
@@ -156,18 +230,27 @@
           "values": [
             {
               "id": "clear",
-              "label": "Clear"
+              "label": {
+                "en": "Clear",
+                "fr": "Clair"
+              }
             },
             {
               "id": "frosted",
-              "label": "Frosted"
+              "label": {
+                "en": "Frosted",
+                "fr": "Dépoli"
+              }
             }
           ]
         },
         {
           "id": "exterior",
           "type": "choice",
-          "label": "Outside colour",
+          "label": {
+            "en": "Outside colour",
+            "fr": "Couleur extérieure"
+          },
           "group": "colors",
           "semantic": "color.outside",
           "discountCode": "color",
@@ -175,15 +258,24 @@
           "values": [
             {
               "id": "anthracite",
-              "label": "Anthracite grey RAL 7016"
+              "label": {
+                "en": "Anthracite grey RAL 7016",
+                "fr": "Gris anthracite RAL 7016"
+              }
             },
             {
               "id": "white",
-              "label": "White RAL 9016"
+              "label": {
+                "en": "White RAL 9016",
+                "fr": "Blanc RAL 9016"
+              }
             },
             {
               "id": "green",
-              "label": "Fir green RAL 6009",
+              "label": {
+                "en": "Fir green RAL 6009",
+                "fr": "Vert sapin RAL 6009"
+              },
               "price": {
                 "percent": "6",
                 "of": "base"
@@ -194,7 +286,10 @@
         {
           "id": "interior",
           "type": "choice",
-          "label": "Inside colour",
+          "label": {
+            "en": "Inside colour",
+            "fr": "Couleur intérieure"
+          },
           "group": "colors",
           "semantic": "color.inside",
           "discountCode": "color",
@@ -202,54 +297,81 @@
           "values": [
             {
               "id": "white",
-              "label": "White RAL 9016"
+              "label": {
+                "en": "White RAL 9016",
+                "fr": "Blanc RAL 9016"
+              }
             },
             {
               "id": "anthracite",
-              "label": "Anthracite grey RAL 7016"
+              "label": {
+                "en": "Anthracite grey RAL 7016",
+                "fr": "Gris anthracite RAL 7016"
+              }
             }
           ]
         },
         {
           "id": "hinge",
           "type": "choice",
-          "label": "Hinge side (seen from outside)",
+          "label": {
+            "en": "Hinge side (seen from outside)",
+            "fr": "Côté des paumelles (vu de l'extérieur)"
+          },
           "group": "fitting",
           "semantic": "opening.hand",
           "default": "left",
           "values": [
             {
               "id": "left",
-              "label": "Left"
+              "label": {
+                "en": "Left",
+                "fr": "Gauche"
+              }
             },
             {
               "id": "right",
-              "label": "Right"
+              "label": {
+                "en": "Right",
+                "fr": "Droite"
+              }
             }
           ]
         },
         {
           "id": "direction",
           "type": "choice",
-          "label": "Opening direction",
+          "label": {
+            "en": "Opening direction",
+            "fr": "Sens d'ouverture"
+          },
           "group": "fitting",
           "semantic": "opening.direction",
           "default": "inward",
           "values": [
             {
               "id": "inward",
-              "label": "Inward"
+              "label": {
+                "en": "Inward",
+                "fr": "Vers l'intérieur"
+              }
             },
             {
               "id": "outward",
-              "label": "Outward"
+              "label": {
+                "en": "Outward",
+                "fr": "Vers l'extérieur"
+              }
             }
           ]
         },
         {
           "id": "lock",
           "type": "choice",
-          "label": "Lock",
+          "label": {
+            "en": "Lock",
+            "fr": "Serrure"
+          },
           "group": "fitting",
           "semantic": "lock",
           "discountCode": "lock",
@@ -257,11 +379,17 @@
           "values": [
             {
               "id": "manual",
-              "label": "3-point lock"
+              "label": {
+                "en": "3-point lock",
+                "fr": "Serrure 3 points"
+              }
             },
             {
               "id": "motorised",
-              "label": "Motorised 5-point lock",
+              "label": {
+                "en": "Motorised 5-point lock",
+                "fr": "Serrure motorisée 5 points"
+              },
               "price": "410.00"
             }
           ]
@@ -276,24 +404,36 @@
       "measures": {
         "weight": {
           "unit": "KGM",
-          "label": "Weight",
+          "label": {
+            "en": "Weight",
+            "fr": "Poids"
+          },
           "value": "own_kg"
         }
       },
       "performances": {
         "ud": {
-          "label": "Thermal transmittance Ud",
+          "label": {
+            "en": "Thermal transmittance Ud",
+            "fr": "Transmission thermique Ud"
+          },
           "unitText": "W/(m²·K)",
           "standard": "EN ISO 10077-1",
           "value": "match model { 'plain' => 1.2; 'grooves' => 1.2; 'glazed_strip' => 1.6; 'glazed_half' => 1.9 }"
         },
         "burglar": {
-          "label": "Burglar resistance class",
+          "label": {
+            "en": "Burglar resistance class",
+            "fr": "Classe de résistance à l'effraction"
+          },
           "standard": "EN 1627",
           "value": "match lock { 'manual' => 'RC1 N'; 'motorised' => 'RC2' }"
         },
         "aev": {
-          "label": "Air, water, wind classification",
+          "label": {
+            "en": "Air, water, wind classification",
+            "fr": "Classement air, eau, vent"
+          },
           "standard": "EN 12207, EN 12208, EN 12210",
           "value": "'A*3 E*5A V*C2'"
         }
@@ -302,7 +442,10 @@
         {
           "id": "ce",
           "scheme": "CE",
-          "label": "CE marking",
+          "label": {
+            "en": "CE marking",
+            "fr": "Marquage CE"
+          },
           "reference": "EN 14351-1"
         }
       ],
@@ -310,7 +453,10 @@
         {
           "id": "base",
           "kind": "base",
-          "label": "Aluminium entrance door",
+          "label": {
+            "en": "Aluminium entrance door",
+            "fr": "Porte d'entrée en aluminium"
+          },
           "price": {
             "grid": "door_base",
             "at": [
@@ -324,7 +470,10 @@
           "kind": "eco",
           "scheme": "FR-REP-PMCB",
           "taxCategory": "standard",
-          "label": "Eco-contribution, building products",
+          "label": {
+            "en": "Eco-contribution, building products",
+            "fr": "Éco-contribution, produits du bâtiment"
+          },
           "price": {
             "rate": "0.018",
             "quantity": "own_kg",
@@ -336,7 +485,10 @@
           "kind": "eco",
           "scheme": "FR-DEEE",
           "taxCategory": "standard",
-          "label": "Eco-contribution, electrical equipment",
+          "label": {
+            "en": "Eco-contribution, electrical equipment",
+            "fr": "Éco-contribution, équipements électriques"
+          },
           "when": "lock == 'motorised'",
           "price": "0.35"
         }

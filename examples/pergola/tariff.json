@@ -2,111 +2,112 @@
   "oqf": "0.1",
   "tariff": {
     "id": "demo_outdoor", "version": "2026.1",
-    "label": "Demo outdoor 2026 (fictitious supplier, fictitious prices)",
-    "currency": "EUR", "defaultLanguage": "en", "languages": ["en"],
+    "label": { "en": "Demo outdoor 2026 (fictitious supplier, fictitious prices)", "fr": "Démo extérieur 2026 (fournisseur fictif, prix fictifs)" },
+    "currency": "EUR", "defaultLanguage": "en", "languages": ["en", "fr"],
+    "translations": { "fr": "translations/fr.json" },
     "defaultDiscountCode": "pergola"
   },
   "supplier": { "id": "demo", "name": "Demo Outdoor (fictitious)" },
   "discountCodes": [
-    { "id": "pergola", "label": "Pergolas" },
-    { "id": "screen", "label": "Vertical screens" },
-    { "id": "fabric", "label": "Fabrics" },
-    { "id": "color", "label": "Colours" },
-    { "id": "motor", "label": "Motorisation" },
-    { "id": "accessories", "label": "Accessories" }
+    { "id": "pergola", "label": { "en": "Pergolas", "fr": "Pergolas" } },
+    { "id": "screen", "label": { "en": "Vertical screens", "fr": "Stores verticaux" } },
+    { "id": "fabric", "label": { "en": "Fabrics", "fr": "Toiles" } },
+    { "id": "color", "label": { "en": "Colours", "fr": "Couleurs" } },
+    { "id": "motor", "label": { "en": "Motorisation", "fr": "Motorisation" } },
+    { "id": "accessories", "label": { "en": "Accessories", "fr": "Accessoires" } }
   ],
   "ranges": [
-    { "id": "outdoor", "label": "Outdoor living", "display": "grid",
-      "description": { "default": "Everything for a covered terrace.", "simple": "Shade and shelter for your terrace." },
+    { "id": "outdoor", "label": { "en": "Outdoor living", "fr": "Vie en extérieur" }, "display": "grid",
+      "description": { "default": { "en": "Everything for a covered terrace.", "fr": "Tout pour une terrasse couverte." }, "simple": { "en": "Shade and shelter for your terrace.", "fr": "De l'ombre et un abri pour votre terrasse." } },
       "ranges": [
-        { "id": "pergolas", "label": "Bioclimatic pergolas", "display": "list", "products": ["bioclim_px"],
-          "description": { "default": "Aluminium pergolas with rotating roof slats.", "simple": "A roof that opens and closes like blinds." } },
-        { "id": "screens", "label": "Vertical screens", "display": "images", "products": ["screen_zip"] }
+        { "id": "pergolas", "label": { "en": "Bioclimatic pergolas", "fr": "Pergolas bioclimatiques" }, "display": "list", "products": ["bioclim_px"],
+          "description": { "default": { "en": "Aluminium pergolas with rotating roof slats.", "fr": "Pergolas en aluminium à lames de toiture orientables." }, "simple": { "en": "A roof that opens and closes like blinds.", "fr": "Une toiture qui s'ouvre et se ferme comme un store." } } },
+        { "id": "screens", "label": { "en": "Vertical screens", "fr": "Stores verticaux" }, "display": "images", "products": ["screen_zip"] }
       ] }
   ],
   "products": {
     "screen_zip": {
-      "label": { "en": { "simple": "Vertical fabric held at the sides, resists wind", "technical": "Zip vertical screen" } },
-      "description": { "default": "Zip vertical screen, fabric held in side guides.", "simple": "Keeps wind and low sun out while you stay outside.", "factory": "Fabric cut to width minus 40 mm; tubular motor 45 mm.", "supplier": false },
+      "label": { "en": { "simple": "Vertical fabric held at the sides, resists wind", "technical": "Zip vertical screen" }, "fr": { "simple": "Toile verticale tenue sur les côtés, résiste au vent", "technical": "Store vertical zippé" } },
+      "description": { "default": { "en": "Zip vertical screen, fabric held in side guides.", "fr": "Store vertical zippé, toile tenue dans des coulisses latérales." }, "simple": { "en": "Keeps wind and low sun out while you stay outside.", "fr": "Protège du vent et du soleil rasant tout en restant dehors." }, "factory": { "en": "Fabric cut to width minus 40 mm; tubular motor 45 mm.", "fr": "Toile coupée à la largeur moins 40 mm ; moteur tubulaire de 45 mm." }, "supplier": false },
       "profile": "screen",
       "discountCode": "screen",
       "properties": [
-        { "id": "width", "type": "number", "label": "Width", "semantic": "dimension.width", "unit": "MMT", "integer": true,
+        { "id": "width", "type": "number", "label": { "en": "Width", "fr": "Largeur" }, "semantic": "dimension.width", "unit": "MMT", "integer": true,
           "min": 800, "max": 6000, "default": 3000, "required": true },
-        { "id": "height", "type": "number", "label": "Height", "semantic": "dimension.height", "unit": "MMT", "integer": true,
+        { "id": "height", "type": "number", "label": { "en": "Height", "fr": "Hauteur" }, "semantic": "dimension.height", "unit": "MMT", "integer": true,
           "min": 800, "max": 3000, "default": 2500, "required": true },
-        { "id": "fabric", "type": "choice", "label": "Fabric", "semantic": "fabric", "required": true, "discountCode": "fabric",
+        { "id": "fabric", "type": "choice", "label": { "en": "Fabric", "fr": "Toile" }, "semantic": "fabric", "required": true, "discountCode": "fabric",
           "default": { "first": true },
-          "description": { "default": "Choose the fabric by its openness: the lower, the darker.", "detailed": "Openness is the share of light that passes through the weave." },
+          "description": { "default": { "en": "Choose the fabric by its openness: the lower, the darker.", "fr": "Choisissez la toile selon son facteur d'ouverture : plus il est faible, plus la toile est sombre." }, "detailed": { "en": "Openness is the share of light that passes through the weave.", "fr": "Le facteur d'ouverture est la part de lumière qui traverse le tissage." } },
           "valuesFrom": { "table": "fabrics", "id": "ref", "label": "name", "code": "ref", "price": "row.surcharge" } },
-        { "id": "box_color", "type": "choice", "label": "Box colour", "semantic": "color.box", "discountCode": "color",
+        { "id": "box_color", "type": "choice", "label": { "en": "Box colour", "fr": "Couleur du coffre" }, "semantic": "color.box", "discountCode": "color",
           "default": "ral9016",
           "values": [
-            { "id": "ral9016", "label": "White RAL 9016" },
-            { "id": "ral7016", "label": "Anthracite grey RAL 7016" },
-            { "id": "other", "label": "Other RAL colour", "price": "85.00" }
+            { "id": "ral9016", "label": { "en": "White RAL 9016", "fr": "Blanc RAL 9016" } },
+            { "id": "ral7016", "label": { "en": "Anthracite grey RAL 7016", "fr": "Gris anthracite RAL 7016" } },
+            { "id": "other", "label": { "en": "Other RAL colour", "fr": "Autre teinte RAL" }, "price": "85.00" }
           ] },
-        { "id": "operation", "type": "choice", "label": "Operation", "semantic": "operation", "discountCode": "motor",
+        { "id": "operation", "type": "choice", "label": { "en": "Operation", "fr": "Manœuvre" }, "semantic": "operation", "discountCode": "motor",
           "default": "motor_radio",
           "values": [
-            { "id": "crank", "label": "Crank", "semantic": "operation.crank", "allowedWhen": "width <= 4000" },
-            { "id": "motor_radio", "label": "Radio motor", "semantic": "operation.motor.radio", "price": "210.00",
-              "description": { "default": "Radio-controlled tubular motor.", "simple": "Opens and closes from a remote control." } }
+            { "id": "crank", "label": { "en": "Crank", "fr": "Manivelle" }, "semantic": "operation.crank", "allowedWhen": "width <= 4000" },
+            { "id": "motor_radio", "label": { "en": "Radio motor", "fr": "Moteur radio" }, "semantic": "operation.motor.radio", "price": "210.00",
+              "description": { "default": { "en": "Radio-controlled tubular motor.", "fr": "Moteur tubulaire radiocommandé." }, "simple": { "en": "Opens and closes from a remote control.", "fr": "S'ouvre et se ferme avec une télécommande." } } }
           ] }
       ],
       "rules": [
         { "id": "needs_power", "when": "parent.power_supply == false and operation == 'motor_radio'", "effect": "forbid", "on": "operation",
-          "message": { "en": "The pergola has no power supply: choose the crank or add the power supply." } }
+          "message": { "en": "The pergola has no power supply: choose the crank or add the power supply.", "fr": "La pergola n'a pas d'alimentation électrique : choisissez la manivelle ou ajoutez l'alimentation." } }
       ],
       "measures": {
-        "weight": { "unit": "KGM", "label": "Weight",
+        "weight": { "unit": "KGM", "label": { "en": "Weight", "fr": "Poids" },
                     "value": "fabric.kg_m2 * width * height / 1000000 + 4.2 * width / 1000" }
       },
       "lines": [
-        { "id": "base", "kind": "base", "label": "Zip vertical screen", "price": { "grid": "screen_base", "at": ["height", "width"] } },
-        { "id": "eco_pmcb", "kind": "eco", "scheme": "FR-REP-PMCB", "taxCategory": "standard", "label": "Eco-contribution, building products",
+        { "id": "base", "kind": "base", "label": { "en": "Zip vertical screen", "fr": "Store vertical zippé" }, "price": { "grid": "screen_base", "at": ["height", "width"] } },
+        { "id": "eco_pmcb", "kind": "eco", "scheme": "FR-REP-PMCB", "taxCategory": "standard", "label": { "en": "Eco-contribution, building products", "fr": "Éco-contribution, produits du bâtiment" },
           "price": { "rate": "0.018", "quantity": "measure.weight", "unit": "KGM" } },
-        { "id": "eco_deee", "kind": "eco", "scheme": "FR-DEEE", "taxCategory": "standard", "label": "Eco-contribution, electrical equipment",
+        { "id": "eco_deee", "kind": "eco", "scheme": "FR-DEEE", "taxCategory": "standard", "label": { "en": "Eco-contribution, electrical equipment", "fr": "Éco-contribution, équipements électriques" },
           "when": "operation == 'motor_radio'", "price": "0.35" }
       ],
       "orderCode": "SZ-{width}x{height}-{fabric}",
       "visual": { "type": "screen/zip", "supplier": "demo", "width": "width", "height": "height", "fabric": "fabric", "box_color": "box_color" }
     },
     "bioclim_px": {
-      "label": { "en": { "simple": "Pergola whose roof slats turn", "technical": "Bioclimatic pergola PX" } },
+      "label": { "en": { "simple": "Pergola whose roof slats turn", "technical": "Bioclimatic pergola PX" }, "fr": { "simple": "Pergola dont les lames de toiture s'orientent", "technical": "Pergola bioclimatique PX" } },
       "description": {
-        "default": "Self-supporting aluminium pergola with rotating roof slats.",
-        "simple": "A roof that opens and closes like blinds, to choose between sun and shade.",
-        "detailed": "Aluminium structure on 4 or 6 posts, slats turning from 0 to 130 degrees, gutters inside the beams.",
-        "factory": "Cut list from the order code; beams are ordered two weeks ahead.",
+        "default": { "en": "Self-supporting aluminium pergola with rotating roof slats.", "fr": "Pergola autoportée en aluminium à lames de toiture orientables." },
+        "simple": { "en": "A roof that opens and closes like blinds, to choose between sun and shade.", "fr": "Une toiture qui s'ouvre et se ferme comme un store, pour choisir entre soleil et ombre." },
+        "detailed": { "en": "Aluminium structure on 4 or 6 posts, slats turning from 0 to 130 degrees, gutters inside the beams.", "fr": "Structure aluminium sur 4 ou 6 poteaux, lames orientables de 0 à 130 degrés, gouttières intégrées aux poutres." },
+        "factory": { "en": "Cut list from the order code; beams are ordered two weeks ahead.", "fr": "Liste de débit établie à partir du code de commande ; les poutres sont commandées deux semaines à l'avance." },
         "supplier": false
       },
       "profile": "pergola",
       "discountCode": "pergola",
       "constants": { "roof_kg_per_m2": 18, "kg_per_post": 14.5 },
       "properties": [
-        { "id": "width", "type": "number", "label": "Width", "semantic": "dimension.width", "unit": "MMT", "integer": true,
+        { "id": "width", "type": "number", "label": { "en": "Width", "fr": "Largeur" }, "semantic": "dimension.width", "unit": "MMT", "integer": true,
           "min": 2000, "max": 7000, "default": 4000, "required": true },
         { "id": "projection", "type": "number", "semantic": "dimension.projection", "unit": "MMT", "integer": true,
-          "label": { "en": { "simple": "Depth from the wall", "technical": "Projection" } },
+          "label": { "en": { "simple": "Depth from the wall", "technical": "Projection" }, "fr": { "simple": "Profondeur depuis le mur", "technical": "Avancée" } },
           "min": 2000, "max": 4500, "default": 3500, "required": true },
-        { "id": "passage_height", "type": "number", "label": "Passage height", "semantic": "dimension.height", "unit": "MMT", "integer": true,
+        { "id": "passage_height", "type": "number", "label": { "en": "Passage height", "fr": "Hauteur de passage" }, "semantic": "dimension.height", "unit": "MMT", "integer": true,
           "min": 2000, "max": 2800, "default": 2500, "required": true },
-        { "id": "structure_color", "type": "choice", "label": "Structure colour", "semantic": "color.structure", "default": "ral7016",
-          "values": [ { "id": "ral9016", "label": "White RAL 9016" }, { "id": "ral7016", "label": "Anthracite grey RAL 7016" } ] },
-        { "id": "power_supply", "type": "boolean", "label": "Power supply", "default": true },
-        { "id": "lighting", "type": "choice", "label": "Lighting", "semantic": "lighting", "discountCode": "accessories", "default": "none",
+        { "id": "structure_color", "type": "choice", "label": { "en": "Structure colour", "fr": "Couleur de la structure" }, "semantic": "color.structure", "default": "ral7016",
+          "values": [ { "id": "ral9016", "label": { "en": "White RAL 9016", "fr": "Blanc RAL 9016" } }, { "id": "ral7016", "label": { "en": "Anthracite grey RAL 7016", "fr": "Gris anthracite RAL 7016" } } ] },
+        { "id": "power_supply", "type": "boolean", "label": { "en": "Power supply", "fr": "Alimentation électrique" }, "default": true },
+        { "id": "lighting", "type": "choice", "label": { "en": "Lighting", "fr": "Éclairage" }, "semantic": "lighting", "discountCode": "accessories", "default": "none",
           "values": [
-            { "id": "none", "label": "No lighting", "semantic": "lighting.none" },
+            { "id": "none", "label": { "en": "No lighting", "fr": "Sans éclairage" }, "semantic": "lighting.none" },
             { "id": "led", "semantic": "lighting.led.perimeter", "price": "490.00",
-              "description": { "default": "Dimmable LED strip in the beams.", "simple": "Soft light all around the roof for the evening." },
-              "label": { "en": { "simple": "Lighting all around the roof", "technical": "Perimeter LED, radio dimmer" } } }
+              "description": { "default": { "en": "Dimmable LED strip in the beams.", "fr": "Ruban LED dimmable dans les poutres." }, "simple": { "en": "Soft light all around the roof for the evening.", "fr": "Une lumière douce tout autour de la toiture pour la soirée." } },
+              "label": { "en": { "simple": "Lighting all around the roof", "technical": "Perimeter LED, radio dimmer" }, "fr": { "simple": "Éclairage tout autour de la toiture", "technical": "LED périphériques, variateur radio" } } }
           ] },
-        { "id": "front_closure", "type": "choice", "label": "Front closure", "default": "none",
-          "values": [ { "id": "none", "label": "None" }, { "id": "screen", "label": "Vertical screen" } ] },
-        { "id": "drain_side", "type": "choice", "label": "Water drainage side", "semantic": "drainage.side", "stage": "order", "required": true,
-          "description": { "default": "Side where the rain water leaves the pergola.", "factory": "Outlet cut in the left or right beam." },
-          "values": [ { "id": "left", "label": "Left" }, { "id": "right", "label": "Right" } ] }
+        { "id": "front_closure", "type": "choice", "label": { "en": "Front closure", "fr": "Fermeture en façade" }, "default": "none",
+          "values": [ { "id": "none", "label": { "en": "None", "fr": "Aucune" } }, { "id": "screen", "label": { "en": "Vertical screen", "fr": "Store vertical" } } ] },
+        { "id": "drain_side", "type": "choice", "label": { "en": "Water drainage side", "fr": "Côté d'évacuation de l'eau" }, "semantic": "drainage.side", "stage": "order", "required": true,
+          "description": { "default": { "en": "Side where the rain water leaves the pergola.", "fr": "Côté par lequel l'eau de pluie quitte la pergola." }, "factory": { "en": "Outlet cut in the left or right beam.", "fr": "Évacuation percée dans la poutre de gauche ou de droite." } },
+          "values": [ { "id": "left", "label": { "en": "Left", "fr": "Gauche" } }, { "id": "right", "label": { "en": "Right", "fr": "Droite" } } ] }
       ],
       "computed": [
         { "id": "area", "expr": "width * projection / 1000000" },
@@ -117,19 +118,19 @@
         { "id": "structure_kg", "expr": "roof_kg_per_m2 * area + kg_per_post * posts" }
       ],
       "measures": {
-        "weight": { "unit": "KGM", "label": "Weight", "value": "structure_kg" }
+        "weight": { "unit": "KGM", "label": { "en": "Weight", "fr": "Poids" }, "value": "structure_kg" }
       },
       "components": [
-        { "id": "left_screen", "label": "Left side screen", "semantic": "side.left", "accepts": ["screen_zip"], "max": 1,
-          "description": "Screen on the left side, as high as the passage minus the beam.",
+        { "id": "left_screen", "label": { "en": "Left side screen", "fr": "Store du côté gauche" }, "semantic": "side.left", "accepts": ["screen_zip"], "max": 1,
+          "description": { "en": "Screen on the left side, as high as the passage minus the beam.", "fr": "Store sur le côté gauche, aussi haut que le passage moins la poutre." },
           "bind": { "width": { "expr": "side_screen_width", "locked": true },
                     "height": { "expr": "screen_height", "locked": true },
                     "box_color": { "expr": "structure_color" } } },
-        { "id": "right_screen", "label": "Right side screen", "semantic": "side.right", "accepts": ["screen_zip"], "max": 1,
+        { "id": "right_screen", "label": { "en": "Right side screen", "fr": "Store du côté droit" }, "semantic": "side.right", "accepts": ["screen_zip"], "max": 1,
           "bind": { "width": { "expr": "side_screen_width", "locked": true },
                     "height": { "expr": "screen_height", "locked": true },
                     "box_color": { "expr": "structure_color" } } },
-        { "id": "front_screen", "label": "Front screen", "semantic": "side.front", "accepts": ["screen_zip"],
+        { "id": "front_screen", "label": { "en": "Front screen", "fr": "Store de face" }, "semantic": "side.front", "accepts": ["screen_zip"],
           "presentWhen": "front_closure == 'screen'",
           "bind": { "width": { "expr": "width - 240", "locked": true },
                     "height": { "expr": "screen_height", "locked": true },
@@ -137,16 +138,16 @@
       ],
       "rules": [
         { "id": "max_area", "when": "area > 28", "effect": "forbid", "on": "width",
-          "message": { "en": "Maximum area 28 m² for this model (here {area} m²)." } },
+          "message": { "en": "Maximum area 28 m² for this model (here {area} m²).", "fr": "Surface maximale de 28 m² pour ce modèle (ici {area} m²)." } },
         { "id": "heavy", "when": "measure.weight > 400", "effect": "info",
-          "message": { "en": "Total weight {measure.weight} kg: lifting equipment is needed on site." } }
+          "message": { "en": "Total weight {measure.weight} kg: lifting equipment is needed on site.", "fr": "Poids total {measure.weight} kg : un engin de levage est nécessaire sur le chantier." } }
       ],
       "lines": [
-        { "id": "base", "kind": "base", "label": "Bioclimatic pergola PX", "price": { "grid": "px_base", "at": ["projection", "width"] } },
-        { "id": "screen_fitting", "kind": "fee", "label": "Factory fitting of the screens", "when": "screens > 0", "price": "60.00 * screens",
-          "description": { "default": "The screens are mounted and tested in the workshop.", "supplier": false } },
-        { "id": "eco_pmcb", "kind": "eco", "scheme": "FR-REP-PMCB", "taxCategory": "standard", "label": "Eco-contribution, building products",
-          "description": "Per kilogram of the pergola structure (the screens carry their own).",
+        { "id": "base", "kind": "base", "label": { "en": "Bioclimatic pergola PX", "fr": "Pergola bioclimatique PX" }, "price": { "grid": "px_base", "at": ["projection", "width"] } },
+        { "id": "screen_fitting", "kind": "fee", "label": { "en": "Factory fitting of the screens", "fr": "Pose des stores en usine" }, "when": "screens > 0", "price": "60.00 * screens",
+          "description": { "default": { "en": "The screens are mounted and tested in the workshop.", "fr": "Les stores sont montés et testés en atelier." }, "supplier": false } },
+        { "id": "eco_pmcb", "kind": "eco", "scheme": "FR-REP-PMCB", "taxCategory": "standard", "label": { "en": "Eco-contribution, building products", "fr": "Éco-contribution, produits du bâtiment" },
+          "description": { "en": "Per kilogram of the pergola structure (the screens carry their own).", "fr": "Par kilogramme de structure de la pergola (les stores portent la leur)." },
           "price": { "rate": "0.018", "quantity": "structure_kg", "unit": "KGM" } }
       ],
       "orderCode": "PX-{width}x{projection}-{structure_color}",

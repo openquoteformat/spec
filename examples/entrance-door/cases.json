@@ -312,6 +312,34 @@
         "unitTotal": "2160.00",
         "total": "2160.00"
       }
+    },
+    {
+      "id": "d5-french-labels",
+      "description": "The default door asked in French: line and certification labels come from the inline French texts of the tariff. The price is the one of d1.",
+      "input": {
+        "product": "door_alu",
+        "language": "fr"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1410.00",
+        "lines": [
+          {
+            "id": "base",
+            "label": "Porte d'entrée en aluminium"
+          },
+          {
+            "id": "eco_pmcb",
+            "label": "Éco-contribution, produits du bâtiment"
+          }
+        ],
+        "certifications": [
+          {
+            "id": "ce",
+            "label": "Marquage CE"
+          }
+        ]
+      }
     }
   ]
 }

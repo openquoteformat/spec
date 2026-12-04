@@ -121,7 +121,7 @@ The work is finished when the validator accepts the package, every case passes, 
 ```
 You are converting a supplier's tariff into an OpenQuote Format 0.1 package.
 
-Read first, completely: the specification (spec/0.1/oqf-0.1.md), the JSON Schemas
+Read first, completely: the specification (spec/0.1/en/oqf-0.1.md), the JSON Schemas
 (schemas/0.1/), the profile of each product type involved (profiles/), and one complete example
 (examples/pergola/).
 

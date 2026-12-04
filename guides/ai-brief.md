@@ -1,6 +1,6 @@
 # OpenQuote Format in one read: the brief for an AI model
 
-> Guide, not normative. The normative text is [the specification](../spec/0.1/oqf-0.1.md); where this brief and the specification differ, the specification wins.
+> Guide, not normative. The normative text is [the specification](../spec/0.1/en/oqf-0.1.md); where this brief and the specification differ, the specification wins.
 
 This document is given to a model that must **write a tariff that is right the first time**. It is short on purpose. Every JSON example in it is checked by the reference reader (`node guides/tools/check-ai-brief.mjs`), so you can copy them.
 
@@ -1005,4 +1005,4 @@ Also available: `oqf test my-tariff` (runs the cases, shows each difference with
 
 The work is finished when `oqf verdict` prints `VERDICT: SUCCESS` and you have listed what you left out (what you did not understand, every `x-assumption`, every limit the sources do not give).
 
-More: [the writing guide](ai-assisted-authoring.md) (sources, method, where cases come from), [converting an existing tariff](converting-existing-tariffs.md), the conversion kit for an autonomous agent (the `agent-kit` repository), [the specification](../spec/0.1/oqf-0.1.md).
+More: [the writing guide](ai-assisted-authoring.md) (sources, method, where cases come from), [converting an existing tariff](converting-existing-tariffs.md), the conversion kit for an autonomous agent (the `agent-kit` repository), [the specification](../spec/0.1/en/oqf-0.1.md).
