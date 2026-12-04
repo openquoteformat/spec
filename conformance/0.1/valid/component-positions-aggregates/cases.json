@@ -1,0 +1,166 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "a1-three-screens",
+      "description": "depth 3000. store has four positions: store_l1, store_l2, store_w1, store_w2 (max 2 instances each). Input: one screen on l1 and two on w1, the second one with a window. bind (locked): on l1 and l2 the width is depth - 500 = 2500; on w1 and w2 it is 4000 - 500 * (index - 1): 4000 for the first instance, 3500 for the second. Child lines: width / 10 = 250.00, 400.00, 350.00; window 40.00. The tag of a child is its position, a dash and its index: l1-1, w1-1, w1-2. Parent: base 1000.00; fixing = 0.5 x (sum of the widths 2500 + 4000 + 3500 = 10000) / 1000 = 5.00. Total 1000 + 5 + 250 + 400 + 350 + 40 = 2045.00. The aggregates over 'store' read every position in the declared order: count 3, windows 1, any true, all wider than 3000 false (2500), widest 4000, narrowest 2500, total 10000. count(store_w1) is 2, present(store_l2) false.",
+      "input": {
+        "product": "pergola",
+        "components": {
+          "store_l1": [
+            {
+              "product": "screen"
+            }
+          ],
+          "store_w1": [
+            {
+              "product": "screen"
+            },
+            {
+              "product": "screen",
+              "values": {
+                "has_window": true
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "2045.00",
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1000.00"
+          },
+          {
+            "id": "fixing",
+            "amount": "5.00"
+          }
+        ],
+        "visual": {
+          "n": 3,
+          "w1": 2,
+          "l2": false,
+          "windows": 1,
+          "any": true,
+          "all_big": false,
+          "widest": 4000,
+          "narrowest": 2500,
+          "total": 10000
+        },
+        "components": {
+          "store_l1": [
+            {
+              "unitTotal": "250.00",
+              "properties": {
+                "width": {
+                  "value": 2500,
+                  "origin": "bound"
+                },
+                "tag": {
+                  "value": "l1-1",
+                  "origin": "default"
+                }
+              }
+            }
+          ],
+          "store_l2": [],
+          "store_w2": [],
+          "store_w1": [
+            {
+              "unitTotal": "400.00",
+              "properties": {
+                "width": {
+                  "value": 4000,
+                  "origin": "bound"
+                },
+                "tag": {
+                  "value": "w1-1"
+                }
+              }
+            },
+            {
+              "unitTotal": "390.00",
+              "properties": {
+                "width": {
+                  "value": 3500,
+                  "origin": "bound"
+                },
+                "tag": {
+                  "value": "w1-2"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a2-two-windows",
+      "description": "A window on l1 and a window on w1: count_of(store, has_window) is 2, the rule many_windows gives its warning (the status stays ok: a warning). Widths 2500 and 4000: fixing 0.5 x 6.5 = 3.25. Total 1000 + 3.25 + (250 + 40) + (400 + 40) = 1733.25.",
+      "input": {
+        "product": "pergola",
+        "components": {
+          "store_l1": [
+            {
+              "product": "screen",
+              "values": {
+                "has_window": true
+              }
+            }
+          ],
+          "store_w1": [
+            {
+              "product": "screen",
+              "values": {
+                "has_window": true
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1733.25",
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "many_windows",
+            "severity": "warning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a3-no-instance",
+      "description": "No screen: sum_of is 0, count_of is 0, any_of is false, all_of is true (an empty set), min_of and max_of are null. fixing is 0.5 x 0 = 0: the line is omitted. Total 1000.00.",
+      "input": {
+        "product": "pergola"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1000.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1000.00"
+          }
+        ],
+        "messages": [],
+        "visual": {
+          "n": 0,
+          "w1": 0,
+          "l2": false,
+          "windows": 0,
+          "any": false,
+          "all_big": true,
+          "widest": null,
+          "narrowest": null,
+          "total": 0
+        }
+      }
+    }
+  ]
+}

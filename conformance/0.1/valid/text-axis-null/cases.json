@@ -1,0 +1,69 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "t1-unset",
+      "description": "operation is not chosen: the argument is null, and the axis has a place for null (second row). Width 1000 is found. 90.00.",
+      "input": {
+        "product": "shade"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "90.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "90.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t2-unset-wide",
+      "description": "Same row, width 1500 rounds up to 2000: 95.00.",
+      "input": {
+        "product": "shade",
+        "values": {
+          "width": 1500
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "95.00"
+      }
+    },
+    {
+      "id": "t3-radio",
+      "description": "radio is the third row; width 900 rounds up to 1000: 200.00.",
+      "input": {
+        "product": "shade",
+        "values": {
+          "operation": "radio",
+          "width": 900
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "200.00"
+      }
+    },
+    {
+      "id": "t4-no-null-place",
+      "description": "The axis of g2 has no null: a null argument gives null, so the price is unavailable.",
+      "input": {
+        "product": "shade_strict"
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": null,
+        "lines": [],
+        "messages": [
+          {
+            "code": "price-unavailable",
+            "on": "base"
+          }
+        ]
+      }
+    }
+  ]
+}

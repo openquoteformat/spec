@@ -1,0 +1,29 @@
+{
+  "blocks": {
+    "common": {
+      "constants": { "max_width": 1600, "max_height": 2000 },
+      "properties": [
+        { "id": "width", "type": "number", "label": "Width", "unit": "MMT", "integer": true,
+          "min": 800, "max": "max_width", "step": 50, "required": true },
+        { "id": "height", "type": "number", "label": "Height", "unit": "MMT", "integer": true,
+          "min": 1000, "max": "max_height", "step": 50, "required": true },
+        { "id": "color", "type": "choice", "label": "Colour", "default": "white",
+          "valuesFrom": { "table": "colors", "id": "ref", "label": "name", "code": "ref", "price": "row.extra" } }
+      ],
+      "computed": [
+        { "id": "area_m2",
+          "expr": { "op": "/", "args": [ { "op": "*", "args": [ { "ref": ["width"] }, { "ref": ["height"] } ] }, { "lit": 1000000 } ] } }
+      ],
+      "rules": [
+        { "id": "big_area", "when": "area_m2 > 3", "effect": "warn", "on": "width",
+          "message": "Large shutter: area {area_m2} m2" }
+      ],
+      "lines": [
+        { "id": "base", "kind": "base", "label": "Roller shutter", "price": { "grid": "base_price", "at": ["height", "width"] } },
+        { "id": "handling", "kind": "fee", "label": "Small order handling", "when": "area_m2 < 1.5", "price": "9.90" },
+        { "id": "eco_tax", "kind": "eco", "scheme": "FR-REP-PMCB", "label": "Eco contribution", "discountCode": "ecotax",
+          "price": { "rate": "0.25", "quantity": "area_m2", "unit": "MTK" } }
+      ]
+    }
+  }
+}

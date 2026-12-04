@@ -1,0 +1,91 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "n1-plain",
+      "description": "base 100.00, paint 20.00, finish plain 10.00 (net: the property is net and the value says nothing), transport 30.00 (net). Total 160.00. Only the lines finish and transport carry net. An eco line eco 3.30 (scheme FR-DEEE) is listed apart in eco and is outside the unit total.",
+      "input": {
+        "product": "fence"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "160.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00"
+          },
+          {
+            "id": "paint",
+            "amount": "20.00"
+          },
+          {
+            "id": "finish",
+            "amount": "10.00",
+            "net": true
+          },
+          {
+            "id": "transport",
+            "amount": "30.00",
+            "net": true
+          },
+          {
+            "id": "eco",
+            "amount": "3.30"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-DEEE",
+            "unitAmount": "3.30",
+            "total": "3.30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2-deluxe",
+      "description": "The value deluxe says net: false, which wins over the property: the line finish is not net. base 100.00 + paint 20.00 + finish 50.00 + transport 30.00 = 200.00. An eco line eco 3.30 (scheme FR-DEEE) is listed apart in eco and is outside the unit total.",
+      "input": {
+        "product": "fence",
+        "values": {
+          "finish": "deluxe"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "200.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00"
+          },
+          {
+            "id": "paint",
+            "amount": "20.00"
+          },
+          {
+            "id": "finish",
+            "amount": "50.00"
+          },
+          {
+            "id": "transport",
+            "amount": "30.00",
+            "net": true
+          },
+          {
+            "id": "eco",
+            "amount": "3.30"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-DEEE",
+            "unitAmount": "3.30",
+            "total": "3.30"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "oqf": "0.1",
+  "language": "fr",
+  "messages": {
+    "products.shade.description": "Store banne à bras articulés, toile acrylique, pose en façade.",
+    "products.shade.description.simple": "Un store pour faire de l'ombre sur votre terrasse.",
+    "products.shade.properties.color.values.grey.label": "Gris anthracite"
+  }
+}

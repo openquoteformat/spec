@@ -1,0 +1,112 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "icu_shutters",
+    "version": "1",
+    "currency": "EUR",
+    "defaultLanguage": "fr",
+    "languages": [
+      "fr",
+      "en"
+    ],
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "ostrel",
+    "name": "Ostrel Stores (fictitious)"
+  },
+  "discountCodes": [
+    {
+      "id": "std"
+    }
+  ],
+  "products": {
+    "shutter": {
+      "label": "Volet",
+      "properties": [
+        {
+          "id": "n",
+          "type": "number",
+          "label": "Nombre",
+          "integer": true,
+          "default": 1
+        },
+        {
+          "id": "color",
+          "type": "choice",
+          "label": "Couleur",
+          "default": "red",
+          "values": [
+            {
+              "id": "red"
+            },
+            {
+              "id": "blue"
+            }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "plural_zero",
+          "effect": "info",
+          "when": "true",
+          "message": {
+            "fr": "{n, plural, =0 {Aucun volet} one {# volet} other {# volets}}",
+            "en": "{n, plural, =0 {No shutter} one {# shutter} other {# shutters}}"
+          }
+        },
+        {
+          "id": "plural_cldr",
+          "effect": "info",
+          "when": "true",
+          "message": {
+            "fr": "{n, plural, one {# article} other {# articles}}",
+            "en": "{n, plural, one {# item} other {# items}}"
+          }
+        },
+        {
+          "id": "select",
+          "effect": "info",
+          "when": "true",
+          "message": {
+            "fr": "{color, select, red {rouge} blue {bleu} other {autre}}",
+            "en": "{color, select, red {red} blue {blue} other {other}}"
+          }
+        },
+        {
+          "id": "quote",
+          "effect": "info",
+          "when": "true",
+          "message": {
+            "fr": "L''option '{n}' vaut {n}; l'unité est {n, plural, one {le volet} other {les volets}}",
+            "en": "It's {n}"
+          }
+        },
+        {
+          "id": "ordinal",
+          "effect": "info",
+          "when": "true",
+          "message": {
+            "en": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} shutter",
+            "fr": "{n, selectordinal, one {#er} other {#e}} volet"
+          }
+        },
+        {
+          "id": "legacy",
+          "effect": "info",
+          "when": "true",
+          "message": "x{{n}}y|{ n }|{n+1}|{n}"
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "50.00"
+        }
+      ],
+      "orderCode": "V-{n, plural, one {1P} other {#P}}"
+    }
+  }
+}

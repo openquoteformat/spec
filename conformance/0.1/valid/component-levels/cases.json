@@ -1,0 +1,34 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "l1-no-instance-sees-another",
+      "description": "Both parts are present: A because with_a, B because with_b and present(a) (a presentWhen may use count and present of another component) and w = 100 > 50. A is evaluated first, but an instance never sees the instances of its parent: in B, parent.sibling_v is a computed value of the house that reads a.v, so it is null (seen = -1); parent.a.v is null (seen2 = -2). present() does not depend on the instances: parent.has_a is true. A has v = 7, so the house rule gives its message. The house itself reads a.v freely. Total 10.00 + 3.00 + 2.00.",
+      "input": { "product": "house", "values": { "with_a": true, "with_b": true } },
+      "expect": {
+        "status": "ok", "unitTotal": "15.00", "ignored": [],
+        "messages": [ { "code": "rule", "rule": "a_is_seven", "severity": "info" } ],
+        "components": {
+          "a": [ { "unitTotal": "3.00", "properties": { "v": { "value": 7, "origin": "default" } } } ],
+          "b": [ { "unitTotal": "2.00", "properties": {
+                     "seen": { "value": -1, "origin": "default" }, "seen2": { "value": -2, "origin": "default" }, "has_a": { "value": true, "origin": "default" } } } ] } } },
+    { "id": "l2-first-entry-not-accepted",
+      "description": "A is tariff-decided: exactly one instance. The input lists two entries. The first names part_b, which a does not accept: it is ignored and the first product accepted (part_a) is used, with its default v = 7. The second entry is ignored too, whatever it is: at most one instance. Both are listed in ignored. B is not wanted (with_b is false). Total 10.00 + 3.00.",
+      "input": { "product": "house", "values": { "with_a": true },
+                "components": { "a": [ { "product": "part_b" }, { "product": "part_a", "values": { "v": 9 } } ] } },
+      "expect": {
+        "status": "ok", "unitTotal": "13.00", "ignored": ["components.a[0]", "components.a[1]"],
+        "components": { "a": [ { "properties": { "v": { "value": 7, "origin": "default" } } } ], "b": [] } } },
+    { "id": "l3-first-entry-used-others-ignored",
+      "description": "The first entry is accepted and used (v = 9: the house rule does not fire). The second entry is ignored and listed. Its input values are used by the instance: an unknown name there is ignored in the result of the instance, not in the result of the house.",
+      "input": { "product": "house", "values": { "with_a": true },
+                "components": { "a": [ { "product": "part_a", "values": { "v": 9, "zzz": 1 } }, { "product": "part_a" } ] } },
+      "expect": {
+        "status": "ok", "unitTotal": "13.00", "ignored": ["components.a[1]"], "messages": [],
+        "components": { "a": [ { "ignored": ["zzz"], "properties": { "v": { "value": 9, "origin": "input" } } } ] } } },
+    { "id": "l4-not-present-input-kept-silently",
+      "description": "with_a is false: the tariff decides there is no instance. An entry in the input is not used and, as for a hidden property, it is neither ignored nor reported. B needs present(a): no instance either.",
+      "input": { "product": "house", "values": { "with_b": true },
+                "components": { "a": [ { "product": "part_a" } ] } },
+      "expect": { "status": "ok", "unitTotal": "10.00", "ignored": [], "components": { "a": [], "b": [] } } }
+  ]
+}

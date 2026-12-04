@@ -1,0 +1,7 @@
+{
+  "oqf": "0.1",
+  "language": "fr-BE",
+  "messages": {
+    "products.p.rules.r.message": "{width, plural, one {# mm} other {# mm}"
+  }
+}

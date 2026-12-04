@@ -1,0 +1,51 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "t",
+    "version": "1",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "s",
+    "name": "S"
+  },
+  "discountCodes": [
+    {
+      "id": "std"
+    },
+    {
+      "id": "other"
+    }
+  ],
+  "products": {
+    "p": {
+      "label": "P",
+      "properties": [
+        {
+          "id": "width",
+          "type": "number"
+        },
+        {
+          "id": "o",
+          "type": "choice",
+          "price": "1",
+          "values": [
+            {
+              "id": "a",
+              "price": "2"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "10"
+        }
+      ]
+    }
+  }
+}

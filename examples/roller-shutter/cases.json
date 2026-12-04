@@ -1,0 +1,150 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "a-defaults",
+      "description": "No input: defaults give a strap-operated 1200 x 1500 shutter. The eco-contribution is a line of its own, kept out of unitTotal and total and reported per scheme. Expected values computed by hand. The performances of the item (a wind class that depends on the width, a thermal resistance) and its certifications are in the result; the certificate of the supplier is not.",
+      "input": { "product": "vr_alu37" },
+      "expect": {
+        "status": "ok", "unitTotal": "199.00", "total": "199.00", "orderCode": "VR37-1200x1500-SA",
+        "properties": {
+          "width": { "value": 1200, "origin": "default" },
+          "height": { "value": 1500, "origin": "default" },
+          "operation": { "value": "strap", "origin": "default", "allowed": ["strap", "crank", "wired", "radio", "solar"] },
+          "remote": { "visible": false, "value": null, "origin": "hidden" },
+          "slat_color": { "value": "white", "allowed": ["white", "grey", "oak"] },
+          "insect_screen": { "value": false, "origin": "none" },
+          "cable_side": { "visible": false }
+        },
+        "lines": [
+          { "id": "base", "kind": "base", "amount": "199.00", "discountCode": "vr", "visibility": "customer" },
+          { "id": "eco", "kind": "eco", "amount": "2.10", "discountCode": "eco", "scheme": "FR-REP-PMCB" }
+        ],
+        "eco": [ { "scheme": "FR-REP-PMCB", "unitAmount": "2.10", "total": "2.10" } ],
+        "performances": [
+          { "id": "wind_class", "value": "3", "standard": "EN 13659" },
+          { "id": "thermal_delta_r", "value": 0.19, "unitText": "m²·K/W", "standard": "EN 13125" }
+        ],
+        "certifications": [
+          { "id": "ce", "scheme": "CE", "label": "CE marking", "reference": "EN 13659" },
+          { "id": "qualicoat", "scheme": "QUALICOAT", "level": "Class 1" }
+        ],
+        "messages": []
+      } },
+    { "id": "b-radio-grey-screen",
+      "description": "2300 x 2100, radio motor, 5-channel remote, grey slats (+8 % of base), insect screen (38 EUR per m2, by 0.5 m2).",
+      "input": { "product": "vr_alu37",
+                 "values": { "width": 2300, "height": 2100, "operation": "radio", "remote": "five", "slat_color": "grey", "insect_screen": true } },
+      "expect": {
+        "status": "ok", "unitTotal": "867.28",
+        "properties": {
+          "operation": { "value": "radio", "origin": "input", "allowed": ["crank", "wired", "radio", "solar"] },
+          "remote": { "visible": true, "value": "five" },
+          "cable_side": { "visible": true, "value": null, "origin": "none" }
+        },
+        "lines": [
+          { "id": "base", "amount": "416.00", "discountCode": "vr" },
+          { "id": "operation", "kind": "option", "amount": "189.00", "discountCode": "motor" },
+          { "id": "remote", "amount": "39.00", "discountCode": "motor" },
+          { "id": "slat_color", "amount": "33.28", "discountCode": "color" },
+          { "id": "insect_screen", "amount": "190.00", "discountCode": "vr" },
+          { "id": "eco", "amount": "2.10", "discountCode": "eco" }
+        ],
+        "messages": []
+      } },
+    { "id": "c-order-stage-missing",
+      "description": "Same configuration at order stage: the cable exit side is now required.",
+      "input": { "product": "vr_alu37", "stage": "order",
+                 "values": { "width": 2300, "height": 2100, "operation": "radio", "remote": "five", "slat_color": "grey", "insect_screen": true } },
+      "expect": {
+        "status": "blocked", "unitTotal": "867.28",
+        "messages": [ { "code": "required", "severity": "error", "on": "cable_side" } ]
+      } },
+    { "id": "d-order-stage-complete",
+      "description": "Order stage completed; the reinforced pallet is a dealer charge and does not appear as a customer line.",
+      "input": { "product": "vr_alu37", "stage": "order", "quantity": 2,
+                 "values": { "width": 2300, "height": 2100, "operation": "radio", "remote": "five", "slat_color": "grey", "insect_screen": true,
+                             "cable_side": "left", "reinforced_pallet": true } },
+      "expect": {
+        "status": "ok", "unitTotal": "892.28", "total": "1784.56",
+        "lines": [
+          { "id": "base", "amount": "416.00" },
+          { "id": "operation", "amount": "189.00" },
+          { "id": "remote", "amount": "39.00" },
+          { "id": "slat_color", "amount": "33.28" },
+          { "id": "insect_screen", "amount": "190.00" },
+          { "id": "reinforced_pallet", "amount": "25.00", "discountCode": "logistics", "visibility": "dealer" },
+          { "id": "eco", "amount": "2.10" }
+        ],
+        "eco": [ { "scheme": "FR-REP-PMCB", "unitAmount": "2.10", "total": "4.20" } ],
+        "messages": []
+      } },
+    { "id": "e-rejected-choice",
+      "description": "Solar motor is not offered on this product: the input is rejected; no default applies (area is exactly 6 m2), so the required choice is missing.",
+      "input": { "product": "vr_alu46", "values": { "width": 2400, "height": 2500, "operation": "solar" } },
+      "expect": {
+        "status": "blocked", "unitTotal": "445.00",
+        "properties": {
+          "operation": { "value": null, "origin": "none", "allowed": ["crank", "wired", "radio"] },
+          "slat_color": { "allowed": ["white", "grey"] }
+        },
+        "lines": [ { "id": "base", "amount": "445.00" }, { "id": "eco", "amount": "2.10" } ],
+        "messages": [ { "code": "required", "on": "operation" } ]
+      } },
+    { "id": "f-too-large",
+      "description": "3100 x 3300 exceeds the maximum area; the grid has no price there, so the colour surcharge (a percentage of the base) is unavailable too. The motor is selected by the conditional default.",
+      "input": { "product": "vr_alu37", "values": { "width": 3100, "height": 3300 } },
+      "expect": {
+        "status": "blocked", "unitTotal": null, "total": null,
+        "properties": { "operation": { "value": "radio", "origin": "default" }, "remote": { "value": "one", "origin": "default" } },
+        "lines": [ { "id": "operation", "amount": "189.00" }, { "id": "eco", "amount": "2.10" } ],
+        "messages": [
+          { "code": "rule", "rule": "max_area", "severity": "error", "on": "width" },
+          { "code": "price-unavailable", "on": "base" },
+          { "code": "price-unavailable", "on": "slat_color" }
+        ]
+      } },
+    { "id": "g-out-of-range",
+      "description": "A width above the product maximum is kept as entered and reported; it is never clamped.",
+      "input": { "product": "vr_alu37", "values": { "width": 3200, "height": 1500 } },
+      "expect": {
+        "status": "blocked", "unitTotal": null,
+        "properties": { "width": { "value": 3200, "origin": "input" }, "operation": { "value": null, "allowed": ["crank", "wired", "radio", "solar"] } },
+        "messages": [
+          { "code": "out-of-range", "on": "width" },
+          { "code": "required", "on": "operation" },
+          { "code": "price-unavailable", "on": "base" },
+          { "code": "price-unavailable", "on": "slat_color" }
+        ]
+      } },
+    { "id": "h-warning",
+      "description": "A crank above 5 m2 is allowed but gives a warning to print on the quote.",
+      "input": { "product": "vr_alu37", "values": { "width": 2500, "height": 2100, "operation": "crank" } },
+      "expect": {
+        "status": "ok", "unitTotal": "461.00",
+        "lines": [ { "id": "base", "amount": "416.00" }, { "id": "operation", "amount": "45.00" }, { "id": "eco", "amount": "2.10" } ],
+        "messages": [ { "code": "rule", "rule": "crank_heavy", "severity": "warning", "on": "operation" } ]
+      } },
+    { "id": "i-excluded-combination",
+      "description": "Two options that exclude each other: golden oak slats are not made with the solar motor. Both values stay offered; choosing both is refused with a message. 12.5 % of 199.00 is 24.875, rounded half-up to 24.88.",
+      "input": { "product": "vr_alu37", "values": { "slat_color": "oak", "operation": "solar" } },
+      "expect": {
+        "status": "blocked", "unitTotal": "572.88",
+        "properties": { "slat_color": { "value": "oak", "allowed": ["white", "grey", "oak"] }, "operation": { "value": "solar" } },
+        "lines": [
+          { "id": "base", "amount": "199.00" },
+          { "id": "operation", "amount": "349.00" },
+          { "id": "slat_color", "amount": "24.88" },
+          { "id": "eco", "amount": "2.10" }
+        ],
+        "messages": [ { "code": "rule", "rule": "oak_not_solar", "severity": "error", "on": "slat_color" } ]
+      } },
+    { "id": "j-performances-follow-the-configuration",
+      "description": "2500 x 2000, golden oak, wired motor. The width is above the wind limit of 2000 mm: class 2. Golden oak is not powder coated, so the Qualicoat certification does not apply; CE does. Price: grid 361.00 + wired motor 129.00 + oak 12.5 % of 361.00 (45.125, rounded half-up to 45.13) = 535.13. The performances change no price.",
+      "input": { "product": "vr_alu37", "values": { "width": 2500, "height": 2000, "operation": "wired", "slat_color": "oak" } },
+      "expect": {
+        "status": "ok", "unitTotal": "535.13",
+        "performances": [ { "id": "wind_class", "value": "2" }, { "id": "thermal_delta_r", "value": 0.19 } ],
+        "certifications": [ { "id": "ce", "scheme": "CE" } ]
+      } }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openquoteformat.github.io/spec/schemas/0.1/acknowledgement.schema.json",
+  "title": "OpenQuote Format 0.1 order acknowledgement",
+  "description": "The supplier's answer to an order (specification, Part 2, section 5).",
+  "type": "object",
+  "properties": {
+    "oqf": { "const": "0.1" },
+    "acknowledgement": {
+      "type": "object",
+      "properties": {
+        "order": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "supplierOrder": { "type": "string", "minLength": 1 },
+        "date": { "$ref": "tariff.schema.json#/$defs/isoDate" },
+        "status": { "enum": ["accepted", "accepted-with-changes", "rejected"] },
+        "plannedDelivery": { "$ref": "tariff.schema.json#/$defs/isoDate" },
+        "comment": { "type": "string" }
+      },
+      "required": ["order", "date", "status"],
+      "if": { "properties": { "status": { "enum": ["accepted", "accepted-with-changes"] } } },
+      "then": { "properties": { "supplierOrder": {} }, "required": ["supplierOrder"] },
+      "patternProperties": { "^x-": {} },
+      "additionalProperties": false
+    },
+    "supplier": {
+      "type": "object",
+      "properties": { "id": { "$ref": "tariff.schema.json#/$defs/key" } },
+      "required": ["id"],
+      "patternProperties": { "^x-": {} },
+      "additionalProperties": false
+    },
+    "dealer": {
+      "type": "object",
+      "properties": { "id": { "$ref": "tariff.schema.json#/$defs/nonEmptyString" } },
+      "required": ["id"],
+      "patternProperties": { "^x-": {} },
+      "additionalProperties": false
+    },
+    "tariff": { "$ref": "order.schema.json#/$defs/tariffRef" },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "line": { "type": "integer", "minimum": 1 },
+          "status": { "enum": ["accepted", "changed", "rejected"] },
+          "result": { "$ref": "result.schema.json" },
+          "differences": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": { "path": { "type": "string", "minLength": 1 }, "ordered": {}, "acknowledged": {} },
+              "required": ["path"],
+              "patternProperties": { "^x-": {} },
+              "additionalProperties": false
+            }
+          },
+          "message": { "type": "string" }
+        },
+        "required": ["line", "status"],
+        "allOf": [
+          { "if": { "properties": { "status": { "const": "changed" } } }, "then": { "properties": { "result": {}, "differences": {}, "message": {} }, "required": ["result", "differences", "message"] } },
+          { "if": { "properties": { "status": { "const": "rejected" } } }, "then": { "properties": { "message": {} }, "required": ["message"] } }
+        ],
+        "patternProperties": { "^x-": {} },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["oqf", "acknowledgement", "supplier", "dealer", "tariff", "items"],
+  "patternProperties": { "^x-": {} },
+  "additionalProperties": false
+}

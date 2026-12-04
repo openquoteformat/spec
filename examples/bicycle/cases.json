@@ -1,0 +1,70 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "n1-defaults",
+      "description": "Three levels: a bike contains two wheels, each wheel contains a tyre. Nothing is entered; expected values computed by hand.",
+      "input": { "product": "city_bike" },
+      "expect": {
+        "status": "ok", "unitTotal": "705.00", "orderCode": "CB-m-black",
+        "properties": { "mudguards": { "value": true, "origin": "default" } },
+        "lines": [ { "id": "base", "amount": "495.00", "discountCode": "bike" }, { "id": "mudguards", "amount": "22.00", "discountCode": "accessory" } ],
+        "components": {
+          "front_wheel": [ {
+            "status": "ok", "unitTotal": "94.00",
+            "properties": { "diameter": { "value": 28, "origin": "bound" }, "wheel_position": { "value": "front", "origin": "bound" }, "dynamo": { "visible": true, "value": false } },
+            "lines": [ { "id": "build", "amount": "25.00", "discountCode": "wheel" }, { "id": "rim", "amount": "45.00", "discountCode": "wheel" } ],
+            "components": { "tyre": [ {
+              "status": "ok", "unitTotal": "24.00",
+              "properties": { "diameter": { "value": 28, "origin": "bound" }, "model": { "value": "touring", "allowed": ["road", "touring", "studded"] } },
+              "lines": [ { "id": "model", "amount": "24.00", "discountCode": "tyre" } ] } ] } } ],
+          "rear_wheel": [ { "unitTotal": "94.00", "properties": { "wheel_position": { "value": "rear" }, "dynamo": { "visible": false } } } ],
+          "bags": []
+        }
+      } },
+    { "id": "n2-rule-two-levels-up",
+      "description": "A rule of the tyre reads the bike, two levels up: studded tyres are refused on the racing version. The whole bike is blocked.",
+      "input": { "product": "city_bike",
+                 "values": { "usage": "race", "frame_size": "s", "colour": "red" },
+                 "components": {
+                   "front_wheel": [ { "values": { "rim": "carbon", "dynamo": true },
+                                      "components": { "tyre": [ { "values": { "model": "studded", "puncture_protection": true } } ] } } ],
+                   "rear_wheel": [ { "values": { "rim": "carbon" } } ] } },
+      "expect": {
+        "status": "blocked", "unitTotal": "1108.50",
+        "properties": { "mudguards": { "value": false, "origin": "default" } },
+        "lines": [ { "id": "base", "amount": "480.00" }, { "id": "colour", "amount": "30.00" } ],
+        "messages": [],
+        "components": {
+          "front_wheel": [ {
+            "status": "blocked", "unitTotal": "339.50",
+            "lines": [ { "id": "build", "amount": "25.00" }, { "id": "rim", "amount": "210.00" }, { "id": "dynamo", "amount": "59.00", "discountCode": "accessory" } ],
+            "messages": [],
+            "components": { "tyre": [ {
+              "status": "blocked", "unitTotal": "45.50",
+              "properties": { "diameter": { "value": 26 } },
+              "lines": [ { "id": "model", "amount": "39.00" }, { "id": "puncture_protection", "amount": "6.50" } ],
+              "messages": [ { "code": "rule", "rule": "no_studs_on_race", "severity": "error", "on": "model" } ] } ] } } ],
+          "rear_wheel": [ { "status": "ok", "unitTotal": "259.00" } ]
+        }
+      } },
+    { "id": "n3-several-instances",
+      "description": "Two panniers placed by the user in a component that accepts up to two; the bike charges a fitting fee per pannier.",
+      "input": { "product": "city_bike",
+                 "components": { "bags": [ { "product": "pannier", "values": { "volume": "40l" } }, { "product": "pannier" } ] } },
+      "expect": {
+        "status": "ok", "unitTotal": "825.00",
+        "lines": [ { "id": "base", "amount": "495.00" }, { "id": "mudguards", "amount": "22.00" }, { "id": "rack", "kind": "fee", "amount": "30.00", "discountCode": "accessory" } ],
+        "components": { "bags": [ { "unitTotal": "55.00" }, { "unitTotal": "35.00" } ] }
+      } },
+    { "id": "n4-hidden-component",
+      "description": "Panniers are not offered on the racing version: the component is not visible, so the instance of the input is not used and nothing is charged for it.",
+      "input": { "product": "city_bike", "values": { "usage": "race" },
+                 "components": { "bags": [ { "product": "pannier" } ] } },
+      "expect": {
+        "status": "ok", "unitTotal": "683.00",
+        "lines": [ { "id": "base", "amount": "495.00" } ],
+        "messages": [],
+        "components": { "bags": [] }
+      } }
+  ]
+}

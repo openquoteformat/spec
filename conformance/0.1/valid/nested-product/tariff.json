@@ -1,0 +1,83 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "nordic_outdoor", "version": "1.0",
+    "label": "Nordic Outdoor (fictitious supplier, fictitious prices)",
+    "currency": "EUR", "defaultLanguage": "en", "defaultDiscountCode": "pergola"
+  },
+  "supplier": { "id": "nordic", "name": "Nordic Outdoor (fictitious)" },
+  "discountCodes": [
+    { "id": "pergola", "label": "Pergolas" }, { "id": "screen", "label": "Screens" }, { "id": "lamp", "label": "Lamps" }
+  ],
+  "ranges": [
+    { "id": "pergolas", "label": "Pergolas", "products": ["bioclim_px"] },
+    { "id": "screens", "label": "Screens", "products": ["screen_zip"] }
+  ],
+  "products": {
+    "screen_zip": {
+      "label": "Zip screen",
+      "discountCode": "screen",
+      "properties": [
+        { "id": "width", "type": "number", "label": "Width", "unit": "MMT", "integer": true, "min": 500, "max": 4000, "required": true },
+        { "id": "frame_color", "type": "choice", "label": "Frame colour", "default": { "first": true },
+          "values": [ { "id": "white", "label": "White" }, { "id": "anthracite", "label": "Anthracite" } ] },
+        { "id": "fabric", "type": "choice", "label": "Fabric",
+          "default": { "expr": "if parent.with_left_screen == true then 's5_grey' else 's5_white'" },
+          "values": [ { "id": "s5_grey", "label": "Grey", "price": "25.00" }, { "id": "s5_white", "label": "White" } ] }
+      ],
+      "lines": [
+        { "id": "base", "kind": "base", "label": "Zip screen", "price": { "grid": "screen_price", "at": ["width"] } }
+      ]
+    },
+    "lamp": {
+      "label": "Lamp",
+      "discountCode": "lamp",
+      "properties": [
+        { "id": "power", "type": "choice", "label": "Power",
+          "values": [ { "id": "w10", "label": "10 W", "price": "18.00" }, { "id": "w20", "label": "20 W", "price": "30.00" } ] }
+      ],
+      "lines": [ { "id": "bracket", "kind": "base", "label": "Bracket", "price": { "amount": "6.00" } } ]
+    },
+    "bioclim_px": {
+      "label": "Bioclimatic pergola",
+      "discountCode": "pergola",
+      "properties": [
+        { "id": "width", "type": "number", "label": "Width", "integer": true, "min": 3000, "max": 6000, "step": 500, "required": true },
+        { "id": "projection", "type": "number", "label": "Projection", "integer": true, "min": 2500, "max": 4500, "step": 500, "required": true },
+        { "id": "structure_color", "type": "choice", "label": "Structure colour", "default": "white",
+          "values": [ { "id": "white", "label": "White" }, { "id": "anthracite", "label": "Anthracite" } ] },
+        { "id": "with_left_screen", "type": "boolean", "label": "With left screen" }
+      ],
+      "computed": [
+        { "id": "left_width", "expr": "left_screen.width" }
+      ],
+      "components": [
+        { "id": "left_screen", "label": "Left screen", "accepts": ["screen_zip"], "presentWhen": "with_left_screen",
+          "bind": { "width": { "expr": "projection - 120", "locked": true },
+                    "frame_color": { "expr": "structure_color" } } },
+        { "id": "lights", "label": "Lamps", "accepts": ["lamp"], "min": 0, "max": 3 }
+      ],
+      "rules": [
+        { "id": "screen_info", "when": "present(left_screen) and left_width > 2500", "effect": "info",
+          "message": "Left screen is {left_width} mm wide." }
+      ],
+      "lines": [
+        { "id": "base", "kind": "base", "label": "Pergola", "price": { "grid": "pergola_price", "at": ["projection", "width"] } }
+      ],
+      "orderCode": "PX-{width}x{projection}",
+      "visual": { "w": "width", "c": "structure_color", "screen": "present(left_screen)", "scale": 1 }
+    }
+  },
+  "tables": {
+    "pergola_price": {
+      "type": "grid",
+      "axes": [ { "id": "projection", "values": [2500, 3500, 4500] }, { "id": "width", "values": [3000, 4500, 6000] } ],
+      "values": [ ["2000.00", "2500.00", "3100.00"], ["2300.00", "2900.00", "3600.00"], ["2650.00", "3300.00", "4100.00"] ]
+    },
+    "screen_price": {
+      "type": "grid",
+      "axes": [ { "id": "width", "values": [1000, 2000, 3000, 4000] } ],
+      "values": ["200.00", "300.00", "400.00", "520.00"]
+    }
+  }
+}

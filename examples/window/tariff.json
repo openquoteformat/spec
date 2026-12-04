@@ -1,0 +1,878 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "demo_windows",
+    "version": "2026.1",
+    "label": "Demo windows 2026 (fictitious supplier, fictitious prices)",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "languages": [
+      "en",
+      "fr-BE",
+      "nl-BE"
+    ],
+    "markets": [
+      "FR",
+      "BE"
+    ],
+    "defaultMarket": "FR",
+    "translations": {
+      "fr-BE": "translations/fr-BE.json",
+      "nl-BE": "translations/nl-BE.json"
+    },
+    "defaultDiscountCode": "window"
+  },
+  "supplier": {
+    "id": "demo",
+    "name": "Demo Windows (fictitious)",
+    "certifications": [
+      {
+        "id": "iso_9001",
+        "scheme": "ISO-9001",
+        "label": "Quality management system",
+        "reference": "ISO 9001:2015",
+        "validTo": "2028-06-30"
+      }
+    ]
+  },
+  "discountCodes": [
+    {
+      "id": "window",
+      "label": "Windows"
+    },
+    {
+      "id": "shutter",
+      "label": "Roller shutters"
+    },
+    {
+      "id": "color",
+      "label": "Colours"
+    },
+    {
+      "id": "glazing",
+      "label": "Glazing"
+    },
+    {
+      "id": "motor",
+      "label": "Motorisation"
+    }
+  ],
+  "ranges": [
+    {
+      "id": "windows",
+      "label": "Windows",
+      "ranges": [
+        {
+          "id": "pvc",
+          "label": "PVC casement windows",
+          "display": "list",
+          "products": [
+            "pvc_1",
+            "pvc_2"
+          ],
+          "description": {
+            "default": "PVC windows with one or two sashes.",
+            "simple": "Windows that open to the inside."
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": {
+    "win_common": {
+      "groups": [
+        {
+          "id": "dimensions",
+          "label": "Dimensions"
+        },
+        {
+          "id": "opening",
+          "label": "Opening"
+        },
+        {
+          "id": "colors",
+          "label": "Colours"
+        },
+        {
+          "id": "glass",
+          "label": "Glazing and handle"
+        }
+      ],
+      "properties": [
+        {
+          "id": "width",
+          "type": "number",
+          "label": "Width",
+          "group": "dimensions",
+          "semantic": "dimension.width",
+          "unit": "MMT",
+          "integer": true,
+          "min": 500,
+          "max": 2400,
+          "default": 1200,
+          "required": true
+        },
+        {
+          "id": "height",
+          "type": "number",
+          "label": "Height",
+          "group": "dimensions",
+          "semantic": "dimension.height",
+          "unit": "MMT",
+          "integer": true,
+          "min": 600,
+          "max": 2200,
+          "default": 1400,
+          "required": true
+        },
+        {
+          "id": "opening",
+          "type": "choice",
+          "label": "Opening type",
+          "group": "opening",
+          "semantic": "sash.opening",
+          "default": "tilt_turn",
+          "values": [
+            {
+              "id": "tilt_turn",
+              "label": "Tilt and turn"
+            },
+            {
+              "id": "casement",
+              "label": "Casement"
+            },
+            {
+              "id": "fixed",
+              "label": "Fixed",
+              "price": "-25.00"
+            }
+          ]
+        },
+        {
+          "id": "hinge",
+          "type": "choice",
+          "label": "Hinge side (seen from outside)",
+          "group": "opening",
+          "semantic": "hinge.side",
+          "default": "left",
+          "visibleWhen": "sashes == 1",
+          "values": [
+            {
+              "id": "left",
+              "label": "Left"
+            },
+            {
+              "id": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "id": "interior",
+          "type": "choice",
+          "label": "Inside colour",
+          "group": "colors",
+          "semantic": "color.inside",
+          "discountCode": "color",
+          "default": "white",
+          "values": [
+            {
+              "id": "white",
+              "label": "White RAL 9016"
+            },
+            {
+              "id": "anthracite",
+              "label": "Anthracite grey RAL 7016"
+            }
+          ]
+        },
+        {
+          "id": "exterior",
+          "type": "choice",
+          "label": "Outside colour",
+          "group": "colors",
+          "semantic": "color.outside",
+          "discountCode": "color",
+          "default": "white",
+          "values": [
+            {
+              "id": "white",
+              "label": "White RAL 9016"
+            },
+            {
+              "id": "anthracite",
+              "label": "Anthracite grey RAL 7016",
+              "price": {
+                "percent": "8",
+                "of": "base"
+              }
+            }
+          ]
+        },
+        {
+          "id": "glazing_type",
+          "type": "choice",
+          "label": "Glazing type",
+          "group": "glass",
+          "semantic": "glazing.type",
+          "discountCode": "glazing",
+          "default": "double",
+          "values": [
+            {
+              "id": "double",
+              "label": "Double glazing"
+            },
+            {
+              "id": "triple",
+              "label": "Triple glazing",
+              "price": {
+                "rate": "42.00",
+                "quantity": "width * height / 1000000",
+                "unit": "MTK"
+              }
+            },
+            {
+              "id": "acoustic",
+              "label": "Acoustic double glazing",
+              "price": {
+                "rate": "55.00",
+                "quantity": "width * height / 1000000",
+                "unit": "MTK"
+              },
+              "markets": {
+                "only": [
+                  "FR"
+                ],
+                "mode": "warn",
+                "message": {
+                  "en": "Acoustic glazing is made in France: a longer lead time applies in Belgium."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "glass",
+          "type": "choice",
+          "label": "Glass",
+          "group": "glass",
+          "semantic": "glazing.privacy",
+          "discountCode": "glazing",
+          "default": "clear",
+          "values": [
+            {
+              "id": "clear",
+              "label": "Clear"
+            },
+            {
+              "id": "frosted",
+              "label": "Frosted (obscured)",
+              "price": {
+                "rate": "28.00",
+                "quantity": "width * height / 1000000",
+                "unit": "MTK"
+              },
+              "markets": {
+                "except": [
+                  "BE"
+                ],
+                "mode": "hide"
+              }
+            }
+          ]
+        },
+        {
+          "id": "handle_height",
+          "type": "number",
+          "label": "Handle height from the bottom",
+          "group": "glass",
+          "semantic": "handle.height",
+          "unit": "MMT",
+          "integer": true,
+          "min": 300,
+          "max": "height - 200",
+          "step": 50,
+          "default": 800,
+          "visibleWhen": "opening != 'fixed'"
+        }
+      ],
+      "computed": [
+        {
+          "id": "own_kg",
+          "expr": "frame_kg_m * 2 * (width + height) / 1000 + glass_kg_m2 * width * height / 1000000 + 1.5",
+          "label": "Weight without shutter (kg)"
+        }
+      ],
+      "components": [
+        {
+          "id": "shutter",
+          "label": "Roller shutter",
+          "semantic": "shutter",
+          "accepts": [
+            "rs_box"
+          ],
+          "max": 1,
+          "description": "Box above the window, in the colour of the outside joinery.",
+          "bind": {
+            "width": {
+              "expr": "width",
+              "locked": true
+            },
+            "height": {
+              "expr": "height",
+              "locked": true
+            }
+          }
+        }
+      ],
+      "measures": {
+        "weight": {
+          "unit": "KGM",
+          "label": "Weight",
+          "value": "own_kg"
+        }
+      },
+      "performances": {
+        "uw": {
+          "label": "Thermal transmittance Uw",
+          "unitText": "W/(m²·K)",
+          "standard": "EN ISO 10077-1",
+          "value": "match glazing_type { 'double' => 1.3; 'triple' => 1.1; 'acoustic' => 1.3 }"
+        },
+        "sw": {
+          "label": "Solar factor Sw",
+          "standard": "EN 410",
+          "value": "match glazing_type { 'double' => 0.62; 'triple' => 0.5; 'acoustic' => 0.6 }"
+        },
+        "acoustic": {
+          "label": "Acoustic insulation Rw+Ctr",
+          "unit": "2N",
+          "standard": "EN ISO 10140",
+          "value": "match glazing_type { 'double' => 30; 'triple' => 33; 'acoustic' => 37 }"
+        },
+        "aev": {
+          "label": "Air, water, wind classification",
+          "standard": "EN 12207, EN 12208, EN 12210",
+          "value": "'A*4 E*7B V*A2'"
+        }
+      },
+      "certifications": [
+        {
+          "id": "ce",
+          "scheme": "CE",
+          "label": "CE marking",
+          "reference": "EN 14351-1"
+        },
+        {
+          "id": "nf",
+          "scheme": "NF",
+          "label": "NF joinery mark (fictitious)",
+          "level": "Th11 AC1",
+          "when": "width <= 1800 and height <= 1600"
+        }
+      ],
+      "lines": [
+        {
+          "id": "eco_pmcb",
+          "kind": "eco",
+          "scheme": "FR-REP-PMCB",
+          "taxCategory": "standard",
+          "label": "Eco-contribution, building products",
+          "price": {
+            "rate": "0.018",
+            "quantity": "own_kg",
+            "unit": "KGM"
+          },
+          "when": "market == 'FR'"
+        }
+      ],
+      "rules": [
+        {
+          "id": "pallet_be",
+          "effect": "info",
+          "when": "market == 'BE' and width >= 1000",
+          "message": "Width {width} mm, {sashes, plural, one {# sash} other {# sashes}}: delivered on a pallet."
+        }
+      ]
+    }
+  },
+  "products": {
+    "pvc_1": {
+      "label": {
+        "en": {
+          "simple": "Window with one sash",
+          "technical": "PVC window, 1 sash"
+        }
+      },
+      "description": {
+        "default": "PVC window, one sash, double glazing.",
+        "simple": "A window with one opening part, easy to clean and to ventilate.",
+        "detailed": "PVC profile, 5 chambers, double glazing 4/16/4, Ug 1.1.",
+        "factory": "Hardware: tilt and turn set, 2 hinges; frame cut to the order size.",
+        "supplier": false
+      },
+      "profile": "window",
+      "use": [
+        "win_common"
+      ],
+      "constants": {
+        "frame_kg_m": 3.2,
+        "glass_kg_m2": 20
+      },
+      "computed": [
+        {
+          "id": "sashes",
+          "expr": "1"
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "PVC window, 1 sash",
+          "price": {
+            "grid": "pvc1_base",
+            "at": [
+              "height",
+              "width"
+            ]
+          }
+        }
+      ],
+      "orderCode": "W1-{width}x{height}-{opening}",
+      "visual": {
+        "type": "window/casement",
+        "supplier": "demo",
+        "width": "width",
+        "height": "height",
+        "leaves": [
+          {
+            "opening": "match opening { 'tilt_turn' => 'tilt-turn'; else => opening }",
+            "hinge": "hinge"
+          }
+        ],
+        "interiorColor": {
+          "ral": "match interior { 'white' => '9016'; else => '7016' }"
+        },
+        "exteriorColor": {
+          "ral": "match exterior { 'white' => '9016'; else => '7016' }",
+          "finish": "'textured'"
+        },
+        "glazing": {
+          "gloss": "0.6",
+          "frosted": "glass == 'frosted'"
+        },
+        "handle": {
+          "height": "handle_height"
+        }
+      }
+    },
+    "pvc_2": {
+      "label": {
+        "en": {
+          "simple": "Window with two sashes",
+          "technical": "PVC window, 2 sashes"
+        }
+      },
+      "description": {
+        "default": "PVC window, two sashes, double glazing.",
+        "simple": "A wide window with two opening parts.",
+        "detailed": "PVC profile, 5 chambers, double glazing 4/16/4, Ug 1.1, centre post-free tilt and turn.",
+        "factory": "Hardware: two tilt and turn sets; the right sash is the main one.",
+        "supplier": false
+      },
+      "profile": "window",
+      "use": [
+        "win_common"
+      ],
+      "constants": {
+        "frame_kg_m": 3.2,
+        "glass_kg_m2": 20
+      },
+      "computed": [
+        {
+          "id": "sashes",
+          "expr": "2"
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "PVC window, 2 sashes",
+          "price": {
+            "grid": "pvc2_base",
+            "at": [
+              "height",
+              "width"
+            ]
+          }
+        }
+      ],
+      "orderCode": "W2-{width}x{height}-{opening}",
+      "visual": {
+        "type": "window/casement",
+        "supplier": "demo",
+        "width": "width",
+        "height": "height",
+        "leaves": [
+          {
+            "opening": "match opening { 'tilt_turn' => 'tilt-turn'; else => opening }",
+            "hinge": "'left'"
+          },
+          {
+            "opening": "match opening { 'tilt_turn' => 'tilt-turn'; else => opening }",
+            "hinge": "'right'"
+          }
+        ],
+        "interiorColor": {
+          "ral": "match interior { 'white' => '9016'; else => '7016' }"
+        },
+        "exteriorColor": {
+          "ral": "match exterior { 'white' => '9016'; else => '7016' }",
+          "finish": "'textured'"
+        },
+        "glazing": {
+          "gloss": "0.6",
+          "frosted": "glass == 'frosted'"
+        },
+        "handle": {
+          "height": "handle_height"
+        }
+      }
+    },
+    "rs_box": {
+      "label": {
+        "en": {
+          "simple": "Roller shutter above the window",
+          "technical": "Roller shutter, external box"
+        }
+      },
+      "description": "Aluminium roller shutter with an external box.",
+      "profile": "roller-shutter",
+      "discountCode": "shutter",
+      "constants": {
+        "slat_kg_m2": 3.8
+      },
+      "properties": [
+        {
+          "id": "width",
+          "type": "number",
+          "label": "Width",
+          "semantic": "dimension.width",
+          "unit": "MMT",
+          "integer": true,
+          "min": 500,
+          "max": 2400,
+          "default": 1200,
+          "required": true
+        },
+        {
+          "id": "height",
+          "type": "number",
+          "label": "Height",
+          "semantic": "dimension.height",
+          "unit": "MMT",
+          "integer": true,
+          "min": 600,
+          "max": 2200,
+          "default": 1400,
+          "required": true
+        },
+        {
+          "id": "box_shape",
+          "type": "choice",
+          "label": "Box shape",
+          "default": "round",
+          "values": [
+            {
+              "id": "round",
+              "label": "Round"
+            },
+            {
+              "id": "chamfered",
+              "label": "Chamfered",
+              "price": "14.00"
+            },
+            {
+              "id": "square",
+              "label": "Square",
+              "price": "9.00"
+            }
+          ]
+        },
+        {
+          "id": "slat_color",
+          "type": "choice",
+          "label": "Slat colour",
+          "semantic": "color.curtain",
+          "discountCode": "color",
+          "default": "white",
+          "values": [
+            {
+              "id": "white",
+              "label": "White RAL 9016"
+            },
+            {
+              "id": "anthracite",
+              "label": "Anthracite grey RAL 7016",
+              "price": "22.00"
+            },
+            {
+              "id": "oak",
+              "label": "Golden oak",
+              "price": "31.00"
+            }
+          ]
+        },
+        {
+          "id": "motor",
+          "type": "choice",
+          "label": "Operation",
+          "semantic": "operation",
+          "discountCode": "motor",
+          "default": "strap",
+          "values": [
+            {
+              "id": "strap",
+              "label": "Strap"
+            },
+            {
+              "id": "radio",
+              "label": "Radio motor",
+              "semantic": "operation.motor.radio",
+              "price": "189.00"
+            }
+          ]
+        }
+      ],
+      "computed": [
+        {
+          "id": "own_kg",
+          "expr": "slat_kg_m2 * width * height / 1000000 + 3.5 * width / 1000"
+        }
+      ],
+      "measures": {
+        "weight": {
+          "unit": "KGM",
+          "label": "Weight",
+          "value": "own_kg"
+        }
+      },
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Roller shutter, external box",
+          "price": {
+            "grid": "rs_base",
+            "at": [
+              "height",
+              "width"
+            ]
+          }
+        },
+        {
+          "id": "eco_pmcb",
+          "kind": "eco",
+          "scheme": "FR-REP-PMCB",
+          "taxCategory": "standard",
+          "label": "Eco-contribution, building products",
+          "price": {
+            "rate": "0.018",
+            "quantity": "own_kg",
+            "unit": "KGM"
+          },
+          "when": "market == 'FR'"
+        },
+        {
+          "id": "eco_deee",
+          "kind": "eco",
+          "scheme": "FR-DEEE",
+          "taxCategory": "standard",
+          "label": "Eco-contribution, electrical equipment",
+          "when": "market == 'FR' and motor == 'radio'",
+          "price": "0.35"
+        },
+        {
+          "id": "eco_recupel",
+          "kind": "eco",
+          "scheme": "BE-WEEE",
+          "taxCategory": "standard",
+          "label": "Eco-contribution, electrical equipment (Belgium)",
+          "when": "market == 'BE' and motor == 'radio'",
+          "price": "0.40"
+        }
+      ],
+      "orderCode": "RS-{width}x{height}",
+      "visual": {
+        "type": "roller-shutter/external",
+        "supplier": "demo",
+        "width": "width",
+        "height": "height",
+        "box": {
+          "kind": "'external'",
+          "color": {
+            "ral": "'9016'"
+          },
+          "shape": "box_shape",
+          "size": "150"
+        },
+        "slatColor": {
+          "hex": "match slat_color { 'white' => '#f1f0ea'; 'anthracite' => '#383e42'; else => '#8b5a2b' }",
+          "finish": "if slat_color == 'oak' then 'wood' else 'matt'"
+        },
+        "guideColor": {
+          "ral": "'9016'"
+        },
+        "open": "0",
+        "mount": "'top'"
+      }
+    }
+  },
+  "tables": {
+    "pvc1_base": {
+      "type": "grid",
+      "axes": [
+        {
+          "id": "height",
+          "values": [
+            800,
+            1200,
+            1600,
+            2200
+          ],
+          "lookup": "ceil"
+        },
+        {
+          "id": "width",
+          "values": [
+            500,
+            800,
+            1200
+          ],
+          "lookup": "ceil"
+        }
+      ],
+      "values": [
+        [
+          "182.00",
+          "231.00",
+          "298.00"
+        ],
+        [
+          "214.00",
+          "272.00",
+          "351.00"
+        ],
+        [
+          "252.00",
+          "319.00",
+          "412.00"
+        ],
+        [
+          "309.00",
+          "392.00",
+          "505.00"
+        ]
+      ]
+    },
+    "pvc2_base": {
+      "type": "grid",
+      "axes": [
+        {
+          "id": "height",
+          "values": [
+            800,
+            1200,
+            1600,
+            2200
+          ],
+          "lookup": "ceil"
+        },
+        {
+          "id": "width",
+          "values": [
+            1200,
+            1800,
+            2400
+          ],
+          "lookup": "ceil"
+        }
+      ],
+      "values": [
+        [
+          "402.00",
+          "508.00",
+          "611.00"
+        ],
+        [
+          "471.00",
+          "596.00",
+          "718.00"
+        ],
+        [
+          "553.00",
+          "701.00",
+          "843.00"
+        ],
+        [
+          "680.00",
+          "862.00",
+          "1038.00"
+        ]
+      ]
+    },
+    "rs_base": {
+      "type": "grid",
+      "axes": [
+        {
+          "id": "height",
+          "values": [
+            800,
+            1200,
+            1600,
+            2200
+          ],
+          "lookup": "ceil"
+        },
+        {
+          "id": "width",
+          "values": [
+            500,
+            1200,
+            1800,
+            2400
+          ],
+          "lookup": "ceil"
+        }
+      ],
+      "values": [
+        [
+          "140.00",
+          "176.00",
+          "214.00",
+          "249.00"
+        ],
+        [
+          "155.00",
+          "194.00",
+          "236.00",
+          "274.00"
+        ],
+        [
+          "171.00",
+          "214.00",
+          "260.00",
+          "302.00"
+        ],
+        [
+          "196.00",
+          "246.00",
+          "299.00",
+          "347.00"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "a-fr-zero",
+      "description": "French: =0 is the exact branch and wins over the category; 'one' covers 0 and 1 in French, so the order code (one {1P}) is V-1P. In the English text of the rule 'quote' there is no typed argument: the text is read as a legacy placeholder text, in which an apostrophe is an apostrophe.",
+      "input": {
+        "product": "shutter",
+        "values": {
+          "n": 0
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "50.00",
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "plural_zero",
+            "text": "Aucun volet"
+          },
+          {
+            "code": "rule",
+            "rule": "plural_cldr",
+            "text": "0 article"
+          },
+          {
+            "code": "rule",
+            "rule": "select",
+            "text": "rouge"
+          },
+          {
+            "code": "rule",
+            "rule": "quote",
+            "text": "L'option {n} vaut 0; l'unité est le volet"
+          },
+          {
+            "code": "rule",
+            "rule": "ordinal",
+            "text": "0e volet"
+          },
+          {
+            "code": "rule",
+            "rule": "legacy",
+            "text": "x{0}y|{ n }|{n+1}|0"
+          }
+        ],
+        "orderCode": "V-1P"
+      }
+    },
+    {
+      "id": "b-fr-one",
+      "description": "French, one.",
+      "input": {
+        "product": "shutter",
+        "values": {
+          "n": 1
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "50.00",
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "plural_zero",
+            "text": "1 volet"
+          },
+          {
+            "code": "rule",
+            "rule": "plural_cldr",
+            "text": "1 article"
+          },
+          {
+            "code": "rule",
+            "rule": "select",
+            "text": "rouge"
+          },
+          {
+            "code": "rule",
+            "rule": "quote",
+            "text": "L'option {n} vaut 1; l'unité est le volet"
+          },
+          {
+            "code": "rule",
+            "rule": "ordinal",
+            "text": "1er volet"
+          },
+          {
+            "code": "rule",
+            "rule": "legacy",
+            "text": "x{1}y|{ n }|{n+1}|1"
+          }
+        ],
+        "orderCode": "V-1P"
+      }
+    },
+    {
+      "id": "c-fr-two",
+      "description": "French, two: other.",
+      "input": {
+        "product": "shutter",
+        "values": {
+          "n": 2,
+          "color": "blue"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "50.00",
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "plural_zero",
+            "text": "2 volets"
+          },
+          {
+            "code": "rule",
+            "rule": "plural_cldr",
+            "text": "2 articles"
+          },
+          {
+            "code": "rule",
+            "rule": "select",
+            "text": "bleu"
+          },
+          {
+            "code": "rule",
+            "rule": "quote",
+            "text": "L'option {n} vaut 2; l'unité est les volets"
+          },
+          {
+            "code": "rule",
+            "rule": "ordinal",
+            "text": "2e volet"
+          },
+          {
+            "code": "rule",
+            "rule": "legacy",
+            "text": "x{2}y|{ n }|{n+1}|2"
+          }
+        ],
+        "orderCode": "V-2P"
+      }
+    },
+    {
+      "id": "d-en-zero",
+      "description": "English: no exact branch in plural_cldr, 0 is 'other' (in French 0 is 'one').",
+      "input": {
+        "product": "shutter",
+        "language": "en",
+        "values": {
+          "n": 0
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "50.00",
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "plural_zero",
+            "text": "No shutter"
+          },
+          {
+            "code": "rule",
+            "rule": "plural_cldr",
+            "text": "0 items"
+          },
+          {
+            "code": "rule",
+            "rule": "select",
+            "text": "red"
+          },
+          {
+            "code": "rule",
+            "rule": "quote",
+            "text": "It's 0"
+          },
+          {
+            "code": "rule",
+            "rule": "ordinal",
+            "text": "0th shutter"
+          },
+          {
+            "code": "rule",
+            "rule": "legacy",
+            "text": "x{0}y|{ n }|{n+1}|0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e-en-one-two",
+      "description": "English: one, and an ordinal.",
+      "input": {
+        "product": "shutter",
+        "language": "en",
+        "values": {
+          "n": 2
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "50.00",
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "plural_zero",
+            "text": "2 shutters"
+          },
+          {
+            "code": "rule",
+            "rule": "plural_cldr",
+            "text": "2 items"
+          },
+          {
+            "code": "rule",
+            "rule": "select",
+            "text": "red"
+          },
+          {
+            "code": "rule",
+            "rule": "quote",
+            "text": "It's 2"
+          },
+          {
+            "code": "rule",
+            "rule": "ordinal",
+            "text": "2nd shutter"
+          },
+          {
+            "code": "rule",
+            "rule": "legacy",
+            "text": "x{2}y|{ n }|{n+1}|2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f-regional-language-uses-the-plural-rules-of-its-language",
+      "description": "fr-BE has no text: the French text is used, with the plural rules of French.",
+      "input": {
+        "product": "shutter",
+        "language": "fr-BE",
+        "values": {
+          "n": 0
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "50.00",
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "plural_zero",
+            "text": "Aucun volet"
+          },
+          {
+            "code": "rule",
+            "rule": "plural_cldr",
+            "text": "0 article"
+          },
+          {
+            "code": "rule",
+            "rule": "select",
+            "text": "rouge"
+          },
+          {
+            "code": "rule",
+            "rule": "quote",
+            "text": "L'option {n} vaut 0; l'unité est le volet"
+          },
+          {
+            "code": "rule",
+            "rule": "ordinal",
+            "text": "0e volet"
+          },
+          {
+            "code": "rule",
+            "rule": "legacy",
+            "text": "x{0}y|{ n }|{n+1}|0"
+          }
+        ]
+      }
+    }
+  ]
+}

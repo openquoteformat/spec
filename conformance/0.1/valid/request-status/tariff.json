@@ -1,0 +1,99 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "request_status",
+    "version": "1.0",
+    "label": "The status on-request: rules with the effect request, prices on request (fictitious supplier, fictitious prices)",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "reqdemo",
+    "name": "reqdemo demo (fictitious)"
+  },
+  "discountCodes": [
+    {
+      "id": "std",
+      "label": "Standard"
+    }
+  ],
+  "products": {
+    "door": {
+      "label": "Door",
+      "properties": [
+        {
+          "id": "width",
+          "type": "number",
+          "label": "Width",
+          "default": 1000
+        },
+        {
+          "id": "custom",
+          "type": "boolean",
+          "label": "Custom colour"
+        },
+        {
+          "id": "finish",
+          "type": "choice",
+          "label": "Finish",
+          "default": "plain",
+          "values": [
+            {
+              "id": "plain",
+              "label": "Plain",
+              "price": "5.00"
+            },
+            {
+              "id": "special",
+              "label": "Special",
+              "price": {
+                "onRequest": true
+              }
+            }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "ask",
+          "when": "custom",
+          "effect": "request",
+          "message": "A custom colour: ask the supplier."
+        },
+        {
+          "id": "too_wide",
+          "when": "width > 4000",
+          "effect": "forbid",
+          "message": "Too wide."
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "100.00"
+        }
+      ]
+    },
+    "unit": {
+      "label": "Unit",
+      "components": [
+        {
+          "id": "d",
+          "accepts": [
+            "door"
+          ],
+          "presentWhen": "true"
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "10.00"
+        }
+      ]
+    }
+  }
+}

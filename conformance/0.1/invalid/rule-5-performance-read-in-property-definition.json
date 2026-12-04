@@ -1,0 +1,51 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "t",
+    "version": "1",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "s",
+    "name": "S"
+  },
+  "discountCodes": [
+    {
+      "id": "std"
+    },
+    {
+      "id": "other"
+    }
+  ],
+  "products": {
+    "p": {
+      "label": "P",
+      "properties": [
+        {
+          "id": "width",
+          "type": "number"
+        },
+        {
+          "id": "eligible",
+          "type": "boolean",
+          "visibleWhen": "performance.uw < 1.5"
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "10"
+        }
+      ],
+      "performances": {
+        "uw": {
+          "unitText": "W/(m²·K)",
+          "value": "1.3"
+        }
+      }
+    }
+  }
+}

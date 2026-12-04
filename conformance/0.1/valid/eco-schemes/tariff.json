@@ -1,0 +1,42 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "eco_demo", "version": "1",
+    "label": "Eco-contribution per scheme (fictitious)",
+    "currency": "EUR", "defaultLanguage": "en", "defaultDiscountCode": "std"
+  },
+  "supplier": { "id": "demo", "name": "Demo Furniture (fictitious)" },
+  "discountCodes": [ { "id": "std", "label": "Standard" }, { "id": "eco", "label": "Eco-contribution" } ],
+  "products": {
+    "lamp": {
+      "label": "Lamp",
+      "lines": [
+        { "id": "base", "kind": "base", "price": "30.00" },
+        { "id": "eco_weee", "kind": "eco", "scheme": "FR-DEEE", "taxCategory": "standard", "label": "Eco-contribution, electrical equipment", "discountCode": "eco", "price": "0.25" }
+      ]
+    },
+    "cabinet": {
+      "label": "Cabinet",
+      "properties": [
+        { "id": "doors", "type": "number", "integer": true, "min": 1, "max": 6, "default": 2 },
+        { "id": "oak", "type": "boolean", "price": "40.00", "taxCategory": "reduced" }
+      ],
+      "components": [ { "id": "lamp", "accepts": ["lamp"], "max": 2 } ],
+      "lines": [
+        { "id": "base", "kind": "base", "price": "100.00", "taxCategory": "standard" },
+        { "id": "doors_fee", "kind": "fee", "label": "Doors", "price": "doors * 12.00" },
+        { "id": "insurance", "kind": "fee", "label": "Insurance", "price": { "percent": "10", "of": "previous" } },
+        { "id": "eco_furniture", "kind": "eco", "scheme": "FR-DEA", "label": "Eco-contribution, furniture", "discountCode": "eco", "price": "doors * 0.333" },
+        { "id": "eco_pct", "kind": "eco", "scheme": "FR-DEA", "label": "Eco-contribution, finish", "discountCode": "eco", "price": { "percent": "10", "of": "previous" } },
+        { "id": "eco_oak", "kind": "eco", "scheme": "FR-REP-PMCB", "taxCategory": "reduced", "label": "Eco-contribution, wood", "discountCode": "eco", "when": "oak", "price": { "grid": "oak_rate", "at": ["doors"] } }
+      ]
+    }
+  },
+  "tables": {
+    "oak_rate": {
+      "type": "grid",
+      "axes": [ { "id": "doors", "values": [1, 2, 3, 4], "lookup": "exact" } ],
+      "values": ["0.50", "0.90", "1.30", null]
+    }
+  }
+}

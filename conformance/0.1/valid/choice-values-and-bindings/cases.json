@@ -1,0 +1,46 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "v1-no-implicit-conversion",
+      "description": "The value of a choice is always a text (5.1). a: the default 1 is a number, it designates no value, so a stays unset. b: the default {expr: 1} gives a number, same. c: text(1) is the text '1', which is a value: c is '1', origin default. d: the candidates are tried in order: the number 1 and {value: 2} do not apply, '2' does. e: the input 1 is a number, a wrong JSON type for a choice: it is ignored and listed. The order code: in '{{c}}' the first brace does not start a placeholder and stands for itself, '{c}' gives 1 and the last '}' stands for itself; '{ c }' has a space and '{c+1}' is not a path: both stay as written; '{c|}' is not closed and stays as written (2.3).",
+      "input": { "product": "chooser", "values": { "e": 1 } },
+      "expect": {
+        "status": "ok", "unitTotal": "1.00", "orderCode": "K{1}|{ c }|{c+1}|{c|}",
+        "ignored": ["e"],
+        "properties": {
+          "a": { "value": null, "origin": "none", "allowed": ["1", "2"] },
+          "b": { "value": null, "origin": "none" },
+          "c": { "value": "1", "origin": "default" },
+          "d": { "value": "2", "origin": "default" },
+          "e": { "value": null, "origin": "none" } } } },
+    { "id": "v2-text-input",
+      "description": "The same value given as a text is a value: e is '1', origin input. Nothing is ignored.",
+      "input": { "product": "chooser", "values": { "e": "1", "c": "2" } },
+      "expect": { "status": "ok", "ignored": [], "orderCode": "K{2}|{ c }|{c+1}|{c|}",
+                  "properties": { "e": { "value": "1", "origin": "input" }, "c": { "value": "2", "origin": "input" } } } },
+    { "id": "v3-locked-bindings",
+      "description": "n = 2 by default. c_null: a locked binding that gives null means no value, for every type: null (false for the boolean), origin bound, no binding-rejected; size is required and still gives required. c_wrong: kind is bound to the number 2, which is not a value id (no conversion); size to a text; flag to a number; note to a number: each is the wrong type, so binding-rejected, the value null (false for the boolean) and the origin none; size is also required. c_range: kind '2' is allowed (bound, price 5.00); size 20 is a number above max 10: it keeps the bound value and gives binding-rejected, not out-of-range; note 'too long' has 8 characters, above maxLength 5: same. c_text: kind is text(n) = '2', a value: bound, price 5.00. Totals: frame 10.00; c_null 1.00; c_wrong 1.00; c_range 1.00 + 5.00; c_text 1.00 + 5.00; sum 24.00.",
+      "input": { "product": "frame" },
+      "expect": {
+        "status": "blocked", "unitTotal": "24.00",
+        "components": {
+          "c_null": [ { "status": "blocked", "unitTotal": "1.00",
+            "properties": { "kind": { "value": null, "origin": "bound" }, "size": { "value": null, "origin": "bound" },
+                            "flag": { "value": false, "origin": "bound" }, "note": { "value": null, "origin": "bound" } },
+            "messages": [ { "code": "required", "on": "size" } ] } ],
+          "c_wrong": [ { "status": "blocked", "unitTotal": "1.00",
+            "properties": { "kind": { "value": null, "origin": "none" }, "size": { "value": null, "origin": "none" },
+                            "flag": { "value": false, "origin": "none" }, "note": { "value": null, "origin": "none" } },
+            "messages": [ { "code": "binding-rejected", "on": "kind" }, { "code": "binding-rejected", "on": "size" }, { "code": "required", "on": "size" },
+                          { "code": "binding-rejected", "on": "flag" }, { "code": "binding-rejected", "on": "note" } ] } ],
+          "c_range": [ { "status": "blocked", "unitTotal": "6.00",
+            "properties": { "kind": { "value": "2", "origin": "bound" }, "size": { "value": 20, "origin": "bound" },
+                            "flag": { "value": true, "origin": "bound" }, "note": { "value": "too long", "origin": "bound" } },
+            "lines": [ { "id": "base", "amount": "1.00" }, { "id": "kind", "kind": "option", "amount": "5.00" } ],
+            "messages": [ { "code": "binding-rejected", "on": "size" }, { "code": "binding-rejected", "on": "note" } ] } ],
+          "c_text": [ { "status": "ok", "unitTotal": "6.00",
+            "properties": { "kind": { "value": "2", "origin": "bound" }, "size": { "value": 4, "origin": "bound" },
+                            "flag": { "value": false, "origin": "none" }, "note": { "value": null, "origin": "none" } },
+            "messages": [] } ] } } }
+  ]
+}

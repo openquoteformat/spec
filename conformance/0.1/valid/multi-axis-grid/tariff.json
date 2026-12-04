@@ -1,0 +1,36 @@
+{
+  "oqf": "0.1",
+  "tariff": { "id": "suite_multi_axis", "version": "1", "label": "Conformance: grid with three axes, combination rule (fictitious)",
+              "currency": "EUR", "defaultLanguage": "en", "defaultDiscountCode": "std" },
+  "supplier": { "id": "suite", "name": "Conformance suite (fictitious)" },
+  "discountCodes": [ { "id": "std" } ],
+  "products": {
+    "shade": {
+      "label": "Shade",
+      "properties": [
+        { "id": "operation", "type": "choice", "default": "strap", "values": [ { "id": "strap" }, { "id": "radio" } ] },
+        { "id": "height", "type": "number", "default": 1500, "required": true },
+        { "id": "width", "type": "number", "default": 900, "required": true },
+        { "id": "colour", "type": "choice", "default": "white", "values": [ { "id": "white" }, { "id": "grey" } ] }
+      ],
+      "rules": [
+        { "id": "radio_white_only", "effect": "forbid", "on": "colour",
+          "combination": { "of": ["operation", "colour"], "allowed": [ ["strap", null], ["radio", "white"] ] },
+          "message": "The radio motor is made in white only." }
+      ],
+      "lines": [
+        { "id": "base", "kind": "base", "label": "Shade", "price": { "grid": "prices", "at": ["operation", "height", "width"] } }
+      ]
+    }
+  },
+  "tables": {
+    "prices": {
+      "type": "grid",
+      "axes": [ { "id": "operation", "type": "text", "values": ["strap", "radio"] },
+                { "id": "height", "values": [1000, 2000] },
+                { "id": "width", "values": [800, 1200] } ],
+      "values": [ [ ["100.00", "110.00"], ["130.00", "140.00"] ],
+                  [ ["200.00", "210.00"], ["230.00", null] ] ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "oqf": "0.1",
+  "x-file": "an extension member of a conformance file",
+  "cases": [
+    { "id": "e1-defaults-and-a-lamp", "x-case": 1,
+      "description": "Extension members are everywhere in the tariff and change nothing. Width 1000, height 1000 by default, colour white by default (width < 3001), fabric f2 by default. Base: row 1000, width 1000 rounded up to 1200 = 120.00. Property lines in property order: fabric f2 = 8.00. Fee: 10 % of base = 12.00. Eco: 1.50, outside the totals. Own lines without eco 140.00. One lamp: the binding gives w10 as default: bracket 6.00 + 18.00 = 24.00. Total 164.00. Area 1 m2: no warning.",
+      "input": { "product": "shutter", "x-input": 1, "values": { "width": 1000 },
+                "components": { "lights": [ { "product": "lamp", "x-instance": 1 } ] } },
+      "expect": {
+        "x-expect": 1, "status": "ok", "unitTotal": "164.00", "total": "164.00", "orderCode": "SH-1000x1000",
+        "properties": { "height": { "value": 1000, "origin": "default" }, "color": { "value": "white", "origin": "default", "allowed": ["white", "grey"] },
+                        "fabric": { "value": "f2", "origin": "default" } },
+        "lines": [ { "id": "base", "amount": "120.00", "discountCode": "std" }, { "id": "fabric", "kind": "option", "amount": "8.00" },
+                   { "id": "insurance", "amount": "12.00" }, { "id": "eco", "amount": "1.50" } ],
+        "messages": [],
+        "visual": { "w": 1000, "x-free": 1 },
+        "components": { "lights": [ { "status": "ok", "unitTotal": "24.00",
+                                      "properties": { "power": { "value": "w10", "origin": "default" } },
+                                      "lines": [ { "id": "bracket", "amount": "6.00", "discountCode": "lamp" }, { "id": "power", "amount": "18.00" } ] } ] } } },
+    { "id": "e2-grey-and-tint",
+      "description": "Width 2500, height 1500, grey, tint, two lamps (the second one is a 20 W). Base: row 1500, width 2500 = 250.00. Property lines: grey 12.00, fabric f2 8.00, tint 4 x 2.5 = 10.00. Fee: 10 % of 250.00 = 25.00. Eco 1.50, outside the totals. Own lines without eco 305.00. Lamps: 24.00 and 6.00 + 30.00 = 36.00. Total 365.00. Area 3.75 m2: the warning too_big. Grey with tint is forbidden: the error no_grey_tint, so the status is blocked.",
+      "input": { "product": "shutter", "values": { "width": 2500, "height": 1500, "color": "grey", "tint": true },
+                "components": { "lights": [ { "product": "lamp" }, { "product": "lamp", "values": { "power": "w20" } } ] } },
+      "expect": {
+        "status": "blocked", "unitTotal": "365.00", "orderCode": "SH-2500x1500",
+        "lines": [ { "id": "base", "amount": "250.00" }, { "id": "color", "amount": "12.00" }, { "id": "fabric", "amount": "8.00" },
+                   { "id": "tint", "amount": "10.00" }, { "id": "insurance", "amount": "25.00" }, { "id": "eco", "amount": "1.50" } ],
+        "messages": [ { "code": "rule", "rule": "too_big", "severity": "warning", "on": "width" },
+                      { "code": "rule", "rule": "no_grey_tint", "severity": "error", "on": "color" } ],
+        "components": { "lights": [ { "unitTotal": "24.00" }, { "unitTotal": "36.00" } ] } } },
+    { "id": "e3-required-width",
+      "description": "No width: required gives an error, the grid has no cell for a missing width, so the base is unavailable; the insurance is 10 % of the base, so it is unavailable too (9.2); the total is null.",
+      "input": { "product": "shutter" },
+      "expect": { "status": "blocked", "unitTotal": null,
+                  "messages": [ { "code": "required", "on": "width" }, { "code": "price-unavailable", "on": "base" }, { "code": "price-unavailable", "on": "insurance" } ] } }
+  ]
+}

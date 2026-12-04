@@ -1,0 +1,62 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "explicit_empty",
+    "version": "1.0",
+    "label": "Choosing nothing instead of a default (fictitious supplier, fictitious prices)",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "eedemo",
+    "name": "eedemo demo (fictitious)"
+  },
+  "discountCodes": [
+    {
+      "id": "std",
+      "label": "Standard"
+    }
+  ],
+  "products": {
+    "lamp": {
+      "label": "Lamp",
+      "properties": [
+        {
+          "id": "col",
+          "type": "choice",
+          "label": "Colour",
+          "default": "red",
+          "values": [
+            {
+              "id": "white"
+            },
+            {
+              "id": "red",
+              "price": "5.00"
+            }
+          ]
+        },
+        {
+          "id": "n",
+          "type": "number",
+          "label": "Count",
+          "required": true,
+          "default": 3
+        },
+        {
+          "id": "b",
+          "type": "boolean",
+          "label": "Switch"
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "10.00"
+        }
+      ]
+    }
+  }
+}

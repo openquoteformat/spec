@@ -1,0 +1,240 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "a-default-language",
+      "description": "No language in the input: the default language fr. The catalogue fr.json wins over the inline text of the same tag (grey is 'Gris anthracite', not 'Gris').",
+      "input": {
+        "product": "shade",
+        "values": {
+          "color": "grey"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "120.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00",
+            "label": "Store banne"
+          },
+          {
+            "id": "color",
+            "amount": "20.00",
+            "label": "Couleur: Gris anthracite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b-regional-catalogue",
+      "description": "fr-BE: the text of the fr-BE catalogue; the colour has no fr-BE text, so the lookup goes to fr (RFC 4647 truncation), where the catalogue fr.json has 'Gris anthracite'. The amounts are those of case a.",
+      "input": {
+        "product": "shade",
+        "language": "fr-BE",
+        "values": {
+          "color": "grey"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "120.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00",
+            "label": "Store solaire"
+          },
+          {
+            "id": "color",
+            "amount": "20.00",
+            "label": "Couleur: Gris anthracite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-region-without-catalogue",
+      "description": "fr-CH has no text anywhere: truncation gives fr.",
+      "input": {
+        "product": "shade",
+        "language": "fr-CH"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "100.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00",
+            "label": "Store banne"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d-other-language-falls-back-to-default",
+      "description": "nl-BE has a text for the line, none for the property label: the property label falls back to the default language (fr), and the tag is compared without regard to case in the lookup.",
+      "input": {
+        "product": "shade",
+        "language": "nl-BE",
+        "values": {
+          "color": "grey"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "120.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00",
+            "label": "Zonnescherm"
+          },
+          {
+            "id": "color",
+            "amount": "20.00",
+            "label": "Couleur: Gris anthracite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e-language-without-any-text",
+      "description": "A language the tariff does not have (it): the default language.",
+      "input": {
+        "product": "shade",
+        "language": "it"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "100.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00",
+            "label": "Store banne"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f-message-from-catalogue",
+      "description": "A rule message in nl-BE from the catalogue, its placeholder resolved; in fr-CH the inline text.",
+      "input": {
+        "product": "shade",
+        "language": "nl-BE",
+        "values": {
+          "width": 3500
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "too_wide",
+            "text": "Maximale breedte 3000 mm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "g-message-inline",
+      "description": "The same input in fr-CH: the inline text in the default language.",
+      "input": {
+        "product": "shade",
+        "language": "fr-CH",
+        "values": {
+          "width": 3500
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "too_wide",
+            "text": "Largeur maximale 3000 mm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "h-layers-distributor",
+      "description": "One layer supplied by the program (a distributor) wins over the catalogue of the package for the same tag and key.",
+      "input": {
+        "product": "shade",
+        "language": "fr-BE"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "100.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00",
+            "label": "Store du distributeur"
+          }
+        ]
+      },
+      "catalogues": [
+        {
+          "oqf": "0.1",
+          "language": "fr-BE",
+          "messages": {
+            "products.shade.lines.base.label": "Store du distributeur"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-layers-dealer",
+      "description": "Two layers: the dealer comes after the distributor and wins. The amounts do not change.",
+      "input": {
+        "product": "shade",
+        "language": "fr-BE"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "100.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00",
+            "label": "Store du revendeur"
+          }
+        ]
+      },
+      "catalogues": [
+        {
+          "oqf": "0.1",
+          "language": "fr-BE",
+          "messages": {
+            "products.shade.lines.base.label": "Store du distributeur"
+          }
+        },
+        {
+          "oqf": "0.1",
+          "language": "fr-BE",
+          "messages": {
+            "products.shade.lines.base.label": "Store du revendeur"
+          }
+        }
+      ]
+    },
+    {
+      "id": "j-inline-regional-text",
+      "description": "The inline text keyed fr-BE... not present here; de-CH is inline: the label of the product is not an output, so check the order code is the same in every language.",
+      "input": {
+        "product": "shade",
+        "language": "de-CH"
+      },
+      "expect": {
+        "status": "ok",
+        "orderCode": "STORE-2000"
+      }
+    }
+  ]
+}

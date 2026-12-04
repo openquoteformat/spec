@@ -1,0 +1,13 @@
+{
+  "oqf": "0.1",
+  "supplier": "netdemo",
+  "codes": {
+    "std": {
+      "discounts": [
+        "10",
+        "5"
+      ],
+      "coefficient": "2"
+    }
+  }
+}

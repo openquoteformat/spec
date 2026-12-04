@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openquoteformat.github.io/spec/schemas/0.1/conditions.schema.json",
+  "title": "OpenQuote Format 0.1 - dealer conditions",
+  "description": "Section 13. Discounts and coefficients per discount code; \"*\" applies to codes not listed.",
+  "type": "object",
+  "properties": {
+    "oqf": {
+      "const": "0.1"
+    },
+    "supplier": {
+      "$ref": "tariff.schema.json#/$defs/key"
+    },
+    "validFrom": {
+      "$ref": "tariff.schema.json#/$defs/isoDate"
+    },
+    "validTo": {
+      "$ref": "tariff.schema.json#/$defs/isoDate"
+    },
+    "codes": {
+      "type": "object",
+      "propertyNames": {
+        "anyOf": [
+          {
+            "const": "*"
+          },
+          {
+            "$ref": "tariff.schema.json#/$defs/key"
+          }
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "discounts": {
+            "type": "array",
+            "items": {
+              "$ref": "tariff.schema.json#/$defs/decimalOrNumber"
+            }
+          },
+          "coefficient": {
+            "$ref": "tariff.schema.json#/$defs/decimalOrNumber"
+          }
+        },
+        "required": [
+          "discounts",
+          "coefficient"
+        ],
+        "patternProperties": {
+          "^x-": {}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "oqf",
+    "supplier",
+    "codes"
+  ],
+  "patternProperties": {
+    "^x-": {}
+  },
+  "additionalProperties": false
+}

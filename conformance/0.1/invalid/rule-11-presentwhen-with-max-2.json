@@ -1,0 +1,66 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "t",
+    "version": "1",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "s",
+    "name": "S"
+  },
+  "discountCodes": [
+    {
+      "id": "std"
+    },
+    {
+      "id": "other"
+    }
+  ],
+  "products": {
+    "p": {
+      "label": "P",
+      "properties": [
+        {
+          "id": "width",
+          "type": "number"
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "10"
+        }
+      ],
+      "components": [
+        {
+          "id": "c",
+          "accepts": [
+            "k"
+          ],
+          "presentWhen": "true",
+          "max": 2
+        }
+      ]
+    },
+    "k": {
+      "label": "K",
+      "properties": [
+        {
+          "id": "w",
+          "type": "number"
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "1"
+        }
+      ]
+    }
+  }
+}

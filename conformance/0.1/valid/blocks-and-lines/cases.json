@@ -1,0 +1,20 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "b1-defaults",
+      "description": "The block common is reached through left_block and through right_block: it is taken once, at its first position, so the property w exists once (4.1). Result order: base lines first. ins0 is 10 % of previous when nothing comes before it: the sum is empty, the amount is zero and the line is omitted (it is valid, 9.2). base2 = 100.00. Property lines: o is the first value, r1 (Ten), price row.x = 10.00. Fee ins = 10 % of previous = 10 % of (0 + 100.00 + 10.00) = 11.00. Total 121.00. valuesFrom: the columns label and code give no data entry; o.label and o.code read the columns named by valuesFrom.label and valuesFrom.code, o.x reads the data entry x.",
+      "input": { "product": "diamond" },
+      "expect": {
+        "status": "ok", "unitTotal": "121.00", "orderCode": "D-C-10-10",
+        "lines": [ { "id": "base2", "amount": "100.00" }, { "id": "o", "kind": "option", "amount": "10.00" }, { "id": "ins", "amount": "11.00" } ],
+        "properties": { "w": { "value": 100 }, "o": { "value": "r1", "allowed": ["r1", "r2"] } },
+        "visual": { "lab": "Ten", "cd": "C-10", "x": 10 } } },
+    { "id": "b2-both-sides",
+      "description": "Effective property order: common (w), left_block (l), right_block (r), then the product (o). Property lines in that order: l 1.00, r 2.00, o r2 = 20.00. Fee: 10 % of (100.00 + 1.00 + 2.00 + 20.00) = 12.30. Total 100.00 + 23.00 + 12.30 = 135.30.",
+      "input": { "product": "diamond", "values": { "l": true, "r": true, "o": "r2" } },
+      "expect": {
+        "status": "ok", "unitTotal": "135.30", "orderCode": "D-C-20-20",
+        "lines": [ { "id": "base2", "amount": "100.00" }, { "id": "l", "amount": "1.00" }, { "id": "r", "amount": "2.00" }, { "id": "o", "amount": "20.00" }, { "id": "ins", "amount": "12.30" } ],
+        "visual": { "lab": "Twenty", "cd": "C-20", "x": 20 } } }
+  ]
+}

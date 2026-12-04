@@ -1,0 +1,13 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "t",
+    "version": "1"
+  },
+  "files": [
+    {
+      "path": "tariff.json",
+      "sha256": "8309e09a90f1421eafadf92ac5dcaac9a4177ca52fd2a10ffe53c98e890d415b"
+    }
+  ]
+}

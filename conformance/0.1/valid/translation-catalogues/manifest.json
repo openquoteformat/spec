@@ -1,0 +1,29 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "i18n_shades",
+    "version": "1"
+  },
+  "files": [
+    {
+      "path": "conformance/cases.json",
+      "sha256": "46f9515f965db2209c3fff3357a39302594d3a7039e0a0d73d36f6f9fa9cb143"
+    },
+    {
+      "path": "tariff.json",
+      "sha256": "4788a4ee91c2246cb50f984463f332942c8d98b944cf1346391e3013b7ce50ac"
+    },
+    {
+      "path": "translations/fr-BE.json",
+      "sha256": "73e734710b974491a5fa32255b78bc990c570c375bd9f3a18e463270983ddcbb"
+    },
+    {
+      "path": "translations/fr.json",
+      "sha256": "4c3e6bc22da546998317e3a94fa6d28a5574f4c90df50f1bf8e21199cc3c9b21"
+    },
+    {
+      "path": "translations/nl-BE.json",
+      "sha256": "20a1962392529d932a34e90d67bfb83c1faebc434871010849150c6698e5bd39"
+    }
+  ]
+}

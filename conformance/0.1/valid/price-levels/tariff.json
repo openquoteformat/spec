@@ -1,0 +1,69 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "price_levels",
+    "version": "1.0",
+    "label": "Percentages by level (fictitious supplier, fictitious prices)",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "lvdemo",
+    "name": "lvdemo demo (fictitious)"
+  },
+  "discountCodes": [
+    {
+      "id": "std",
+      "label": "Standard"
+    }
+  ],
+  "products": {
+    "surcharges": {
+      "label": "Surcharges",
+      "properties": [
+        {
+          "id": "b",
+          "type": "boolean",
+          "label": "B",
+          "default": true,
+          "price": {
+            "percent": "10",
+            "of": "lower",
+            "level": 1
+          }
+        },
+        {
+          "id": "a",
+          "type": "boolean",
+          "label": "A",
+          "default": true,
+          "price": {
+            "amount": "20.00",
+            "level": 0
+          }
+        },
+        {
+          "id": "c",
+          "type": "boolean",
+          "label": "C",
+          "default": true,
+          "price": {
+            "percent": "5",
+            "of": "lower",
+            "level": 2
+          }
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": {
+            "amount": "100.00"
+          }
+        }
+      ]
+    }
+  }
+}

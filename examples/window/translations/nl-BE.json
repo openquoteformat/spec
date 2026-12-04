@@ -1,0 +1,14 @@
+{
+  "oqf": "0.1",
+  "language": "nl-BE",
+  "messages": {
+    "products.pvc_1.label.technical": "PVC raam, 1 vleugel",
+    "products.pvc_1.label.simple": "Raam met één vleugel",
+    "products.pvc_1.lines.base.label": "PVC raam, 1 vleugel",
+    "products.pvc_2.lines.base.label": "PVC raam, 2 vleugels",
+    "blocks.win_common.properties.opening.label": "Type opening",
+    "blocks.win_common.properties.opening.values.tilt_turn.label": "Draai-kipraam",
+    "blocks.win_common.properties.glazing_type.values.acoustic.markets.message": "Akoestische beglazing wordt in Frankrijk gemaakt: in België geldt een langere levertermijn.",
+    "blocks.win_common.rules.pallet_be.message": "Breedte {width} mm, {sashes, plural, one {# vleugel} other {# vleugels}}: levering op een pallet."
+  }
+}

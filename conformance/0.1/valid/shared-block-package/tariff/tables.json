@@ -1,0 +1,18 @@
+{
+  "tables": {
+    "base_price": {
+      "type": "grid",
+      "axes": [ { "id": "height", "values": [1000, 1500, 2000], "lookup": "ceil" },
+                { "id": "width", "values": [800, 1200, 1600], "lookup": "ceil" } ],
+      "values": [ ["120.00", "150.00", "185.00"],
+                  ["140.00", "176.00", "214.00"],
+                  ["163.00", "204.00", null] ]
+    },
+    "colors": {
+      "type": "rows",
+      "columns": [ { "id": "ref", "type": "text" }, { "id": "name", "type": "text" }, { "id": "extra", "type": "number" } ],
+      "key": "ref",
+      "rows": [ ["white", "White", 0], ["grey", "Grey", 12.5], ["black", "Black", 20] ]
+    }
+  }
+}

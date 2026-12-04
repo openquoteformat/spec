@@ -1,0 +1,121 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "semantic_codes",
+    "version": "1.0",
+    "label": "Semantic codes with hyphens, taken from profiles/vocabulary.json (fictitious supplier, fictitious prices)",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "scdemo",
+    "name": "scdemo demo (fictitious)"
+  },
+  "discountCodes": [
+    {
+      "id": "std",
+      "label": "Standard"
+    }
+  ],
+  "products": {
+    "slat_part": {
+      "label": "Final slat",
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "3.00"
+        }
+      ]
+    },
+    "bar_part": {
+      "label": "Bottom bar",
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "2.00"
+        }
+      ]
+    },
+    "window": {
+      "label": "Window",
+      "properties": [
+        {
+          "id": "width",
+          "type": "number",
+          "label": "Width",
+          "semantic": "dimension.width",
+          "default": 1000
+        },
+        {
+          "id": "installation",
+          "type": "choice",
+          "label": "Installation",
+          "semantic": "installation",
+          "default": "built_in",
+          "values": [
+            {
+              "id": "built_in",
+              "semantic": "installation.built-in",
+              "price": "10.00"
+            },
+            {
+              "id": "surface"
+            }
+          ]
+        },
+        {
+          "id": "opening",
+          "type": "choice",
+          "label": "Opening",
+          "semantic": "opening",
+          "default": "tilt_turn",
+          "values": [
+            {
+              "id": "tilt_turn",
+              "semantic": "opening.tilt-and-turn",
+              "price": "20.00"
+            },
+            {
+              "id": "fixed"
+            }
+          ]
+        }
+      ],
+      "computed": [
+        {
+          "id": "area",
+          "expr": "width * 2",
+          "semantic": "dimension.area"
+        }
+      ],
+      "components": [
+        {
+          "id": "slat",
+          "accepts": [
+            "slat_part"
+          ],
+          "presentWhen": "true",
+          "semantic": "final-slat"
+        },
+        {
+          "id": "bar",
+          "accepts": [
+            "bar_part"
+          ],
+          "presentWhen": "true",
+          "semantic": "bottom-bar"
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "100.00"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "v1-product-visual-over-block",
+      "description": "The product defines type and model, the block gives supplier, and the member 'frame' (the product's replaces the block's as a whole, so the block's depth and colour are gone and the product's sill is there). type, supplier and model are literal texts; 'leaves' is an expression.",
+      "input": { "product": "casement_pvc", "values": { "leaves": "2", "colour": "oak" } },
+      "expect": {
+        "status": "ok", "unitTotal": "250.00",
+        "visual": { "type": "window/casement/2-leaf", "supplier": "demo", "model": "pvc-70", "frame": { "depth": 70, "colour": "oak", "sill": true }, "leaves": 2, "width": 1000 }
+      } },
+    { "id": "v2-visual-from-block-only",
+      "description": "The aluminium window has no visual of its own: the one of the block is used, its expressions evaluated in the product.",
+      "input": { "product": "casement_alu", "values": { "colour": "grey" } },
+      "expect": {
+        "status": "ok", "unitTotal": "420.00",
+        "visual": { "type": "window/casement", "supplier": "demo", "frame": { "depth": 70, "colour": "grey" } }
+      } },
+    { "id": "v3-no-visual",
+      "description": "A product with no visual, and no block that gives one, has no visual in its result (the case expects none: an absent member is not checked, so the line total is what is compared).",
+      "input": { "product": "fixed_pane" },
+      "expect": { "status": "ok", "unitTotal": "120.00", "lines": [ { "id": "base", "amount": "120.00" } ] } }
+  ]
+}

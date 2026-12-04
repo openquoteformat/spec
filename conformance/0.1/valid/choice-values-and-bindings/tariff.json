@@ -1,0 +1,57 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "choice_values", "version": "1.0",
+    "label": "Choice values and locked bindings (fictitious supplier, fictitious prices)",
+    "currency": "EUR", "defaultLanguage": "en", "defaultDiscountCode": "std"
+  },
+  "supplier": { "id": "cvdemo", "name": "Choice values demo (fictitious)" },
+  "discountCodes": [ { "id": "std", "label": "Standard" } ],
+  "products": {
+    "chooser": {
+      "label": "Chooser",
+      "properties": [
+        { "id": "a", "type": "choice", "default": 1,
+          "values": [ { "id": "1" }, { "id": "2" } ] },
+        { "id": "b", "type": "choice", "default": { "expr": "1" },
+          "values": [ { "id": "1" }, { "id": "2" } ] },
+        { "id": "c", "type": "choice", "default": { "expr": "text(1)" },
+          "values": [ { "id": "1" }, { "id": "2" } ] },
+        { "id": "d", "type": "choice", "default": [ 1, { "value": 2 }, "2" ],
+          "values": [ { "id": "1" }, { "id": "2" } ] },
+        { "id": "e", "type": "choice",
+          "values": [ { "id": "1" }, { "id": "2" } ] }
+      ],
+      "lines": [ { "id": "base", "kind": "base", "price": "1.00" } ],
+      "orderCode": "K{{c}}|{ c }|{c+1}|{c|}"
+    },
+    "leaf": {
+      "label": "Leaf",
+      "properties": [
+        { "id": "kind", "type": "choice", "values": [ { "id": "1", "label": "One" }, { "id": "2", "label": "Two", "price": "5.00" }, { "id": "3" } ] },
+        { "id": "size", "type": "number", "min": 1, "max": 10, "required": true },
+        { "id": "flag", "type": "boolean" },
+        { "id": "note", "type": "text", "maxLength": 5 }
+      ],
+      "lines": [ { "id": "base", "kind": "base", "price": "1.00" } ]
+    },
+    "frame": {
+      "label": "Frame",
+      "properties": [ { "id": "n", "type": "number", "default": 2 } ],
+      "components": [
+        { "id": "c_null", "accepts": ["leaf"], "presentWhen": "true",
+          "bind": { "kind": { "expr": "null", "locked": true }, "size": { "expr": "null", "locked": true },
+                    "flag": { "expr": "null", "locked": true }, "note": { "expr": "null", "locked": true } } },
+        { "id": "c_wrong", "accepts": ["leaf"], "presentWhen": "true",
+          "bind": { "kind": { "expr": "n", "locked": true }, "size": { "expr": "'abc'", "locked": true },
+                    "flag": { "expr": "1", "locked": true }, "note": { "expr": "n", "locked": true } } },
+        { "id": "c_range", "accepts": ["leaf"], "presentWhen": "true",
+          "bind": { "kind": { "expr": "'2'", "locked": true }, "size": { "expr": "20", "locked": true },
+                    "flag": { "expr": "true", "locked": true }, "note": { "expr": "'too long'", "locked": true } } },
+        { "id": "c_text", "accepts": ["leaf"], "presentWhen": "true",
+          "bind": { "kind": { "expr": "text(n)", "locked": true }, "size": { "expr": "4", "locked": true } } }
+      ],
+      "lines": [ { "id": "base", "kind": "base", "price": "10.00" } ]
+    }
+  }
+}

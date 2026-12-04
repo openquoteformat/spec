@@ -1,0 +1,97 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "r1-priced",
+      "description": "Standard fitting, near site: base 100.00, fit 5.00, ins = 10 % of 5.00 = 0.50. Total 105.50.",
+      "input": {
+        "product": "apron"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "105.50",
+        "total": "105.50",
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00"
+          },
+          {
+            "id": "fit",
+            "amount": "5.00"
+          },
+          {
+            "id": "ins",
+            "amount": "0.50"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r2-value-on-request",
+      "description": "The value special has a price on request: its line has no amount and is omitted, the item gets price-on-request (severity request) on fit. ins is a percentage of that line: it is unavailable, price-unavailable (an error). The totals are null; an error makes the status blocked.",
+      "input": {
+        "product": "apron",
+        "values": {
+          "fit": "special"
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": null,
+        "total": null,
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00"
+          }
+        ],
+        "messages": [
+          {
+            "code": "price-on-request",
+            "severity": "request",
+            "on": "fit"
+          },
+          {
+            "code": "price-unavailable",
+            "on": "ins"
+          }
+        ]
+      }
+    },
+    {
+      "id": "r3-line-on-request",
+      "description": "far is true: the line delivery of `lines` is on request. The other lines are priced (100.00, 5.00, 0.50) but the totals are null: nothing can be ordered at an unknown price. The only message has the severity request, so the status is on-request, not blocked.",
+      "input": {
+        "product": "apron",
+        "values": {
+          "far": true
+        }
+      },
+      "expect": {
+        "status": "on-request",
+        "unitTotal": null,
+        "total": null,
+        "lines": [
+          {
+            "id": "base"
+          },
+          {
+            "id": "fit"
+          },
+          {
+            "id": "ins"
+          }
+        ],
+        "messages": [
+          {
+            "code": "price-on-request",
+            "severity": "request",
+            "on": "delivery"
+          }
+        ]
+      }
+    }
+  ]
+}

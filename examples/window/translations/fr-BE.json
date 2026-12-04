@@ -1,0 +1,19 @@
+{
+  "oqf": "0.1",
+  "language": "fr-BE",
+  "messages": {
+    "products.pvc_1.label.technical": "Châssis PVC, 1 vantail",
+    "products.pvc_1.label.simple": "Fenêtre à un vantail",
+    "products.pvc_1.description": "Châssis PVC à un vantail, double vitrage.",
+    "products.pvc_1.description.simple": "Une fenêtre à une seule partie ouvrante, facile à nettoyer et à aérer.",
+    "products.pvc_1.lines.base.label": "Châssis PVC, 1 vantail",
+    "products.pvc_2.lines.base.label": "Châssis PVC, 2 vantaux",
+    "blocks.win_common.properties.opening.label": "Type d'ouverture",
+    "blocks.win_common.properties.opening.values.tilt_turn.label": "Oscillo-battant",
+    "blocks.win_common.properties.opening.values.casement.label": "Ouvrant à la française",
+    "blocks.win_common.properties.glass.values.frosted.label": "Dépoli (opaque)",
+    "blocks.win_common.properties.glazing_type.values.acoustic.markets.message": "Le vitrage acoustique est fabriqué en France : un délai supplémentaire s'applique en Belgique.",
+    "blocks.win_common.rules.pallet_be.message": "Largeur {width} mm, {sashes, plural, one {# vantail} other {# vantaux}} : livraison sur palette.",
+    "blocks.win_common.lines.eco_pmcb.label": "Éco-contribution, produits du bâtiment"
+  }
+}

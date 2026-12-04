@@ -1,0 +1,78 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "price_on_request",
+    "version": "1.0",
+    "label": "Prices on request (fictitious supplier, fictitious prices)",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "pordemo",
+    "name": "pordemo demo (fictitious)"
+  },
+  "discountCodes": [
+    {
+      "id": "std",
+      "label": "Standard"
+    }
+  ],
+  "products": {
+    "apron": {
+      "label": "Apron",
+      "properties": [
+        {
+          "id": "fit",
+          "type": "choice",
+          "label": "Fitting",
+          "default": "std",
+          "values": [
+            {
+              "id": "std",
+              "label": "Standard",
+              "price": "5.00"
+            },
+            {
+              "id": "special",
+              "label": "Special",
+              "price": {
+                "onRequest": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "far",
+          "type": "boolean",
+          "label": "Far site"
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "100.00"
+        },
+        {
+          "id": "ins",
+          "kind": "fee",
+          "price": {
+            "percent": "10",
+            "of": [
+              "fit"
+            ]
+          }
+        },
+        {
+          "id": "delivery",
+          "kind": "fee",
+          "when": "far",
+          "price": {
+            "onRequest": true
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "q1-ok",
+      "description": "Nothing to ask: base 100.00 and finish plain 5.00. Status ok, total 105.00.",
+      "input": {
+        "product": "door"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "105.00",
+        "messages": []
+      }
+    },
+    {
+      "id": "q2-request-rule",
+      "description": "custom is true: the rule ask has the effect request, so the message has the severity request, not error. The configuration may be possible: the status is on-request. The totals are not null (no price is unknown): 105.00.",
+      "input": {
+        "product": "door",
+        "values": {
+          "custom": true
+        }
+      },
+      "expect": {
+        "status": "on-request",
+        "unitTotal": "105.00",
+        "total": "105.00",
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "ask",
+            "severity": "request"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-price-on-request",
+      "description": "finish special has a price on request: the message price-on-request has the severity request; the totals are null; the status is on-request.",
+      "input": {
+        "product": "door",
+        "values": {
+          "finish": "special"
+        }
+      },
+      "expect": {
+        "status": "on-request",
+        "unitTotal": null,
+        "total": null,
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00"
+          }
+        ],
+        "messages": [
+          {
+            "code": "price-on-request",
+            "severity": "request",
+            "on": "finish"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4-error-wins",
+      "description": "A request message and an error message: the error wins, the status is blocked.",
+      "input": {
+        "product": "door",
+        "values": {
+          "custom": true,
+          "width": 4500
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "105.00",
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "ask",
+            "severity": "request"
+          },
+          {
+            "code": "rule",
+            "rule": "too_wide",
+            "severity": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5-below",
+      "description": "The door inside the unit is on request (custom): the unit has no message of its own, but an instance below it has a request message, so the status of the unit is on-request. Total 10.00 + 105.00 = 115.00.",
+      "input": {
+        "product": "unit",
+        "components": {
+          "d": [
+            {
+              "product": "door",
+              "values": {
+                "custom": true
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "on-request",
+        "unitTotal": "115.00",
+        "messages": [],
+        "components": {
+          "d": [
+            {
+              "status": "on-request"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q6-error-below",
+      "description": "An error below (too wide) makes the unit blocked, even with a request message in another instance.",
+      "input": {
+        "product": "unit",
+        "components": {
+          "d": [
+            {
+              "product": "door",
+              "values": {
+                "custom": true,
+                "width": 4500
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "components": {
+          "d": [
+            {
+              "status": "blocked"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

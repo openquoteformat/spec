@@ -1,0 +1,66 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "e1-one-scheme",
+      "description": "Two doors, no option. Lines: base 100.00, doors 2 x 12.00 = 24.00, insurance 10 % of the lines before it (100.00 + 24.00) = 12.40. unitTotal 136.40. Eco-contribution, outside unitTotal: furniture 2 x 0.333 = 0.666, rounded 0.67; the finish line is 10 % of the lines before it that are not eco lines (136.40), 13.64, not of 137.07; scheme total 14.31. The wood line is absent (its condition is false).",
+      "input": { "product": "cabinet" },
+      "expect": {
+        "status": "ok", "unitTotal": "136.40", "total": "136.40",
+        "lines": [
+          { "id": "base", "kind": "base", "amount": "100.00", "taxCategory": "standard" },
+          { "id": "doors_fee", "kind": "fee", "amount": "24.00" },
+          { "id": "insurance", "kind": "fee", "amount": "12.40" },
+          { "id": "eco_furniture", "kind": "eco", "amount": "0.67", "scheme": "FR-DEA" },
+          { "id": "eco_pct", "kind": "eco", "amount": "13.64", "scheme": "FR-DEA" }
+        ],
+        "eco": [ { "scheme": "FR-DEA", "unitAmount": "14.31", "total": "14.31" } ],
+        "messages": []
+      } },
+    { "id": "e2-three-schemes-and-instances",
+      "description": "Three doors, oak, quantity 3, two lamps (the second with quantity 2). Own lines: base 100.00, oak 40.00 (tax category reduced), doors 36.00, insurance 10 % of 176.00 = 17.60: 193.60. Lamps: 30.00 and 2 x 30.00 = 60.00. unitTotal 283.60, total 850.80. Eco per scheme in order of first appearance: furniture 3 x 0.333 = 0.999, rounded 1.00, plus finish 10 % of 193.60 = 19.36, so 20.36; wood, from the grid, 1.30 (reduced); then the lamps, whose totals are added: 0.25 + 2 x 0.25 = 0.75. The totals are the unit amounts x 3: 61.08, 3.90, 2.25.",
+      "input": { "product": "cabinet", "quantity": 3, "values": { "doors": 3, "oak": true },
+                "components": { "lamp": [ { "product": "lamp" }, { "product": "lamp", "quantity": 2 } ] } },
+      "expect": {
+        "status": "ok", "unitTotal": "283.60", "total": "850.80",
+        "lines": [
+          { "id": "base", "amount": "100.00" },
+          { "id": "oak", "kind": "option", "amount": "40.00", "taxCategory": "reduced" },
+          { "id": "doors_fee", "amount": "36.00" },
+          { "id": "insurance", "amount": "17.60" },
+          { "id": "eco_furniture", "amount": "1.00" },
+          { "id": "eco_pct", "amount": "19.36" },
+          { "id": "eco_oak", "amount": "1.30", "scheme": "FR-REP-PMCB", "taxCategory": "reduced" }
+        ],
+        "eco": [
+          { "scheme": "FR-DEA", "unitAmount": "20.36", "total": "61.08" },
+          { "scheme": "FR-REP-PMCB", "taxCategory": "reduced", "unitAmount": "1.30", "total": "3.90" },
+          { "scheme": "FR-DEEE", "taxCategory": "standard", "unitAmount": "0.75", "total": "2.25" }
+        ],
+        "messages": [],
+        "components": {
+          "lamp": [
+            { "unitTotal": "30.00", "total": "30.00", "eco": [ { "scheme": "FR-DEEE", "taxCategory": "standard", "unitAmount": "0.25", "total": "0.25" } ] },
+            { "unitTotal": "30.00", "total": "60.00", "eco": [ { "scheme": "FR-DEEE", "taxCategory": "standard", "unitAmount": "0.25", "total": "0.50" } ] }
+          ]
+        }
+      } },
+    { "id": "e3-eco-line-unavailable",
+      "description": "Four doors with oak: the wood grid has no price for four doors. The scheme of the wood line is reported with null amounts and the item is blocked by the message price-unavailable, but unitTotal is not null: no line that counts in it is unavailable. 206.80 = 100.00 + 40.00 + 48.00 + insurance 10 % of 188.00 = 18.80. Furniture 4 x 0.333 = 1.332, rounded 1.33, plus finish 10 % of 206.80 = 20.68: 22.01.",
+      "input": { "product": "cabinet", "values": { "doors": 4, "oak": true } },
+      "expect": {
+        "status": "blocked", "unitTotal": "206.80", "total": "206.80",
+        "eco": [
+          { "scheme": "FR-DEA", "unitAmount": "22.01", "total": "22.01" },
+          { "scheme": "FR-REP-PMCB", "taxCategory": "reduced", "unitAmount": null, "total": null }
+        ],
+        "messages": [ { "code": "price-unavailable", "severity": "error", "on": "eco_oak" } ]
+      } },
+    { "id": "e4-total-uses-the-rounded-unit-amount",
+      "description": "One door, quantity 3. The furniture line is 0.333, rounded 0.33 before any sum: 0.33 x 3 = 0.99 for this line alone, not 1.00. Finish: 10 % of (100.00 + 12.00 + insurance 11.20) = 12.32. Scheme unit amount 0.33 + 12.32 = 12.65; total 37.95.",
+      "input": { "product": "cabinet", "quantity": 3, "values": { "doors": 1 } },
+      "expect": {
+        "status": "ok", "unitTotal": "123.20", "total": "369.60",
+        "eco": [ { "scheme": "FR-DEA", "unitAmount": "12.65", "total": "37.95" } ]
+      } }
+  ]
+}

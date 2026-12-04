@@ -1,0 +1,254 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "market_awnings",
+    "version": "1",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "markets": [
+      "FR",
+      "BE",
+      "CH"
+    ],
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "ostrel",
+    "name": "Ostrel Stores (fictitious)"
+  },
+  "discountCodes": [
+    {
+      "id": "std"
+    }
+  ],
+  "ranges": [
+    {
+      "id": "all",
+      "label": "Awnings",
+      "products": [
+        "awning",
+        "awning_fr",
+        "awning_hidden",
+        "awning_sides",
+        "awning_sides_block"
+      ]
+    }
+  ],
+  "products": {
+    "awning": {
+      "label": "Awning",
+      "properties": [
+        {
+          "id": "color",
+          "type": "choice",
+          "label": "Colour",
+          "default": "white",
+          "values": [
+            {
+              "id": "white",
+              "label": "White"
+            },
+            {
+              "id": "red",
+              "label": "Red",
+              "markets": {
+                "except": [
+                  "BE"
+                ],
+                "mode": "hide"
+              }
+            },
+            {
+              "id": "gold",
+              "label": "Gold",
+              "markets": {
+                "only": [
+                  "FR"
+                ],
+                "mode": "warn",
+                "message": "Needs a derogation outside France."
+              }
+            },
+            {
+              "id": "silver",
+              "label": "Silver",
+              "markets": {
+                "except": [
+                  "CH"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": "screen",
+          "label": "Side screen",
+          "accepts": [
+            "screen"
+          ],
+          "min": 0,
+          "max": 1,
+          "markets": {
+            "only": [
+              "FR"
+            ],
+            "mode": "hide"
+          }
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "100.00"
+        },
+        {
+          "id": "eco_fr",
+          "kind": "eco",
+          "scheme": "FR-REP-PMCB",
+          "when": "market == 'FR'",
+          "price": "2.00"
+        },
+        {
+          "id": "fee_ch",
+          "kind": "fee",
+          "label": "Swiss fee",
+          "price": "15.00",
+          "markets": {
+            "only": [
+              "CH"
+            ],
+            "mode": "hide"
+          }
+        },
+        {
+          "id": "fee_be",
+          "kind": "fee",
+          "label": "Belgian surcharge",
+          "when": "market == 'BE'",
+          "price": "10.00"
+        },
+        {
+          "id": "fee_warn",
+          "kind": "fee",
+          "label": "Special handling",
+          "price": "5.00",
+          "markets": {
+            "except": [
+              "CH"
+            ],
+            "mode": "warn"
+          }
+        }
+      ]
+    },
+    "awning_fr": {
+      "label": "Awning, French model",
+      "markets": {
+        "only": [
+          "FR"
+        ]
+      },
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "120.00"
+        }
+      ]
+    },
+    "awning_hidden": {
+      "label": "Awning, hidden outside France",
+      "markets": {
+        "only": [
+          "FR"
+        ],
+        "mode": "hide"
+      },
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "130.00"
+        }
+      ]
+    },
+    "screen": {
+      "label": "Screen",
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "40.00"
+        }
+      ]
+    },
+    "awning_sides": {
+      "label": "Awning with side screens (warn)",
+      "components": [
+        {
+          "id": "side",
+          "label": "Side screen",
+          "accepts": [
+            "screen"
+          ],
+          "positions": [
+            "left",
+            "right",
+            "front"
+          ],
+          "min": 0,
+          "max": 1,
+          "markets": {
+            "only": [
+              "FR"
+            ],
+            "mode": "warn",
+            "message": "Screens ({positions}) need a derogation outside France."
+          }
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "100.00"
+        }
+      ]
+    },
+    "awning_sides_block": {
+      "label": "Awning with side screens (block)",
+      "components": [
+        {
+          "id": "side",
+          "label": "Side screen",
+          "accepts": [
+            "screen"
+          ],
+          "positions": [
+            "left",
+            "right",
+            "front"
+          ],
+          "min": 0,
+          "max": 1,
+          "markets": {
+            "only": [
+              "FR"
+            ],
+            "mode": "block"
+          }
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "100.00"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "performances_demo", "version": "1",
+    "label": "Performances and certifications (fictitious)",
+    "currency": "EUR", "defaultLanguage": "en", "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "demo", "name": "Demo Joinery (fictitious)",
+    "certifications": [
+      { "id": "iso_9001", "scheme": "ISO-9001", "label": "Quality management system", "reference": "ISO 9001:2015", "validTo": "2028-06-30",
+        "media": [ { "path": "media/iso-9001.svg", "role": "icon" } ] }
+    ]
+  },
+  "discountCodes": [ { "id": "std", "label": "Standard" } ],
+  "ranges": [
+    { "id": "windows", "label": "Windows", "products": ["casement_pvc", "casement_alu", "bay"],
+      "certifications": [ { "id": "qualicoat", "scheme": "QUALICOAT", "label": "Powder coating quality", "reference": "Class 1" } ] }
+  ],
+  "blocks": {
+    "joinery": {
+      "properties": [
+        { "id": "width", "type": "number", "unit": "MMT", "integer": true, "min": 600, "max": 2500, "default": 1200 },
+        { "id": "height", "type": "number", "unit": "MMT", "integer": true, "min": 600, "max": 2400, "default": 1500 },
+        { "id": "glazing", "type": "choice", "default": "double",
+          "values": [ { "id": "double" }, { "id": "triple", "price": "120.00" }, { "id": "acoustic", "price": "150.00" } ] },
+        { "id": "security", "type": "boolean", "label": "Anti-burglary pack", "price": "80.00" }
+      ],
+      "performances": {
+        "uw": { "label": "Thermal transmittance Uw", "unitText": "W/(m²·K)", "standard": "EN ISO 10077-1",
+                "value": "grid(uw_by_size, glazing, width)" },
+        "sw": { "label": "Solar factor Sw", "standard": "EN 410",
+                "value": "if glazing == 'triple' then 0.5 else 0.62" },
+        "acoustic": { "label": "Acoustic insulation Rw+Ctr", "unit": "2N", "standard": "EN ISO 10140",
+                      "value": "match glazing { 'double' => 32; 'triple' => 35; 'acoustic' => 40 }" },
+        "aev": { "label": "Air, water, wind classification", "standard": "EN 12207, EN 12208, EN 12210",
+                 "value": "if width > 2000 then 'A*3 E*6A V*A2' else 'A*4 E*7B V*A2'" },
+        "burglar": { "label": "Burglar resistance", "standard": "EN 1627",
+                     "value": "if security then 'RC2' else null" }
+      },
+      "certifications": [
+        { "id": "ce", "scheme": "CE", "label": { "en": { "simple": "CE marking", "technical": "CE marking, declaration of performance" } },
+          "reference": "EN 14351-1", "media": [ { "path": "media/ce.svg", "role": "icon" } ], "url": "https://example.com/ce" },
+        { "id": "nf", "scheme": "NF", "label": "NF joinery", "reference": "NF-0000 (fictitious)", "when": "width <= 2000" }
+      ],
+      "rules": [
+        { "id": "uw_high", "when": "performance.uw > 1.3", "effect": "warn", "on": "glazing",
+          "message": "Uw {performance.uw} W/(m²·K) is above 1.3: not eligible for the subsidy." }
+      ],
+      "lines": [
+        { "id": "base", "kind": "base", "label": "Window", "price": "300.00" },
+        { "id": "thermal_note", "label": "Thermal test report", "when": "performance.uw <= 1.0", "price": "25.00" }
+      ]
+    }
+  },
+  "products": {
+    "casement_pvc": {
+      "label": "PVC casement window",
+      "use": ["joinery"],
+      "certifications": [
+        { "id": "acotherm", "scheme": "ACOTHERM", "label": "Acotherm", "level": "Th11 AC1", "validTo": "2027-12-31",
+          "when": "glazing in ['triple', 'acoustic']" }
+      ]
+    },
+    "casement_alu": {
+      "label": "Aluminium casement window",
+      "use": ["joinery"],
+      "performances": { "uw": { "unitText": "W/(m²·K)", "standard": "EN ISO 10077-1", "value": 1.8 } },
+      "certifications": [ { "id": "ce", "scheme": "CE", "label": "CE marking", "reference": "EN 14351-1:2006+A2:2016" } ]
+    },
+    "bay": {
+      "label": "Bay of windows",
+      "components": [ { "id": "windows", "accepts": ["casement_pvc"], "min": 1, "max": 2 } ],
+      "lines": [ { "id": "base", "kind": "base", "label": "Assembly", "price": "50.00" } ]
+    }
+  },
+  "tables": {
+    "uw_by_size": {
+      "type": "grid",
+      "axes": [ { "id": "glazing", "type": "text", "values": ["double", "triple"] },
+                { "id": "width", "values": [1000, 1500, 2500], "lookup": "ceil" } ],
+      "values": [ [1.5, 1.4, 1.3], [1.0, 0.9, 0.8] ]
+    }
+  }
+}

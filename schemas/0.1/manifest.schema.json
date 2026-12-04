@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openquoteformat.github.io/spec/schemas/0.1/manifest.schema.json",
+  "title": "OpenQuote Format 0.1 - package manifest",
+  "description": "Section 1.1: manifest.json of a package.",
+  "type": "object",
+  "properties": {
+    "oqf": {
+      "const": "0.1"
+    },
+    "tariff": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "tariff.schema.json#/$defs/key"
+        },
+        "version": {
+          "$ref": "tariff.schema.json#/$defs/tariffVersion"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "$ref": "tariff.schema.json#/$defs/nonEmptyString"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "patternProperties": {
+          "^x-": {}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "oqf",
+    "tariff",
+    "files"
+  ],
+  "patternProperties": {
+    "^x-": {}
+  },
+  "additionalProperties": false
+}

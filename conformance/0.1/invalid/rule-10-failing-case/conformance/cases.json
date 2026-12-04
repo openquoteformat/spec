@@ -1,0 +1,92 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "a-basic-defaults",
+      "description": "Basic 1200x1500 white. area 1.8; base grid[1500][1200] = 176.00; eco 0.25 x 1.8 = 0.45, outside the totals; colour white costs 0 so no line.",
+      "input": { "product": "roller_basic", "values": { "width": 1200, "height": 1500 } },
+      "expect": {
+        "status": "ok", "unitTotal": "176.01", "total": "176.00", "orderCode": "RB-1200x1500",
+        "properties": {
+          "width": { "value": 1200, "visible": true, "origin": "input" },
+          "color": { "value": "white", "origin": "default", "allowed": ["white", "grey", "black"] } },
+        "lines": [
+          { "id": "base", "kind": "base", "amount": "176.00", "discountCode": "std", "visibility": "customer" },
+          { "id": "eco_tax", "kind": "eco", "amount": "0.45", "discountCode": "ecotax", "scheme": "FR-REP-PMCB" } ],
+        "eco": [ { "scheme": "FR-REP-PMCB", "unitAmount": "0.45", "total": "0.45" } ],
+        "messages": [] } },
+    { "id": "b-basic-grey-small",
+      "description": "Basic 1000x1000 grey. area 1.0; grid[1000][ceil 1200] = 150.00; grey 12.50; handling 9.90 since area < 1.5; eco 0.25. Order: base, option, fee, eco.",
+      "input": { "product": "roller_basic", "values": { "width": 1000, "height": 1000, "color": "grey" } },
+      "expect": {
+        "status": "ok", "unitTotal": "172.40",
+        "lines": [
+          { "id": "base", "amount": "150.00" },
+          { "id": "color", "kind": "option", "amount": "12.50", "discountCode": "std" },
+          { "id": "handling", "kind": "fee", "amount": "9.90" },
+          { "id": "eco_tax", "amount": "0.25" } ],
+        "messages": [] } },
+    { "id": "c-corner-unavailable",
+      "description": "Basic 1600x2000: the grid cell is empty so the base line is unavailable; area 3.2 > 3 gives the warning; eco 0.25 x 3.2 = 0.80.",
+      "input": { "product": "roller_basic", "values": { "width": 1600, "height": 2000 } },
+      "expect": {
+        "status": "blocked", "unitTotal": null, "total": null,
+        "lines": [ { "id": "eco_tax", "amount": "0.80" } ],
+        "messages": [
+          { "code": "rule", "rule": "big_area", "severity": "warning", "on": "width" },
+          { "code": "price-unavailable", "severity": "error", "on": "base" } ] } },
+    { "id": "d-bad-inputs",
+      "description": "Width 810 is not a multiple of step 50 from 800; height missing. Base and eco lines depend on a missing height so they are unavailable.",
+      "input": { "product": "roller_basic", "values": { "width": 810 } },
+      "expect": {
+        "status": "blocked", "unitTotal": null,
+        "properties": { "height": { "value": null, "origin": "none" } },
+        "lines": [],
+        "messages": [
+          { "code": "out-of-range", "on": "width" },
+          { "code": "required", "on": "height" },
+          { "code": "price-unavailable", "on": "base" },
+          { "code": "price-unavailable", "on": "eco_tax" } ] } },
+    { "id": "e-plus-radio-default",
+      "description": "Plus 1100x1900 with safety stop. Operation defaults to radio (width > 1000) and strap is not allowed. base grid[ceil 2000][ceil 1200] = 204.00; radio 129.00; stop 15.50; packaging 5 % of 204.00 = 10.20; eco 0.25 x 2.09 = 0.5225 -> 0.52. Total 358.70 (eco is outside the totals). Torque 20 > 15 and height > 1800 gives the info message.",
+      "input": { "product": "roller_plus", "values": { "width": 1100, "height": 1900, "with_stop": true } },
+      "expect": {
+        "status": "ok", "unitTotal": "358.70", "orderCode": "RP-1100x1900-MR",
+        "properties": {
+          "operation": { "value": "radio", "origin": "default", "allowed": ["radio"] },
+          "cable_side": { "visible": true, "value": null, "origin": "none", "allowed": ["left", "right"] } },
+        "lines": [
+          { "id": "base", "amount": "204.00", "discountCode": "std" },
+          { "id": "operation", "kind": "option", "amount": "129.00", "discountCode": "motor" },
+          { "id": "with_stop", "kind": "option", "amount": "15.50", "discountCode": "std" },
+          { "id": "packaging", "kind": "fee", "amount": "10.20" },
+          { "id": "eco_tax", "amount": "0.52", "discountCode": "ecotax" } ],
+        "messages": [ { "code": "rule", "rule": "heavy_radio", "severity": "info" } ] } },
+    { "id": "f-plus-order-complete",
+      "description": "Plus 900x1000, radio chosen, cable side left, order stage. base grid[1000][ceil 1200] = 150.00; radio 129.00; handling 9.90; packaging 7.50; dealer pallet 30.00; eco 0.225 -> 0.23. Total 326.40.",
+      "input": { "product": "roller_plus", "stage": "order",
+                 "values": { "width": 900, "height": 1000, "operation": "radio", "cable_side": "left" } },
+      "expect": {
+        "status": "ok", "unitTotal": "326.40",
+        "properties": { "operation": { "value": "radio", "origin": "input", "allowed": ["strap", "radio"] } },
+        "lines": [
+          { "id": "base", "amount": "150.00" },
+          { "id": "operation", "amount": "129.00" },
+          { "id": "handling", "amount": "9.90" },
+          { "id": "packaging", "amount": "7.50" },
+          { "id": "pallet", "amount": "30.00", "visibility": "dealer", "discountCode": "std" },
+          { "id": "eco_tax", "amount": "0.23" } ],
+        "messages": [] } },
+    { "id": "g-plus-order-missing-cable-side",
+      "description": "Same as e but at stage order and without cable side: the order-stage property is required.",
+      "input": { "product": "roller_plus", "stage": "order", "values": { "width": 1100, "height": 1900 } },
+      "expect": {
+        "status": "blocked", "unitTotal": "343.20",
+        "messages": [
+          { "code": "required", "severity": "error", "on": "cable_side" },
+          { "code": "rule", "rule": "heavy_radio" } ] } },
+    { "id": "h-plus-quote-no-cable-side",
+      "description": "At stage quote the order-stage property is not required.",
+      "input": { "product": "roller_plus", "values": { "width": 1100, "height": 1900 } },
+      "expect": { "status": "ok", "unitTotal": "343.20", "messages": [ { "code": "rule", "rule": "heavy_radio" } ] } }
+  ]
+}

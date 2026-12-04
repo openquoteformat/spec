@@ -1,0 +1,4868 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "win_basic-defaults",
+      "description": "Nothing entered: 1200 x 1400. The grid rounds up to the row 1500 and the column 1200: 85 + 135 x 1.5 x 1.2 = 328.00. Hand-computed.",
+      "input": {
+        "product": "win_basic"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "328.00",
+        "total": "328.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "328.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.92",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.92"
+          }
+        ]
+      }
+    },
+    {
+      "id": "win_basic-rich",
+      "description": "Maximum size 2400 x 2200, fixed light (-25.00), triple glazing at 38.00 per m², anthracite (+40.00): the grid cell 2200 x 2400 is 85 + 135 x 5.28 = 798, the glazing 38 x 5.28 = 200.64.",
+      "input": {
+        "product": "win_basic",
+        "values": {
+          "width": 2400,
+          "height": 2200,
+          "opening": "fixed",
+          "glazing": "triple",
+          "colour": "anthracite"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1013.64",
+        "total": "1013.64",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "798.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "opening",
+            "amount": "-25.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "glazing",
+            "amount": "200.64",
+            "discountCode": "glazing"
+          },
+          {
+            "id": "colour",
+            "amount": "40.00",
+            "discountCode": "colour"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "2.44",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "2.44"
+          }
+        ]
+      }
+    },
+    {
+      "id": "win_basic-over-max",
+      "description": "Width 2500 is above the maximum of 2400: the value is kept, out-of-range is an error and the item is blocked.",
+      "input": {
+        "product": "win_basic",
+        "values": {
+          "width": 2500
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": null,
+        "total": null,
+        "lines": [
+          {
+            "id": "eco_pmcb",
+            "amount": "1.72",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [
+          {
+            "code": "out-of-range",
+            "severity": "error",
+            "on": "width"
+          },
+          {
+            "code": "price-unavailable",
+            "severity": "error",
+            "on": "base"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.72"
+          }
+        ]
+      }
+    },
+    {
+      "id": "win_comfort-defaults",
+      "description": "1600 x 1400, double glazing. Grid row 1500, column 1800: 190 + 150 x 2.7 = 595. Delivery is 3 % of 595 = 17.85, raised to the minimum 18.00. Total 613.00. The Uw rule warns (1.3 above 1.25). Hand-computed.",
+      "input": {
+        "product": "win_comfort"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "613.00",
+        "total": "613.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "595.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "delivery",
+            "amount": "18.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.31",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "uw_high",
+            "severity": "warning",
+            "on": "glazing_type"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "win_comfort-rich",
+      "description": "RC2 security with acoustic glazing, anthracite outside, grey inside, textured finish (8 % with a minimum of 25.00), glazing bars, black handle, a roller shutter above and an insect screen on the first sash.",
+      "input": {
+        "product": "win_comfort",
+        "values": {
+          "width": 2000,
+          "height": 1800,
+          "glazing_type": "acoustic",
+          "security": "rc2",
+          "colour": "ral7016",
+          "interior": "ral7035",
+          "textured": true,
+          "muntins": true,
+          "handle": "black",
+          "with_shutter": true
+        },
+        "components": {
+          "insect_first": [
+            {
+              "product": "is_basic"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1738.24",
+        "total": "1738.24",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "784.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "interior",
+            "amount": "15.00",
+            "discountCode": "colour"
+          },
+          {
+            "id": "textured",
+            "amount": "62.72",
+            "discountCode": "colour"
+          },
+          {
+            "id": "glazing_type",
+            "amount": "208.80",
+            "discountCode": "glazing"
+          },
+          {
+            "id": "muntins",
+            "amount": "45.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "handle",
+            "amount": "9.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "security",
+            "amount": "135.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "delivery",
+            "amount": "23.52",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "2.14",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "2.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "win_comfort-rc2-double",
+      "description": "A forbidden combination: RC2 with a double glazing. The rule rc2_glass blocks the item.",
+      "input": {
+        "product": "win_comfort",
+        "values": {
+          "security": "rc2",
+          "glazing_type": "double"
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "748.00",
+        "total": "748.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "595.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "security",
+            "amount": "135.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "delivery",
+            "amount": "18.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.31",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "rc2_glass",
+            "severity": "error",
+            "on": "glazing_type"
+          },
+          {
+            "code": "rule",
+            "rule": "uw_high",
+            "severity": "warning",
+            "on": "glazing_type"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "win_comfort-on-request",
+      "description": "2700 x 2100: the request rule asks to consult the supplier, and the area of 5.67 m² is below the 6 m² maximum. Status on-request, totals kept.",
+      "input": {
+        "product": "win_comfort",
+        "values": {
+          "width": 2700,
+          "height": 2100
+        }
+      },
+      "expect": {
+        "status": "on-request",
+        "unitTotal": "1233.94",
+        "total": "1233.94",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1198.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "delivery",
+            "amount": "35.94",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "2.81",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "hinges",
+            "severity": "info"
+          },
+          {
+            "code": "rule",
+            "rule": "uw_high",
+            "severity": "warning",
+            "on": "glazing_type"
+          },
+          {
+            "code": "rule",
+            "rule": "ask_big",
+            "severity": "request",
+            "on": "width"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "2.81"
+          }
+        ]
+      }
+    },
+    {
+      "id": "win_comfort-max-area",
+      "description": "Maximum size 2800 x 2400: the area of 6.72 m² is above 6 m², forbidden.",
+      "input": {
+        "product": "win_comfort",
+        "values": {
+          "width": 2800,
+          "height": 2400
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "1233.94",
+        "total": "1233.94",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1198.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "delivery",
+            "amount": "35.94",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "3.26",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "too_big",
+            "severity": "error",
+            "on": "width"
+          },
+          {
+            "code": "rule",
+            "rule": "hinges",
+            "severity": "info"
+          },
+          {
+            "code": "rule",
+            "rule": "uw_high",
+            "severity": "warning",
+            "on": "glazing_type"
+          },
+          {
+            "code": "rule",
+            "rule": "ask_big",
+            "severity": "request",
+            "on": "width"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "3.26"
+          }
+        ]
+      }
+    },
+    {
+      "id": "win_comfort-market-be",
+      "description": "In Belgium the solar-control glazing is not sold (market restriction with the default mode block): the item is blocked with not-sold-in-market.",
+      "input": {
+        "product": "win_comfort",
+        "values": {
+          "glazing_type": "solar"
+        },
+        "market": "BE"
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "756.36",
+        "total": "756.36",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "595.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "glazing_type",
+            "amount": "143.36",
+            "discountCode": "glazing"
+          },
+          {
+            "id": "delivery",
+            "amount": "18.00",
+            "discountCode": "accessories"
+          }
+        ],
+        "messages": [
+          {
+            "code": "not-sold-in-market",
+            "severity": "error",
+            "on": "glazing_type"
+          }
+        ]
+      }
+    },
+    {
+      "id": "win_comfort-market-be-warn",
+      "description": "In Belgium the acoustic glazing stays orderable but carries the warning of its market restriction (mode warn).",
+      "input": {
+        "product": "win_comfort",
+        "values": {
+          "glazing_type": "acoustic"
+        },
+        "market": "BE"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "742.92",
+        "total": "742.92",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "595.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "glazing_type",
+            "amount": "129.92",
+            "discountCode": "glazing"
+          },
+          {
+            "id": "delivery",
+            "amount": "18.00",
+            "discountCode": "accessories"
+          }
+        ],
+        "messages": [
+          {
+            "code": "market-warning",
+            "severity": "warning",
+            "on": "glazing_type"
+          }
+        ]
+      }
+    },
+    {
+      "id": "win_comfort-market-de",
+      "description": "In Germany the frosted glass is hidden (market restriction with mode hide), so the choice is rejected and the default clear glass applies; no French eco line.",
+      "input": {
+        "product": "win_comfort",
+        "values": {
+          "privacy": "frosted"
+        },
+        "market": "DE",
+        "language": "de"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "613.00",
+        "total": "613.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "595.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "delivery",
+            "amount": "18.00",
+            "discountCode": "accessories"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "uw_high",
+            "severity": "warning",
+            "on": "glazing_type"
+          }
+        ]
+      }
+    },
+    {
+      "id": "win_comfort-order-stage",
+      "description": "Order stage: the main sash and the installation become required; the dealer line (pallet) is added.",
+      "input": {
+        "product": "win_comfort",
+        "values": {
+          "fitting": "new",
+          "main_sash": "right",
+          "pallet": true
+        },
+        "stage": "order"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "638.00",
+        "total": "638.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "595.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "pallet",
+            "amount": "25.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "delivery",
+            "amount": "18.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.31",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "uw_high",
+            "severity": "warning",
+            "on": "glazing_type"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "door_basic-defaults",
+      "description": "900 x 2100, plain panel, 3-point lock, white. Grid: 640 + 330 x 2.1 x 0.9 = 1263.67, rounded to the whole euro in the grid: 1264.00. Hand-computed.",
+      "input": {
+        "product": "door_basic"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1264.00",
+        "total": "1264.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1264.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.92",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.92"
+          }
+        ]
+      }
+    },
+    {
+      "id": "door_basic-rich",
+      "description": "Maximum 1200 x 2400 with a grooved panel (+90.00), a 5-point lock (+85.00) and anthracite (+60.00).",
+      "input": {
+        "product": "door_basic",
+        "values": {
+          "width": 1200,
+          "height": 2400,
+          "panel": "grooves",
+          "lock": "five",
+          "colour": "anthracite"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1825.00",
+        "total": "1825.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1590.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "panel",
+            "amount": "90.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "lock",
+            "amount": "85.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "colour",
+            "amount": "60.00",
+            "discountCode": "colour"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.35",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "door_basic-quantity",
+      "description": "Three doors: the unit total is 1264.00, the total 3792.00.",
+      "input": {
+        "product": "door_basic",
+        "quantity": 3
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1264.00",
+        "total": "3792.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1264.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.92",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "2.76"
+          }
+        ]
+      }
+    },
+    {
+      "id": "door_basic-too-wide",
+      "description": "Width 1300 is above the maximum of 1200.",
+      "input": {
+        "product": "door_basic",
+        "values": {
+          "width": 1300
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": null,
+        "total": null,
+        "lines": [
+          {
+            "id": "eco_pmcb",
+            "amount": "1.29",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [
+          {
+            "code": "out-of-range",
+            "severity": "error",
+            "on": "width"
+          },
+          {
+            "code": "price-unavailable",
+            "severity": "error",
+            "on": "base"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.29"
+          }
+        ]
+      }
+    },
+    {
+      "id": "door_premium-defaults",
+      "description": "1000 x 2200: row 2250, column 1000: 980 + 420 x 2.25 = 1925; grooved panel +120; 5-point lock +140; delivery 3 % of 1925 = 57.75. Total 2242.75. Hand-computed.",
+      "input": {
+        "product": "door_premium"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "2242.75",
+        "total": "2242.75",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1925.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "panel",
+            "amount": "120.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "lock",
+            "amount": "140.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "delivery",
+            "amount": "57.75",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.39",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "panel_note",
+            "severity": "info"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.39"
+          }
+        ]
+      }
+    },
+    {
+      "id": "door_premium-rich",
+      "description": "Half-glazed panel with frosted glass, motorised lock (France: a DEEE line, Belgium: a WEEE line), pull bar, low threshold, a side light on each side and a top light.",
+      "input": {
+        "product": "door_premium",
+        "values": {
+          "panel": "glazed-half",
+          "glazing": "frosted",
+          "lock": "motorised",
+          "handle": "pull-bar",
+          "threshold": "low",
+          "with_top": true,
+          "width": 1100,
+          "hinge": "left",
+          "opening_dir": "inward"
+        },
+        "components": {
+          "sidelight_left": [
+            {
+              "product": "door_light",
+              "values": {
+                "width": 400
+              }
+            }
+          ],
+          "sidelight_right": [
+            {
+              "product": "door_light",
+              "values": {
+                "width": 300
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "3966.60",
+        "total": "3966.60",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "2020.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "panel",
+            "amount": "380.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "glazing",
+            "amount": "65.00",
+            "discountCode": "glazing"
+          },
+          {
+            "id": "lock",
+            "amount": "640.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "handle",
+            "amount": "95.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "threshold",
+            "amount": "55.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "delivery",
+            "amount": "60.60",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.51",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "joinery",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "panel_note",
+            "severity": "info"
+          },
+          {
+            "code": "rule",
+            "rule": "top_note",
+            "severity": "info"
+          },
+          {
+            "code": "rule",
+            "rule": "ud_high",
+            "severity": "warning",
+            "on": "panel"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.51"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "door_premium-engraved",
+      "description": "The engraved panel has a price on request: the line has no amount, the status is on-request and the totals are null.",
+      "input": {
+        "product": "door_premium",
+        "values": {
+          "panel": "engraved"
+        }
+      },
+      "expect": {
+        "status": "on-request",
+        "unitTotal": null,
+        "total": null,
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1925.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "lock",
+            "amount": "140.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "delivery",
+            "amount": "57.75",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.39",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "panel_note",
+            "severity": "info"
+          },
+          {
+            "code": "price-on-request",
+            "severity": "request",
+            "on": "panel"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.39"
+          }
+        ]
+      }
+    },
+    {
+      "id": "door_premium-motor-narrow",
+      "description": "The motorised lock needs a leaf at least 900 mm wide: 850 mm is blocked.",
+      "input": {
+        "product": "door_premium",
+        "values": {
+          "lock": "motorised",
+          "width": 850
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "2645.93",
+        "total": "2645.93",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1831.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "panel",
+            "amount": "120.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "lock",
+            "amount": "640.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "54.93",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.21",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "joinery",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "motor_width",
+            "severity": "error",
+            "on": "lock"
+          },
+          {
+            "code": "rule",
+            "rule": "panel_note",
+            "severity": "info"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.21"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "door_premium-tall-be",
+      "description": "On request above 2400 mm, here in Belgium with a motorised lock (a BE-WEEE eco line instead of the French one).",
+      "input": {
+        "product": "door_premium",
+        "values": {
+          "height": 2450,
+          "lock": "motorised"
+        },
+        "market": "BE"
+      },
+      "expect": {
+        "status": "on-request",
+        "unitTotal": "2850.90",
+        "total": "2850.90",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "2030.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "panel",
+            "amount": "120.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "lock",
+            "amount": "640.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "60.90",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_weee",
+            "amount": "0.30",
+            "discountCode": "joinery",
+            "scheme": "BE-WEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "panel_note",
+            "severity": "info"
+          },
+          {
+            "code": "rule",
+            "rule": "tall",
+            "severity": "request",
+            "on": "height"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "BE-WEEE",
+            "total": "0.30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "door_light-defaults",
+      "description": "Sold alone: 400 x 2000 is 0.8 m² at 310.00 per m² = 248.00 (minimum quantity 0.3 m²).",
+      "input": {
+        "product": "door_light"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "248.00",
+        "total": "248.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "248.00",
+            "discountCode": "joinery"
+          }
+        ],
+        "messages": []
+      }
+    },
+    {
+      "id": "door_light-minimum",
+      "description": "250 x 250 is 0.0625 m²: raised to the minimum quantity of 0.3 m², 93.00.",
+      "input": {
+        "product": "door_light",
+        "values": {
+          "width": 250,
+          "height": 250
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "93.00",
+        "total": "93.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "93.00",
+            "discountCode": "joinery"
+          }
+        ],
+        "messages": []
+      }
+    },
+    {
+      "id": "door_light-frosted",
+      "description": "Frosted glass adds 30.00 per m²: 1400 x 2500 = 3.5 m², 1085.00 + 105.00.",
+      "input": {
+        "product": "door_light",
+        "values": {
+          "width": 1400,
+          "height": 2500,
+          "glass": "frosted"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1190.00",
+        "total": "1190.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1085.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "glass",
+            "amount": "105.00",
+            "discountCode": "joinery"
+          }
+        ],
+        "messages": []
+      }
+    },
+    {
+      "id": "gd_basic-defaults",
+      "description": "2500 x 2125, ribbed, white: grid 480 + 105 x 2.125 x 2.5 = 1037.8, 1038.00. Hand-computed.",
+      "input": {
+        "product": "gd_basic"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1038.00",
+        "total": "1038.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1038.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.38",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.38"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gd_basic-rich",
+      "description": "Maximum 5000 x 2500, smooth panels (+40.00), anthracite (+70.00).",
+      "input": {
+        "product": "gd_basic",
+        "values": {
+          "width": 5000,
+          "height": 2500,
+          "panel_design": "smooth",
+          "colour": "anthracite"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1903.00",
+        "total": "1903.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1793.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "panel_design",
+            "amount": "40.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "colour",
+            "amount": "70.00",
+            "discountCode": "colour"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "2.80",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "2.80"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gd_basic-too-high",
+      "description": "Height 2600 is above the maximum of 2500.",
+      "input": {
+        "product": "gd_basic",
+        "values": {
+          "height": 2600
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": null,
+        "total": null,
+        "lines": [
+          {
+            "id": "eco_pmcb",
+            "amount": "1.61",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [
+          {
+            "code": "out-of-range",
+            "severity": "error",
+            "on": "height"
+          },
+          {
+            "code": "price-unavailable",
+            "severity": "error",
+            "on": "base"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.61"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gd_comfort-defaults",
+      "description": "2500 x 2125, ribbed, woodgrain, standard motor, 2 remote controls. Grid 720 + 118 x 2.125 x 2.5 = 1346.875, 1347; woodgrain +55; motor +420; delivery 3 % of 1347 = 40.41; transit insurance 0.5 % of all previous lines (1862.41 x 0.005 = 9.31, above the minimum of 4.00). Total 1871.72. Hand-computed.",
+      "input": {
+        "product": "gd_comfort"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1871.72",
+        "total": "1871.72",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1347.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "panel_finish",
+            "amount": "55.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "operation",
+            "amount": "420.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "40.41",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "transit_insurance",
+            "amount": "9.31",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.69",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "joinery",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.69"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gd_comfort-rich",
+      "description": "A 4800 mm door: the standard motor stops at 4000, so the premium motor is chosen; a row of 4 windows, a wicket door, 5 remote controls (3 extra at 38.00), sandgrain panels, anthracite RAL 7016.",
+      "input": {
+        "product": "gd_comfort",
+        "values": {
+          "width": 4800,
+          "height": 2250,
+          "operation": "motor_premium",
+          "windows": "row4",
+          "wicket": true,
+          "remotes": 5,
+          "panel_finish": "sandgrain",
+          "colour": "ral7016",
+          "headroom": 300
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "3611.41",
+        "total": "3611.41",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "2048.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "panel_finish",
+            "amount": "35.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "windows",
+            "amount": "215.00",
+            "discountCode": "glazing"
+          },
+          {
+            "id": "wicket",
+            "amount": "480.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "operation",
+            "amount": "640.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "61.44",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "extra_remotes",
+            "amount": "114.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "transit_insurance",
+            "amount": "17.97",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "3.02",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "joinery",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "wicket_motor",
+            "severity": "warning",
+            "on": "operation"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "3.02"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gd_comfort-forbidden",
+      "description": "Micro-ribbed panels in sandgrain are not made: forbidden combination.",
+      "input": {
+        "product": "gd_comfort",
+        "values": {
+          "panel_design": "micro-ribbed",
+          "panel_finish": "sandgrain"
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "1881.77",
+        "total": "1881.77",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1347.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "panel_design",
+            "amount": "30.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "panel_finish",
+            "amount": "35.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "operation",
+            "amount": "420.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "40.41",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "transit_insurance",
+            "amount": "9.36",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.69",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "joinery",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "micro_sand",
+            "severity": "error",
+            "on": "panel_finish"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.69"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gd_comfort-wicket-narrow",
+      "description": "A wicket door needs 2500 mm: refused on a 2000 mm door.",
+      "input": {
+        "product": "gd_comfort",
+        "values": {
+          "width": 2000,
+          "wicket": true
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "2224.73",
+        "total": "2224.73",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1222.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "panel_finish",
+            "amount": "55.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "wicket",
+            "amount": "480.00",
+            "discountCode": "joinery"
+          },
+          {
+            "id": "operation",
+            "amount": "420.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "36.66",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "transit_insurance",
+            "amount": "11.07",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.43",
+            "discountCode": "joinery",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "joinery",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "wicket_width",
+            "severity": "error",
+            "on": "wicket"
+          },
+          {
+            "code": "rule",
+            "rule": "wicket_motor",
+            "severity": "warning",
+            "on": "operation"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.43"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rs_basic-defaults",
+      "description": "1200 x 1000, strap, white: grid row 1000, column 1500: 60 + 38 x 1.5 x 3.4 = 253.8, 254.00. Hand-computed.",
+      "input": {
+        "product": "rs_basic"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "254.00",
+        "total": "254.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "254.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.16",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rs_basic-radio-fr",
+      "description": "Radio motor (+185.00), anthracite (+22.00); France adds a DEEE eco line for the motor.",
+      "input": {
+        "product": "rs_basic",
+        "values": {
+          "operation": "motor_radio",
+          "colour": "anthracite"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "461.00",
+        "total": "461.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "254.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "185.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "colour",
+            "amount": "22.00",
+            "discountCode": "colour"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.16",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.16"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rs_basic-radio-be",
+      "description": "The same shutter in Belgium: a BE-WEEE line for the motor, no French line.",
+      "input": {
+        "product": "rs_basic",
+        "values": {
+          "operation": "motor_radio"
+        },
+        "market": "BE"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "439.00",
+        "total": "439.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "254.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "185.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "eco_weee",
+            "amount": "0.30",
+            "discountCode": "closures",
+            "scheme": "BE-WEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "BE-WEEE",
+            "total": "0.30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rs_basic-max",
+      "description": "Maximum 3000 x 2500, crank (+34.00).",
+      "input": {
+        "product": "rs_basic",
+        "values": {
+          "width": 3000,
+          "height": 2500,
+          "operation": "crank"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1063.00",
+        "total": "1063.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1029.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "34.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.72",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.72"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rs_comfort-defaults",
+      "description": "1500 x 1400, renovation box, PVC slats, radio motor (+215.00). Grid row 1600, column 1500: 95 + 52 x 1.6 x 1.5 x 3.1 = 481.88, 482. Delivery 3 % = 14.46, raised to 18.00. Total 715.00. Hand-computed.",
+      "input": {
+        "product": "rs_comfort"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "715.00",
+        "total": "715.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "482.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "215.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "18.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.33",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "curtain",
+            "severity": "info"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.33"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rs_comfort-percent-levels",
+      "description": "Insulated aluminium slats add 6 % of every line of level 0; the premium coating adds 4 % of the lines of a lower level, including that 6 %: percentages on two levels.",
+      "input": {
+        "product": "rs_comfort",
+        "values": {
+          "slat": "alu_foam",
+          "premium_finish": true,
+          "operation": "motor_wired",
+          "cable_exit": "left",
+          "operation_side": "left"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "733.10",
+        "total": "733.10",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "482.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "slat",
+            "amount": "39.90",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "165.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "premium_finish",
+            "amount": "28.20",
+            "discountCode": "colour"
+          },
+          {
+            "id": "delivery",
+            "amount": "18.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.42",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "curtain",
+            "severity": "info"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.42"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rs_comfort-solar-foam",
+      "description": "The solar motor cannot lift insulated aluminium slats: forbidden combination.",
+      "input": {
+        "product": "rs_comfort",
+        "values": {
+          "slat": "alu_foam",
+          "operation": "motor_solar"
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "890.40",
+        "total": "890.40",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "482.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "slat",
+            "amount": "50.40",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "340.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "18.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.42",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "solar_foam",
+            "severity": "error",
+            "on": "operation"
+          },
+          {
+            "code": "rule",
+            "rule": "curtain",
+            "severity": "info"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.42"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rs_comfort-on-request",
+      "description": "Height 2850 is above 2800 mm: the request rule gives the status on-request (the grid covers up to 3000).",
+      "input": {
+        "product": "rs_comfort",
+        "values": {
+          "height": 2850
+        }
+      },
+      "expect": {
+        "status": "on-request",
+        "unitTotal": "1059.60",
+        "total": "1059.60",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "820.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "215.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "24.60",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.64",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "curtain",
+            "severity": "info"
+          },
+          {
+            "code": "rule",
+            "rule": "ask_high",
+            "severity": "request",
+            "on": "height"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.64"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rs_comfort-strap-big",
+      "description": "A strap is only allowed up to 4 m²: on 3000 x 2000 the choice is rejected and the default applies.",
+      "input": {
+        "product": "rs_comfort",
+        "values": {
+          "width": 3000,
+          "height": 2000,
+          "operation": "strap"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1308.86",
+        "total": "1308.86",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1062.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "215.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "31.86",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.74",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "curtain",
+            "severity": "info"
+          },
+          {
+            "code": "rule",
+            "rule": "low_wind",
+            "severity": "warning",
+            "on": "slat"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.74"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rs_comfort-sensors",
+      "description": "The sun sensor appears only with the wind sensor, which appears only with a radio motor: both ticked here.",
+      "input": {
+        "product": "rs_comfort",
+        "values": {
+          "wind_sensor": true,
+          "sun_sensor": true,
+          "remote": "sixteen"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "973.00",
+        "total": "973.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "482.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "215.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "remote",
+            "amount": "78.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "wind_sensor",
+            "amount": "95.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "sun_sensor",
+            "amount": "85.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "18.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.33",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "curtain",
+            "severity": "info"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.33"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sw_basic-defaults",
+      "description": "1200 x 1400: area 1.68 m², rounded up to the step 0.1 = 1.7 m², at 228.00 per m² = 387.60. Hand-computed.",
+      "input": {
+        "product": "sw_basic"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "387.60",
+        "total": "387.60",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "387.60",
+            "discountCode": "closures"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.27",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.27"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sw_basic-minimum",
+      "description": "500 x 600: 0.3 m², raised to the minimum quantity of 1.2 m²: 273.60.",
+      "input": {
+        "product": "sw_basic",
+        "values": {
+          "width": 500,
+          "height": 600
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "273.60",
+        "total": "273.60",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "273.60",
+            "discountCode": "closures"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.05",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.05"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sw_basic-rich",
+      "description": "Maximum 2400 x 2400 in anthracite (+45.00).",
+      "input": {
+        "product": "sw_basic",
+        "values": {
+          "width": 2400,
+          "height": 2400,
+          "colour": "anthracite"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1367.40",
+        "total": "1367.40",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1322.40",
+            "discountCode": "closures"
+          },
+          {
+            "id": "colour",
+            "amount": "45.00",
+            "discountCode": "colour"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.93",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.93"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sw_comfort-defaults",
+      "description": "1600 x 1400, boarded, 2 leaves: text-axis grid, row 1400, column 1600: 120 + 210 x 1.4 x 1.6 x 1.1 = 637.44, 637; the Z bars are priced per metre: 9.00 x 2 x 1.6 = 28.80; delivery 3 % of 637 = 19.11. Total 684.91. Hand-computed.",
+      "input": {
+        "product": "sw_comfort"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "684.91",
+        "total": "684.91",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "637.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "bar",
+            "amount": "28.80",
+            "discountCode": "closures"
+          },
+          {
+            "id": "delivery",
+            "amount": "19.11",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.45",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.45"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sw_comfort-folding",
+      "description": "Four folding leaves (+90.00), adjustable louvres, arched top (15 % of base, at least 40.00), shutter dogs at 14.00 per leaf; sold in Germany with a warning on the louvres.",
+      "input": {
+        "product": "sw_comfort",
+        "values": {
+          "width": 2400,
+          "style": "louvred-adjustable",
+          "leaves": "4",
+          "top_shape": "arched",
+          "holdbacks": true,
+          "hinge_pin": "left",
+          "fixing": "masonry"
+        },
+        "market": "DE"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1770.40",
+        "total": "1770.40",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1340.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "leaves",
+            "amount": "90.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "top_shape",
+            "amount": "201.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "bar",
+            "amount": "43.20",
+            "discountCode": "closures"
+          },
+          {
+            "id": "holdbacks",
+            "amount": "56.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "delivery",
+            "amount": "40.20",
+            "discountCode": "accessories"
+          }
+        ],
+        "messages": [
+          {
+            "code": "market-warning",
+            "severity": "warning",
+            "on": "style"
+          },
+          {
+            "code": "rule",
+            "rule": "arched_louvres",
+            "severity": "warning",
+            "on": "top_shape"
+          },
+          {
+            "code": "rule",
+            "rule": "lead",
+            "severity": "info"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sw_comfort-arched-louvres",
+      "description": "An allowed-combination rule: adjustable louvres with an arched top are not in the list, so the warning shows.",
+      "input": {
+        "product": "sw_comfort",
+        "values": {
+          "style": "louvred-adjustable",
+          "top_shape": "arched"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1129.74",
+        "total": "1129.74",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "933.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "top_shape",
+            "amount": "139.95",
+            "discountCode": "closures"
+          },
+          {
+            "id": "bar",
+            "amount": "28.80",
+            "discountCode": "closures"
+          },
+          {
+            "id": "delivery",
+            "amount": "27.99",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.45",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "arched_louvres",
+            "severity": "warning",
+            "on": "top_shape"
+          },
+          {
+            "code": "rule",
+            "rule": "lead",
+            "severity": "info"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.45"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sw_comfort-leaf-too-wide",
+      "description": "Two leaves on 2400 mm give 1200 mm leaves, above the maximum of 1100: blocked.",
+      "input": {
+        "product": "sw_comfort",
+        "values": {
+          "width": 2400,
+          "leaves": "2"
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "966.08",
+        "total": "966.08",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "896.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "bar",
+            "amount": "43.20",
+            "discountCode": "closures"
+          },
+          {
+            "id": "delivery",
+            "amount": "26.88",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.65",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "leaf_wide",
+            "severity": "error",
+            "on": "leaves"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.65"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vb_basic-defaults",
+      "description": "1500 x 1800: row 2000, column 1600: 130 + 118 x 2 x 1.6 = 507.6, 508.00. Hand-computed.",
+      "input": {
+        "product": "vb_basic"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "508.00",
+        "total": "508.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "508.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.28",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.28"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vb_basic-rich",
+      "description": "Flat 60 mm slats (+18.00), radio motor (+40.00), anthracite (+30.00).",
+      "input": {
+        "product": "vb_basic",
+        "values": {
+          "slat_width": "60",
+          "operation": "motor_radio",
+          "colour": "anthracite"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "596.00",
+        "total": "596.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "508.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "slat_width",
+            "amount": "18.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "40.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "colour",
+            "amount": "30.00",
+            "discountCode": "colour"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.28",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.28"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vb_basic-max",
+      "description": "Maximum 3000 x 3000.",
+      "input": {
+        "product": "vb_basic",
+        "values": {
+          "width": 3000,
+          "height": 3000
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1192.00",
+        "total": "1192.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1192.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.82",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.82"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vb_comfort-defaults",
+      "description": "2000 x 2200: row 2400, column 2000: 190 + 142 x 2.4 x 2 = 871.6, 872; fascia +45; radio motor +40; delivery 3 % of 872 = 26.16. Total 983.16. Hand-computed.",
+      "input": {
+        "product": "vb_comfort"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "983.16",
+        "total": "983.16",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "872.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "cover",
+            "amount": "45.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "40.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "26.16",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.56",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.56"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vb_comfort-cables-wide",
+      "description": "Cable guiding is allowed up to 3000 mm (allowedWhen): at 3500 the choice is rejected and the default side rails apply.",
+      "input": {
+        "product": "vb_comfort",
+        "values": {
+          "width": 3500,
+          "guide": "cables"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1509.49",
+        "total": "1509.49",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1383.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "cover",
+            "amount": "45.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "40.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "41.49",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.98",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.98"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vb_comfort-solar-de",
+      "description": "The solar motor is hidden in Germany (except DE, mode hide): the choice is rejected there.",
+      "input": {
+        "product": "vb_comfort",
+        "values": {
+          "operation": "motor_solar"
+        },
+        "market": "DE"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "983.16",
+        "total": "983.16",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "872.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "cover",
+            "amount": "45.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "40.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "26.16",
+            "discountCode": "accessories"
+          }
+        ],
+        "messages": []
+      }
+    },
+    {
+      "id": "aw_basic-defaults",
+      "description": "3000 x 2500, crank, ecru, white: grid 240 + 92 x 2.5 x 3 = 930.00. Hand-computed.",
+      "input": {
+        "product": "aw_basic"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "930.00",
+        "total": "930.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "930.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.86",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.86"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aw_basic-motor",
+      "description": "Radio motor (+230.00), striped fabric (+30.00), anthracite frame (+45.00).",
+      "input": {
+        "product": "aw_basic",
+        "values": {
+          "operation": "motor_radio",
+          "fabric": "stripe",
+          "frame": "anthracite"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1235.00",
+        "total": "1235.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "930.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "230.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "fabric",
+            "amount": "30.00",
+            "discountCode": "colour"
+          },
+          {
+            "id": "frame",
+            "amount": "45.00",
+            "discountCode": "colour"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.86",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.86"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aw_basic-max",
+      "description": "Maximum 5000 x 3000.",
+      "input": {
+        "product": "aw_basic",
+        "values": {
+          "width": 5000,
+          "projection": 3000
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1620.00",
+        "total": "1620.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1620.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.62",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.62"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aw_comfort-defaults",
+      "description": "5000 x 3000: grid 340 + 118 x 3 x 5 = 2110; full cassette +260; fixed valance +65; radio motor +230; delivery 3 % of 2110 = 63.30. Total 2728.30. Hand-computed.",
+      "input": {
+        "product": "aw_comfort"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "2728.30",
+        "total": "2728.30",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "2110.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "housing",
+            "amount": "260.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "valance",
+            "amount": "65.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "230.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "63.30",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.96",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.96"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aw_comfort-rich",
+      "description": "Sand fabric at 4.00 per m², solar motor (limited to 4500 mm), sensors, LED arms, anthracite structure; order-stage wall type.",
+      "input": {
+        "product": "aw_comfort",
+        "values": {
+          "width": 4500,
+          "projection": 2800,
+          "fabric": "sand10",
+          "operation": "motor_solar",
+          "wind_sensor": true,
+          "sun_sensor": true,
+          "led": true,
+          "colour": "ral7016",
+          "wall": "masonry"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "3434.70",
+        "total": "3434.70",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "2110.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "fabric",
+            "amount": "50.40",
+            "discountCode": "colour"
+          },
+          {
+            "id": "housing",
+            "amount": "260.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "valance",
+            "amount": "65.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "360.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "wind_sensor",
+            "amount": "98.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "sun_sensor",
+            "amount": "88.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "led",
+            "amount": "340.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "delivery",
+            "amount": "63.30",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.70",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.70"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aw_comfort-narrow",
+      "description": "A projection of 3500 needs a width of at least 5600 (the rule proj_width): forbidden at 4000.",
+      "input": {
+        "product": "aw_comfort",
+        "values": {
+          "projection": 3500,
+          "width": 4000
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "2606.76",
+        "total": "2606.76",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1992.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "housing",
+            "amount": "260.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "valance",
+            "amount": "65.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "230.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "59.76",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.75",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "sensor_needed",
+            "severity": "warning",
+            "on": "wind_sensor"
+          },
+          {
+            "code": "rule",
+            "rule": "proj_width",
+            "severity": "error",
+            "on": "width"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.75"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aw_comfort-no-sensor",
+      "description": "A projection above 3000 with a motor and no wind sensor: a warning that is shown on the quote.",
+      "input": {
+        "product": "aw_comfort",
+        "values": {
+          "projection": 3200,
+          "width": 5200
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "3197.54",
+        "total": "3197.54",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "2818.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "valance",
+            "amount": "65.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "230.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "84.54",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "2.03",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "sensor_needed",
+            "severity": "warning",
+            "on": "wind_sensor"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "2.03"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zs_basic-defaults",
+      "description": "2500 x 2200: row 2500, column 3000: 150 + 108 x 2.5 x 3 = 960.00. Hand-computed.",
+      "input": {
+        "product": "zs_basic"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "960.00",
+        "total": "960.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "960.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.31",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.31"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zs_basic-rich",
+      "description": "Dark fabric (+30.00), anthracite (+36.00).",
+      "input": {
+        "product": "zs_basic",
+        "values": {
+          "openness": "one",
+          "colour": "anthracite"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1026.00",
+        "total": "1026.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "960.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "openness",
+            "amount": "30.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "colour",
+            "amount": "36.00",
+            "discountCode": "colour"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.31",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.31"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zs_basic-max",
+      "description": "Maximum 4000 x 3000.",
+      "input": {
+        "product": "zs_basic",
+        "values": {
+          "width": 4000,
+          "height": 3000
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1446.00",
+        "total": "1446.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1446.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.56",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.56"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zs_comfort-defaults",
+      "description": "3000 x 2500: row 2500, column 3000: 220 + 92 x 2.5 x 3 = 910; radio motor +210. Total 1120.00. Hand-computed.",
+      "input": {
+        "product": "zs_comfort"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1120.00",
+        "total": "1120.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "910.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "210.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.39",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.39"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zs_comfort-rich",
+      "description": "Black fabric (price per m²: 9 x 7.5 = 67.50), recessed box (+70.00), wind sensor, view window, RAL 9005 (surcharge 18).",
+      "input": {
+        "product": "zs_comfort",
+        "values": {
+          "fabric": "black1",
+          "box_kind": "integrated",
+          "wind_sensor": true,
+          "view_window": true,
+          "colour": "ral9005"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1490.50",
+        "total": "1490.50",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "910.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "colour",
+            "amount": "18.00",
+            "discountCode": "colour"
+          },
+          {
+            "id": "fabric",
+            "amount": "67.50",
+            "discountCode": "colour"
+          },
+          {
+            "id": "box_kind",
+            "amount": "70.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "210.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "wind_sensor",
+            "amount": "95.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "view_window",
+            "amount": "120.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.39",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "dark",
+            "severity": "info"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.39"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "zs_comfort-crank-wide",
+      "description": "The crank is allowed up to 3000 mm: at 3500 it is rejected and the default motor applies.",
+      "input": {
+        "product": "zs_comfort",
+        "values": {
+          "width": 3500,
+          "operation": "crank"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1350.00",
+        "total": "1350.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1140.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "operation",
+            "amount": "210.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.45",
+            "discountCode": "closures",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "closures",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "0.45"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "is_basic-defaults",
+      "description": "800 x 1200: 0.96 m², rounded up to the step 0.1 = 1.0 m², at 64.00 per m² = 64.00. Hand-computed.",
+      "input": {
+        "product": "is_basic"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "64.00",
+        "total": "64.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "64.00",
+            "discountCode": "closures"
+          }
+        ],
+        "messages": []
+      }
+    },
+    {
+      "id": "is_basic-minimum",
+      "description": "300 x 300: 0.09 m², raised to the minimum 0.5 m²: 32.00.",
+      "input": {
+        "product": "is_basic",
+        "values": {
+          "width": 300,
+          "height": 300
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "32.00",
+        "total": "32.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "32.00",
+            "discountCode": "closures"
+          }
+        ],
+        "messages": []
+      }
+    },
+    {
+      "id": "is_basic-big",
+      "description": "Maximum 2000 x 2400: 4.8 m² = 307.20.",
+      "input": {
+        "product": "is_basic",
+        "values": {
+          "width": 2000,
+          "height": 2400,
+          "frame_colour": "anthracite"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "307.20",
+        "total": "307.20",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "307.20",
+            "discountCode": "closures"
+          }
+        ],
+        "messages": []
+      }
+    },
+    {
+      "id": "is_comfort-defaults",
+      "description": "1000 x 2200 roller: text-axis grid, row 2400, column 1000: 95 + 118 x 2.4 x 1.0 x 1.2 = 434.84, 435.00. Hand-computed.",
+      "input": {
+        "product": "is_comfort"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "435.00",
+        "total": "435.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "435.00",
+            "discountCode": "closures"
+          }
+        ],
+        "messages": []
+      }
+    },
+    {
+      "id": "is_comfort-pleated-rich",
+      "description": "Pleated, 2800 x 2000 with a pet-resistant mesh at 24.00 per m²; the hinge side is shown; RAL 7016.",
+      "input": {
+        "product": "is_comfort",
+        "values": {
+          "kind": "pleated",
+          "width": 2800,
+          "height": 2000,
+          "mesh": "pet",
+          "hinge": "right",
+          "colour": "ral7016"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "2016.40",
+        "total": "2016.40",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1882.00",
+            "discountCode": "closures"
+          },
+          {
+            "id": "mesh",
+            "amount": "134.40",
+            "discountCode": "accessories"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "pleated_big",
+            "severity": "info",
+            "on": "kind"
+          }
+        ]
+      }
+    },
+    {
+      "id": "is_comfort-roller-wide",
+      "description": "A roller screen is made up to 1600 mm: at 1700 it is rejected, the default no longer applies and the price is unavailable (blocked).",
+      "input": {
+        "product": "is_comfort",
+        "values": {
+          "width": 1700
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": null,
+        "total": null,
+        "lines": [],
+        "messages": [
+          {
+            "code": "price-unavailable",
+            "severity": "error",
+            "on": "base"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg_basic-defaults",
+      "description": "4000 x 3000: grid 1450 + 285 x 3 x 4 = 4870.00. Hand-computed.",
+      "input": {
+        "product": "pg_basic"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "4870.00",
+        "total": "4870.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "4870.00",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "2.59",
+            "discountCode": "outdoor",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "2.59"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg_basic-rich",
+      "description": "Maximum 6000 x 4000 with opal panels (14.00 per m²) and anthracite (+240.00): 4 posts.",
+      "input": {
+        "product": "pg_basic",
+        "values": {
+          "width": 6000,
+          "projection": 4000,
+          "roof": "opal",
+          "colour": "anthracite"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "8866.00",
+        "total": "8866.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "8290.00",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "roof",
+            "amount": "336.00",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "colour",
+            "amount": "240.00",
+            "discountCode": "colour"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "4.93",
+            "discountCode": "outdoor",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "4.93"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg_basic-too-wide",
+      "description": "Width 6100 is above the maximum of 6000.",
+      "input": {
+        "product": "pg_basic",
+        "values": {
+          "width": 6100
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": null,
+        "total": null,
+        "lines": [
+          {
+            "id": "eco_pmcb",
+            "amount": "4.01",
+            "discountCode": "outdoor",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [
+          {
+            "code": "out-of-range",
+            "severity": "error",
+            "on": "width"
+          },
+          {
+            "code": "price-unavailable",
+            "severity": "error",
+            "on": "base"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "4.01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg_bio-defaults",
+      "description": "4000 x 3500: grid 2350 + 245 x 3.5 x 4 = 5780; delivery 3 % = 173.40; anchoring kit 2 % of base, 5780 x 0.02 = 115.60. Total 6069.00. Hand-computed.",
+      "input": {
+        "product": "pg_bio"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "6069.00",
+        "total": "6069.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "5780.00",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "delivery",
+            "amount": "173.40",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "anchor_kit",
+            "amount": "115.60",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "5.58",
+            "discountCode": "outdoor",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "outdoor",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "5.58"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg_bio-rich",
+      "description": "Side screens left and right, a front screen placed by the tariff, perimeter LED, heater, rain sensor, premium gutter cover; the screens carry their own price, weight and eco lines.",
+      "input": {
+        "product": "pg_bio",
+        "values": {
+          "lighting": "perimeter",
+          "heater": true,
+          "rain_sensor": true,
+          "gutter_cover": true,
+          "front_closure": "screen",
+          "blade_colour": "anthracite",
+          "colour": "ral7016",
+          "drain_side": "left"
+        },
+        "components": {
+          "side_screen_left": [
+            {
+              "product": "zs_comfort"
+            }
+          ],
+          "side_screen_right": [
+            {
+              "product": "zs_comfort",
+              "values": {
+                "fabric": "grey5"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "11690.13",
+        "total": "11690.13",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "5780.00",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "blade_colour",
+            "amount": "120.00",
+            "discountCode": "colour"
+          },
+          {
+            "id": "lighting",
+            "amount": "490.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "heater",
+            "amount": "420.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "rain_sensor",
+            "amount": "135.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "gutter_cover",
+            "amount": "222.53",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "delivery",
+            "amount": "173.40",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "screen_fitting",
+            "amount": "180.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "anchor_kit",
+            "amount": "119.20",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "6.91",
+            "discountCode": "outdoor",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "outdoor",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "screens_count",
+            "severity": "info"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "8.25"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "1.40"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg_bio-no-power",
+      "description": "Without a power supply the lighting disappears, and a screen with a radio motor is refused by its own rule that reads the parent.",
+      "input": {
+        "product": "pg_bio",
+        "values": {
+          "power_supply": false,
+          "lighting": "blades"
+        },
+        "components": {
+          "side_screen_left": [
+            {
+              "product": "zs_comfort"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "7480.20",
+        "total": "7480.20",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "5780.00",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "delivery",
+            "amount": "173.40",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "screen_fitting",
+            "amount": "60.00",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "anchor_kit",
+            "amount": "116.80",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "6.01",
+            "discountCode": "outdoor",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "outdoor",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "screens_count",
+            "severity": "info"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "6.44"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg_bio-on-request",
+      "description": "6600 x 4200: above 6500 x 4000 the request rule applies (status on-request); the area of 27.72 m² is below the 28 m² maximum. Another case, 7000 x 4500, is forbidden by the area.",
+      "input": {
+        "product": "pg_bio",
+        "values": {
+          "width": 6600,
+          "projection": 4200
+        }
+      },
+      "expect": {
+        "status": "on-request",
+        "unitTotal": "10571.40",
+        "total": "10571.40",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "10068.00",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "delivery",
+            "amount": "302.04",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "anchor_kit",
+            "amount": "201.36",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "10.55",
+            "discountCode": "outdoor",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "outdoor",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "heavy",
+            "severity": "info"
+          },
+          {
+            "code": "rule",
+            "rule": "big",
+            "severity": "request",
+            "on": "width"
+          },
+          {
+            "code": "rule",
+            "rule": "two_trucks",
+            "severity": "info"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "10.55"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg_bio-max-area",
+      "description": "7000 x 4500 is 31.5 m², above the maximum of 28 m²: forbidden.",
+      "input": {
+        "product": "pg_bio",
+        "values": {
+          "width": 7000,
+          "projection": 4500
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "10571.40",
+        "total": "10571.40",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "10068.00",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "delivery",
+            "amount": "302.04",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "anchor_kit",
+            "amount": "201.36",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "11.77",
+            "discountCode": "outdoor",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "outdoor",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "max_area",
+            "severity": "error",
+            "on": "width"
+          },
+          {
+            "code": "rule",
+            "rule": "heavy",
+            "severity": "info"
+          },
+          {
+            "code": "rule",
+            "rule": "big",
+            "severity": "request",
+            "on": "width"
+          },
+          {
+            "code": "rule",
+            "rule": "two_trucks",
+            "severity": "info"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "11.77"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pg_bio-six-posts",
+      "description": "Width 6500 gives 6 posts: the wind and snow performances change.",
+      "input": {
+        "product": "pg_bio",
+        "values": {
+          "width": 6500,
+          "projection": 4000
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "9670.50",
+        "total": "9670.50",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "9210.00",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "delivery",
+            "amount": "276.30",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "anchor_kit",
+            "amount": "184.20",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "9.99",
+            "discountCode": "outdoor",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "outdoor",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "heavy",
+            "severity": "info"
+          },
+          {
+            "code": "rule",
+            "rule": "two_trucks",
+            "severity": "info"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "9.99"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gt_basic-defaults",
+      "description": "3000 x 1500: grid 320 + 190 x 1.5 x 3 = 1175.00. Hand-computed.",
+      "input": {
+        "product": "gt_basic"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1175.00",
+        "total": "1175.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1175.00",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.35",
+            "discountCode": "outdoor",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gt_basic-rich",
+      "description": "Maximum 5000 x 2000 with horizontal slats (+120.00) in anthracite (+60.00).",
+      "input": {
+        "product": "gt_basic",
+        "values": {
+          "width": 5000,
+          "height": 2000,
+          "infill": "slats",
+          "colour": "anthracite"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "2400.00",
+        "total": "2400.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "2220.00",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "infill",
+            "amount": "120.00",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "colour",
+            "amount": "60.00",
+            "discountCode": "colour"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "2.74",
+            "discountCode": "outdoor",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "2.74"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gt_basic-too-wide",
+      "description": "Width 5200 is above the maximum of 5000.",
+      "input": {
+        "product": "gt_basic",
+        "values": {
+          "width": 5200
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": null,
+        "total": null,
+        "lines": [
+          {
+            "id": "eco_pmcb",
+            "amount": "2.18",
+            "discountCode": "outdoor",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [
+          {
+            "code": "out-of-range",
+            "severity": "error",
+            "on": "width"
+          },
+          {
+            "code": "price-unavailable",
+            "severity": "error",
+            "on": "base"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "2.18"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gt_pedestrian-defaults",
+      "description": "Sold alone: 1000 x 1500: grid row 1500, column 1000: 210 + 180 x 1.5 x 1.0 = 480.00. Hand-computed.",
+      "input": {
+        "product": "gt_pedestrian"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "480.00",
+        "total": "480.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "480.00",
+            "discountCode": "outdoor"
+          }
+        ],
+        "messages": []
+      }
+    },
+    {
+      "id": "gt_pedestrian-rich",
+      "description": "Maximum 1200 x 2000 with slats (+70.00) in anthracite (+40.00).",
+      "input": {
+        "product": "gt_pedestrian",
+        "values": {
+          "width": 1200,
+          "height": 2000,
+          "infill": "slats",
+          "colour": "anthracite"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "752.00",
+        "total": "752.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "642.00",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "colour",
+            "amount": "40.00",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "infill",
+            "amount": "70.00",
+            "discountCode": "outdoor"
+          }
+        ],
+        "messages": []
+      }
+    },
+    {
+      "id": "gt_pedestrian-too-narrow",
+      "description": "Width 700 is below the minimum of 800.",
+      "input": {
+        "product": "gt_pedestrian",
+        "values": {
+          "width": 700
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "426.00",
+        "total": "426.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "426.00",
+            "discountCode": "outdoor"
+          }
+        ],
+        "messages": [
+          {
+            "code": "out-of-range",
+            "severity": "error",
+            "on": "width"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gt_complete-defaults",
+      "description": "3500 x 1500 swing: text-axis grid 430 + 210 x 1.5 x 3.5 x 1.1 = 1642.75, 1643; delivery 3 % = 49.29. Total 1692.29. Hand-computed.",
+      "input": {
+        "product": "gt_complete"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1692.29",
+        "total": "1692.29",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1643.00",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "delivery",
+            "amount": "49.29",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.71",
+            "discountCode": "outdoor",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.71"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gt_complete-sliding-rich",
+      "description": "Sliding gate 6000 wide with solid sheet (72.00 per m²), a sliding operator, photocells, flashing light and a matching pedestrian gate bound to the height.",
+      "input": {
+        "product": "gt_complete",
+        "values": {
+          "kind": "sliding",
+          "width": 6000,
+          "height": 1800,
+          "infill": "solid",
+          "operation": "slide",
+          "photocells": true,
+          "flash": true,
+          "with_pedestrian": true,
+          "colour": "ral7016"
+        },
+        "components": {}
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "5856.92",
+        "total": "5856.92",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "3544.00",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "infill",
+            "amount": "777.60",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "operation",
+            "amount": "690.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "photocells",
+            "amount": "95.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "flash",
+            "amount": "70.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "106.32",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "3.64",
+            "discountCode": "outdoor",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "outdoor",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "3.64"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gt_complete-swing-too-wide",
+      "description": "The swing type is allowed up to 5000: at 5500 the choice is rejected and the price is unavailable.",
+      "input": {
+        "product": "gt_complete",
+        "values": {
+          "width": 5500,
+          "kind": "swing"
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": null,
+        "total": null,
+        "lines": [
+          {
+            "id": "eco_pmcb",
+            "amount": "2.52",
+            "discountCode": "outdoor",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [
+          {
+            "code": "price-unavailable",
+            "severity": "error",
+            "on": "base"
+          },
+          {
+            "code": "price-unavailable",
+            "severity": "error",
+            "on": "delivery"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "2.52"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gt_complete-heavy-leaf",
+      "description": "A solid infill on a swing gate wider than 4500 is forbidden for weight.",
+      "input": {
+        "product": "gt_complete",
+        "values": {
+          "width": 4800,
+          "infill": "solid"
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": null,
+        "total": null,
+        "lines": [
+          {
+            "id": "infill",
+            "amount": "518.40",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "2.23",
+            "discountCode": "outdoor",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "heavy_leaf",
+            "severity": "error",
+            "on": "infill"
+          },
+          {
+            "code": "price-unavailable",
+            "severity": "error",
+            "on": "base"
+          },
+          {
+            "code": "price-unavailable",
+            "severity": "error",
+            "on": "delivery"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "2.23"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gt_complete-no-photocells",
+      "description": "An arm operator without photocells: a warning shown on the quote; arched top (12 % of base, at least 60.00).",
+      "input": {
+        "product": "gt_complete",
+        "values": {
+          "operation": "arm",
+          "top_shape": "arched"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "2669.45",
+        "total": "2669.45",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1643.00",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "top_shape",
+            "amount": "197.16",
+            "discountCode": "outdoor"
+          },
+          {
+            "id": "operation",
+            "amount": "780.00",
+            "discountCode": "motor"
+          },
+          {
+            "id": "delivery",
+            "amount": "49.29",
+            "discountCode": "accessories"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.71",
+            "discountCode": "outdoor",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "discountCode": "outdoor",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "safety",
+            "severity": "warning",
+            "on": "photocells"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "total": "1.71"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "total": "0.35"
+          }
+        ]
+      }
+    }
+  ]
+}

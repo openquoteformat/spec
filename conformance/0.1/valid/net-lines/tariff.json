@@ -1,0 +1,77 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "net_lines",
+    "version": "1.0",
+    "label": "Net lines: amounts the dealer's discounts do not touch (fictitious supplier, fictitious prices)",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "netdemo",
+    "name": "netdemo demo (fictitious)"
+  },
+  "discountCodes": [
+    {
+      "id": "std",
+      "label": "Standard"
+    }
+  ],
+  "products": {
+    "fence": {
+      "label": "Fence",
+      "properties": [
+        {
+          "id": "paint",
+          "type": "boolean",
+          "label": "Paint",
+          "default": true,
+          "price": "20.00"
+        },
+        {
+          "id": "finish",
+          "type": "choice",
+          "label": "Finish",
+          "default": "plain",
+          "net": true,
+          "values": [
+            {
+              "id": "plain",
+              "label": "Plain",
+              "price": "10.00"
+            },
+            {
+              "id": "deluxe",
+              "label": "Deluxe",
+              "net": false,
+              "price": "50.00"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Fence",
+          "price": "100.00"
+        },
+        {
+          "id": "transport",
+          "kind": "fee",
+          "label": "Transport",
+          "net": true,
+          "price": "30.00"
+        },
+        {
+          "id": "eco",
+          "kind": "eco",
+          "scheme": "FR-DEEE",
+          "label": "Eco-contribution",
+          "price": "3.30"
+        }
+      ]
+    }
+  }
+}

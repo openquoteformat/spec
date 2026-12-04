@@ -1,0 +1,61 @@
+{
+  "description": "Purchase and sale amounts when conditions.json is applied to the result of each case of cases.json (Part 1 section 13). A normal line: purchase = round(a x 0.9 x 0.95), sale = round(purchase x 2). A net line: purchase = a, sale = round(a x 2). Hand computed: base 100.00 -> 85.50 / 171.00; paint 20.00 -> 17.10 / 34.20; finish plain 10.00 net -> 10.00 / 20.00; transport 30.00 net -> 30.00 / 60.00; finish deluxe 50.00 -> 42.75 / 85.50. Totals are sums of the rounded lines, total = unit total (quantity 1). An eco line (3.30, default discount code with coefficient 2) is passed on at the same amount: purchase = sale = 3.30, in no total.",
+  "cases": {
+    "n1-plain": {
+      "lines": {
+        "base": [
+          "85.50",
+          "171.00"
+        ],
+        "paint": [
+          "17.10",
+          "34.20"
+        ],
+        "finish": [
+          "10.00",
+          "20.00"
+        ],
+        "transport": [
+          "30.00",
+          "60.00"
+        ],
+        "eco": [
+          "3.30",
+          "3.30"
+        ]
+      },
+      "purchaseUnitTotal": "142.60",
+      "saleUnitTotal": "285.20",
+      "purchaseTotal": "142.60",
+      "saleTotal": "285.20"
+    },
+    "n2-deluxe": {
+      "lines": {
+        "base": [
+          "85.50",
+          "171.00"
+        ],
+        "paint": [
+          "17.10",
+          "34.20"
+        ],
+        "finish": [
+          "42.75",
+          "85.50"
+        ],
+        "transport": [
+          "30.00",
+          "60.00"
+        ],
+        "eco": [
+          "3.30",
+          "3.30"
+        ]
+      },
+      "purchaseUnitTotal": "175.35",
+      "saleUnitTotal": "350.70",
+      "purchaseTotal": "175.35",
+      "saleTotal": "350.70"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "stage_reads", "version": "1.0",
+    "label": "Order-stage properties of a parent read by a child (fictitious supplier, fictitious prices)",
+    "currency": "EUR", "defaultLanguage": "en", "defaultDiscountCode": "std"
+  },
+  "supplier": { "id": "srdemo", "name": "Stage reads demo (fictitious)" },
+  "discountCodes": [ { "id": "std", "label": "Standard" } ],
+  "products": {
+    "leaf": {
+      "label": "Leaf",
+      "properties": [
+        { "id": "seen", "type": "text", "default": { "expr": "if_null(parent.side, 'none')" } },
+        { "id": "w", "type": "number", "default": { "expr": "if_null(parent.cut, -1)" } },
+        { "id": "note", "type": "text", "stage": "order" }
+      ],
+      "lines": [ { "id": "base", "kind": "base", "price": "1.00" } ]
+    },
+    "unit": {
+      "label": "Unit",
+      "properties": [
+        { "id": "side", "type": "choice", "stage": "order", "default": "l", "values": [ { "id": "l" }, { "id": "r" } ] },
+        { "id": "cut", "type": "number", "stage": "order", "default": 5 }
+      ],
+      "components": [
+        { "id": "c", "accepts": ["leaf"], "presentWhen": "true", "bind": { "note": { "expr": "side" } } }
+      ],
+      "lines": [ { "id": "base", "kind": "base", "price": "10.00" } ]
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "i18n_shades",
+    "version": "1",
+    "currency": "EUR",
+    "defaultLanguage": "fr",
+    "languages": [
+      "fr",
+      "fr-BE",
+      "nl-BE",
+      "de-CH"
+    ],
+    "translations": {
+      "fr": "translations/fr.json",
+      "fr-BE": "translations/fr-BE.json",
+      "nl-BE": "translations/nl-BE.json"
+    },
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "ostrel",
+    "name": "Ostrel Stores (fictitious)"
+  },
+  "discountCodes": [
+    {
+      "id": "std",
+      "label": "Standard"
+    }
+  ],
+  "products": {
+    "shade": {
+      "label": {
+        "fr": "Store banne",
+        "de-CH": "Markise"
+      },
+      "constants": {
+        "max": 3000
+      },
+      "properties": [
+        {
+          "id": "width",
+          "type": "number",
+          "label": "Largeur",
+          "unit": "MMT",
+          "default": 2000
+        },
+        {
+          "id": "color",
+          "type": "choice",
+          "label": "Couleur",
+          "default": "white",
+          "values": [
+            {
+              "id": "white",
+              "label": "Blanc"
+            },
+            {
+              "id": "grey",
+              "label": "Gris",
+              "price": "20.00"
+            }
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "id": "too_wide",
+          "effect": "forbid",
+          "when": "width > max",
+          "message": "Largeur maximale {max} mm"
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Store banne",
+          "price": "100.00"
+        }
+      ],
+      "orderCode": "STORE-{width}"
+    }
+  }
+}

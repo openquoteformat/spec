@@ -1,0 +1,17 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "t",
+    "version": "1"
+  },
+  "files": [
+    {
+      "path": "tariff.json",
+      "sha256": "5fe4cbfac95f00c39bc029860c7071a1f68f6837603719b2157983263a1ec035"
+    },
+    {
+      "path": "translations/fr-BE.json",
+      "sha256": "0987667c9167f5def64f3a3e671beb717e22477bad34c4fbe4bd265fb3acfd9a"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "demo_outdoor", "version": "2026.1",
+    "label": "Demo outdoor 2026 (fictitious supplier, fictitious prices)",
+    "currency": "EUR", "defaultLanguage": "en", "languages": ["en"],
+    "defaultDiscountCode": "pergola"
+  },
+  "supplier": { "id": "demo", "name": "Demo Outdoor (fictitious)" },
+  "discountCodes": [
+    { "id": "pergola", "label": "Pergolas" },
+    { "id": "screen", "label": "Vertical screens" },
+    { "id": "fabric", "label": "Fabrics" },
+    { "id": "color", "label": "Colours" },
+    { "id": "motor", "label": "Motorisation" },
+    { "id": "accessories", "label": "Accessories" }
+  ],
+  "ranges": [
+    { "id": "outdoor", "label": "Outdoor living", "display": "grid",
+      "description": { "default": "Everything for a covered terrace.", "simple": "Shade and shelter for your terrace." },
+      "ranges": [
+        { "id": "pergolas", "label": "Bioclimatic pergolas", "display": "list", "products": ["bioclim_px"],
+          "description": { "default": "Aluminium pergolas with rotating roof slats.", "simple": "A roof that opens and closes like blinds." } },
+        { "id": "screens", "label": "Vertical screens", "display": "images", "products": ["screen_zip"] }
+      ] }
+  ],
+  "products": {
+    "screen_zip": {
+      "label": { "en": { "simple": "Vertical fabric held at the sides, resists wind", "technical": "Zip vertical screen" } },
+      "description": { "default": "Zip vertical screen, fabric held in side guides.", "simple": "Keeps wind and low sun out while you stay outside.", "factory": "Fabric cut to width minus 40 mm; tubular motor 45 mm.", "supplier": false },
+      "profile": "screen",
+      "discountCode": "screen",
+      "properties": [
+        { "id": "width", "type": "number", "label": "Width", "semantic": "dimension.width", "unit": "MMT", "integer": true,
+          "min": 800, "max": 6000, "default": 3000, "required": true },
+        { "id": "height", "type": "number", "label": "Height", "semantic": "dimension.height", "unit": "MMT", "integer": true,
+          "min": 800, "max": 3000, "default": 2500, "required": true },
+        { "id": "fabric", "type": "choice", "label": "Fabric", "semantic": "fabric", "required": true, "discountCode": "fabric",
+          "default": { "first": true },
+          "description": { "default": "Choose the fabric by its openness: the lower, the darker.", "detailed": "Openness is the share of light that passes through the weave." },
+          "valuesFrom": { "table": "fabrics", "id": "ref", "label": "name", "code": "ref", "price": "row.surcharge" } },
+        { "id": "box_color", "type": "choice", "label": "Box colour", "semantic": "color.box", "discountCode": "color",
+          "default": "ral9016",
+          "values": [
+            { "id": "ral9016", "label": "White RAL 9016" },
+            { "id": "ral7016", "label": "Anthracite grey RAL 7016" },
+            { "id": "other", "label": "Other RAL colour", "price": "85.00" }
+          ] },
+        { "id": "operation", "type": "choice", "label": "Operation", "semantic": "operation", "discountCode": "motor",
+          "default": "motor_radio",
+          "values": [
+            { "id": "crank", "label": "Crank", "semantic": "operation.crank", "allowedWhen": "width <= 4000" },
+            { "id": "motor_radio", "label": "Radio motor", "semantic": "operation.motor.radio", "price": "210.00",
+              "description": { "default": "Radio-controlled tubular motor.", "simple": "Opens and closes from a remote control." } }
+          ] }
+      ],
+      "rules": [
+        { "id": "needs_power", "when": "parent.power_supply == false and operation == 'motor_radio'", "effect": "forbid", "on": "operation",
+          "message": { "en": "The pergola has no power supply: choose the crank or add the power supply." } }
+      ],
+      "measures": {
+        "weight": { "unit": "KGM", "label": "Weight",
+                    "value": "fabric.kg_m2 * width * height / 1000000 + 4.2 * width / 1000" }
+      },
+      "lines": [
+        { "id": "base", "kind": "base", "label": "Zip vertical screen", "price": { "grid": "screen_base", "at": ["height", "width"] } },
+        { "id": "eco_pmcb", "kind": "eco", "scheme": "FR-REP-PMCB", "taxCategory": "standard", "label": "Eco-contribution, building products",
+          "price": { "rate": "0.018", "quantity": "measure.weight", "unit": "KGM" } },
+        { "id": "eco_deee", "kind": "eco", "scheme": "FR-DEEE", "taxCategory": "standard", "label": "Eco-contribution, electrical equipment",
+          "when": "operation == 'motor_radio'", "price": "0.35" }
+      ],
+      "orderCode": "SZ-{width}x{height}-{fabric}",
+      "visual": { "type": "screen/zip", "supplier": "demo", "width": "width", "height": "height", "fabric": "fabric", "box_color": "box_color" }
+    },
+    "bioclim_px": {
+      "label": { "en": { "simple": "Pergola whose roof slats turn", "technical": "Bioclimatic pergola PX" } },
+      "description": {
+        "default": "Self-supporting aluminium pergola with rotating roof slats.",
+        "simple": "A roof that opens and closes like blinds, to choose between sun and shade.",
+        "detailed": "Aluminium structure on 4 or 6 posts, slats turning from 0 to 130 degrees, gutters inside the beams.",
+        "factory": "Cut list from the order code; beams are ordered two weeks ahead.",
+        "supplier": false
+      },
+      "profile": "pergola",
+      "discountCode": "pergola",
+      "constants": { "roof_kg_per_m2": 18, "kg_per_post": 14.5 },
+      "properties": [
+        { "id": "width", "type": "number", "label": "Width", "semantic": "dimension.width", "unit": "MMT", "integer": true,
+          "min": 2000, "max": 7000, "default": 4000, "required": true },
+        { "id": "projection", "type": "number", "semantic": "dimension.projection", "unit": "MMT", "integer": true,
+          "label": { "en": { "simple": "Depth from the wall", "technical": "Projection" } },
+          "min": 2000, "max": 4500, "default": 3500, "required": true },
+        { "id": "passage_height", "type": "number", "label": "Passage height", "semantic": "dimension.height", "unit": "MMT", "integer": true,
+          "min": 2000, "max": 2800, "default": 2500, "required": true },
+        { "id": "structure_color", "type": "choice", "label": "Structure colour", "semantic": "color.structure", "default": "ral7016",
+          "values": [ { "id": "ral9016", "label": "White RAL 9016" }, { "id": "ral7016", "label": "Anthracite grey RAL 7016" } ] },
+        { "id": "power_supply", "type": "boolean", "label": "Power supply", "default": true },
+        { "id": "lighting", "type": "choice", "label": "Lighting", "semantic": "lighting", "discountCode": "accessories", "default": "none",
+          "values": [
+            { "id": "none", "label": "No lighting", "semantic": "lighting.none" },
+            { "id": "led", "semantic": "lighting.led.perimeter", "price": "490.00",
+              "description": { "default": "Dimmable LED strip in the beams.", "simple": "Soft light all around the roof for the evening." },
+              "label": { "en": { "simple": "Lighting all around the roof", "technical": "Perimeter LED, radio dimmer" } } }
+          ] },
+        { "id": "front_closure", "type": "choice", "label": "Front closure", "default": "none",
+          "values": [ { "id": "none", "label": "None" }, { "id": "screen", "label": "Vertical screen" } ] },
+        { "id": "drain_side", "type": "choice", "label": "Water drainage side", "semantic": "drainage.side", "stage": "order", "required": true,
+          "description": { "default": "Side where the rain water leaves the pergola.", "factory": "Outlet cut in the left or right beam." },
+          "values": [ { "id": "left", "label": "Left" }, { "id": "right", "label": "Right" } ] }
+      ],
+      "computed": [
+        { "id": "area", "expr": "width * projection / 1000000" },
+        { "id": "posts", "expr": "if width > 6000 then 6 else 4", "semantic": "structure.posts" },
+        { "id": "screens", "expr": "count(left_screen) + count(right_screen) + count(front_screen)" },
+        { "id": "side_screen_width", "expr": "projection - 120" },
+        { "id": "screen_height", "expr": "passage_height - 150" },
+        { "id": "structure_kg", "expr": "roof_kg_per_m2 * area + kg_per_post * posts" }
+      ],
+      "measures": {
+        "weight": { "unit": "KGM", "label": "Weight", "value": "structure_kg" }
+      },
+      "components": [
+        { "id": "left_screen", "label": "Left side screen", "semantic": "side.left", "accepts": ["screen_zip"], "max": 1,
+          "description": "Screen on the left side, as high as the passage minus the beam.",
+          "bind": { "width": { "expr": "side_screen_width", "locked": true },
+                    "height": { "expr": "screen_height", "locked": true },
+                    "box_color": { "expr": "structure_color" } } },
+        { "id": "right_screen", "label": "Right side screen", "semantic": "side.right", "accepts": ["screen_zip"], "max": 1,
+          "bind": { "width": { "expr": "side_screen_width", "locked": true },
+                    "height": { "expr": "screen_height", "locked": true },
+                    "box_color": { "expr": "structure_color" } } },
+        { "id": "front_screen", "label": "Front screen", "semantic": "side.front", "accepts": ["screen_zip"],
+          "presentWhen": "front_closure == 'screen'",
+          "bind": { "width": { "expr": "width - 240", "locked": true },
+                    "height": { "expr": "screen_height", "locked": true },
+                    "box_color": { "expr": "structure_color" } } }
+      ],
+      "rules": [
+        { "id": "max_area", "when": "area > 28", "effect": "forbid", "on": "width",
+          "message": { "en": "Maximum area 28 m² for this model (here {area} m²)." } },
+        { "id": "heavy", "when": "measure.weight > 400", "effect": "info",
+          "message": { "en": "Total weight {measure.weight} kg: lifting equipment is needed on site." } }
+      ],
+      "lines": [
+        { "id": "base", "kind": "base", "label": "Bioclimatic pergola PX", "price": { "grid": "px_base", "at": ["projection", "width"] } },
+        { "id": "screen_fitting", "kind": "fee", "label": "Factory fitting of the screens", "when": "screens > 0", "price": "60.00 * screens",
+          "description": { "default": "The screens are mounted and tested in the workshop.", "supplier": false } },
+        { "id": "eco_pmcb", "kind": "eco", "scheme": "FR-REP-PMCB", "taxCategory": "standard", "label": "Eco-contribution, building products",
+          "description": "Per kilogram of the pergola structure (the screens carry their own).",
+          "price": { "rate": "0.018", "quantity": "structure_kg", "unit": "KGM" } }
+      ],
+      "orderCode": "PX-{width}x{projection}-{structure_color}",
+      "visual": {
+        "type": "pergola/bioclimatic", "supplier": "demo", "model": "px",
+        "width": "width", "depth": "projection", "height": "passage_height",
+        "posts": "if posts > 4 then 4 else posts",
+        "structureColor": { "ral": "match structure_color { 'ral9016' => '9016'; else => '7016' }" },
+        "bladeColor": { "ral": "match structure_color { 'ral9016' => '9016'; else => '7016' }" },
+        "bladeAngle": "0",
+        "led": "if lighting == 'led' then 'perimeter' else 'none'"
+      }
+    }
+  },
+  "tables": {
+    "px_base": {
+      "type": "grid",
+      "axes": [ { "id": "projection", "values": [3000, 3500, 4000, 4500], "lookup": "ceil" },
+                { "id": "width", "values": [3000, 4000, 5000, 6000, 7000], "lookup": "ceil" } ],
+      "values": [
+        ["6200.00", "7480.00", "8760.00", "10040.00", "11950.00"],
+        ["6890.00", "8310.00", "9730.00", "11150.00", "13270.00"],
+        ["7580.00", "9140.00", "10700.00", "12260.00", "14590.00"],
+        ["8270.00", "9970.00", "11670.00", "13370.00", "15910.00"]
+      ]
+    },
+    "screen_base": {
+      "type": "grid",
+      "axes": [ { "id": "height", "values": [1500, 2000, 2500, 3000], "lookup": "ceil" },
+                { "id": "width", "values": [2000, 3000, 4000, 5000, 6000], "lookup": "ceil" } ],
+      "values": [
+        ["780.00", "940.00", "1110.00", "1290.00", "1480.00"],
+        ["840.00", "1010.00", "1190.00", "1380.00", "1590.00"],
+        ["900.00", "1080.00", "1270.00", "1470.00", "1700.00"],
+        ["960.00", "1150.00", "1350.00", "1560.00", "1810.00"]
+      ]
+    },
+    "fabrics": {
+      "type": "rows",
+      "columns": [ { "id": "ref", "type": "text" }, { "id": "name", "type": "text" }, { "id": "openness", "type": "number" },
+                   { "id": "color", "type": "text" }, { "id": "surcharge", "type": "number" },
+                   { "id": "kg_m2", "type": "number" } ],
+      "key": "ref",
+      "rows": [
+        ["s5_grey", "Micro-perforated fabric 5 % grey", 5, "grey", 0, 0.38],
+        ["s5_anthracite", "Micro-perforated fabric 5 % anthracite", 5, "anthracite", 0, 0.38],
+        ["s1_black", "Blackout fabric, black", 1, "black", 95, 0.52]
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "s1-quote",
+      "description": "At the quote stage a child reads nothing of the order-stage properties of its parent: parent.side and parent.cut are null, so seen is 'none' and w is -1. The binding to note (an order-stage property of the child) may read the order-stage property side: note is 'l' even at the quote stage. Total 10.00 + 1.00.",
+      "input": { "product": "unit", "stage": "quote" },
+      "expect": { "status": "ok", "unitTotal": "11.00",
+        "properties": { "side": { "value": "l", "origin": "default" } },
+        "components": { "c": [ { "properties": { "seen": { "value": "none", "origin": "default" }, "w": { "value": -1, "origin": "default" }, "note": { "value": "l", "origin": "default" } } } ] } } },
+    { "id": "s2-order",
+      "description": "At the order stage the same reads give the values: seen is 'l', w is 5. The price is the same.",
+      "input": { "product": "unit", "stage": "order", "values": { "side": "r" } },
+      "expect": { "status": "ok", "unitTotal": "11.00",
+        "components": { "c": [ { "properties": { "seen": { "value": "r", "origin": "default" }, "w": { "value": 5, "origin": "default" }, "note": { "value": "r", "origin": "default" } } } ] } } }
+  ]
+}

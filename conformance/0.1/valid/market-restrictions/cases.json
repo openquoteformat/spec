@@ -1,0 +1,396 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "a-france",
+      "description": "Market FR: every colour is allowed, and gold, which is restricted to FR, has no warning here; the French eco line exists (outside unitTotal), the Swiss fee does not, the side screen is placed.",
+      "input": {
+        "product": "awning",
+        "market": "FR",
+        "values": {
+          "color": "gold"
+        },
+        "components": {
+          "screen": [
+            {
+              "product": "screen"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "market": "FR",
+        "unitTotal": "145.00",
+        "properties": {
+          "color": {
+            "value": "gold",
+            "allowed": [
+              "white",
+              "red",
+              "gold",
+              "silver"
+            ]
+          }
+        },
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00"
+          },
+          {
+            "id": "fee_warn",
+            "amount": "5.00"
+          },
+          {
+            "id": "eco_fr",
+            "amount": "2.00"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "unitAmount": "2.00",
+            "total": "2.00"
+          }
+        ],
+        "messages": [],
+        "components": {
+          "screen": [
+            {
+              "status": "ok",
+              "unitTotal": "40.00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "b-belgium-hide",
+      "description": "Market BE: the value red is hidden (mode hide): not in allowed, an explicit input of it is not used (the default stays); the side screen is hidden (no instance, no message); no eco line; the Belgian surcharge applies.",
+      "input": {
+        "product": "awning",
+        "market": "BE",
+        "values": {
+          "color": "red"
+        },
+        "components": {
+          "screen": [
+            {
+              "product": "screen"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "market": "BE",
+        "unitTotal": "115.00",
+        "properties": {
+          "color": {
+            "value": "white",
+            "origin": "default",
+            "allowed": [
+              "white",
+              "gold",
+              "silver"
+            ]
+          }
+        },
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00"
+          },
+          {
+            "id": "fee_be",
+            "amount": "10.00",
+            "label": "Belgian surcharge"
+          },
+          {
+            "id": "fee_warn",
+            "amount": "5.00"
+          }
+        ],
+        "components": {
+          "screen": []
+        },
+        "eco": []
+      }
+    },
+    {
+      "id": "c-switzerland-block",
+      "description": "Market CH: silver is visible but not sold (mode block, the default): choosing it gives the error not-sold-in-market and the item is blocked; the Swiss fee exists; the line fee_warn (mode warn, listed for CH) keeps its amount and gives a warning.",
+      "input": {
+        "product": "awning",
+        "market": "CH",
+        "values": {
+          "color": "silver"
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "properties": {
+          "color": {
+            "value": "silver",
+            "allowed": [
+              "white",
+              "red",
+              "gold",
+              "silver"
+            ]
+          }
+        },
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00"
+          },
+          {
+            "id": "fee_ch",
+            "amount": "15.00",
+            "label": "Swiss fee"
+          },
+          {
+            "id": "fee_warn",
+            "amount": "5.00"
+          }
+        ],
+        "messages": [
+          {
+            "code": "not-sold-in-market",
+            "severity": "error",
+            "on": "color"
+          },
+          {
+            "code": "market-warning",
+            "severity": "warning",
+            "on": "fee_warn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d-no-market",
+      "description": "No market in the input and no defaultMarket: every restriction is ignored, no message (both fees exist); `market` is null, so the lines that read it (eco_fr, fee_be) do not exist.",
+      "input": {
+        "product": "awning",
+        "values": {
+          "color": "silver"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "120.00",
+        "properties": {
+          "color": {
+            "value": "silver",
+            "allowed": [
+              "white",
+              "red",
+              "gold",
+              "silver"
+            ]
+          }
+        },
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00"
+          },
+          {
+            "id": "fee_ch",
+            "amount": "15.00"
+          },
+          {
+            "id": "fee_warn",
+            "amount": "5.00"
+          }
+        ],
+        "messages": []
+      }
+    },
+    {
+      "id": "e-product-block",
+      "description": "The product awning_fr is restricted to FR (mode block): in BE it is blocked with not-sold-in-market, with all its prices computed.",
+      "input": {
+        "product": "awning_fr",
+        "market": "BE"
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "120.00",
+        "messages": [
+          {
+            "code": "not-sold-in-market",
+            "severity": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f-product-hide",
+      "description": "The product awning_hidden is restricted to FR (mode hide): in BE it is blocked and flagged hidden; in FR it is available.",
+      "input": {
+        "product": "awning_hidden",
+        "market": "BE"
+      },
+      "expect": {
+        "status": "blocked",
+        "hidden": true,
+        "messages": [
+          {
+            "code": "not-sold-in-market",
+            "severity": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "g-product-available",
+      "description": "The same product in FR: available, not hidden.",
+      "input": {
+        "product": "awning_hidden",
+        "market": "FR"
+      },
+      "expect": {
+        "status": "ok",
+        "hidden": false,
+        "unitTotal": "130.00",
+        "messages": []
+      }
+    },
+    {
+      "id": "h-market-outside-tariff",
+      "description": "DE is not in tariff.markets: the tariff is not sold there, with the mode of the tariff (block).",
+      "input": {
+        "product": "awning",
+        "market": "DE"
+      },
+      "expect": {
+        "status": "blocked",
+        "messages": [
+          {
+            "code": "not-sold-in-market",
+            "severity": "error"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b2-belgium-warn",
+      "description": "Market BE, gold: allowed (mode warn) and priced; the message market-warning has the text of the restriction.",
+      "input": {
+        "product": "awning",
+        "market": "BE",
+        "values": {
+          "color": "gold"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "properties": {
+          "color": {
+            "value": "gold"
+          }
+        },
+        "messages": [
+          {
+            "code": "market-warning",
+            "severity": "warning",
+            "on": "color",
+            "text": "Needs a derogation outside France."
+          }
+        ]
+      }
+    },
+    {
+      "id": "i-positions-warn",
+      "description": "A component with three positions restricted with the mode warn gives ONE market-warning for the component (on is the id written in the tariff), which lists the expanded ids of its instances in instances; the placeholder {positions} of the message is the positions in declared order. Screens are present at left, right and front.",
+      "input": {
+        "product": "awning_sides",
+        "market": "BE",
+        "components": {
+          "side_left": [
+            {
+              "product": "screen"
+            }
+          ],
+          "side_right": [
+            {
+              "product": "screen"
+            }
+          ],
+          "side_front": [
+            {
+              "product": "screen"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "messages": [
+          {
+            "code": "market-warning",
+            "severity": "warning",
+            "on": "side",
+            "instances": [
+              "side_left",
+              "side_right",
+              "side_front"
+            ],
+            "text": "Screens (left, right, front) need a derogation outside France."
+          }
+        ]
+      }
+    },
+    {
+      "id": "j-positions-block",
+      "description": "The same with the mode block and no message: one not-sold-in-market for the component, which lists the positions that have an instance (right is absent); the default text names the component and its positions.",
+      "input": {
+        "product": "awning_sides_block",
+        "market": "BE",
+        "components": {
+          "side_left": [
+            {
+              "product": "screen"
+            }
+          ],
+          "side_front": [
+            {
+              "product": "screen"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "messages": [
+          {
+            "code": "not-sold-in-market",
+            "severity": "error",
+            "on": "side",
+            "instances": [
+              "side_left",
+              "side_front"
+            ],
+            "text": "Side screen (left, front): not sold in BE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "k-positions-none",
+      "description": "A restricted component with no instance gives no message.",
+      "input": {
+        "product": "awning_sides_block",
+        "market": "BE"
+      },
+      "expect": {
+        "status": "ok",
+        "messages": []
+      }
+    }
+  ]
+}

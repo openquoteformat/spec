@@ -1,0 +1,10 @@
+{
+  "oqf": "0.1",
+  "language": "nl-BE",
+  "review": "machine",
+  "messages": {
+    "products.shade.label": "Zonnescherm",
+    "products.shade.lines.base.label": "Zonnescherm",
+    "products.shade.rules.too_wide.message": "Maximale breedte {max} mm"
+  }
+}

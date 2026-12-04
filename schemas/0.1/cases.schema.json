@@ -1,0 +1,504 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openquoteformat.github.io/spec/schemas/0.1/cases.schema.json",
+  "title": "OpenQuote Format 0.1 - conformance cases",
+  "description": "Section 14, with the input of section 11.1.",
+  "type": "object",
+  "properties": {
+    "oqf": {
+      "const": "0.1"
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "tariff.schema.json#/$defs/key"
+          },
+          "description": {
+            "type": "string"
+          },
+          "input": {
+            "$ref": "#/$defs/input"
+          },
+          "expect": {
+            "$ref": "#/$defs/expect"
+          },
+          "catalogues": {
+            "description": "Section 14: translation layers supplied for this case only, in order; a later one wins (section 2.8).",
+            "type": "array",
+            "items": {
+              "$ref": "translation.schema.json"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "input",
+          "expect"
+        ],
+        "patternProperties": {
+          "^x-": {}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "oqf",
+    "cases"
+  ],
+  "patternProperties": {
+    "^x-": {}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "product": {
+          "$ref": "tariff.schema.json#/$defs/identifier"
+        },
+        "stage": {
+          "enum": [
+            "quote",
+            "order"
+          ]
+        },
+        "language": {
+          "$ref": "tariff.schema.json#/$defs/languageTag"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "$ref": "tariff.schema.json#/$defs/decimalString"
+            }
+          ]
+        },
+        "values": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "tariff.schema.json#/$defs/scalar"
+          }
+        },
+        "components": {
+          "$ref": "#/$defs/inputComponents"
+        },
+        "market": {
+          "description": "Section 2.7: a country code, or null for no market; absent: the defaultMarket of the tariff, else none.",
+          "anyOf": [
+            {
+              "$ref": "tariff.schema.json#/$defs/countryCode"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "product"
+      ],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "inputComponents": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/instanceInput"
+        }
+      }
+    },
+    "instanceInput": {
+      "type": "object",
+      "properties": {
+        "product": {
+          "$ref": "tariff.schema.json#/$defs/identifier"
+        },
+        "values": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "tariff.schema.json#/$defs/scalar"
+          }
+        },
+        "components": {
+          "$ref": "#/$defs/inputComponents"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "$ref": "tariff.schema.json#/$defs/decimalString"
+            }
+          ]
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "expect": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "blocked",
+            "on-request"
+          ]
+        },
+        "unitTotal": {
+          "anyOf": [
+            {
+              "$ref": "tariff.schema.json#/$defs/decimalString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total": {
+          "anyOf": [
+            {
+              "$ref": "tariff.schema.json#/$defs/decimalString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "orderCode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "properties": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "tariff.schema.json#/$defs/identifier"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "tariff.schema.json#/$defs/scalar"
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "origin": {
+                "enum": [
+                  "hidden",
+                  "bound",
+                  "input",
+                  "default",
+                  "none"
+                ]
+              },
+              "allowed": {
+                "type": "array",
+                "items": {
+                  "$ref": "tariff.schema.json#/$defs/valueId"
+                }
+              }
+            },
+            "patternProperties": {
+              "^x-": {}
+            },
+            "additionalProperties": false
+          }
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "tariff.schema.json#/$defs/identifier"
+              },
+              "kind": {
+                "enum": [
+                  "base",
+                  "fee",
+                  "eco",
+                  "option"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "amount": {
+                "$ref": "tariff.schema.json#/$defs/decimalString"
+              },
+              "discountCode": {
+                "$ref": "tariff.schema.json#/$defs/key"
+              },
+              "visibility": {
+                "enum": [
+                  "customer",
+                  "dealer"
+                ]
+              },
+              "net": {
+                "type": "boolean"
+              },
+              "scheme": {
+                "$ref": "tariff.schema.json#/$defs/scheme"
+              },
+              "taxCategory": {
+                "$ref": "tariff.schema.json#/$defs/taxCategory"
+              }
+            },
+            "patternProperties": {
+              "^x-": {}
+            },
+            "additionalProperties": false
+          }
+        },
+        "eco": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scheme": {
+                "$ref": "tariff.schema.json#/$defs/scheme"
+              },
+              "taxCategory": {
+                "$ref": "tariff.schema.json#/$defs/taxCategory"
+              },
+              "unitAmount": {
+                "anyOf": [
+                  {
+                    "$ref": "tariff.schema.json#/$defs/decimalString"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "total": {
+                "anyOf": [
+                  {
+                    "$ref": "tariff.schema.json#/$defs/decimalString"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "patternProperties": {
+              "^x-": {}
+            },
+            "additionalProperties": false
+          }
+        },
+        "measures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "tariff.schema.json#/$defs/identifier"
+              },
+              "unit": {
+                "$ref": "tariff.schema.json#/$defs/unitCode"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "tariff.schema.json#/$defs/decimalOrNumber"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "total": {
+                "anyOf": [
+                  {
+                    "$ref": "tariff.schema.json#/$defs/decimalOrNumber"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "patternProperties": {
+              "^x-": {}
+            },
+            "additionalProperties": false
+          }
+        },
+        "performances": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "tariff.schema.json#/$defs/identifier"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "$ref": "tariff.schema.json#/$defs/decimalOrNumber"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "unit": {
+                "$ref": "tariff.schema.json#/$defs/unitCode"
+              },
+              "unitText": {
+                "type": "string"
+              },
+              "standard": {
+                "type": "string"
+              }
+            },
+            "patternProperties": {
+              "^x-": {}
+            },
+            "additionalProperties": false
+          }
+        },
+        "certifications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "tariff.schema.json#/$defs/identifier"
+              },
+              "scheme": {
+                "$ref": "tariff.schema.json#/$defs/scheme"
+              },
+              "label": {
+                "type": "string"
+              },
+              "reference": {
+                "type": "string"
+              },
+              "level": {
+                "type": "string"
+              },
+              "validTo": {
+                "$ref": "tariff.schema.json#/$defs/isoDate"
+              }
+            },
+            "patternProperties": {
+              "^x-": {}
+            },
+            "additionalProperties": false
+          }
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "rule": {
+                "$ref": "tariff.schema.json#/$defs/identifier"
+              },
+              "severity": {
+                "enum": [
+                  "error",
+                  "warning",
+                  "info",
+                  "request"
+                ]
+              },
+              "on": {
+                "$ref": "tariff.schema.json#/$defs/identifier"
+              },
+              "instances": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "$ref": "tariff.schema.json#/$defs/identifier"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  ]
+                }
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "patternProperties": {
+              "^x-": {}
+            },
+            "additionalProperties": false
+          }
+        },
+        "components": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "tariff.schema.json#/$defs/identifier"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/expect"
+            }
+          }
+        },
+        "visual": {
+          "type": "object"
+        },
+        "ignored": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "market": {
+          "$ref": "tariff.schema.json#/$defs/countryCode"
+        },
+        "hidden": {
+          "type": "boolean"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    }
+  }
+}

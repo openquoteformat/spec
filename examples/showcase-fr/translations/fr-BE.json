@@ -1,0 +1,17 @@
+{
+  "oqf": "0.1",
+  "language": "fr-BE",
+  "messages": {
+    "ranges.windows.label": "Châssis",
+    "ranges.roller.label": "Volets",
+    "products.win_basic.label": "Châssis Essentiel, 1 vantail",
+    "products.win_basic.lines.base.label": "Châssis, 1 vantail",
+    "products.win_comfort.label.simple": "Un châssis à deux parties ouvrantes",
+    "products.win_comfort.label": "Châssis Confort, 2 vantaux",
+    "products.win_comfort.lines.base.label": "Châssis, 2 vantaux",
+    "products.rs_basic.label": "Volet Essentiel",
+    "products.rs_comfort.label": "Volet Confort",
+    "blocks.delivery.lines.delivery.label": "Transport",
+    "products.gd_comfort.properties.windows.label": "Fenêtres"
+  }
+}

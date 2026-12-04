@@ -1,0 +1,87 @@
+{
+  "oqf": "0.1",
+  "x-root": "an extension member of the root document",
+  "tariff": {
+    "id": "extension_demo", "version": "1.0", "label": "Extension demo (fictitious supplier, fictitious prices)",
+    "currency": "EUR", "defaultLanguage": "en", "languages": ["en"],
+    "rounding": { "step": "0.01", "mode": "half-up", "x-rounding": 1 },
+    "defaultDiscountCode": "std",
+    "x-tariff": { "free": ["form", 1, null] }
+  },
+  "supplier": { "id": "extdemo", "name": "Extension demo (fictitious)", "media": [ { "path": "media/logo.png", "role": "icon", "x-media": true } ], "x-supplier": 1 },
+  "discountCodes": [ { "id": "std", "label": "Standard", "x-code": 1 }, { "id": "lamp", "label": "Lamps" } ],
+  "ranges": [ { "id": "all", "label": "All products", "products": ["shutter"], "x-range": 1 } ],
+  "products": {
+    "lamp": {
+      "label": "Lamp",
+      "discountCode": "lamp",
+      "properties": [
+        { "id": "power", "type": "choice", "label": "Power", "default": "w10",
+          "values": [ { "id": "w10", "label": "10 W", "price": "18.00" }, { "id": "w20", "label": "20 W", "price": "30.00" } ] }
+      ],
+      "lines": [ { "id": "bracket", "kind": "base", "label": "Bracket", "price": "6.00" } ]
+    },
+    "shutter": {
+      "label": { "en": { "simple": "Shutter", "technical": "Roller shutter", "x-label": 1 } },
+      "x-product": { "free": "form" },
+      "use": ["common"],
+      "groups": [ { "id": "looks", "label": "Looks", "x-group": 1 } ],
+      "properties": [
+        { "id": "width", "type": "number", "label": "Width", "unit": "MMT", "min": "min_width", "max": 3000, "integer": true, "required": true, "x-property": 1 },
+        { "id": "height", "type": "number", "label": "Height", "min": 500, "max": 2000, "default": { "value": 1000, "x-candidate": 1 } },
+        { "id": "color", "type": "choice", "label": "Colour", "group": "looks",
+          "default": [ { "value": "white", "when": "width < 3001", "x-candidate": 1 }, { "first": true, "x-candidate": 2 } ],
+          "values": [
+            { "id": "white", "label": "White", "data": { "grade": 1 }, "media": [ { "path": "media/white.jpg", "x-media": 1 } ], "x-value": 1 },
+            { "id": "grey", "label": "Grey", "price": { "amount": "12.00", "x-price": 1 } } ] },
+        { "id": "fabric", "type": "choice", "label": "Fabric", "default": "f2",
+          "valuesFrom": { "table": "fabrics", "id": "ref", "label": "name", "price": "row.extra", "x-values-from": 1 } },
+        { "id": "tint", "type": "boolean", "label": "Tinted glass",
+          "price": { "rate": "4", "quantity": { "op": "/", "args": [ { "ref": ["width"], "x-node": 1 }, { "lit": 1000, "x-node": 2 } ], "x-node": 3 }, "unit": "MTR", "x-price": 1 } }
+      ],
+      "computed": [
+        { "id": "area", "x-computed": 1,
+          "expr": { "op": "/", "x-node": 1, "args": [
+            { "op": "*", "args": [ { "ref": ["width"] }, { "ref": ["height"] } ] },
+            { "lit": 1000000 } ] } },
+        { "id": "size_class", "expr": { "if": [ { "op": "in", "args": [ { "ref": ["color"] }, { "list": [ { "lit": "white" }, { "lit": "grey" } ], "x-node": 1 } ], "x-node": 2 },
+                                               { "match": { "ref": ["color"] }, "arms": [ { "when": ["white"], "then": { "lit": "light" }, "x-arm": 1 } ], "else": { "lit": "dark" }, "x-node": 3 },
+                                               { "call": "upper", "args": [ { "lit": "x" } ], "x-node": 4 } ], "x-node": 5 } }
+      ],
+      "components": [
+        { "id": "lights", "label": "Lamps", "accepts": ["lamp"], "min": 0, "max": 2, "x-component": 1,
+          "bind": { "power": { "expr": "'w10'", "x-bind": 1 } } }
+      ],
+      "rules": [
+        { "id": "too_big", "when": "area > 3", "effect": "warn", "message": "Large shutter: {area} m2.", "on": "width", "x-rule": 1 },
+        { "id": "no_grey_tint", "effect": "forbid", "on": "color", "message": "No tint with grey.",
+          "combination": { "of": ["color", "tint"], "forbidden": [ ["grey", true] ], "x-combination": 1 } }
+      ],
+      "lines": [
+        { "id": "base", "kind": "base", "label": "Shutter", "price": { "grid": "shutter_price", "at": ["height", "width"], "x-price": 1 }, "x-line": 1 },
+        { "id": "insurance", "kind": "fee", "label": "Insurance", "price": { "percent": "10", "of": "base", "x-price": 1 } },
+        { "id": "eco", "kind": "eco", "scheme": "FR-DEEE", "label": "Eco tax", "price": { "amount": "1.50", "x-price": 1 } }
+      ],
+      "orderCode": "SH-{width}x{height}",
+      "visual": { "x-free": 1, "w": "width" }
+    }
+  },
+  "blocks": {
+    "common": {
+      "x-block": 1,
+      "constants": { "min_width": 500 }
+    }
+  },
+  "tables": {
+    "shutter_price": {
+      "type": "grid", "x-table": 1,
+      "axes": [ { "id": "height", "values": [1000, 1500, 2000], "x-axis": 1 }, { "id": "width", "values": [800, 1200, 2500], "lookup": "ceil" } ],
+      "values": [ ["100.00", "120.00", "200.00"], ["130.00", "150.00", "250.00"], ["160.00", "180.00", "300.00"] ]
+    },
+    "fabrics": {
+      "type": "rows", "x-table": 1, "key": "ref",
+      "columns": [ { "id": "ref", "type": "text" }, { "id": "name", "type": "text", "x-column": 1 }, { "id": "extra", "type": "number" } ],
+      "rows": [ ["f1", "Fabric one", 0], ["f2", "Fabric two", 8] ]
+    }
+  }
+}

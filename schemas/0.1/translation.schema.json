@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openquoteformat.github.io/spec/schemas/0.1/translation.schema.json",
+  "title": "OpenQuote Format 0.1 translation catalogue",
+  "description": "Section 2.8: the texts of a tariff in one language (or one language as used in one country): translations/<tag>.json. The grammar of the keys is checked by a validator against the tariff (a key follows the shapes of section 2.8, with ids and never indices); the schema checks the shape of the file and the form of the keys.",
+  "type": "object",
+  "properties": {
+    "oqf": {
+      "const": "0.1"
+    },
+    "language": {
+      "$ref": "tariff.schema.json#/$defs/languageTag"
+    },
+    "review": {
+      "description": "machine: texts produced by a machine and not yet checked by a person; human: checked.",
+      "enum": [
+        "machine",
+        "human"
+      ]
+    },
+    "messages": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(tariff|discountCodes|supplier|ranges|products|blocks|tables)(\\.[^.\\s\\[\\]]+)+$"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "oqf",
+    "language",
+    "messages"
+  ],
+  "patternProperties": {
+    "^x-": {}
+  },
+  "additionalProperties": false
+}

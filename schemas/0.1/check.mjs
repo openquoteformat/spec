@@ -1,0 +1,494 @@
+// Checks the OpenQuote Format 0.1 schemas: strict compilation, official examples, spec examples, and wrong documents.
+// Run: node check.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const spec = path.join(here, '..', '..');   // repository root: examples/ is there
+const require = createRequire(import.meta.url);
+
+// ajv v8 (draft 2020-12) is the only tool this check needs. It is found in this order:
+// the path in the environment variable OQF_AJV (the folder of an installed ajv package), then a normal `require('ajv')`.
+let Ajv2020;
+try {
+  Ajv2020 = process.env.OQF_AJV
+    ? require(path.join(process.env.OQF_AJV, 'dist', '2020.js'))
+    : require('ajv/dist/2020.js');
+} catch {
+  console.error('ajv v8 not found: run `npm install ajv` here, or set OQF_AJV to the folder of an installed ajv package');
+  process.exit(2);
+}
+
+const ID = 'https://openquoteformat.github.io/spec/schemas/0.1/';
+const names = ['tariff', 'result', 'cases', 'conditions', 'manifest', 'order', 'acknowledgement', 'translation'];
+const ajv = new Ajv2020({ strict: true, allowUnionTypes: true, allErrors: false });
+const schemas = {};
+for (const n of names) {
+  schemas[n] = JSON.parse(fs.readFileSync(path.join(here, `${n}.schema.json`), 'utf8'));
+  ajv.addSchema(schemas[n]);
+}
+
+let failures = 0;
+let okCount = 0;
+const fail = (msg) => { failures++; console.log('  FAIL ' + msg); };
+
+// ---- a. strict compilation
+console.log('a. strict compilation');
+const validators = {};
+for (const n of names) {
+  try { validators[n] = ajv.getSchema(ID + `${n}.schema.json`); if (!validators[n]) throw new Error('not found'); console.log(`  ok   ${n}.schema.json`); okCount++; }
+  catch (e) { fail(`${n}: ${e.message}`); }
+}
+const sub = (file, def) => ajv.getSchema(`${ID}${file}.schema.json#/$defs/${def}`);
+
+const check = (label, validate, data, expectValid) => {
+  if (!validate) { fail(`${label}: no validator`); return; }
+  const ok = validate(data);
+  if (ok === expectValid) { okCount++; console.log(`  ok   ${label}`); }
+  else fail(`${label}: expected ${expectValid ? 'valid' : 'invalid'}` + (ok ? '' : ` -> ${JSON.stringify(validate.errors?.[0])}`));
+};
+const readJson = (p) => JSON.parse(fs.readFileSync(path.join(spec, p), 'utf8'));
+
+// ---- b. official examples
+console.log('b. official examples');
+for (const ex of ['roller-shutter', 'pergola', 'bicycle', 'window', 'entrance-door']) {
+  check(`${ex}/tariff.json`, validators.tariff, readJson(`examples/${ex}/tariff.json`), true);
+  check(`${ex}/cases.json`, validators.cases, readJson(`examples/${ex}/cases.json`), true);
+}
+// the two showcase packages: tariff, cases (in conformance/), manifest and catalogues
+for (const ex of ['showcase-en', 'showcase-fr']) {
+  check(`${ex}/tariff.json`, validators.tariff, readJson(`examples/${ex}/tariff.json`), true);
+  check(`${ex}/conformance/cases.json`, validators.cases, readJson(`examples/${ex}/conformance/cases.json`), true);
+  check(`${ex}/manifest.json`, validators.manifest, readJson(`examples/${ex}/manifest.json`), true);
+}
+
+// ---- b1. the tariffs and the case files of the conformance suite
+console.log('b1. conformance suite');
+for (const dir of fs.readdirSync(path.join(spec, 'conformance/0.1/valid')).sort()) {
+  const rel = `conformance/0.1/valid/${dir}`;
+  if (fs.existsSync(path.join(spec, rel, 'tariff.json'))) check(`${rel}/tariff.json`, validators.tariff, readJson(`${rel}/tariff.json`), true);
+  for (const f of ['cases.json', 'conformance/cases.json']) if (fs.existsSync(path.join(spec, rel, f))) check(`${rel}/${f}`, validators.cases, readJson(`${rel}/${f}`), true);
+}
+
+// ---- b2. orders (specification, Part 2)
+console.log('b2. orders');
+{
+  const order = readJson('examples/pergola/order.json');
+  check('pergola/order.json', validators.order, order, true);
+  const ack = { oqf: '0.1',
+    acknowledgement: { order: 'D-2026-00417', supplierOrder: 'AR-88412', date: '2026-11-13', status: 'accepted', plannedDelivery: '2026-12-10', comment: '' },
+    supplier: { id: 'demo' }, dealer: { id: 'FR-80-0042' }, tariff: { id: 'demo_outdoor', version: '2026.1' },
+    items: [{ line: 1, status: 'accepted' }] };
+  check('Part 2 section 5 acknowledgement', validators.acknowledgement, ack, true);
+  const copy = (x) => JSON.parse(JSON.stringify(x));
+  let w = copy(order); delete w.items; check('wrong: order without items', validators.order, w, false);
+  w = copy(order); w.items[0].line = 0; check('wrong: order line 0', validators.order, w, false);
+  w = copy(order); w.tariff.sha256 = 'ABC'; check('wrong: order sha256 not 64 hex', validators.order, w, false);
+  w = copy(order); w.delivery.address.country = 'France'; check('wrong: country not a 2-letter code', validators.order, w, false);
+  w = copy(order); delete w.dealer.name; check('wrong: dealer without name', validators.order, w, false);
+  w = copy(ack); w.acknowledgement.status = 'ok'; check('wrong: acknowledgement status', validators.acknowledgement, w, false);
+  w = copy(ack); delete w.acknowledgement.supplierOrder; check('wrong: accepted without supplierOrder', validators.acknowledgement, w, false);
+  w = copy(ack); w.items[0].status = 'changed'; check('wrong: changed item without result', validators.acknowledgement, w, false);
+  w = copy(ack); w.items[0].status = 'rejected'; check('wrong: rejected item without message', validators.acknowledgement, w, false);
+}
+
+// ---- b3. grids with several axes, combination rules (specification, Part 1, sections 7.1 and 10.1)
+console.log('b3. grids and combinations');
+{
+  const copy = (x) => JSON.parse(JSON.stringify(x));
+  const base = readJson('examples/roller-shutter/tariff.json');
+  let d = copy(base);
+  d.tables.g3 = { type: 'grid',
+    axes: [{ id: 'op', type: 'text', values: ['strap', 'radio'] }, { id: 'h', values: [1000, 2000] }, { id: 'w', values: [800, 1200], lookup: 'ceil' }],
+    values: [[['100.00', '110.00'], ['130.00', '140.00']], [['200.00', '210.00'], ['230.00', null]]] };
+  d.blocks.vr_common.rules.push({ id: 'combo', effect: 'forbid', message: 'no', combination: { of: ['slat_color', 'operation'], forbidden: [['oak', 'solar'], ['grey', null]] } });
+  check('three-axis grid with a text axis, combination rule', validators.tariff, d, true);
+  let w = copy(d); w.tables.g3.axes[0].lookup = 'ceil'; check('wrong: text axis with lookup ceil', validators.tariff, w, false);
+  w = copy(d); w.tables.g3.axes[0].values = ['strap', 'strap']; check('wrong: text axis with twice the same value', validators.tariff, w, false);
+  w = copy(d); w.tables.g3.axes[1].type = 'date'; check('wrong: axis type date', validators.tariff, w, false);
+  w = copy(d); w.tables.g3.axes = []; check('wrong: grid with no axis', validators.tariff, w, false);
+  w = copy(d); w.blocks.vr_common.rules.at(-1).when = 'true'; check('wrong: rule with when and combination', validators.tariff, w, false);
+  w = copy(d); delete w.blocks.vr_common.rules.at(-1).combination; check('wrong: rule with neither when nor combination', validators.tariff, w, false);
+  w = copy(d); w.blocks.vr_common.rules.at(-1).combination.allowed = []; check('wrong: combination with allowed and forbidden', validators.tariff, w, false);
+  w = copy(d); w.blocks.vr_common.rules.at(-1).combination.of = ['slat_color']; check('wrong: combination of one property', validators.tariff, w, false);
+}
+
+// ---- c. examples of the text (completed where the text uses "..." or empty stubs)
+console.log('c. examples of the text');
+const sec3 = {
+  oqf: '0.1',
+  tariff: { id: 'acme_outdoor', version: '2026.2', label: 'ACME Outdoor 2026', validFrom: '2026-03-01', validTo: '2027-02-28',
+    currency: 'EUR', defaultLanguage: 'en', languages: ['en', 'de'], rounding: { step: '0.01', mode: 'half-up' }, defaultDiscountCode: 'std' },
+  supplier: { id: 'acme', name: 'ACME Outdoor' },
+  discountCodes: [{ id: 'std', label: 'Standard' }],
+  ranges: [{ id: 'pergolas', label: 'Pergolas', products: ['bioclim_px'] }],
+  products: { bioclim_px: {} }, blocks: {}, tables: {},
+};
+check('section 3 root document (empty product kept, as in the text)', validators.tariff, sec3, true);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const rs = readJson('examples/roller-shutter/tariff.json');
+const mutT = (fn) => { const d = clone(sec3); fn(d); return d; };
+const prodWith = (p) => mutT((d) => { d.products = { p }; });
+const propDoc = (p) => prodWith({ properties: [p] });
+const sec4 = {
+  label: { en: { simple: 'Roller shutter for an existing window', technical: 'Renovation roller shutter alu 37' } }, profile: 'roller_shutter', use: ['vr_common'],
+  constants: { max_width: 3100, colors: ['white', 'grey'] }, discountCode: 'vr',
+  groups: [{ id: 'operation', label: 'Operation' }], properties: [], computed: [], components: [], rules: [], lines: [],
+  orderCode: 'VR-{width}x{height}', visual: {},
+};
+check('section 4 product (empty arrays, as in the text)', sub('tariff', 'product'), sec4, true);
+check('section 4 block (no label/profile/orderCode/visual)', sub('tariff', 'block'), { use: ['a'], constants: { x: 1 }, discountCode: 'vr', groups: [], properties: [], computed: [], components: [], rules: [], lines: [] }, true);
+check('section 4.3 computed', sub('tariff', 'computed'), { id: 'area', expr: 'width * height / 1000000', label: 'Area', semantic: 'dimension.area' }, true);
+// the extension of the draft: descriptions, range tree, measures, eco-contribution per scheme, tax category, visual descriptor
+check('section 2.6 description: a text', sub('tariff', 'description'), 'A text', true);
+check('section 2.6 description: a text per language', sub('tariff', 'description'), { en: 'Plain', fr: 'Simple', 'pt-BR': 'Simples' }, true);
+check('section 2.6 description: variants (text, language text, false, null)', sub('tariff', 'description'),
+  { default: 'General', simple: { en: 'For the customer', de: 'Für den Kunden' }, detailed: 'Trade', factory: false, supplier: null, my_variant: 'x' }, true);
+check('section 3 range tree with display', sub('tariff', 'range'), { id: 'a', label: 'A', display: 'grid', description: { default: 'D', simple: 'S' }, ranges: [{ id: 'b', label: 'B', display: 'list', products: ['p'] }] }, true);
+check('section 6.1 measures', sub('tariff', 'measures'), { weight: { unit: 'KGM', value: 'area * 12 + 7.5', label: 'Weight' }, area: { unit: 'MTK', value: 'width * height / 1000000' } }, true);
+check('section 9.7 eco line', sub('tariff', 'line'), { id: 'eco', kind: 'eco', scheme: 'FR-REP-PMCB', taxCategory: 'reduced', price: { rate: '0.018', quantity: 'measure.weight', unit: 'KGM' } }, true);
+check('section 12.1 visual', sub('tariff', 'visual'), { type: 'window/casement/2-leaf', supplier: 'acme', model: 'x1', leaves: 'leaves', frame: { depth: 70 } }, true);
+check('section 14 expect with eco and measures', sub('cases', 'expect'), { eco: [{ scheme: 'FR-DEEE', unitAmount: '0.50', total: '1.00' }], measures: [{ id: 'weight', unit: 'KGM', value: 12.5, total: 25 }] }, true);
+// performances (section 4.5) and certifications (section 4.6)
+check('section 4.5 performances (unit code, unit text, text value, standard)', sub('tariff', 'performances'), { uw: { label: 'Uw', unitText: 'W/(m²·K)', standard: 'EN ISO 10077-1', value: 'grid(uw_by_size, glazing, width)' }, acoustic: { unit: '2N', value: "match glazing { 'double' => 32; else => 40 }" }, aev: { value: "'A*4 E*7B V*A2'", description: { default: 'Class' } }, lit: { value: 1.3 } }, true);
+check('section 4.6 certification of a product (with when, logo, level, validity)', sub('tariff', 'certification'), { id: 'acotherm', scheme: 'ACOTHERM', label: { en: 'Acotherm' }, reference: 'EN 14351-1', level: 'Th11 AC1', validTo: '2027-12-31', media: [{ path: 'media/a.svg', role: 'icon' }], url: 'https://example.com', when: "glazing == 'triple'" }, true);
+check('section 4.6 certification of the supplier (static)', validators.tariff, mutT((d) => { d.supplier.certifications = [{ id: 'iso', scheme: 'ISO-9001', reference: 'ISO 9001:2015' }]; d.ranges = [{ id: 'r', label: 'R', certifications: [{ id: 'q', scheme: 'QUALICOAT' }] }]; }), true);
+check('product and block with performances and certifications', validators.tariff, mutT((d) => { d.blocks = { b: { performances: { a: { value: '1' } }, certifications: [{ id: 'ce', scheme: 'CE' }] } }; d.products = { p: { performances: { b: { value: "'x'" } }, certifications: [{ id: 'nf', scheme: 'NF', when: 'true' }] } }; }), true);
+check('section 14 expect with performances and certifications', sub('cases', 'expect'), { performances: [{ id: 'uw', value: 1.3, unitText: 'W/(m²·K)', standard: 'EN ISO 10077-1' }, { id: 'rc', value: 'RC2' }, { id: 'u', value: null, unit: '2N' }], certifications: [{ id: 'ce', scheme: 'CE', label: 'CE', reference: 'EN 1', level: 'x', validTo: '2027-12-31' }] }, true);
+check('section 5 property', sub('tariff', 'property'), {
+  id: 'operation', type: 'choice', label: 'Operation', group: 'operation', semantic: 'operation', stage: 'quote', required: true,
+  visibleWhen: 'true', discountCode: 'motor',
+  default: [{ when: 'width > 2000', value: 'radio' }, { first: true }],
+  values: [{ id: 'strap', label: 'Sangle', allowedWhen: 'width <= 2000' },
+    { id: 'radio', label: 'Radio motor', code: 'MR', semantic: 'operation.motor.radio', data: { torque: 20 }, price: '129.00' }],
+}, true);
+check('section 5.2 valuesFrom', sub('tariff', 'valuesFrom'),
+  { table: 'fabrics', id: 'ref', label: 'name', code: 'ref', where: 'row.collection == collection', price: 'row.surcharge' }, true);
+check('section 6 component', sub('tariff', 'component'), {
+  id: 'left_screen', label: 'Left side screen', semantic: 'side.left', accepts: ['screen_zip'], min: 0, max: 1,
+  bind: { width: { expr: 'projection - 120', locked: true }, frame_color: { expr: 'structure_color' } },
+}, true);
+check('section 7.1 grid', sub('tariff', 'table'), {
+  type: 'grid',
+  axes: [{ id: 'height', values: [1000, 1500, 2000], lookup: 'ceil' }, { id: 'width', values: [800, 1200, 1600], lookup: 'ceil' }],
+  values: [['120.00', '150.00', '185.00'], ['140.00', '176.00', '214.00'], ['163.00', '204.00', null]],
+}, true);
+check('section 7.2 rows', sub('tariff', 'table'), {
+  type: 'rows', columns: [{ id: 'ref', type: 'text' }, { id: 'torque', type: 'number' }], key: 'ref', rows: [['m10', 10], ['m20', 20]],
+}, true);
+check('section 8.7 JSON expression tree (all forms)', sub('tariff', 'expression'), {
+  if: [{ op: 'and', args: [{ op: '>', args: [{ ref: ['width'] }, { lit: 2000 }] }, { op: 'in', args: [{ ref: ['color'] }, { list: [{ lit: 'a' }, { lit: 'b' }] }] }] },
+    { call: 'lookup', args: [{ name: 'motors' }, { ref: ['operation', 'ref'] }, { name: 'torque' }] },
+    { match: { ref: ['kind'] }, arms: [{ when: ['x', 'y'], then: { lit: 1 } }], else: { op: '-', args: [{ range: [{ lit: 1 }, { lit: 2 }] }] } }],
+}, true);
+for (const [label, price] of [
+  ['9.2 unit amount (text)', '129.00'], ['9.2 amount', { amount: 'width * 2', minAmount: '10' }],
+  ['9.2 rate', { rate: '38', quantity: 'area', unit: 'MTK', quantityStep: '0.5', minQuantity: '1' }],
+  ['9.2 percent previous', { percent: '8', of: 'previous' }], ['9.2 percent base', { percent: 8, of: 'base' }],
+  ['9.2 percent line ids', { percent: '8', of: ['base', 'eco'] }], ['9.2 grid', { grid: 'alu37_base', at: ['height', 'width'] }],
+]) check('price form ' + label, sub('tariff', 'price'), price, true);
+check('section 11.1 input', sub('cases', 'input'), {
+  product: 'bioclim_px', stage: 'quote', language: 'en', quantity: 1, values: { width: 4500, lighting: 'led' },
+  components: { left_screen: [{ product: 'screen_zip', values: { fabric: 's5_grey' } }] },
+}, true);
+const inst = { product: 'screen_zip', stage: 'quote', quantity: 1, status: 'ok', properties: [], components: [], messages: [], lines: [], unitTotal: '1620.00', total: '1620.00', ignored: [], rejected: [] };
+const sec12 = {
+  oqf: '0.1', tariff: { id: 'acme_outdoor', version: '2026.2' }, product: 'bioclim_px', stage: 'quote', quantity: 1, status: 'ok',
+  properties: [{ id: 'width', visible: true, value: 4500, origin: 'input' }, { id: 'lighting', visible: true, value: 'led', origin: 'input', allowed: ['none', 'led'] }],
+  components: [{ id: 'left_screen', instances: [inst] }],
+  messages: [{ code: 'rule', rule: 'max_area', severity: 'error', on: 'width', text: '…' }],
+  lines: [{ id: 'base', kind: 'base', label: '…', amount: '9140.00', discountCode: 'pergola', visibility: 'customer' }],
+  unitTotal: '9630.00', total: '9630.00', orderCode: 'PX-4500x3500', visual: {}, ignored: [], rejected: [],
+};
+check('section 12 result (instance "…" completed minimally)', validators.result, sec12, true);
+const sec13 = {
+  oqf: '0.1', supplier: 'acme', validFrom: '2026-03-01', validTo: '2026-12-31',
+  codes: { pergola: { discounts: ['38.5', '5'], coefficient: '2.2' }, '*': { discounts: [], coefficient: '2' } },
+};
+check('section 13 conditions', validators.conditions, sec13, true);
+const sec14case = {
+  id: 'led-4500', description: 'LED lighting on a 4.5 m pergola',
+  input: { product: 'bioclim_px', values: { width: 4500, lighting: 'led' } },
+  expect: {
+    status: 'ok', unitTotal: '9630.00',
+    properties: { lighting: { value: 'led', visible: true, allowed: ['none', 'led'] } },
+    lines: [{ id: 'base', amount: '9140.00', discountCode: 'pergola' }],
+    messages: [{ code: 'rule', rule: 'max_area' }],
+    components: { left_screen: [{ status: 'ok', unitTotal: '1620.00' }] },
+  },
+};
+check('section 14 case (wrapped in a conformance file)', validators.cases, { oqf: '0.1', cases: [sec14case] }, true);
+const manifest = { oqf: '0.1', tariff: { id: 'acme_outdoor', version: '2026.2' }, files: [{ path: 'tariff/a.json', sha256: 'a'.repeat(64) }] };
+check('section 1.1 manifest (synthetic)', validators.manifest, manifest, true);
+check('section 1.2 included file', sub('tariff', 'includedFile'), { products: { p: {} }, blocks: {}, tables: {}, ranges: [{ id: 'r', label: 'R' }], discountCodes: [{ id: 'std' }] }, true);
+check('supplier with optional members and media', validators.tariff, mutT((d) => { d.supplier = { id: 'acme', name: 'ACME', address: 'a', phone: 'p', email: 'e', website: 'w', media: [{ path: 'media/logo.png', role: 'icon', label: 'Logo' }] }; }), true);
+check('built-in message without text, rule message with showOnQuote', validators.result, { ...sec12, messages: [{ code: 'required', severity: 'error', on: 'width' }, { code: 'rule', rule: 'r', severity: 'info', text: 't', showOnQuote: true }] }, true);
+check('snake_case function name in JSON form', validators.tariff, prodWith({ computed: [{ id: 'c', expr: { call: 'if_null', args: [{ ref: ['width'] }, { lit: 0 }] } }] }), true);
+check('extension member x- is permitted (product)', sub('tariff', 'product'), { 'x-vendor': { any: 1 }, lines: [] }, true);
+check('extension member x- is permitted (root)', validators.tariff, { ...sec3, 'x-note': 'hello' }, true);
+// the review of 11 November 2026: x- everywhere (Part 0, section 4.4)
+for (const [label, price] of [
+  ['amount', { amount: '1', 'x-a': 1 }], ['rate', { rate: '1', quantity: '2', 'x-a': 1 }],
+  ['percent', { percent: '1', of: 'base', 'x-a': 1 }], ['grid', { grid: 'g', at: ['1'], 'x-a': 1 }],
+]) check(`extension member x- is permitted (price form ${label})`, sub('tariff', 'price'), price, true);
+for (const [label, node] of [
+  ['lit', { lit: 1, 'x-a': 1 }], ['ref', { ref: ['a'], 'x-a': 1 }], ['op', { op: '+', args: [{ lit: 1 }, { lit: 2 }], 'x-a': 1 }],
+  ['range', { range: [{ lit: 1 }, { lit: 2 }], 'x-a': 1 }], ['list', { list: [], 'x-a': 1 }], ['if', { if: [{ lit: true }, { lit: 1 }, { lit: 2 }], 'x-a': 1 }],
+  ['match', { match: { ref: ['a'] }, arms: [{ when: [1], then: { lit: 1 }, 'x-a': 1 }], 'x-a': 1 }],
+  ['call', { call: 'min', args: [{ name: 'g', 'x-a': 1 }], 'x-a': 1 }],
+]) check(`extension member x- is permitted (expression node ${label})`, sub('tariff', 'expression'), node, true);
+check('extension member x- is permitted (table axis, rows column, combination, candidate)', validators.tariff, mutT((d) => {
+  d.tables = { g: { type: 'grid', 'x-a': 1, axes: [{ id: 'a', values: [1], 'x-a': 1 }], values: ['1'] }, r: { type: 'rows', 'x-a': 1, key: 'k', columns: [{ id: 'k', type: 'text', 'x-a': 1 }], rows: [] } };
+  d.products = { p: { rules: [{ id: 'r', effect: 'info', message: 'm', combination: { of: ['a', 'b'], forbidden: [], 'x-a': 1 } }],
+    properties: [{ id: 'a', type: 'choice', values: [{ id: 'x' }], default: { first: true, 'x-a': 1 } }] } };
+}), true);
+check('extension member x- is permitted (acknowledgement difference)', validators.acknowledgement, { oqf: '0.1',
+  acknowledgement: { order: 'D-1', supplierOrder: 'A-1', date: '2026-11-13', status: 'accepted-with-changes' },
+  supplier: { id: 'demo' }, dealer: { id: 'd' }, tariff: { id: 't', version: '1' },
+  items: [{ line: 1, status: 'changed', message: 'm', result: { oqf: '0.1', tariff: { id: 't', version: '1' }, product: 'p', stage: 'order', quantity: 1, status: 'ok', properties: [], components: [], messages: [], lines: [], unitTotal: '0.00', total: '0.00', ignored: [], rejected: [] },
+    differences: [{ path: 'lines.base.amount', ordered: '1.00', acknowledged: '2.00', 'x-a': 1 }] }] }, true);
+check('input: an instance without product (the first of accepts), a quantity as a decimal string', sub('cases', 'input'), { product: 'p', quantity: '2.5', components: { c: [{ values: {} }, { product: 'k', quantity: 0.001 }] } }, true);
+check('expect with ignored', sub('cases', 'expect'), { ignored: ['zzz', 'components.c[1]'] }, true);
+check('price forms with a level, percent of lower', sub('tariff', 'price'), { percent: '10', of: 'lower', level: 1 }, true);
+check('price amount with a level', sub('tariff', 'price'), { amount: '1.00', level: 9 }, true);
+check('text axis holding null once', sub('tariff', 'gridAxis'), { id: 'op', type: 'text', values: ['a', null, 'b'] }, true);
+check('input: null as a value of a property (empty on purpose)', sub('cases', 'input'), { product: 'p', values: { a: null } }, true);
+check('price on request', sub('tariff', 'price'), { onRequest: true }, true);
+check('price on request with an extension', sub('tariff', 'price'), { onRequest: true, 'x-note': 'ask' }, true);
+for (const code of ['dimension.width', 'final-slat', 'installation.built-in', 'opening.tilt-and-turn', 'up-and-over', 'a.1b']) check(`semantic code ${code}`, sub('tariff', 'semanticCode'), code, true);
+check('result message price-on-request', validators.result, { ...sec12, status: 'blocked', unitTotal: null, total: null, messages: [{ code: 'price-on-request', severity: 'error', on: 'fit' }] }, true);
+check('price on request', sub('tariff', 'price'), { onRequest: true }, true) ;
+check('price with the text of its unavailable message', sub('tariff', 'price'), { amount: 'w', unavailable: { de: 'Size not available' } }, true);
+check('component with positions', sub('tariff', 'component'), { id: 'store', accepts: ['screen'], positions: ['l1', 'l2', 'w1'] }, true);
+check('rule with the effect request', sub('tariff', 'rule'), { id: 'ask', when: 'true', effect: 'request', message: 'Ask the supplier.' }, true);
+check('net on a line, a property and a value', validators.tariff, prodWith({ lines: [{ id: 'l', net: true, price: '1' }], properties: [{ id: 'c', type: 'choice', net: true, values: [{ id: 'a', net: false }] }] }), true);
+check('result with the status on-request, a request message, a net line, a component with positions', validators.result, { ...sec12, status: 'on-request', unitTotal: null, total: null,
+  messages: [{ code: 'price-on-request', severity: 'request', on: 'x' }], lines: [{ ...sec12.lines[0], net: true }],
+  components: [{ id: 'store_l1', of: 'store', position: 'l1', instances: [] }] }, true);
+check('expect with the status on-request and net', validators.cases, { oqf: '0.1', cases: [{ id: 'a', input: { product: 'p' }, expect: { status: 'on-request', lines: [{ id: 'x', net: true }], messages: [{ severity: 'request' }] } }] }, true);
+check('price: a JSON boolean is a literal (section 5)', sub('tariff', 'price'), true, true);
+for (const tag of ['de', 'en-GB', 'zh-Hant-TW', 'nl-BE']) check(`language tag ${tag}`, sub('tariff', 'languageTag'), tag, true);
+check('extension member x- is permitted (case expect)', validators.cases, { oqf: '0.1', cases: [{ ...sec14case, 'x-n': 1 }] }, true);
+
+check('section 12 result with eco and measures', validators.result, { ...sec12, eco: [{ scheme: 'FR-DEEE', taxCategory: 'standard', unitAmount: '0.50', total: '1.00' }, { scheme: 'FR-X', unitAmount: null, total: null }],
+  measures: [{ id: 'weight', unit: 'KGM', value: 12.5, total: '25.00000000000001' }, { id: 'area', unit: 'MTK', value: null, total: null }],
+  lines: [{ id: 'eco', kind: 'eco', amount: '0.50', discountCode: 'std', visibility: 'customer', scheme: 'FR-DEEE', taxCategory: 'standard' }] }, true);
+check('section 12 result with performances and certifications', validators.result, { ...sec12, performances: [{ id: 'uw', value: 1.3, unitText: 'W/(m²·K)', standard: 'EN ISO 10077-1' }, { id: 'aev', value: 'A*4 E*7B V*A2' }, { id: 'rc', value: null }, { id: 'rw', value: '40.5', unit: '2N' }],
+  certifications: [{ id: 'ce', scheme: 'CE', label: 'CE marking', reference: 'EN 14351-1', level: 'x', validTo: '2027-12-31' }],
+  components: [{ id: 'left_screen', instances: [{ ...inst, performances: [{ id: 'uw', value: 1.1 }], certifications: [{ id: 'nf', scheme: 'NF' }] }] }] }, true);
+
+// ---- c2. languages, translations, markets (specification, Part 1, sections 2.7, 2.8, 3)
+console.log('c2. languages, translations, markets');
+for (const rel of ['examples/window/translations/fr-BE.json', 'examples/window/translations/nl-BE.json', ...['showcase-en', 'showcase-fr'].flatMap((x) => fs.readdirSync(path.join(spec, 'examples', x, 'translations')).map((f) => `examples/${x}/translations/${f}`)), ...fs.readdirSync(path.join(spec, 'conformance/0.1/valid')).flatMap((x) => { const dir = path.join(spec, 'conformance/0.1/valid', x, 'translations'); return fs.existsSync(dir) ? fs.readdirSync(dir).map((f) => `conformance/0.1/valid/${x}/translations/${f}`) : []; })]) {
+  check(rel, validators.translation, readJson(rel), true);
+}
+for (const tag of ['fr', 'fr-BE', 'nl-BE', 'de-CH', 'fr-CA', 'zh-Hant-TW', 'fil']) check(`language tag ${tag}`, sub('tariff', 'languageTag'), tag, true);
+for (const tag of ['fr_BE', 'FR-be', 'Fr', 'fr-be', 'fr-419', 'fr-BEL', 'f', 'french', 'x-private', 'de-1996', 'sl-rozaj-biske', 'fr-']) check(`wrong language tag ${tag}`, sub('tariff', 'languageTag'), tag, false);
+for (const c of ['BE', 'GB', 'FR', 'CH']) check(`country code ${c}`, sub('tariff', 'countryCode'), c, true);
+for (const c of ['be', 'BEL', '056', '419', 'B', 'Be']) check(`wrong country code ${c}`, sub('tariff', 'countryCode'), c, false);
+check('market restrictions: only, except, mode, message', sub('tariff', 'marketRestriction'), { only: ['FR', 'BE'], mode: 'hide', message: { en: 'Not sold here.', 'fr-BE': 'Pas vendu ici.' } }, true);
+check('market restriction with except', sub('tariff', 'marketRestriction'), { except: ['CH'] }, true);
+check('tariff header with languages, translations, markets', validators.tariff, mutT((d) => { Object.assign(d.tariff, { languages: ['en', 'fr-BE'], translations: { 'fr-BE': 'translations/fr-BE.json' }, markets: ['FR', 'BE'], defaultMarket: 'FR', marketMode: 'block' }); }), true);
+check('input with a language and a market', sub('cases', 'input'), { product: 'p', language: 'nl-BE', market: 'BE' }, true);
+check('input without market (null)', sub('cases', 'input'), { product: 'p', market: null }, true);
+check('translation catalogue with review', validators.translation, { oqf: '0.1', language: 'it', review: 'machine', messages: { 'products.p.label': 'Tenda' } }, true);
+
+// ---- d. wrong documents (must be refused)
+console.log('d. wrong documents (must be refused)');
+const bad = [
+  ['identifier with a capital letter (product key)', validators.tariff, mutT((d) => { d.products = { Bioclim: {} }; })],
+  ['reserved word as property id (if)', validators.tariff, propDoc({ id: 'if', type: 'boolean' })],
+  ['reserved word as table key (row)', validators.tariff, mutT((d) => { d.tables = { row: { type: 'rows', columns: [{ id: 'a', type: 'text' }], rows: [] } }; })],
+  ['identifier starting with a digit', validators.tariff, propDoc({ id: '1width', type: 'boolean' })],
+  ['identifier longer than 64 characters', validators.tariff, propDoc({ id: 'a'.repeat(65), type: 'boolean' })],
+  ['unknown member on a product', validators.tariff, prodWith({ foo: 1 })],
+  ['unknown member on the root document', validators.tariff, mutT((d) => { d.extra = 1; })],
+  ['choice with values AND valuesFrom', validators.tariff, propDoc({ id: 'c', type: 'choice', values: [{ id: 'a' }], valuesFrom: { table: 't', id: 'ref' } })],
+  ['choice with neither values nor valuesFrom', validators.tariff, propDoc({ id: 'c', type: 'choice' })],
+  ['presentWhen with max 2', validators.tariff, prodWith({ components: [{ id: 'c', accepts: ['x'], presentWhen: 'true', max: 2 }] })],
+  ['component with empty accepts', validators.tariff, prodWith({ components: [{ id: 'c', accepts: [] }] })],
+  ['grid without axes', validators.tariff, mutT((d) => { d.tables = { g: { type: 'grid', values: [['1.00']] } }; })],
+  ['grid with nine axes', validators.tariff, mutT((d) => { const a = { id: 'a', values: [1] }; d.tables = { g: { type: 'grid', axes: [a, a, a, a, a, a, a, a, a], values: [] } }; })],
+  ['grid whose cell is a text that is not a number', validators.tariff, mutT((d) => { d.tables = { g: { type: 'grid', axes: [{ id: 'a', values: [1, 2] }], values: ['1.00', 'abc'] } }; })],
+  ['grid cell with a decimal comma', validators.tariff, mutT((d) => { d.tables = { g: { type: 'grid', axes: [{ id: 'a', values: [1] }], values: ['1,5'] } }; })],
+  ['unknown property type (date)', validators.tariff, propDoc({ id: 'd', type: 'date' })],
+  ['number-only member on a choice (min)', validators.tariff, propDoc({ id: 'c', type: 'choice', values: [{ id: 'a' }], min: 1 })],
+  ['text-only member on a number (maxLength)', validators.tariff, propDoc({ id: 'n', type: 'number', maxLength: 10 })],
+  ['"first" default candidate on a number', validators.tariff, propDoc({ id: 'n', type: 'number', default: { first: true } })],
+  ['wrong oqf version', validators.tariff, mutT((d) => { d.oqf = '0.2'; })],
+  ['missing supplier', validators.tariff, mutT((d) => { delete d.supplier; })],
+  ['unknown rounding mode', validators.tariff, mutT((d) => { d.tariff.rounding.mode = 'banker'; })],
+  ['rounding step as a float', validators.tariff, mutT((d) => { d.tariff.rounding.step = 0.01; })],
+  ['line kind "option" in lines', validators.tariff, prodWith({ lines: [{ id: 'l', kind: 'option', price: '1' }] })],
+  ['price form with unknown "of"', validators.tariff, prodWith({ lines: [{ id: 'l', price: { percent: '8', of: 'all' } }] })],
+  ['price form mixing amount and rate', validators.tariff, prodWith({ lines: [{ id: 'l', price: { amount: '1', rate: '2', quantity: '1' } }] })],
+  ['rows column with unknown type', validators.tariff, mutT((d) => { d.tables = { t: { type: 'rows', columns: [{ id: 'a', type: 'date' }], rows: [] } }; })],
+  ['expression tree with unknown operator', validators.tariff, prodWith({ computed: [{ id: 'c', expr: { op: '**', args: [{ lit: 1 }, { lit: 2 }] } }] })],
+  ['tariff.version longer than 32 characters', validators.tariff, mutT((d) => { d.tariff.version = 'v'.repeat(33); })],
+  ['tariff.id with a space (key)', validators.tariff, mutT((d) => { d.tariff.id = 'acme outdoor'; })],
+  ['discount code that is not a key', validators.tariff, mutT((d) => { d.discountCodes = [{ id: '-std' }]; })],
+  ['media as a plain string', validators.tariff, propDoc({ id: 'b', type: 'boolean', media: 'media/a.jpg' })],
+  ['media role unknown', validators.tariff, propDoc({ id: 'b', type: 'boolean', media: [{ path: 'media/a.jpg', role: 'video' }] })],
+  ['camelCase function name in JSON form (isNull)', validators.tariff, prodWith({ computed: [{ id: 'c', expr: { call: 'isNull', args: [{ ref: ['width'] }] } }] })],
+  ['rows table without key', validators.tariff, mutT((d) => { d.tables = { t: { type: 'rows', columns: [{ id: 'a', type: 'text' }], rows: [] } }; })],
+  ['supplier with unknown member', validators.tariff, mutT((d) => { d.supplier.fax = '1'; })],
+  ['result: rule message without text', validators.result, { ...sec12, messages: [{ code: 'rule', rule: 'r', severity: 'error' }] }],
+  ['range without label', validators.tariff, mutT((d) => { d.ranges = [{ id: 'r' }]; })],
+  ['included file containing "include"', sub('tariff', 'includedFile'), { include: ['tariff/a.json'] }],
+  ['extension member without x- prefix', sub('tariff', 'product'), { 'y-vendor': 1 }],
+  ['constant that is an object', validators.tariff, prodWith({ constants: { c: { a: 1 } } })],
+  ['roller-shutter example with a stray member', validators.tariff, (() => { const d = clone(rs); d.products.vr_alu37.bogus = true; return d; })()],
+  ['result: amount as a float', validators.result, { ...sec12, lines: [{ ...sec12.lines[0], amount: 9140.5 }] }],
+  ['result: total as a number', validators.result, { ...sec12, total: 9630 }],
+  ['result: rule message without "rule"', validators.result, { ...sec12, messages: [{ code: 'rule', severity: 'error', text: 'x' }] }],
+  ['result: unknown status', validators.result, { ...sec12, status: 'maybe' }],
+  ['result: instance carrying oqf', validators.result, { ...sec12, components: [{ id: 'left_screen', instances: [{ ...inst, oqf: '0.1' }] }] }],
+  ['cases: unknown member in expect', validators.cases, { oqf: '0.1', cases: [{ id: 'a', input: { product: 'p' }, expect: { tolerance: '0.01' } }] }],
+  ['cases: input without product', validators.cases, { oqf: '0.1', cases: [{ id: 'a', input: {}, expect: {} }] }],
+  ['cases: unitTotal as a float', validators.cases, { oqf: '0.1', cases: [{ id: 'a', input: { product: 'p' }, expect: { unitTotal: 12.5 } }] }],
+  ['conditions: coefficient as a boolean', validators.conditions, { ...sec13, codes: { '*': { discounts: [], coefficient: true } } }],
+  ['conditions: missing codes', validators.conditions, { oqf: '0.1', supplier: 'acme' }],
+  ['manifest: sha256 too short', validators.manifest, { ...manifest, files: [{ path: 'a.json', sha256: 'abc' }] }],
+  ['manifest: missing files', validators.manifest, { oqf: '0.1', tariff: { id: 'a', version: '1' } }],
+  // the review of 11 November 2026: what the reader used to accept and the schemas refuse
+  ['language tag fr_FR as defaultLanguage', validators.tariff, mutT((d) => { d.tariff.defaultLanguage = 'fr_FR'; })],
+  ['language tag de_DE in languages', validators.tariff, mutT((d) => { d.tariff.languages = ['de', 'de_DE']; })],
+  ['empty languages', validators.tariff, mutT((d) => { d.tariff.languages = []; })],
+  ['label without any language', validators.tariff, prodWith({ label: {} })],
+  ['label with a language tag fr_FR', validators.tariff, prodWith({ label: { fr_FR: 'x' } })],
+  ['empty list of default candidates', validators.tariff, propDoc({ id: 'c', type: 'choice', values: [{ id: 'a' }], default: [] })],
+  ['supplier website as a number', validators.tariff, mutT((d) => { d.supplier.website = 5; })],
+  ['unit mm (not a Recommendation 20 code)', validators.tariff, propDoc({ id: 'n', type: 'number', unit: 'mm' })],
+  ['unit of a rate price not a code', validators.tariff, prodWith({ lines: [{ id: 'l', price: { rate: '1', quantity: '2', unit: 'metre' } }] })],
+  ['property step as a decimal string', validators.tariff, propDoc({ id: 'n', type: 'number', step: '0.5' })],
+  ['property step 0', validators.tariff, propDoc({ id: 'n', type: 'number', step: 0 })],
+  ['rounding step as a JSON number', validators.tariff, mutT((d) => { d.tariff.rounding = { step: 0.01 }; })],
+  ['number axis with decimal strings', validators.tariff, mutT((d) => { d.tables = { g: { type: 'grid', axes: [{ id: 'a', values: ['1', '2'] }], values: ['1', '2'] } }; })],
+  ['component accepting a product twice', validators.tariff, prodWith({ components: [{ id: 'c', accepts: ['x', 'x'] }] })],
+  ['expression node + with three arguments', validators.tariff, prodWith({ computed: [{ id: 'c', expr: { op: '+', args: [{ lit: 1 }, { lit: 2 }, { lit: 3 }] } }] })],
+  ['x- is not allowed in a map of names (products)', validators.tariff, mutT((d) => { d.products = { 'x-a': {} }; })],
+  ['x- is not allowed as a data key', validators.tariff, propDoc({ id: 'c', type: 'choice', values: [{ id: 'a', data: { 'x-a': 1 } }] })],
+  ['x- is not allowed as a constant name', validators.tariff, prodWith({ constants: { 'x-a': 1 } })],
+  ['price on request false', validators.tariff, prodWith({ lines: [{ id: 'l', price: { onRequest: false } }] })],
+  ['price on request with an amount', validators.tariff, prodWith({ lines: [{ id: 'l', price: { onRequest: true, amount: '1' } }] })],
+  ['semantic code with an underscore', validators.tariff, propDoc({ id: 'n', type: 'number', semantic: 'final_slat' })],
+  ['semantic code with a capital', validators.tariff, propDoc({ id: 'n', type: 'number', semantic: 'Final-slat' })],
+  ['semantic code starting with a digit', validators.tariff, propDoc({ id: 'n', type: 'number', semantic: '1abc' })],
+  ['semantic code longer than 128 characters', validators.tariff, propDoc({ id: 'n', type: 'number', semantic: 'a'.repeat(129) })],
+  ['component with a single position', validators.tariff, prodWith({ components: [{ id: 'c', accepts: ['x'], positions: ['a'] }] })],
+  ['component with the same position twice', validators.tariff, prodWith({ components: [{ id: 'c', accepts: ['x'], positions: ['a', 'a'] }] })],
+  ['position that is not an identifier', validators.tariff, prodWith({ components: [{ id: 'c', accepts: ['x'], positions: ['A', 'b'] }] })],
+  ['rule with an unknown effect', validators.tariff, prodWith({ rules: [{ id: 'r', when: 'true', effect: 'ask', message: 'm' }] })],
+  ['net as a text', validators.tariff, prodWith({ lines: [{ id: 'l', net: 'yes', price: '1' }] })],
+  ['unavailable message on a price on request', validators.tariff, prodWith({ lines: [{ id: 'l', price: { onRequest: true, unavailable: 'x' } }] })],
+  ['unavailable message that is a number', validators.tariff, prodWith({ lines: [{ id: 'l', price: { amount: '1', unavailable: 5 } }] })],
+  ['result with the status maybe', validators.result, { ...sec12, status: 'maybe' }],
+  ['price level 10', validators.tariff, prodWith({ lines: [{ id: 'l', price: { amount: '1', level: 10 } }] })],
+  ['price level as a text', validators.tariff, prodWith({ lines: [{ id: 'l', price: { amount: '1', level: '1' } }] })],
+  ['percent of an unknown word', validators.tariff, prodWith({ lines: [{ id: 'l', price: { percent: '1', of: 'upper' } }] })],
+  ['text axis holding null twice', validators.tariff, mutT((d) => { d.tables = { g: { type: 'grid', axes: [{ id: 'a', type: 'text', values: [null, null] }], values: ['1', '2'] } }; })],
+  ['number axis holding null', validators.tariff, mutT((d) => { d.tables = { g: { type: 'grid', axes: [{ id: 'a', values: [1, null] }], values: ['1', '2'] } }; })],
+  ['input: quantity 0', sub('cases', 'input'), { product: 'p', quantity: 0 }],
+  ['input: quantity negative', sub('cases', 'input'), { product: 'p', quantity: -1 }],
+  ['input: quantity as a boolean', sub('cases', 'input'), { product: 'p', quantity: true }],
+  ['input: instance quantity 0', sub('cases', 'input'), { product: 'p', components: { c: [{ quantity: 0 }] } }],
+  ['expect: ignored as a text', sub('cases', 'expect'), { ignored: 'zzz' }],
+  // the extension of the draft
+  ['description: an empty object', validators.tariff, prodWith({ description: {} })],
+  ['description: a number', validators.tariff, prodWith({ description: 5 })],
+  ['description: variants without default read as a text, and "simple" is no language', validators.tariff, prodWith({ description: { simple: 'x' } })],
+  ['description: a variant that is a number', validators.tariff, prodWith({ description: { default: 'x', simple: 5 } })],
+  ['description: a variant name that is not an identifier', validators.tariff, prodWith({ description: { default: 'x', 'My-Variant': 'y' } })],
+  ['description on a computed value', validators.tariff, prodWith({ computed: [{ id: 'c', expr: '1', description: 'x' }] })],
+  ['range display with capitals', validators.tariff, mutT((d) => { d.ranges = [{ id: 'r', label: 'R', display: 'Grid' }]; })],
+  ['eco line without scheme', validators.tariff, prodWith({ lines: [{ id: 'l', kind: 'eco', price: '1' }] })],
+  ['scheme in lower case', validators.tariff, prodWith({ lines: [{ id: 'l', kind: 'eco', scheme: 'fr-deee', price: '1' }] })],
+  ['scheme on a fee line', validators.tariff, prodWith({ lines: [{ id: 'l', kind: 'fee', scheme: 'FR-DEEE', price: '1' }] })],
+  ['tax category with a capital', validators.tariff, prodWith({ lines: [{ id: 'l', taxCategory: 'Reduced', price: '1' }] })],
+  ['measure without unit', validators.tariff, prodWith({ measures: { w: { value: '1' } } })],
+  ['measure with a lower-case unit', validators.tariff, prodWith({ measures: { w: { unit: 'kg', value: '1' } } })],
+  ['measure without value', validators.tariff, prodWith({ measures: { w: { unit: 'KGM' } } })],
+  ['measure id with a capital', validators.tariff, prodWith({ measures: { Weight: { unit: 'KGM', value: '1' } } })],
+  ['visual type with capitals', validators.tariff, prodWith({ visual: { type: 'Pergola/Bio' } })],
+  ['visual type that is a number', validators.tariff, prodWith({ visual: { type: 5 } })],
+  ['visual supplier that is empty', validators.tariff, prodWith({ visual: { supplier: '' } })],
+  ['result: eco entry without scheme', validators.result, { ...sec12, eco: [{ unitAmount: '0.50', total: '1.00' }] }],
+  ['result: eco amount as a number', validators.result, { ...sec12, eco: [{ scheme: 'FR-DEEE', unitAmount: 0.5, total: '1.00' }] }],
+  ['result: measure without unit', validators.result, { ...sec12, measures: [{ id: 'w', value: 1, total: 1 }] }],
+  ['expect: eco with an unknown member', sub('cases', 'expect'), { eco: [{ scheme: 'FR-DEEE', tolerance: '0.01' }] }],
+  ['performance without value', validators.tariff, prodWith({ performances: { uw: { unitText: 'x' } } })],
+  ['performance with a lower-case unit code', validators.tariff, prodWith({ performances: { uw: { unit: 'db', value: '1' } } })],
+  ['performance with an empty unit text', validators.tariff, prodWith({ performances: { uw: { unitText: '', value: '1' } } })],
+  ['performance id with a capital', validators.tariff, prodWith({ performances: { Uw: { value: '1' } } })],
+  ['performance with an unknown member', validators.tariff, prodWith({ performances: { uw: { value: '1', tolerance: 1 } } })],
+  ['performances as an array', validators.tariff, prodWith({ performances: [{ id: 'uw', value: '1' }] })],
+  ['certification without scheme', validators.tariff, prodWith({ certifications: [{ id: 'ce' }] })],
+  ['certification scheme in lower case', validators.tariff, prodWith({ certifications: [{ id: 'ce', scheme: 'ce' }] })],
+  ['certification scheme with an underscore', validators.tariff, prodWith({ certifications: [{ id: 'ce', scheme: 'ISO_9001' }] })],
+  ['certification without id', validators.tariff, prodWith({ certifications: [{ scheme: 'CE' }] })],
+  ['certification validTo not a date', validators.tariff, prodWith({ certifications: [{ id: 'ce', scheme: 'CE', validTo: '12/2027' }] })],
+  ['certification with an unknown member', validators.tariff, prodWith({ certifications: [{ id: 'ce', scheme: 'CE', logo: 'x' }] })],
+  ['certification of the supplier with a when', validators.tariff, mutT((d) => { d.supplier.certifications = [{ id: 'iso', scheme: 'ISO-9001', when: 'true' }]; })],
+  ['certification of a range with a when', validators.tariff, mutT((d) => { d.ranges = [{ id: 'r', label: 'R', certifications: [{ id: 'q', scheme: 'NF', when: 'true' }] }]; })],
+  ['certifications as an object', validators.tariff, prodWith({ certifications: { ce: { scheme: 'CE' } } })],
+  ['result: performance without value', validators.result, { ...sec12, performances: [{ id: 'uw' }] }],
+  ['result: performance value as a boolean', validators.result, { ...sec12, performances: [{ id: 'uw', value: true }] }],
+  ['result: certification without scheme', validators.result, { ...sec12, certifications: [{ id: 'ce' }] }],
+  ['result: certification with a when', validators.result, { ...sec12, certifications: [{ id: 'ce', scheme: 'CE', when: 'true' }] }],
+  ['expect: performance with an unknown member', sub('cases', 'expect'), { performances: [{ id: 'uw', tolerance: 0.1 }] }],
+  ['expect: certification scheme in lower case', sub('cases', 'expect'), { certifications: [{ scheme: 'ce' }] }],
+];
+bad.push(
+  ['tariff.languages with an underscore', validators.tariff, mutT((d) => { d.tariff.languages = ['en', 'fr_BE']; })],
+  ['label keyed by a tag in the wrong case', validators.tariff, mutT((d) => { d.tariff.label = { 'FR-be': 'x' }; })],
+  ['description keyed by a numeric region', validators.tariff, mutT((d) => { d.products = { p: { description: { 'fr-419': 'x' } } }; })],
+  ['tariff.markets with an alpha-3 code', validators.tariff, mutT((d) => { d.tariff.markets = ['FR', 'BEL']; })],
+  ['tariff.markets in lower case', validators.tariff, mutT((d) => { d.tariff.markets = ['fr']; })],
+  ['tariff.markets empty', validators.tariff, mutT((d) => { d.tariff.markets = []; })],
+  ['tariff.translations with a path that leaves the package', validators.tariff, mutT((d) => { d.tariff.translations = { fr: '../fr.json' }; })],
+  ['tariff.translations keyed by a wrong tag', validators.tariff, mutT((d) => { d.tariff.translations = { fr_BE: 'translations/fr_BE.json' }; })],
+  ['tariff.marketMode unknown', validators.tariff, mutT((d) => { d.tariff.marketMode = 'ignore'; })],
+  ['markets restriction with only and except', sub('tariff', 'marketRestriction'), { only: ['FR'], except: ['BE'] }],
+  ['markets restriction with neither', sub('tariff', 'marketRestriction'), { mode: 'hide' }],
+  ['markets restriction with an empty list', sub('tariff', 'marketRestriction'), { only: [] }],
+  ['markets restriction with a wrong code', sub('tariff', 'marketRestriction'), { except: ['EUR'] }],
+  ['markets restriction with an unknown mode', sub('tariff', 'marketRestriction'), { only: ['FR'], mode: 'ignore' }],
+  ['input with a language written fr_BE', sub('cases', 'input'), { product: 'p', language: 'fr_BE' }],
+  ['input with a market in lower case', sub('cases', 'input'), { product: 'p', market: 'be' }],
+  ['translation without language', validators.translation, { oqf: '0.1', messages: {} }],
+  ['translation with a wrong language', validators.translation, { oqf: '0.1', language: 'fr_BE', messages: {} }],
+  ['translation with a message that is not a text', validators.translation, { oqf: '0.1', language: 'fr', messages: { 'products.p.label': 3 } }],
+  ['translation key with an index', validators.translation, { oqf: '0.1', language: 'fr', messages: { 'products.p.properties[0].label': 'x' } }],
+  ['translation key outside the grammar roots', validators.translation, { oqf: '0.1', language: 'fr', messages: { 'p.label': 'x' } }],
+  ['translation with review unknown', validators.translation, { oqf: '0.1', language: 'fr', review: 'yes', messages: {} }],
+  ['result with a market in lower case', validators.result, { ...sec12, market: 'be' }]
+);
+if (bad.length < 15) fail('fewer than 15 wrong documents');
+for (const [name, v, d] of bad) check('refused: ' + name, v, d, false);
+
+// ---- e. the reader refuses what the schemas refuse (the validity of a tariff is rules 1 to 11 of Part 1, section 15,
+// and the schema is the first of them; the reader writes its structure checks by hand, so they are compared here)
+console.log('e. the reference reader refuses the wrong tariffs too');
+{
+  const { validateTariff, loadTariff } = await import(path.join(here, '..', '..', '..', 'tools', 'reader', 'src', 'index.js'));
+  const readerValid = (d) => validateTariff(loadTariff(d)).valid;
+  let compared = 0;
+  for (const [name, v, d] of bad) {
+    if (v !== validators.tariff) continue;
+    compared++;
+    if (readerValid(d)) fail(`the reader accepts a tariff that the schema refuses: ${name}`);
+    else { okCount++; console.log(`  ok   reader refuses: ${name}`); }
+  }
+  // and the other way round: the tariffs that the schema accepts and that are valid are accepted by both
+  for (const rel of ['examples/roller-shutter/tariff.json', 'examples/pergola/tariff.json', 'examples/bicycle/tariff.json', 'examples/window/tariff.json', 'examples/entrance-door/tariff.json', 'examples/showcase-en/tariff.json', 'examples/showcase-fr/tariff.json', ...fs.readdirSync(path.join(spec, 'conformance/0.1/valid')).filter((x) => fs.existsSync(path.join(spec, 'conformance/0.1/valid', x, 'tariff.json'))).map((x) => `conformance/0.1/valid/${x}/tariff.json`)]) {
+    const d = readJson(rel);
+    if (validators.tariff(d) && readerValid(path.join(spec, rel))) { okCount++; console.log(`  ok   schema and reader both accept ${rel}`); }
+    else fail(`schema and reader disagree on ${rel}`);
+  }
+  console.log(`  (${compared} wrong tariffs compared)`);
+}
+
+console.log(`\nsummary: ${okCount} checks passed, ${failures} failed, ${bad.length} wrong documents tried`);
+process.exit(failures ? 1 : 0);

@@ -1,0 +1,123 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "positions_demo",
+    "version": "1.0",
+    "label": "Components with positions, and aggregates over their instances (fictitious supplier, fictitious prices)",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "posdemo",
+    "name": "Positions demo (fictitious)"
+  },
+  "discountCodes": [
+    {
+      "id": "std",
+      "label": "Standard"
+    }
+  ],
+  "products": {
+    "screen": {
+      "label": "Screen",
+      "properties": [
+        {
+          "id": "width",
+          "type": "number",
+          "label": "Width",
+          "default": 1000
+        },
+        {
+          "id": "has_window",
+          "type": "boolean",
+          "label": "Window",
+          "price": "40.00"
+        },
+        {
+          "id": "tag",
+          "type": "text",
+          "label": "Tag",
+          "default": {
+            "expr": "concat(position, '-', text(index))"
+          }
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "width / 10"
+        }
+      ]
+    },
+    "pergola": {
+      "label": "Pergola",
+      "properties": [
+        {
+          "id": "depth",
+          "type": "number",
+          "label": "Depth",
+          "default": 3000
+        }
+      ],
+      "components": [
+        {
+          "id": "store",
+          "label": "Store",
+          "accepts": [
+            "screen"
+          ],
+          "min": 0,
+          "max": 2,
+          "positions": [
+            "l1",
+            "l2",
+            "w1",
+            "w2"
+          ],
+          "bind": {
+            "width": {
+              "expr": "if position == 'l1' or position == 'l2' then depth - 500 else 4000 - 500 * (index - 1)",
+              "locked": true
+            }
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "many_windows",
+          "when": "count_of(store, has_window) > 1",
+          "effect": "warn",
+          "message": "More than one window."
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "1000.00"
+        },
+        {
+          "id": "fixing",
+          "kind": "fee",
+          "price": {
+            "rate": "0.5",
+            "quantity": "sum_of(store, width) / 1000"
+          }
+        }
+      ],
+      "visual": {
+        "n": "count(store)",
+        "w1": "count(store_w1)",
+        "l2": "present(store_l2)",
+        "windows": "count_of(store, has_window)",
+        "any": "any_of(store, has_window)",
+        "all_big": "all_of(store, width > 3000)",
+        "widest": "max_of(store, width)",
+        "narrowest": "min_of(store, width)",
+        "total": "sum_of(store, width)"
+      }
+    }
+  }
+}

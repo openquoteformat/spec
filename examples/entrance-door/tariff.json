@@ -1,0 +1,409 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "demo_doors",
+    "version": "2026.1",
+    "label": "Demo entrance doors 2026 (fictitious supplier, fictitious prices)",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "languages": [
+      "en"
+    ],
+    "defaultDiscountCode": "door"
+  },
+  "supplier": {
+    "id": "demo",
+    "name": "Demo Doors (fictitious)",
+    "certifications": [
+      {
+        "id": "iso_9001",
+        "scheme": "ISO-9001",
+        "label": "Quality management system",
+        "reference": "ISO 9001:2015",
+        "validTo": "2028-06-30"
+      }
+    ]
+  },
+  "discountCodes": [
+    {
+      "id": "door",
+      "label": "Entrance doors"
+    },
+    {
+      "id": "color",
+      "label": "Colours"
+    },
+    {
+      "id": "lock",
+      "label": "Locks"
+    }
+  ],
+  "ranges": [
+    {
+      "id": "doors",
+      "label": "Entrance doors",
+      "products": [
+        "door_alu"
+      ],
+      "description": {
+        "default": "Aluminium entrance doors with a choice of panels."
+      }
+    }
+  ],
+  "products": {
+    "door_alu": {
+      "label": {
+        "en": {
+          "simple": "Aluminium entrance door",
+          "technical": "Entrance door, aluminium, one leaf"
+        }
+      },
+      "description": {
+        "default": "Aluminium entrance door, one leaf, 68 mm leaf.",
+        "simple": "A strong front door that keeps the heat in.",
+        "detailed": "Aluminium leaf and frame with thermal break, leaf 68 mm, 5-point lock available.",
+        "factory": "Hinge cut-outs follow the hand; lock cylinder is ordered separately.",
+        "supplier": false
+      },
+      "profile": "entrance-door",
+      "discountCode": "door",
+      "constants": {
+        "leaf_kg_m2": 22,
+        "frame_kg_m": 4.1
+      },
+      "groups": [
+        {
+          "id": "dimensions",
+          "label": "Dimensions"
+        },
+        {
+          "id": "model",
+          "label": "Model"
+        },
+        {
+          "id": "colors",
+          "label": "Colours"
+        },
+        {
+          "id": "fitting",
+          "label": "Fitting"
+        }
+      ],
+      "properties": [
+        {
+          "id": "width",
+          "type": "number",
+          "label": "Width",
+          "group": "dimensions",
+          "semantic": "dimension.width",
+          "unit": "MMT",
+          "integer": true,
+          "min": 800,
+          "max": 1100,
+          "default": 900,
+          "required": true
+        },
+        {
+          "id": "height",
+          "type": "number",
+          "label": "Height",
+          "group": "dimensions",
+          "semantic": "dimension.height",
+          "unit": "MMT",
+          "integer": true,
+          "min": 2000,
+          "max": 2300,
+          "default": 2100,
+          "required": true
+        },
+        {
+          "id": "model",
+          "type": "choice",
+          "label": "Panel model",
+          "group": "model",
+          "semantic": "leaf.model",
+          "default": "plain",
+          "values": [
+            {
+              "id": "plain",
+              "label": "Plain"
+            },
+            {
+              "id": "grooves",
+              "label": "Grooved",
+              "price": "120.00"
+            },
+            {
+              "id": "glazed_strip",
+              "label": "Glazed strip",
+              "price": "260.00"
+            },
+            {
+              "id": "glazed_half",
+              "label": "Half glazed",
+              "price": "340.00"
+            }
+          ]
+        },
+        {
+          "id": "privacy",
+          "type": "choice",
+          "label": "Glass",
+          "group": "model",
+          "semantic": "glazing.privacy",
+          "visibleWhen": "model in ['glazed_strip', 'glazed_half']",
+          "default": "frosted",
+          "values": [
+            {
+              "id": "clear",
+              "label": "Clear"
+            },
+            {
+              "id": "frosted",
+              "label": "Frosted"
+            }
+          ]
+        },
+        {
+          "id": "exterior",
+          "type": "choice",
+          "label": "Outside colour",
+          "group": "colors",
+          "semantic": "color.outside",
+          "discountCode": "color",
+          "default": "anthracite",
+          "values": [
+            {
+              "id": "anthracite",
+              "label": "Anthracite grey RAL 7016"
+            },
+            {
+              "id": "white",
+              "label": "White RAL 9016"
+            },
+            {
+              "id": "green",
+              "label": "Fir green RAL 6009",
+              "price": {
+                "percent": "6",
+                "of": "base"
+              }
+            }
+          ]
+        },
+        {
+          "id": "interior",
+          "type": "choice",
+          "label": "Inside colour",
+          "group": "colors",
+          "semantic": "color.inside",
+          "discountCode": "color",
+          "default": "white",
+          "values": [
+            {
+              "id": "white",
+              "label": "White RAL 9016"
+            },
+            {
+              "id": "anthracite",
+              "label": "Anthracite grey RAL 7016"
+            }
+          ]
+        },
+        {
+          "id": "hinge",
+          "type": "choice",
+          "label": "Hinge side (seen from outside)",
+          "group": "fitting",
+          "semantic": "opening.hand",
+          "default": "left",
+          "values": [
+            {
+              "id": "left",
+              "label": "Left"
+            },
+            {
+              "id": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "id": "direction",
+          "type": "choice",
+          "label": "Opening direction",
+          "group": "fitting",
+          "semantic": "opening.direction",
+          "default": "inward",
+          "values": [
+            {
+              "id": "inward",
+              "label": "Inward"
+            },
+            {
+              "id": "outward",
+              "label": "Outward"
+            }
+          ]
+        },
+        {
+          "id": "lock",
+          "type": "choice",
+          "label": "Lock",
+          "group": "fitting",
+          "semantic": "lock",
+          "discountCode": "lock",
+          "default": "manual",
+          "values": [
+            {
+              "id": "manual",
+              "label": "3-point lock"
+            },
+            {
+              "id": "motorised",
+              "label": "Motorised 5-point lock",
+              "price": "410.00"
+            }
+          ]
+        }
+      ],
+      "computed": [
+        {
+          "id": "own_kg",
+          "expr": "leaf_kg_m2 * width * height / 1000000 + frame_kg_m * (2 * height + width) / 1000"
+        }
+      ],
+      "measures": {
+        "weight": {
+          "unit": "KGM",
+          "label": "Weight",
+          "value": "own_kg"
+        }
+      },
+      "performances": {
+        "ud": {
+          "label": "Thermal transmittance Ud",
+          "unitText": "W/(m²·K)",
+          "standard": "EN ISO 10077-1",
+          "value": "match model { 'plain' => 1.2; 'grooves' => 1.2; 'glazed_strip' => 1.6; 'glazed_half' => 1.9 }"
+        },
+        "burglar": {
+          "label": "Burglar resistance class",
+          "standard": "EN 1627",
+          "value": "match lock { 'manual' => 'RC1 N'; 'motorised' => 'RC2' }"
+        },
+        "aev": {
+          "label": "Air, water, wind classification",
+          "standard": "EN 12207, EN 12208, EN 12210",
+          "value": "'A*3 E*5A V*C2'"
+        }
+      },
+      "certifications": [
+        {
+          "id": "ce",
+          "scheme": "CE",
+          "label": "CE marking",
+          "reference": "EN 14351-1"
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Aluminium entrance door",
+          "price": {
+            "grid": "door_base",
+            "at": [
+              "height",
+              "width"
+            ]
+          }
+        },
+        {
+          "id": "eco_pmcb",
+          "kind": "eco",
+          "scheme": "FR-REP-PMCB",
+          "taxCategory": "standard",
+          "label": "Eco-contribution, building products",
+          "price": {
+            "rate": "0.018",
+            "quantity": "own_kg",
+            "unit": "KGM"
+          }
+        },
+        {
+          "id": "eco_deee",
+          "kind": "eco",
+          "scheme": "FR-DEEE",
+          "taxCategory": "standard",
+          "label": "Eco-contribution, electrical equipment",
+          "when": "lock == 'motorised'",
+          "price": "0.35"
+        }
+      ],
+      "orderCode": "D-{width}x{height}-{model}",
+      "visual": {
+        "type": "door/entrance",
+        "supplier": "demo",
+        "width": "width",
+        "height": "height",
+        "interiorColor": {
+          "ral": "match interior { 'white' => '9016'; 'green' => '6009'; else => '7016' }"
+        },
+        "exteriorColor": {
+          "ral": "match exterior { 'white' => '9016'; 'green' => '6009'; else => '7016' }",
+          "finish": "'satin'"
+        },
+        "hinge": "hinge",
+        "opening": "direction",
+        "panel": "match model { 'glazed_strip' => 'glazed-strip'; 'glazed_half' => 'glazed-half'; else => model }",
+        "glazing": {
+          "gloss": "0.5",
+          "frosted": "privacy == 'frosted'"
+        }
+      }
+    }
+  },
+  "tables": {
+    "door_base": {
+      "type": "grid",
+      "axes": [
+        {
+          "id": "height",
+          "values": [
+            2000,
+            2100,
+            2300
+          ],
+          "lookup": "ceil"
+        },
+        {
+          "id": "width",
+          "values": [
+            800,
+            900,
+            1100
+          ],
+          "lookup": "ceil"
+        }
+      ],
+      "values": [
+        [
+          "1290.00",
+          "1340.00",
+          "1450.00"
+        ],
+        [
+          "1350.00",
+          "1410.00",
+          "1530.00"
+        ],
+        [
+          "1480.00",
+          "1550.00",
+          "1690.00"
+        ]
+      ]
+    }
+  }
+}

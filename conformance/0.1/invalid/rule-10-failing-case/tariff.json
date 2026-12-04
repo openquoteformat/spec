@@ -1,0 +1,60 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "zenith_shutters", "version": "1.0",
+    "label": "Zenith Shutters (fictitious supplier, fictitious prices)",
+    "currency": "EUR", "defaultLanguage": "en", "languages": ["en"],
+    "defaultDiscountCode": "std"
+  },
+  "supplier": { "id": "zenith", "name": "Zenith Shutters (fictitious)" },
+  "discountCodes": [
+    { "id": "std", "label": "Standard" },
+    { "id": "motor", "label": "Motors" },
+    { "id": "ecotax", "label": "Eco contribution" }
+  ],
+  "include": ["tariff/blocks.json", "tariff/tables.json"],
+  "ranges": [
+    { "id": "roller", "label": "Roller shutters", "products": ["roller_basic", "roller_plus"] }
+  ],
+  "products": {
+    "roller_basic": {
+      "label": "Roller shutter basic",
+      "profile": "roller_shutter",
+      "use": ["common"],
+      "discountCode": "std",
+      "orderCode": "RB-{width}x{height}"
+    },
+    "roller_plus": {
+      "label": { "en": { "simple": "Roller shutter with motor option", "technical": "Roller shutter plus" } },
+      "profile": "roller_shutter",
+      "use": ["common"],
+      "constants": { "max_width": 1200 },
+      "discountCode": "std",
+      "properties": [
+        { "id": "operation", "type": "choice", "label": "Operation",
+          "default": [ { "when": "width > 1000", "value": "radio" }, { "first": true } ],
+          "values": [
+            { "id": "strap", "label": "Strap", "allowedWhen": "width <= 1000" },
+            { "id": "radio", "label": "Radio motor", "code": "MR", "data": { "torque": 20 }, "price": "129.00", "discountCode": "motor" }
+          ] },
+        { "id": "with_stop", "type": "boolean", "label": "Safety stop", "price": "15.50" },
+        { "id": "cable_side", "type": "choice", "label": "Cable side", "stage": "order", "required": true,
+          "visibleWhen": "operation == 'radio'",
+          "values": [ { "id": "left", "label": "Left" }, { "id": "right", "label": "Right" } ] }
+      ],
+      "computed": [
+        { "id": "torque", "expr": "if_null(operation.torque, 0)" }
+      ],
+      "rules": [
+        { "id": "heavy_radio", "when": "torque > 15 and height > 1800", "effect": "info", "showOnQuote": true,
+          "message": "Torque {torque} Nm, check the tube." }
+      ],
+      "lines": [
+        { "id": "packaging", "kind": "fee", "label": "Packaging", "price": { "percent": 5, "of": "base" } },
+        { "id": "pallet", "kind": "fee", "label": "Reinforced pallet", "visibility": "dealer",
+          "when": "cable_side == 'left'", "price": "30.00" }
+      ],
+      "orderCode": "RP-{width}x{height}-{operation.code}"
+    }
+  }
+}

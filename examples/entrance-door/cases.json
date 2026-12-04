@@ -1,0 +1,317 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "d1-defaults",
+      "description": "Plain anthracite door 900 x 2100, hinges on the left, opening inward. Base row 2100, column 900 = 1410.00. Weight: leaf 22 x 1.89 = 41.58 plus frame 4.1 x 5.1 m = 20.91, so 62.49 kg.",
+      "input": {
+        "product": "door_alu"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1410.00",
+        "total": "1410.00",
+        "orderCode": "D-900x2100-plain",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1410.00"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.12",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "taxCategory": "standard",
+            "unitAmount": "1.12",
+            "total": "1.12"
+          }
+        ],
+        "measures": [
+          {
+            "id": "weight",
+            "unit": "KGM",
+            "value": 62.49,
+            "total": 62.49
+          }
+        ],
+        "performances": [
+          {
+            "id": "ud",
+            "value": 1.2,
+            "unitText": "W/(m²·K)",
+            "standard": "EN ISO 10077-1"
+          },
+          {
+            "id": "burglar",
+            "value": "RC1 N",
+            "standard": "EN 1627"
+          },
+          {
+            "id": "aev",
+            "value": "A*3 E*5A V*C2",
+            "standard": "EN 12207, EN 12208, EN 12210"
+          }
+        ],
+        "certifications": [
+          {
+            "id": "ce",
+            "scheme": "CE",
+            "label": "CE marking",
+            "reference": "EN 14351-1"
+          }
+        ],
+        "visual": {
+          "type": "door/entrance",
+          "supplier": "demo",
+          "width": 900,
+          "height": 2100,
+          "interiorColor": {
+            "ral": "9016"
+          },
+          "exteriorColor": {
+            "ral": "7016",
+            "finish": "satin"
+          },
+          "hinge": "left",
+          "opening": "inward",
+          "panel": "plain",
+          "glazing": {
+            "gloss": 0.5,
+            "frosted": false
+          }
+        }
+      }
+    },
+    {
+      "id": "d2-glazed-half",
+      "description": "Half-glazed model (+340.00) in fir green (+6 % of base = 84.60), frosted glass, hinges on the right, opening outward, motorised lock (+410.00 and an electrical-equipment eco line of 0.35).",
+      "input": {
+        "product": "door_alu",
+        "values": {
+          "model": "glazed_half",
+          "hinge": "right",
+          "exterior": "green",
+          "lock": "motorised",
+          "direction": "outward"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "2244.60",
+        "total": "2244.60",
+        "orderCode": "D-900x2100-glazed_half",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1410.00"
+          },
+          {
+            "id": "model",
+            "amount": "340.00"
+          },
+          {
+            "id": "exterior",
+            "amount": "84.60"
+          },
+          {
+            "id": "lock",
+            "amount": "410.00"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.12",
+            "scheme": "FR-REP-PMCB"
+          },
+          {
+            "id": "eco_deee",
+            "amount": "0.35",
+            "scheme": "FR-DEEE"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "taxCategory": "standard",
+            "unitAmount": "1.12",
+            "total": "1.12"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "taxCategory": "standard",
+            "unitAmount": "0.35",
+            "total": "0.35"
+          }
+        ],
+        "measures": [
+          {
+            "id": "weight",
+            "unit": "KGM",
+            "value": 62.49,
+            "total": 62.49
+          }
+        ],
+        "performances": [
+          {
+            "id": "ud",
+            "value": 1.9,
+            "unitText": "W/(m²·K)",
+            "standard": "EN ISO 10077-1"
+          },
+          {
+            "id": "burglar",
+            "value": "RC2",
+            "standard": "EN 1627"
+          },
+          {
+            "id": "aev",
+            "value": "A*3 E*5A V*C2",
+            "standard": "EN 12207, EN 12208, EN 12210"
+          }
+        ],
+        "certifications": [
+          {
+            "id": "ce",
+            "scheme": "CE",
+            "label": "CE marking",
+            "reference": "EN 14351-1"
+          }
+        ],
+        "visual": {
+          "type": "door/entrance",
+          "supplier": "demo",
+          "width": 900,
+          "height": 2100,
+          "interiorColor": {
+            "ral": "9016"
+          },
+          "exteriorColor": {
+            "ral": "6009",
+            "finish": "satin"
+          },
+          "hinge": "right",
+          "opening": "outward",
+          "panel": "glazed-half",
+          "glazing": {
+            "gloss": 0.5,
+            "frosted": true
+          }
+        }
+      }
+    },
+    {
+      "id": "d3-privacy-hidden",
+      "description": "With a plain model the glass choice is hidden, and the frosted flag falls back to false.",
+      "input": {
+        "product": "door_alu",
+        "values": {
+          "model": "grooves",
+          "privacy": "clear"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1530.00",
+        "total": "1530.00",
+        "orderCode": "D-900x2100-grooves",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "1410.00"
+          },
+          {
+            "id": "model",
+            "amount": "120.00"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.12",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "taxCategory": "standard",
+            "unitAmount": "1.12",
+            "total": "1.12"
+          }
+        ],
+        "measures": [
+          {
+            "id": "weight",
+            "unit": "KGM",
+            "value": 62.49,
+            "total": 62.49
+          }
+        ],
+        "performances": [
+          {
+            "id": "ud",
+            "value": 1.2,
+            "unitText": "W/(m²·K)",
+            "standard": "EN ISO 10077-1"
+          },
+          {
+            "id": "burglar",
+            "value": "RC1 N",
+            "standard": "EN 1627"
+          },
+          {
+            "id": "aev",
+            "value": "A*3 E*5A V*C2",
+            "standard": "EN 12207, EN 12208, EN 12210"
+          }
+        ],
+        "certifications": [
+          {
+            "id": "ce",
+            "scheme": "CE",
+            "label": "CE marking",
+            "reference": "EN 14351-1"
+          }
+        ],
+        "visual": {
+          "type": "door/entrance",
+          "supplier": "demo",
+          "width": 900,
+          "height": 2100,
+          "interiorColor": {
+            "ral": "9016"
+          },
+          "exteriorColor": {
+            "ral": "7016",
+            "finish": "satin"
+          },
+          "hinge": "left",
+          "opening": "inward",
+          "panel": "grooves",
+          "glazing": {
+            "gloss": 0.5,
+            "frosted": false
+          }
+        }
+      }
+    },
+    {
+      "id": "d4-motorised-lock-burglar-class",
+      "description": "Half glazed door with the motorised 5-point lock, default size 900 x 2100. Price: base 1410.00 + half glazed 340.00 + lock 410.00 = 2160.00. The burglar class follows the lock (RC2 instead of RC1 N with the 3-point lock) and Ud follows the panel model (1.9 for the half glazed model). The performances change no price.",
+      "input": {
+        "product": "door_alu",
+        "values": {
+          "model": "glazed_half",
+          "lock": "motorised"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "2160.00",
+        "total": "2160.00"
+      }
+    }
+  ]
+}

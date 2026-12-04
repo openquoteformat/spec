@@ -1,0 +1,74 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "t",
+    "version": "1",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "s",
+    "name": "S"
+  },
+  "discountCodes": [
+    {
+      "id": "std"
+    },
+    {
+      "id": "other"
+    }
+  ],
+  "products": {
+    "p": {
+      "label": "P",
+      "properties": [
+        {
+          "id": "a",
+          "type": "choice",
+          "values": [
+            {
+              "id": "x"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "type": "choice",
+          "values": [
+            {
+              "id": "y"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": "10"
+        }
+      ],
+      "rules": [
+        {
+          "id": "r",
+          "effect": "forbid",
+          "message": "m",
+          "combination": {
+            "of": [
+              "a",
+              "b"
+            ],
+            "forbidden": [
+              [
+                "x",
+                "y",
+                "z"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

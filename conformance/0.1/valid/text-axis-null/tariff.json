@@ -1,0 +1,160 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "text_axis_null",
+    "version": "1.0",
+    "label": "A text axis with a place for a null argument (fictitious supplier, fictitious prices)",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "tandemo",
+    "name": "tandemo demo (fictitious)"
+  },
+  "discountCodes": [
+    {
+      "id": "std",
+      "label": "Standard"
+    }
+  ],
+  "products": {
+    "shade": {
+      "label": "shade",
+      "properties": [
+        {
+          "id": "operation",
+          "type": "choice",
+          "values": [
+            {
+              "id": "strap"
+            },
+            {
+              "id": "radio"
+            }
+          ]
+        },
+        {
+          "id": "width",
+          "type": "number",
+          "default": 1000
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": {
+            "grid": "g",
+            "at": [
+              "operation",
+              "width"
+            ]
+          }
+        }
+      ]
+    },
+    "shade_strict": {
+      "label": "shade_strict",
+      "properties": [
+        {
+          "id": "operation",
+          "type": "choice",
+          "values": [
+            {
+              "id": "strap"
+            },
+            {
+              "id": "radio"
+            }
+          ]
+        },
+        {
+          "id": "width",
+          "type": "number",
+          "default": 1000
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "price": {
+            "grid": "g2",
+            "at": [
+              "operation",
+              "width"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "tables": {
+    "g": {
+      "type": "grid",
+      "axes": [
+        {
+          "id": "operation",
+          "type": "text",
+          "values": [
+            "strap",
+            null,
+            "radio"
+          ]
+        },
+        {
+          "id": "width",
+          "values": [
+            1000,
+            2000
+          ]
+        }
+      ],
+      "values": [
+        [
+          "100.00",
+          "120.00"
+        ],
+        [
+          "90.00",
+          "95.00"
+        ],
+        [
+          "200.00",
+          "210.00"
+        ]
+      ]
+    },
+    "g2": {
+      "type": "grid",
+      "axes": [
+        {
+          "id": "operation",
+          "type": "text",
+          "values": [
+            "strap",
+            "radio"
+          ]
+        },
+        {
+          "id": "width",
+          "values": [
+            1000,
+            2000
+          ]
+        }
+      ],
+      "values": [
+        [
+          "100.00",
+          "120.00"
+        ],
+        [
+          "200.00",
+          "210.00"
+        ]
+      ]
+    }
+  }
+}

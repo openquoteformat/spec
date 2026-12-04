@@ -1,0 +1,64 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "p1-pergola-with-screen-and-lamps",
+      "description": "Pergola 4000x3000 anthracite with a left screen brought by the option and 2 lamps. Pergola base: projection ceil 3500, width ceil 4500 = 2900.00. Screen: width bound to 3000 - 120 = 2880, grid ceil 3000 = 400.00, fabric defaults to grey (+25.00) because the parent has the screen: 425.00. Lamps: bracket 6.00 + 18.00 = 24.00 each, quantity 2 gives 48.00. Total 2900 + 425 + 48 = 3373.00.",
+      "input": { "product": "bioclim_px",
+                "values": { "width": 4000, "projection": 3000, "structure_color": "anthracite", "with_left_screen": true },
+                "components": { "lights": [ { "product": "lamp", "values": { "power": "w10" }, "quantity": 2 } ] } },
+      "expect": {
+        "status": "ok", "unitTotal": "3373.00", "total": "3373.00", "orderCode": "PX-4000x3000",
+        "lines": [ { "id": "base", "amount": "2900.00", "discountCode": "pergola" } ],
+        "messages": [ { "code": "rule", "rule": "screen_info", "severity": "info" } ],
+        "visual": { "w": 4000, "c": "anthracite", "screen": true, "scale": 1 },
+        "components": {
+          "left_screen": [ {
+            "status": "ok", "unitTotal": "425.00", "total": "425.00",
+            "properties": {
+              "width": { "value": 2880, "origin": "bound" },
+              "frame_color": { "value": "anthracite", "origin": "default" },
+              "fabric": { "value": "s5_grey", "origin": "default" } },
+            "lines": [
+              { "id": "base", "amount": "400.00", "discountCode": "screen" },
+              { "id": "fabric", "kind": "option", "amount": "25.00", "discountCode": "screen" } ] } ],
+          "lights": [ {
+            "status": "ok", "unitTotal": "24.00", "total": "48.00",
+            "lines": [ { "id": "bracket", "amount": "6.00", "discountCode": "lamp" }, { "id": "power", "amount": "18.00" } ] } ] } } },
+    { "id": "p2-screen-alone",
+      "description": "The screen sold alone: parent.with_left_screen is null so the fabric defaults to white (no price); frame colour is the first value. Width 2000 -> grid 300.00.",
+      "input": { "product": "screen_zip", "values": { "width": 2000 } },
+      "expect": {
+        "status": "ok", "unitTotal": "300.00",
+        "properties": {
+          "fabric": { "value": "s5_white", "origin": "default" },
+          "frame_color": { "value": "white", "origin": "default", "allowed": ["white", "anthracite"] } },
+        "lines": [ { "id": "base", "amount": "300.00", "discountCode": "screen" } ],
+        "messages": [] } },
+    { "id": "p3-binding-rejected",
+      "description": "Projection 4500: the bound width 4380 is above the child's max 4000. The child keeps the bound value and gets binding-rejected (not out-of-range, not required). The grid has nothing for 4380 so its base is unavailable and the parent total is null.",
+      "input": { "product": "bioclim_px", "values": { "width": 6000, "projection": 4500, "with_left_screen": true } },
+      "expect": {
+        "status": "blocked", "unitTotal": null,
+        "lines": [ { "id": "base", "amount": "4100.00" } ],
+        "messages": [ { "code": "rule", "rule": "screen_info", "severity": "info" } ],
+        "components": {
+          "left_screen": [ {
+            "status": "blocked", "unitTotal": null,
+            "properties": { "width": { "value": 4380, "origin": "bound" } },
+            "lines": [ { "id": "fabric", "amount": "25.00" } ],
+            "messages": [ { "code": "binding-rejected", "on": "width" }, { "code": "price-unavailable", "on": "base" } ] } ] } } },
+    { "id": "p4-too-many-lamps",
+      "description": "Four lamps with max 3: the fourth is ignored and component-count is reported. 2000.00 (grid 2500/3000) + 3 x 6.00 = 2018.00.",
+      "input": { "product": "bioclim_px", "values": { "width": 3000, "projection": 2500 },
+                 "components": { "lights": [ { "product": "lamp" }, { "product": "lamp" }, { "product": "lamp" }, { "product": "lamp" } ] } },
+      "expect": {
+        "status": "blocked", "unitTotal": "2018.00",
+        "messages": [ { "code": "component-count", "severity": "error", "on": "lights" } ],
+        "visual": { "w": 3000, "c": "white", "screen": false, "scale": 1 },
+        "components": {
+          "left_screen": [],
+          "lights": [
+            { "unitTotal": "6.00", "lines": [ { "id": "bracket", "amount": "6.00" } ] },
+            { "unitTotal": "6.00" }, { "unitTotal": "6.00" } ] } } }
+  ]
+}

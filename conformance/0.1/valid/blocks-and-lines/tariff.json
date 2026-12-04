@@ -1,0 +1,39 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "blocks_and_lines", "version": "1.0",
+    "label": "A block reached twice, percentages of previous lines, valuesFrom with the columns code and label (fictitious supplier, fictitious prices)",
+    "currency": "EUR", "defaultLanguage": "en", "defaultDiscountCode": "std"
+  },
+  "supplier": { "id": "bldemo", "name": "Blocks and lines demo (fictitious)" },
+  "discountCodes": [ { "id": "std", "label": "Standard" } ],
+  "products": {
+    "diamond": {
+      "label": "Diamond",
+      "use": ["left_block", "right_block"],
+      "properties": [
+        { "id": "o", "type": "choice", "label": "Option", "default": { "first": true },
+          "valuesFrom": { "table": "opts", "id": "ref", "label": "label", "code": "code", "price": "row.x" } }
+      ],
+      "lines": [
+        { "id": "ins0", "kind": "base", "label": "Nothing before me", "price": { "percent": "10", "of": "previous" } },
+        { "id": "base2", "kind": "base", "label": "Base", "price": "100.00" },
+        { "id": "ins", "kind": "fee", "label": "Insurance", "price": { "percent": "10", "of": "previous" } }
+      ],
+      "orderCode": "D-{o.code}-{o.x}",
+      "visual": { "lab": "o.label", "cd": "o.code", "x": "o.x" }
+    }
+  },
+  "blocks": {
+    "common": { "properties": [ { "id": "w", "type": "number", "default": 100 } ] },
+    "left_block": { "use": ["common"], "properties": [ { "id": "l", "type": "boolean", "label": "Left", "price": "1.00" } ] },
+    "right_block": { "use": ["common"], "properties": [ { "id": "r", "type": "boolean", "label": "Right", "price": "2.00" } ] }
+  },
+  "tables": {
+    "opts": {
+      "type": "rows", "key": "ref",
+      "columns": [ { "id": "ref", "type": "text" }, { "id": "label", "type": "text" }, { "id": "code", "type": "text" }, { "id": "x", "type": "number" } ],
+      "rows": [ ["r1", "Ten", "C-10", 10], ["r2", "Twenty", "C-20", 20] ]
+    }
+  }
+}

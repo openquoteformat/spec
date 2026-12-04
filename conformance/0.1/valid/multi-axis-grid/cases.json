@@ -1,0 +1,22 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "m1-defaults", "description": "strap, 1500 -> 2000, 900 -> 1200",
+      "input": { "product": "shade" },
+      "expect": { "status": "ok", "unitTotal": "140.00", "lines": [ { "id": "base", "amount": "140.00" } ], "messages": [] } },
+    { "id": "m2-text-axis", "description": "radio, 900 -> 1000, 700 -> 800",
+      "input": { "product": "shade", "values": { "operation": "radio", "height": 900, "width": 700 } },
+      "expect": { "status": "ok", "unitTotal": "200.00", "messages": [] } },
+    { "id": "m3-empty-cell", "description": "radio, 2000, 1200: the cell is null, the price is unavailable",
+      "input": { "product": "shade", "values": { "operation": "radio", "height": 2000, "width": 1200 } },
+      "expect": { "status": "blocked", "unitTotal": null, "lines": [], "messages": [ { "code": "price-unavailable", "on": "base" } ] } },
+    { "id": "m4-combination-not-allowed", "description": "radio with grey is not among the allowed combinations",
+      "input": { "product": "shade", "values": { "operation": "radio", "colour": "grey", "height": 1000, "width": 800 } },
+      "expect": { "status": "blocked", "unitTotal": "200.00",
+                  "properties": { "colour": { "value": "grey", "allowed": ["white", "grey"] } },
+                  "messages": [ { "code": "rule", "rule": "radio_white_only", "severity": "error", "on": "colour" } ] } },
+    { "id": "m5-wildcard", "description": "strap with any colour is allowed (null stands for any value)",
+      "input": { "product": "shade", "values": { "colour": "grey" } },
+      "expect": { "status": "ok", "unitTotal": "140.00", "messages": [] } }
+  ]
+}

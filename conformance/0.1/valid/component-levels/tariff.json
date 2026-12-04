@@ -1,0 +1,44 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "component_levels", "version": "1.0",
+    "label": "Products in products: tariff-decided components and reads across levels (fictitious supplier, fictitious prices)",
+    "currency": "EUR", "defaultLanguage": "en", "defaultDiscountCode": "std"
+  },
+  "supplier": { "id": "cldemo", "name": "Component levels demo (fictitious)" },
+  "discountCodes": [ { "id": "std", "label": "Standard" } ],
+  "products": {
+    "part_a": {
+      "label": "Part A",
+      "properties": [ { "id": "v", "type": "number", "min": 0, "default": 7 } ],
+      "lines": [ { "id": "base", "kind": "base", "price": "3.00" } ]
+    },
+    "part_b": {
+      "label": "Part B",
+      "properties": [
+        { "id": "seen", "type": "number", "default": { "expr": "if_null(parent.sibling_v, -1)" } },
+        { "id": "seen2", "type": "number", "default": { "expr": "if_null(parent.a.v, -2)" } },
+        { "id": "has_a", "type": "boolean", "default": { "expr": "parent.has_a" } }
+      ],
+      "lines": [ { "id": "base", "kind": "base", "price": "2.00" } ]
+    },
+    "house": {
+      "label": "House",
+      "properties": [
+        { "id": "with_a", "type": "boolean" },
+        { "id": "with_b", "type": "boolean" },
+        { "id": "w", "type": "number", "default": 100 }
+      ],
+      "computed": [
+        { "id": "sibling_v", "expr": "a.v" },
+        { "id": "has_a", "expr": "present(a)" }
+      ],
+      "components": [
+        { "id": "a", "accepts": ["part_a"], "presentWhen": "with_a" },
+        { "id": "b", "accepts": ["part_b"], "presentWhen": "with_b and present(a) and w > 50" }
+      ],
+      "rules": [ { "id": "a_is_seven", "when": "a.v == 7", "effect": "info", "message": "Part A is {sibling_v}." } ],
+      "lines": [ { "id": "base", "kind": "base", "price": "10.00" } ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "oqf": "0.1",
+  "language": "fr",
+  "review": "human",
+  "messages": {
+    "tables.ral.rows.ral9016.name": "Blanc signalisation",
+    "tables.ral.rows.ral7016.name": "Gris anthracite",
+    "tables.ral.rows.ral9010.name": "Blanc pur",
+    "tables.ral.rows.ral9005.name": "Noir foncé",
+    "tables.ral.rows.ral7035.name": "Gris clair",
+    "tables.ral.rows.ral8019.name": "Brun gris",
+    "tables.ral.rows.ral9006.name": "Aluminium blanc",
+    "tables.ral.rows.ral1015.name": "Ivoire clair",
+    "tables.ral.rows.ral6005.name": "Vert mousse",
+    "tables.ral.rows.ral5003.name": "Bleu saphir",
+    "tables.ral.rows.other.name": "Autre teinte RAL",
+    "tables.fabrics.rows.ecru5.name": "Écru, ouverture 5 %",
+    "tables.fabrics.rows.grey5.name": "Gris clair, ouverture 5 %",
+    "tables.fabrics.rows.anth3.name": "Anthracite, ouverture 3 %",
+    "tables.fabrics.rows.black1.name": "Noir, ouverture 1 %",
+    "tables.fabrics.rows.sand10.name": "Sable, ouverture 10 %"
+  }
+}

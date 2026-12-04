@@ -1,0 +1,681 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "w1-defaults",
+      "description": "One sash 1200 x 1400, tilt and turn, white joinery, clear glass. Base: row 1600 (height rounds up), column 1200 = 412.00. Weight: frame 3.2 x 5.2 m = 16.64, glass 20 x 1.68 = 33.6, hardware 1.5, so 51.74 kg; eco 0.018 per kg = 0.93, outside unitTotal. Computed by hand.",
+      "input": {
+        "product": "pvc_1"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "412.00",
+        "total": "412.00",
+        "orderCode": "W1-1200x1400-tilt_turn",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "412.00"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.93",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "taxCategory": "standard",
+            "unitAmount": "0.93",
+            "total": "0.93"
+          }
+        ],
+        "measures": [
+          {
+            "id": "weight",
+            "unit": "KGM",
+            "value": 51.74,
+            "total": 51.74
+          }
+        ],
+        "performances": [
+          {
+            "id": "uw",
+            "value": 1.3,
+            "unitText": "W/(m²·K)",
+            "standard": "EN ISO 10077-1"
+          },
+          {
+            "id": "sw",
+            "value": 0.62,
+            "standard": "EN 410"
+          },
+          {
+            "id": "acoustic",
+            "value": 30,
+            "unit": "2N",
+            "standard": "EN ISO 10140"
+          },
+          {
+            "id": "aev",
+            "value": "A*4 E*7B V*A2",
+            "standard": "EN 12207, EN 12208, EN 12210"
+          }
+        ],
+        "certifications": [
+          {
+            "id": "ce",
+            "scheme": "CE",
+            "label": "CE marking",
+            "reference": "EN 14351-1"
+          },
+          {
+            "id": "nf",
+            "scheme": "NF",
+            "label": "NF joinery mark (fictitious)",
+            "level": "Th11 AC1"
+          }
+        ],
+        "visual": {
+          "type": "window/casement",
+          "supplier": "demo",
+          "width": 1200,
+          "height": 1400,
+          "leaves": [
+            {
+              "opening": "tilt-turn",
+              "hinge": "left"
+            }
+          ],
+          "interiorColor": {
+            "ral": "9016"
+          },
+          "exteriorColor": {
+            "ral": "9016",
+            "finish": "textured"
+          },
+          "glazing": {
+            "gloss": 0.6,
+            "frosted": false
+          },
+          "handle": {
+            "height": 800
+          }
+        },
+        "components": {
+          "shutter": []
+        }
+      }
+    },
+    {
+      "id": "w2-two-sashes-shutter",
+      "description": "Two sashes 1800 x 1400, anthracite outside (+8 % of base), frosted glass (28 per m2 x 2.52 = 70.56), handle at 900. A radio roller shutter with a chamfered box (+14) in anthracite slats is a component: its box sits above the window (visual mount top). Weights: window 72.38 + shutter 15.876 = 88.256 kg.",
+      "input": {
+        "product": "pvc_2",
+        "values": {
+          "width": 1800,
+          "height": 1400,
+          "exterior": "anthracite",
+          "glass": "frosted",
+          "handle_height": 900
+        },
+        "components": {
+          "shutter": [
+            {
+              "product": "rs_box",
+              "values": {
+                "slat_color": "anthracite",
+                "motor": "radio",
+                "box_shape": "chamfered"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1312.64",
+        "total": "1312.64",
+        "orderCode": "W2-1800x1400-tilt_turn",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "701.00"
+          },
+          {
+            "id": "exterior",
+            "amount": "56.08"
+          },
+          {
+            "id": "glass",
+            "amount": "70.56"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "1.30",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "taxCategory": "standard",
+            "unitAmount": "1.59",
+            "total": "1.59"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "taxCategory": "standard",
+            "unitAmount": "0.35",
+            "total": "0.35"
+          }
+        ],
+        "measures": [
+          {
+            "id": "weight",
+            "unit": "KGM",
+            "value": 88.256,
+            "total": 88.256
+          }
+        ],
+        "performances": [
+          {
+            "id": "uw",
+            "value": 1.3,
+            "unitText": "W/(m²·K)",
+            "standard": "EN ISO 10077-1"
+          },
+          {
+            "id": "sw",
+            "value": 0.62,
+            "standard": "EN 410"
+          },
+          {
+            "id": "acoustic",
+            "value": 30,
+            "unit": "2N",
+            "standard": "EN ISO 10140"
+          },
+          {
+            "id": "aev",
+            "value": "A*4 E*7B V*A2",
+            "standard": "EN 12207, EN 12208, EN 12210"
+          }
+        ],
+        "certifications": [
+          {
+            "id": "ce",
+            "scheme": "CE",
+            "label": "CE marking",
+            "reference": "EN 14351-1"
+          },
+          {
+            "id": "nf",
+            "scheme": "NF",
+            "label": "NF joinery mark (fictitious)",
+            "level": "Th11 AC1"
+          }
+        ],
+        "visual": {
+          "type": "window/casement",
+          "supplier": "demo",
+          "width": 1800,
+          "height": 1400,
+          "leaves": [
+            {
+              "opening": "tilt-turn",
+              "hinge": "left"
+            },
+            {
+              "opening": "tilt-turn",
+              "hinge": "right"
+            }
+          ],
+          "interiorColor": {
+            "ral": "9016"
+          },
+          "exteriorColor": {
+            "ral": "7016",
+            "finish": "textured"
+          },
+          "glazing": {
+            "gloss": 0.6,
+            "frosted": true
+          },
+          "handle": {
+            "height": 900
+          }
+        },
+        "components": {
+          "shutter": [
+            {
+              "status": "ok",
+              "unitTotal": "485.00",
+              "lines": [
+                {
+                  "id": "base",
+                  "amount": "260.00"
+                },
+                {
+                  "id": "box_shape",
+                  "amount": "14.00"
+                },
+                {
+                  "id": "slat_color",
+                  "amount": "22.00"
+                },
+                {
+                  "id": "motor",
+                  "amount": "189.00"
+                },
+                {
+                  "id": "eco_pmcb",
+                  "amount": "0.29",
+                  "scheme": "FR-REP-PMCB"
+                },
+                {
+                  "id": "eco_deee",
+                  "amount": "0.35",
+                  "scheme": "FR-DEEE"
+                }
+              ],
+              "eco": [
+                {
+                  "scheme": "FR-REP-PMCB",
+                  "taxCategory": "standard",
+                  "unitAmount": "0.29",
+                  "total": "0.29"
+                },
+                {
+                  "scheme": "FR-DEEE",
+                  "taxCategory": "standard",
+                  "unitAmount": "0.35",
+                  "total": "0.35"
+                }
+              ],
+              "measures": [
+                {
+                  "id": "weight",
+                  "unit": "KGM",
+                  "value": 15.876,
+                  "total": 15.876
+                }
+              ],
+              "visual": {
+                "type": "roller-shutter/external",
+                "supplier": "demo",
+                "width": 1800,
+                "height": 1400,
+                "box": {
+                  "kind": "external",
+                  "shape": "chamfered",
+                  "size": 150,
+                  "color": {
+                    "ral": "9016"
+                  }
+                },
+                "slatColor": {
+                  "hex": "#383e42",
+                  "finish": "matt"
+                },
+                "guideColor": {
+                  "ral": "9016"
+                },
+                "open": 0,
+                "mount": "top"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "w3-fixed-right",
+      "description": "A fixed light: the opening choice carries a discount of 25.00 and the handle height is hidden.",
+      "input": {
+        "product": "pvc_1",
+        "values": {
+          "opening": "fixed",
+          "width": 800,
+          "height": 800
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "206.00",
+        "total": "206.00",
+        "orderCode": "W1-800x800-fixed",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "231.00"
+          },
+          {
+            "id": "opening",
+            "amount": "-25.00"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.44",
+            "scheme": "FR-REP-PMCB"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "taxCategory": "standard",
+            "unitAmount": "0.44",
+            "total": "0.44"
+          }
+        ],
+        "measures": [
+          {
+            "id": "weight",
+            "unit": "KGM",
+            "value": 24.54,
+            "total": 24.54
+          }
+        ],
+        "performances": [
+          {
+            "id": "uw",
+            "value": 1.3,
+            "unitText": "W/(m²·K)",
+            "standard": "EN ISO 10077-1"
+          },
+          {
+            "id": "sw",
+            "value": 0.62,
+            "standard": "EN 410"
+          },
+          {
+            "id": "acoustic",
+            "value": 30,
+            "unit": "2N",
+            "standard": "EN ISO 10140"
+          },
+          {
+            "id": "aev",
+            "value": "A*4 E*7B V*A2",
+            "standard": "EN 12207, EN 12208, EN 12210"
+          }
+        ],
+        "certifications": [
+          {
+            "id": "ce",
+            "scheme": "CE",
+            "label": "CE marking",
+            "reference": "EN 14351-1"
+          },
+          {
+            "id": "nf",
+            "scheme": "NF",
+            "label": "NF joinery mark (fictitious)",
+            "level": "Th11 AC1"
+          }
+        ],
+        "visual": {
+          "type": "window/casement",
+          "supplier": "demo",
+          "width": 800,
+          "height": 800,
+          "leaves": [
+            {
+              "opening": "fixed",
+              "hinge": "left"
+            }
+          ],
+          "interiorColor": {
+            "ral": "9016"
+          },
+          "exteriorColor": {
+            "ral": "9016",
+            "finish": "textured"
+          },
+          "glazing": {
+            "gloss": 0.6,
+            "frosted": false
+          },
+          "handle": {
+            "height": null
+          }
+        },
+        "components": {
+          "shutter": []
+        }
+      }
+    },
+    {
+      "id": "w4-triple-glazing-large",
+      "description": "2000 x 1500 two-sash window with triple glazing. Base: row 1600, column 2400 = 843.00; triple glazing 42.00 per m2 x 3.0 m2 = 126.00; total 969.00. The performances follow the glazing: Uw 1.1 instead of 1.3, Sw 0.5, Rw+Ctr 33 dB. The width is above 1800 mm, so the conditional NF mark no longer applies; CE does. The performances change no price.",
+      "input": {
+        "product": "pvc_2",
+        "values": {
+          "width": 2000,
+          "height": 1500,
+          "glazing_type": "triple"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "969.00",
+        "total": "969.00"
+      }
+    },
+    {
+      "id": "w5-belgium",
+      "description": "Market BE, the defaults of w1. The price is the one of w1 (412.00); the French eco-contribution is a line of market FR only (market == 'FR'), so there is no eco line; frosted glass is hidden in Belgium (mode hide) and is not in `allowed`; the Belgian pallet rule gives an information message. Computed by hand from w1.",
+      "input": {
+        "product": "pvc_1",
+        "market": "BE"
+      },
+      "expect": {
+        "status": "ok",
+        "market": "BE",
+        "unitTotal": "412.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "412.00"
+          }
+        ],
+        "eco": [],
+        "properties": {
+          "glass": {
+            "value": "clear",
+            "allowed": [
+              "clear"
+            ]
+          }
+        },
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "pallet_be",
+            "severity": "info",
+            "text": "Width 1200 mm, 1 sash: delivered on a pallet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "w6-belgium-hidden-value-fr-be",
+      "description": "Market BE, language fr-BE (catalogue translations/fr-BE.json): an explicit input of the hidden value 'frosted' is not used (the default 'clear' stays); the line label and the message are in the words of the fr-BE catalogue, and the plural of the message follows the French rules (1 vantail).",
+      "input": {
+        "product": "pvc_1",
+        "market": "BE",
+        "language": "fr-BE",
+        "values": {
+          "glass": "frosted"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "412.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "412.00",
+            "label": "Châssis PVC, 1 vantail"
+          }
+        ],
+        "properties": {
+          "glass": {
+            "value": "clear",
+            "origin": "default",
+            "allowed": [
+              "clear"
+            ]
+          }
+        },
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "pallet_be",
+            "text": "Largeur 1200 mm, 1 vantail : livraison sur palette."
+          }
+        ]
+      }
+    },
+    {
+      "id": "w7-belgium-warning-nl-be",
+      "description": "Market BE, language nl-BE: acoustic glazing is sold in Belgium with a warning (mode warn): it stays allowed and priced (412.00 + 55.00 x 1.68 = 504.40), and the message market-warning has the text of the nl-BE catalogue.",
+      "input": {
+        "product": "pvc_1",
+        "market": "BE",
+        "language": "nl-BE",
+        "values": {
+          "glazing_type": "acoustic"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "504.40",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "412.00",
+            "label": "PVC raam, 1 vleugel"
+          },
+          {
+            "id": "glazing_type",
+            "amount": "92.40"
+          }
+        ],
+        "properties": {
+          "glazing_type": {
+            "value": "acoustic",
+            "allowed": [
+              "double",
+              "triple",
+              "acoustic"
+            ]
+          }
+        },
+        "messages": [
+          {
+            "code": "market-warning",
+            "severity": "warning",
+            "on": "glazing_type",
+            "text": "Akoestische beglazing wordt in Frankrijk gemaakt: in België geldt een langere levertermijn."
+          },
+          {
+            "code": "rule",
+            "rule": "pallet_be",
+            "text": "Breedte 1200 mm, 1 vleugel: levering op een pallet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "w8-shutter-belgium",
+      "description": "A roller shutter with a radio motor in Belgium: the French schemes FR-REP-PMCB and FR-DEEE do not apply, the Belgian one does (0.40, outside unitTotal).",
+      "input": {
+        "product": "rs_box",
+        "market": "BE",
+        "values": {
+          "motor": "radio"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "403.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "214.00"
+          },
+          {
+            "id": "motor",
+            "amount": "189.00"
+          },
+          {
+            "id": "eco_recupel",
+            "amount": "0.40",
+            "scheme": "BE-WEEE"
+          }
+        ],
+        "eco": [
+          {
+            "scheme": "BE-WEEE",
+            "taxCategory": "standard",
+            "unitAmount": "0.40",
+            "total": "0.40"
+          }
+        ]
+      }
+    },
+    {
+      "id": "w9-france-in-fr-be",
+      "description": "Market FR (the default market) with the language fr-BE: the same prices as w1 and the French eco-contribution, with the label of the fr-BE catalogue; an untranslated text (the property label Glass) stays in English, the default language.",
+      "input": {
+        "product": "pvc_1",
+        "language": "fr-BE"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "412.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "412.00",
+            "label": "Châssis PVC, 1 vantail"
+          },
+          {
+            "id": "eco_pmcb",
+            "amount": "0.93",
+            "label": "Éco-contribution, produits du bâtiment"
+          }
+        ],
+        "properties": {
+          "glass": {
+            "allowed": [
+              "clear",
+              "frosted"
+            ]
+          }
+        },
+        "messages": []
+      }
+    },
+    {
+      "id": "w10-not-sold-in-germany",
+      "description": "Market DE is not in tariff.markets: the item is blocked with the message not-sold-in-market (the mode of the tariff, block, since marketMode is absent).",
+      "input": {
+        "product": "pvc_1",
+        "market": "DE"
+      },
+      "expect": {
+        "status": "blocked",
+        "market": "DE",
+        "messages": [
+          {
+            "code": "not-sold-in-market",
+            "severity": "error"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "c1-defaults",
+      "description": "The semantic codes final-slat, bottom-bar, installation.built-in and opening.tilt-and-turn have hyphens and are valid (2.1); they change nothing in a calculation. base 100.00, installation 10.00, opening 20.00, slat 3.00, bar 2.00: total 135.00.",
+      "input": {
+        "product": "window"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "135.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00"
+          },
+          {
+            "id": "installation",
+            "amount": "10.00"
+          },
+          {
+            "id": "opening",
+            "amount": "20.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2-other-values",
+      "description": "surface and fixed have no price: 100.00 + 3.00 + 2.00.",
+      "input": {
+        "product": "window",
+        "values": {
+          "installation": "surface",
+          "opening": "fixed"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "105.00"
+      }
+    }
+  ]
+}

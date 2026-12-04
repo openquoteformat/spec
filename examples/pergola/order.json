@@ -1,0 +1,506 @@
+{
+  "oqf": "0.1",
+  "order": {
+    "id": "D-2026-00417",
+    "date": "2026-11-12",
+    "reference": "Smith site",
+    "requestedDelivery": "2026-12-08",
+    "comment": "Morning delivery"
+  },
+  "supplier": {
+    "id": "demo"
+  },
+  "dealer": {
+    "id": "GB-0042",
+    "name": "Northern Shutters (fictitious)",
+    "account": "C01234",
+    "contact": {
+      "name": "A. Taylor",
+      "email": "commandes@example.com",
+      "phone": "+44 20 7946 0000"
+    }
+  },
+  "delivery": {
+    "name": "Northern Shutters, depot",
+    "address": {
+      "lines": [
+        "12 Workshop Street"
+      ],
+      "postalCode": "AB1 2CD",
+      "city": "Exampleton",
+      "country": "GB"
+    },
+    "contact": {
+      "name": "Reception",
+      "phone": "+44 20 7946 0001"
+    },
+    "instructions": "Dock no. 2"
+  },
+  "tariff": {
+    "id": "demo_outdoor",
+    "version": "2026.1",
+    "sha256": "f600ed4ca9e3648f9797e92baa5bf38c43fc0e74976242365eb0cb18376b7134"
+  },
+  "items": [
+    {
+      "line": 1,
+      "mark": "South terrace",
+      "input": {
+        "product": "bioclim_px",
+        "stage": "order",
+        "language": "en",
+        "values": {
+          "width": 4500,
+          "lighting": "led",
+          "front_closure": "screen",
+          "drain_side": "left"
+        },
+        "components": {
+          "left_screen": [
+            {
+              "product": "screen_zip",
+              "values": {
+                "fabric": "s1_black"
+              }
+            }
+          ]
+        }
+      },
+      "result": {
+        "oqf": "0.1",
+        "tariff": {
+          "id": "demo_outdoor",
+          "version": "2026.1"
+        },
+        "product": "bioclim_px",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 4500,
+            "origin": "input"
+          },
+          {
+            "id": "projection",
+            "visible": true,
+            "value": 3500,
+            "origin": "default"
+          },
+          {
+            "id": "passage_height",
+            "visible": true,
+            "value": 2500,
+            "origin": "default"
+          },
+          {
+            "id": "structure_color",
+            "visible": true,
+            "value": "ral7016",
+            "origin": "default",
+            "allowed": [
+              "ral9016",
+              "ral7016"
+            ]
+          },
+          {
+            "id": "power_supply",
+            "visible": true,
+            "value": true,
+            "origin": "default"
+          },
+          {
+            "id": "lighting",
+            "visible": true,
+            "value": "led",
+            "origin": "input",
+            "allowed": [
+              "none",
+              "led"
+            ]
+          },
+          {
+            "id": "front_closure",
+            "visible": true,
+            "value": "screen",
+            "origin": "input",
+            "allowed": [
+              "none",
+              "screen"
+            ]
+          },
+          {
+            "id": "drain_side",
+            "visible": true,
+            "value": "left",
+            "origin": "input",
+            "allowed": [
+              "left",
+              "right"
+            ]
+          }
+        ],
+        "components": [
+          {
+            "id": "left_screen",
+            "instances": [
+              {
+                "product": "screen_zip",
+                "stage": "order",
+                "quantity": 1,
+                "status": "ok",
+                "properties": [
+                  {
+                    "id": "width",
+                    "visible": true,
+                    "value": 3380,
+                    "origin": "bound"
+                  },
+                  {
+                    "id": "height",
+                    "visible": true,
+                    "value": 2350,
+                    "origin": "bound"
+                  },
+                  {
+                    "id": "fabric",
+                    "visible": true,
+                    "value": "s1_black",
+                    "origin": "input",
+                    "allowed": [
+                      "s5_grey",
+                      "s5_anthracite",
+                      "s1_black"
+                    ]
+                  },
+                  {
+                    "id": "box_color",
+                    "visible": true,
+                    "value": "ral7016",
+                    "origin": "default",
+                    "allowed": [
+                      "ral9016",
+                      "ral7016",
+                      "other"
+                    ]
+                  },
+                  {
+                    "id": "operation",
+                    "visible": true,
+                    "value": "motor_radio",
+                    "origin": "default",
+                    "allowed": [
+                      "crank",
+                      "motor_radio"
+                    ]
+                  }
+                ],
+                "components": [],
+                "messages": [],
+                "lines": [
+                  {
+                    "id": "base",
+                    "kind": "base",
+                    "label": "Zip vertical screen",
+                    "amount": "1270.00",
+                    "discountCode": "screen",
+                    "visibility": "customer"
+                  },
+                  {
+                    "id": "fabric",
+                    "kind": "option",
+                    "label": "Fabric: Blackout fabric, black",
+                    "amount": "95.00",
+                    "discountCode": "fabric",
+                    "visibility": "customer"
+                  },
+                  {
+                    "id": "operation",
+                    "kind": "option",
+                    "label": "Operation: Radio motor",
+                    "amount": "210.00",
+                    "discountCode": "motor",
+                    "visibility": "customer"
+                  },
+                  {
+                    "id": "eco_pmcb",
+                    "kind": "eco",
+                    "label": "Eco-contribution, building products",
+                    "amount": "0.33",
+                    "discountCode": "screen",
+                    "visibility": "customer",
+                    "scheme": "FR-REP-PMCB",
+                    "taxCategory": "standard"
+                  },
+                  {
+                    "id": "eco_deee",
+                    "kind": "eco",
+                    "label": "Eco-contribution, electrical equipment",
+                    "amount": "0.35",
+                    "discountCode": "screen",
+                    "visibility": "customer",
+                    "scheme": "FR-DEEE",
+                    "taxCategory": "standard"
+                  }
+                ],
+                "unitTotal": "1575.00",
+                "total": "1575.00",
+                "eco": [
+                  {
+                    "scheme": "FR-REP-PMCB",
+                    "taxCategory": "standard",
+                    "unitAmount": "0.33",
+                    "total": "0.33"
+                  },
+                  {
+                    "scheme": "FR-DEEE",
+                    "taxCategory": "standard",
+                    "unitAmount": "0.35",
+                    "total": "0.35"
+                  }
+                ],
+                "measures": [
+                  {
+                    "id": "weight",
+                    "unit": "KGM",
+                    "value": 18.32636,
+                    "total": 18.32636
+                  }
+                ],
+                "orderCode": "SZ-3380x2350-s1_black",
+                "visual": {
+                  "type": "screen/zip",
+                  "supplier": "demo",
+                  "width": 3380,
+                  "height": 2350,
+                  "fabric": "s1_black",
+                  "box_color": "ral7016"
+                },
+                "ignored": [],
+                "rejected": []
+              }
+            ]
+          },
+          {
+            "id": "right_screen",
+            "instances": []
+          },
+          {
+            "id": "front_screen",
+            "instances": [
+              {
+                "product": "screen_zip",
+                "stage": "order",
+                "quantity": 1,
+                "status": "ok",
+                "properties": [
+                  {
+                    "id": "width",
+                    "visible": true,
+                    "value": 4260,
+                    "origin": "bound"
+                  },
+                  {
+                    "id": "height",
+                    "visible": true,
+                    "value": 2350,
+                    "origin": "bound"
+                  },
+                  {
+                    "id": "fabric",
+                    "visible": true,
+                    "value": "s5_grey",
+                    "origin": "default",
+                    "allowed": [
+                      "s5_grey",
+                      "s5_anthracite",
+                      "s1_black"
+                    ]
+                  },
+                  {
+                    "id": "box_color",
+                    "visible": true,
+                    "value": "ral7016",
+                    "origin": "default",
+                    "allowed": [
+                      "ral9016",
+                      "ral7016",
+                      "other"
+                    ]
+                  },
+                  {
+                    "id": "operation",
+                    "visible": true,
+                    "value": "motor_radio",
+                    "origin": "default",
+                    "allowed": [
+                      "motor_radio"
+                    ]
+                  }
+                ],
+                "components": [],
+                "messages": [],
+                "lines": [
+                  {
+                    "id": "base",
+                    "kind": "base",
+                    "label": "Zip vertical screen",
+                    "amount": "1470.00",
+                    "discountCode": "screen",
+                    "visibility": "customer"
+                  },
+                  {
+                    "id": "operation",
+                    "kind": "option",
+                    "label": "Operation: Radio motor",
+                    "amount": "210.00",
+                    "discountCode": "motor",
+                    "visibility": "customer"
+                  },
+                  {
+                    "id": "eco_pmcb",
+                    "kind": "eco",
+                    "label": "Eco-contribution, building products",
+                    "amount": "0.39",
+                    "discountCode": "screen",
+                    "visibility": "customer",
+                    "scheme": "FR-REP-PMCB",
+                    "taxCategory": "standard"
+                  },
+                  {
+                    "id": "eco_deee",
+                    "kind": "eco",
+                    "label": "Eco-contribution, electrical equipment",
+                    "amount": "0.35",
+                    "discountCode": "screen",
+                    "visibility": "customer",
+                    "scheme": "FR-DEEE",
+                    "taxCategory": "standard"
+                  }
+                ],
+                "unitTotal": "1680.00",
+                "total": "1680.00",
+                "eco": [
+                  {
+                    "scheme": "FR-REP-PMCB",
+                    "taxCategory": "standard",
+                    "unitAmount": "0.39",
+                    "total": "0.39"
+                  },
+                  {
+                    "scheme": "FR-DEEE",
+                    "taxCategory": "standard",
+                    "unitAmount": "0.35",
+                    "total": "0.35"
+                  }
+                ],
+                "measures": [
+                  {
+                    "id": "weight",
+                    "unit": "KGM",
+                    "value": 21.69618,
+                    "total": 21.69618
+                  }
+                ],
+                "orderCode": "SZ-4260x2350-s5_grey",
+                "visual": {
+                  "type": "screen/zip",
+                  "supplier": "demo",
+                  "width": 4260,
+                  "height": 2350,
+                  "fabric": "s5_grey",
+                  "box_color": "ral7016"
+                },
+                "ignored": [],
+                "rejected": []
+              }
+            ]
+          }
+        ],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "label": "Bioclimatic pergola PX",
+            "amount": "9730.00",
+            "discountCode": "pergola",
+            "visibility": "customer"
+          },
+          {
+            "id": "lighting",
+            "kind": "option",
+            "label": "Lighting: Perimeter LED, radio dimmer",
+            "amount": "490.00",
+            "discountCode": "accessories",
+            "visibility": "customer"
+          },
+          {
+            "id": "screen_fitting",
+            "kind": "fee",
+            "label": "Factory fitting of the screens",
+            "amount": "120.00",
+            "discountCode": "pergola",
+            "visibility": "customer"
+          },
+          {
+            "id": "eco_pmcb",
+            "kind": "eco",
+            "label": "Eco-contribution, building products",
+            "amount": "6.15",
+            "discountCode": "pergola",
+            "visibility": "customer",
+            "scheme": "FR-REP-PMCB",
+            "taxCategory": "standard"
+          }
+        ],
+        "unitTotal": "13595.00",
+        "total": "13595.00",
+        "eco": [
+          {
+            "scheme": "FR-REP-PMCB",
+            "taxCategory": "standard",
+            "unitAmount": "6.87",
+            "total": "6.87"
+          },
+          {
+            "scheme": "FR-DEEE",
+            "taxCategory": "standard",
+            "unitAmount": "0.70",
+            "total": "0.70"
+          }
+        ],
+        "measures": [
+          {
+            "id": "weight",
+            "unit": "KGM",
+            "value": 381.52254,
+            "total": 381.52254
+          }
+        ],
+        "orderCode": "PX-4500x3500-ral7016",
+        "visual": {
+          "type": "pergola/bioclimatic",
+          "supplier": "demo",
+          "model": "px",
+          "width": 4500,
+          "depth": 3500,
+          "height": 2500,
+          "posts": 4,
+          "structureColor": {
+            "ral": "7016"
+          },
+          "bladeColor": {
+            "ral": "7016"
+          },
+          "bladeAngle": 0,
+          "led": "perimeter"
+        },
+        "ignored": [],
+        "rejected": []
+      }
+    }
+  ]
+}

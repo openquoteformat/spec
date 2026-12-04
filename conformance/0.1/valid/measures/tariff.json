@@ -1,0 +1,51 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "measures_demo", "version": "1",
+    "label": "Measures (fictitious)",
+    "currency": "EUR", "defaultLanguage": "en", "defaultDiscountCode": "std"
+  },
+  "supplier": { "id": "demo", "name": "Demo Windows (fictitious)" },
+  "discountCodes": [ { "id": "std", "label": "Standard" } ],
+  "products": {
+    "shutter": {
+      "label": "Shutter",
+      "properties": [
+        { "id": "width", "type": "number", "unit": "MMT", "default": 1000 }
+      ],
+      "measures": {
+        "weight": { "unit": "KGM", "label": "Weight", "value": "3.2 + 5 * width / 1000" }
+      },
+      "lines": [ { "id": "base", "kind": "base", "price": "80.00" } ]
+    },
+    "window": {
+      "label": "Window",
+      "constants": { "frame_kg": 7.5 },
+      "properties": [
+        { "id": "width", "type": "number", "unit": "MMT", "default": 1200 },
+        { "id": "height", "type": "number", "unit": "MMT", "default": 1000 },
+        { "id": "glass", "type": "choice", "values": [ { "id": "single" }, { "id": "double" }, { "id": "triple" } ] }
+      ],
+      "components": [ { "id": "shutter", "accepts": ["shutter"], "max": 2 } ],
+      "measures": {
+        "area": { "unit": "MTK", "value": "width * height / 1000000" },
+        "weight": { "unit": "KGM", "label": "Weight", "value": "lookup(glass_kg, glass, kg_m2) * width * height / 1000000 + frame_kg" }
+      },
+      "rules": [
+        { "id": "heavy", "when": "measure.weight > 40", "effect": "warn", "on": "glass", "message": "Weight {measure.weight} kg: two people are needed." }
+      ],
+      "lines": [
+        { "id": "base", "kind": "base", "price": "200.00" },
+        { "id": "carriage", "kind": "fee", "label": "Carriage", "price": { "rate": "0.50", "quantity": "measure.weight", "unit": "KGM" } }
+      ]
+    }
+  },
+  "tables": {
+    "glass_kg": {
+      "type": "rows",
+      "columns": [ { "id": "glass", "type": "text" }, { "id": "kg_m2", "type": "number" } ],
+      "key": "glass",
+      "rows": [ ["single", 10], ["double", 20], ["triple", 30] ]
+    }
+  }
+}

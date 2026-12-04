@@ -1,0 +1,1095 @@
+{
+ "oqf": "0.1",
+ "vocabulary": "draft 0",
+ "description": {
+  "en": "Shared semantic codes with the trade wording and a plain wording for end customers. Draft: codes may change until the vocabulary is published as stable.",
+  "de": "Gemeinsame semantische Codes mit der Fachbezeichnung und einer einfachen Formulierung für Endkunden. Entwurf: Die Codes können sich ändern, bis das Vokabular als stabil veröffentlicht wird."
+ },
+ "codes": [
+  {
+   "code": "dimension.width",
+   "kind": "property",
+   "label": {
+    "en": "Width",
+    "de": "Breite"
+   }
+  },
+  {
+   "code": "dimension.height",
+   "kind": "property",
+   "label": {
+    "en": "Height",
+    "de": "Höhe"
+   }
+  },
+  {
+   "code": "dimension.depth",
+   "kind": "property",
+   "label": {
+    "en": "Depth",
+    "de": "Tiefe"
+   }
+  },
+  {
+   "code": "dimension.projection",
+   "kind": "property",
+   "label": {
+    "en": "Projection",
+    "de": "Ausfall"
+   },
+   "simple": {
+    "en": "How far it extends from the wall",
+    "de": "Wie weit das Produkt von der Wand absteht"
+   }
+  },
+  {
+   "code": "dimension.thickness",
+   "kind": "property",
+   "label": {
+    "en": "Thickness",
+    "de": "Dicke"
+   }
+  },
+  {
+   "code": "operation",
+   "kind": "property",
+   "label": {
+    "en": "Operation",
+    "de": "Bedienung"
+   },
+   "simple": {
+    "en": "How it is opened and closed",
+    "de": "Wie es geöffnet und geschlossen wird"
+   }
+  },
+  {
+   "code": "operation.manual",
+   "kind": "value",
+   "label": {
+    "en": "Manual",
+    "de": "Manuell"
+   },
+   "simple": {
+    "en": "Opened and closed by hand",
+    "de": "Wird von Hand geöffnet und geschlossen"
+   }
+  },
+  {
+   "code": "operation.strap",
+   "kind": "value",
+   "label": {
+    "en": "Strap",
+    "de": "Gurt"
+   },
+   "simple": {
+    "en": "A strap to pull",
+    "de": "Ein Gurt zum Ziehen"
+   }
+  },
+  {
+   "code": "operation.crank",
+   "kind": "value",
+   "label": {
+    "en": "Crank",
+    "de": "Kurbel"
+   },
+   "simple": {
+    "en": "A handle to turn",
+    "de": "Eine Kurbel zum Drehen"
+   }
+  },
+  {
+   "code": "operation.motor.wired",
+   "kind": "value",
+   "label": {
+    "en": "Wired motor",
+    "de": "Kabelmotor"
+   },
+   "simple": {
+    "en": "A motor with a wall switch",
+    "de": "Ein Motor mit Wandschalter"
+   }
+  },
+  {
+   "code": "operation.motor.radio",
+   "kind": "value",
+   "label": {
+    "en": "Radio motor",
+    "de": "Funkmotor"
+   },
+   "simple": {
+    "en": "A motor with a remote control",
+    "de": "Ein Motor mit Fernbedienung"
+   }
+  },
+  {
+   "code": "operation.motor.solar",
+   "kind": "value",
+   "label": {
+    "en": "Solar motor",
+    "de": "Solarmotor"
+   },
+   "simple": {
+    "en": "A motor powered by a small solar panel, with no cable to run",
+    "de": "Ein Motor mit kleinem Solarpanel, ohne Kabel"
+   }
+  },
+  {
+   "code": "operation.side",
+   "kind": "property",
+   "label": {
+    "en": "Operation side",
+    "de": "Bedienseite"
+   },
+   "simple": {
+    "en": "The side where the control is",
+    "de": "Die Seite, auf der sich die Bedienung befindet"
+   }
+  },
+  {
+   "code": "sensor.wind",
+   "kind": "value",
+   "label": {
+    "en": "Wind sensor",
+    "de": "Windsensor"
+   },
+   "simple": {
+    "en": "Retracts the product by itself when the wind rises",
+    "de": "Fährt das Produkt von selbst ein, wenn der Wind auffrischt"
+   }
+  },
+  {
+   "code": "sensor.sun",
+   "kind": "value",
+   "label": {
+    "en": "Sun sensor",
+    "de": "Sonnensensor"
+   },
+   "simple": {
+    "en": "Lowers or extends the product by itself when the sun shines",
+    "de": "Fährt das Produkt von selbst aus, wenn die Sonne scheint"
+   }
+  },
+  {
+   "code": "sensor.rain",
+   "kind": "value",
+   "label": {
+    "en": "Rain sensor",
+    "de": "Regensensor"
+   },
+   "simple": {
+    "en": "Closes the roof by itself when it rains",
+    "de": "Schließt das Dach von selbst, wenn es regnet"
+   }
+  },
+  {
+   "code": "color.structure",
+   "kind": "property",
+   "label": {
+    "en": "Structure colour",
+    "de": "Farbe der Konstruktion"
+   }
+  },
+  {
+   "code": "color.frame",
+   "kind": "property",
+   "label": {
+    "en": "Frame colour",
+    "de": "Rahmenfarbe"
+   }
+  },
+  {
+   "code": "color.box",
+   "kind": "property",
+   "label": {
+    "en": "Box colour",
+    "de": "Kastenfarbe"
+   }
+  },
+  {
+   "code": "color.curtain",
+   "kind": "property",
+   "label": {
+    "en": "Curtain colour",
+    "de": "Behangfarbe"
+   },
+   "simple": {
+    "en": "The colour of the part that rolls down",
+    "de": "Die Farbe des Teils, das herunterfährt"
+   }
+  },
+  {
+   "code": "color.guide",
+   "kind": "property",
+   "label": {
+    "en": "Guide colour",
+    "de": "Führungsschienenfarbe"
+   }
+  },
+  {
+   "code": "color.outside",
+   "kind": "property",
+   "label": {
+    "en": "Outside colour",
+    "de": "Außenfarbe"
+   }
+  },
+  {
+   "code": "color.inside",
+   "kind": "property",
+   "label": {
+    "en": "Inside colour",
+    "de": "Innenfarbe"
+   }
+  },
+  {
+   "code": "box",
+   "kind": "element",
+   "label": {
+    "en": "Box",
+    "de": "Kasten"
+   },
+   "simple": {
+    "en": "The housing at the top that holds the rolled-up product",
+    "de": "Das Gehäuse oben, in dem das aufgerollte Produkt sitzt"
+   }
+  },
+  {
+   "code": "guide",
+   "kind": "element",
+   "label": {
+    "en": "Guide",
+    "de": "Führungsschiene"
+   },
+   "simple": {
+    "en": "The vertical rail the product slides in",
+    "de": "Die senkrechte Schiene, in der das Produkt läuft"
+   }
+  },
+  {
+   "code": "curtain",
+   "kind": "element",
+   "label": {
+    "en": "Curtain",
+    "de": "Behang"
+   },
+   "simple": {
+    "en": "The part made of slats that rolls down",
+    "de": "Der Teil aus Lamellen, der herunterfährt"
+   }
+  },
+  {
+   "code": "final-slat",
+   "kind": "element",
+   "label": {
+    "en": "Final slat",
+    "de": "Endleiste"
+   },
+   "simple": {
+    "en": "The bar at the bottom of the shutter",
+    "de": "Die Leiste am unteren Ende des Rollladens"
+   }
+  },
+  {
+   "code": "bottom-bar",
+   "kind": "element",
+   "label": {
+    "en": "Bottom bar",
+    "de": "Abschlussprofil"
+   },
+   "simple": {
+    "en": "The bar that keeps the fabric taut at the bottom",
+    "de": "Das Profil, das den Stoff unten spannt"
+   }
+  },
+  {
+   "code": "slat",
+   "kind": "element",
+   "label": {
+    "en": "Slat",
+    "de": "Lamelle"
+   }
+  },
+  {
+   "code": "fabric",
+   "kind": "property",
+   "label": {
+    "en": "Fabric",
+    "de": "Stoff"
+   }
+  },
+  {
+   "code": "fabric.openness",
+   "kind": "property",
+   "label": {
+    "en": "Openness factor",
+    "de": "Offenheitsfaktor"
+   },
+   "simple": {
+    "en": "How much light and view the fabric lets through",
+    "de": "Wie viel Licht und Durchblick der Stoff zulässt"
+   }
+  },
+  {
+   "code": "fabric.collection",
+   "kind": "property",
+   "label": {
+    "en": "Fabric collection",
+    "de": "Stoffkollektion"
+   }
+  },
+  {
+   "code": "valance",
+   "kind": "element",
+   "label": {
+    "en": "Valance",
+    "de": "Volant"
+   },
+   "simple": {
+    "en": "The strip of fabric that hangs at the front",
+    "de": "Der Stoffstreifen, der vorne herunterhängt"
+   }
+  },
+  {
+   "code": "mesh",
+   "kind": "element",
+   "label": {
+    "en": "Mesh",
+    "de": "Gewebe"
+   }
+  },
+  {
+   "code": "installation",
+   "kind": "property",
+   "label": {
+    "en": "Installation type",
+    "de": "Einbauart"
+   }
+  },
+  {
+   "code": "installation.renovation",
+   "kind": "value",
+   "label": {
+    "en": "Renovation",
+    "de": "Renovierung"
+   },
+   "simple": {
+    "en": "Fitted on an existing window, without building work",
+    "de": "Auf ein bestehendes Fenster montiert, ohne Bauarbeiten"
+   }
+  },
+  {
+   "code": "installation.built-in",
+   "kind": "value",
+   "label": {
+    "en": "Built-in",
+    "de": "Einbau"
+   },
+   "simple": {
+    "en": "Fitted in a box built into the wall",
+    "de": "In einen in die Wand eingebauten Kasten montiert"
+   }
+  },
+  {
+   "code": "mounting",
+   "kind": "property",
+   "label": {
+    "en": "Mounting",
+    "de": "Befestigung"
+   }
+  },
+  {
+   "code": "mounting.wall",
+   "kind": "value",
+   "label": {
+    "en": "Wall mounting",
+    "de": "Wandmontage"
+   },
+   "simple": {
+    "en": "Fixed to the wall",
+    "de": "An der Wand befestigt"
+   }
+  },
+  {
+   "code": "mounting.ceiling",
+   "kind": "value",
+   "label": {
+    "en": "Ceiling mounting",
+    "de": "Deckenmontage"
+   },
+   "simple": {
+    "en": "Fixed under a ceiling or a balcony",
+    "de": "Unter einer Decke oder einem Balkon befestigt"
+   }
+  },
+  {
+   "code": "mounting.freestanding",
+   "kind": "value",
+   "label": {
+    "en": "Freestanding",
+    "de": "Freistehend"
+   },
+   "simple": {
+    "en": "Stands on its own posts, away from the house",
+    "de": "Steht auf eigenen Pfosten, ohne das Haus zu berühren"
+   }
+  },
+  {
+   "code": "mounting.reveal",
+   "kind": "value",
+   "label": {
+    "en": "Reveal mounting",
+    "de": "Montage in der Laibung"
+   },
+   "simple": {
+    "en": "Fitted inside the wall opening",
+    "de": "In der Wandöffnung montiert"
+   }
+  },
+  {
+   "code": "mounting.face",
+   "kind": "value",
+   "label": {
+    "en": "Face mounting",
+    "de": "Vorderkantenmontage"
+   },
+   "simple": {
+    "en": "Fitted on the wall, around the opening",
+    "de": "Auf der Wand rund um die Öffnung montiert"
+   }
+  },
+  {
+   "code": "structure",
+   "kind": "element",
+   "label": {
+    "en": "Structure",
+    "de": "Konstruktion"
+   }
+  },
+  {
+   "code": "structure.posts",
+   "kind": "property",
+   "label": {
+    "en": "Number of posts",
+    "de": "Anzahl der Pfosten"
+   }
+  },
+  {
+   "code": "roof",
+   "kind": "element",
+   "label": {
+    "en": "Roof",
+    "de": "Dach"
+   }
+  },
+  {
+   "code": "roof.louvres.adjustable",
+   "kind": "value",
+   "label": {
+    "en": "Adjustable louvres",
+    "de": "Drehbare Lamellen"
+   },
+   "simple": {
+    "en": "A roof whose slats turn to let the sun through or to block it",
+    "de": "Ein Dach, dessen Lamellen sich drehen, um Sonne durchzulassen oder abzuhalten"
+   }
+  },
+  {
+   "code": "roof.louvres.retractable",
+   "kind": "value",
+   "label": {
+    "en": "Retractable louvres",
+    "de": "Einschiebbare Lamellen"
+   },
+   "simple": {
+    "en": "A roof whose slats slide away to open it completely",
+    "de": "Ein Dach, dessen Lamellen zur Seite fahren und es ganz öffnen"
+   }
+  },
+  {
+   "code": "roof.fabric",
+   "kind": "value",
+   "label": {
+    "en": "Fabric roof",
+    "de": "Stoffdach"
+   }
+  },
+  {
+   "code": "drainage.side",
+   "kind": "property",
+   "label": {
+    "en": "Drainage side",
+    "de": "Abflussseite"
+   },
+   "simple": {
+    "en": "The side where rain water runs out",
+    "de": "Die Seite, auf der das Regenwasser abläuft"
+   }
+  },
+  {
+   "code": "lighting",
+   "kind": "property",
+   "label": {
+    "en": "Lighting",
+    "de": "Beleuchtung"
+   }
+  },
+  {
+   "code": "lighting.none",
+   "kind": "value",
+   "label": {
+    "en": "No lighting",
+    "de": "Ohne Beleuchtung"
+   }
+  },
+  {
+   "code": "lighting.led.perimeter",
+   "kind": "value",
+   "label": {
+    "en": "Perimeter LED",
+    "de": "Umlaufende LED"
+   },
+   "simple": {
+    "en": "Lighting all around the roof",
+    "de": "Beleuchtung rund um das Dach"
+   }
+  },
+  {
+   "code": "lighting.led.louvres",
+   "kind": "value",
+   "label": {
+    "en": "LED in the louvres",
+    "de": "LED in den Lamellen"
+   },
+   "simple": {
+    "en": "Lighting built into the roof slats",
+    "de": "In die Dachlamellen integrierte Beleuchtung"
+   }
+  },
+  {
+   "code": "accessory.heating",
+   "kind": "property",
+   "label": {
+    "en": "Heating",
+    "de": "Heizung"
+   }
+  },
+  {
+   "code": "side.left",
+   "kind": "component",
+   "label": {
+    "en": "Left side",
+    "de": "Linke Seite"
+   }
+  },
+  {
+   "code": "side.right",
+   "kind": "component",
+   "label": {
+    "en": "Right side",
+    "de": "Rechte Seite"
+   }
+  },
+  {
+   "code": "side.front",
+   "kind": "component",
+   "label": {
+    "en": "Front side",
+    "de": "Vorderseite"
+   }
+  },
+  {
+   "code": "side.back",
+   "kind": "component",
+   "label": {
+    "en": "Back side",
+    "de": "Rückseite"
+   }
+  },
+  {
+   "code": "side.top",
+   "kind": "component",
+   "label": {
+    "en": "Top part",
+    "de": "Oberer Teil"
+   }
+  },
+  {
+   "code": "sash.count",
+   "kind": "property",
+   "label": {
+    "en": "Number of sashes",
+    "de": "Anzahl der Flügel"
+   },
+   "simple": {
+    "en": "How many opening parts the window has",
+    "de": "Wie viele zu öffnende Teile das Fenster hat"
+   }
+  },
+  {
+   "code": "mullion",
+   "kind": "element",
+   "label": {
+    "en": "Mullion",
+    "de": "Pfosten"
+   },
+   "simple": {
+    "en": "The vertical bar between two panes",
+    "de": "Der senkrechte Steg zwischen zwei Scheiben"
+   }
+  },
+  {
+   "code": "transom",
+   "kind": "element",
+   "label": {
+    "en": "Transom",
+    "de": "Riegel"
+   },
+   "simple": {
+    "en": "The horizontal bar between two panes",
+    "de": "Der waagerechte Steg zwischen zwei Scheiben"
+   }
+  },
+  {
+   "code": "glazing.type",
+   "kind": "property",
+   "label": {
+    "en": "Glazing",
+    "de": "Verglasung"
+   }
+  },
+  {
+   "code": "opening.type",
+   "kind": "property",
+   "label": {
+    "en": "Opening type",
+    "de": "Öffnungsart"
+   }
+  },
+  {
+   "code": "opening.tilt-and-turn",
+   "kind": "value",
+   "label": {
+    "en": "Tilt and turn",
+    "de": "Dreh-Kipp"
+   },
+   "simple": {
+    "en": "Opens like a door, or tilts at the top to air the room",
+    "de": "Öffnet wie eine Tür oder kippt oben zum Lüften"
+   }
+  },
+  {
+   "code": "opening.hand",
+   "kind": "property",
+   "label": {
+    "en": "Opening hand",
+    "de": "Anschlagrichtung"
+   },
+   "simple": {
+    "en": "Which side the hinges are on",
+    "de": "Auf welcher Seite die Scharniere sind"
+   }
+  },
+  {
+   "code": "lock.points",
+   "kind": "property",
+   "label": {
+    "en": "Locking points",
+    "de": "Verriegelungspunkte"
+   },
+   "simple": {
+    "en": "How many places the door locks at",
+    "de": "An wie vielen Stellen die Tür verriegelt"
+   }
+  },
+  {
+   "code": "threshold",
+   "kind": "element",
+   "label": {
+    "en": "Threshold",
+    "de": "Schwelle"
+   },
+   "simple": {
+    "en": "The bar on the floor under the door",
+    "de": "Die Leiste am Boden unter der Tür"
+   }
+  },
+  {
+   "code": "gate.type",
+   "kind": "property",
+   "label": {
+    "en": "Gate type",
+    "de": "Torart"
+   }
+  },
+  {
+   "code": "gate.type.swing.double",
+   "kind": "value",
+   "label": {
+    "en": "Double swing gate",
+    "de": "Zweiflügeliges Drehtor"
+   },
+   "simple": {
+    "en": "A gate with two leaves that swing open like doors",
+    "de": "Ein Tor mit zwei Flügeln, die wie Türen aufschwingen"
+   }
+  },
+  {
+   "code": "gate.type.sliding",
+   "kind": "value",
+   "label": {
+    "en": "Sliding gate",
+    "de": "Schiebetor"
+   },
+   "simple": {
+    "en": "A gate that slides sideways along the fence",
+    "de": "Ein Tor, das seitlich am Zaun entlang gleitet"
+   }
+  },
+  {
+   "code": "door.type.sectional.overhead",
+   "kind": "value",
+   "label": {
+    "en": "Overhead sectional door",
+    "de": "Sektionaltor"
+   },
+   "simple": {
+    "en": "A door made of panels that goes up and stores under the ceiling",
+    "de": "Ein Tor aus Paneelen, das nach oben fährt und unter der Decke verstaut wird"
+   }
+  },
+  {
+   "code": "fitting.headroom",
+   "kind": "property",
+   "label": {
+    "en": "Headroom",
+    "de": "Sturzhöhe"
+   },
+   "simple": {
+    "en": "The free height between the top of the opening and the ceiling",
+    "de": "Die freie Höhe zwischen Oberkante der Öffnung und der Decke"
+   }
+  },
+  {
+   "code": "fitting.sideroom",
+   "kind": "property",
+   "label": {
+    "en": "Side room",
+    "de": "Seitenplatz"
+   },
+   "simple": {
+    "en": "The width of wall available on each side of the opening",
+    "de": "Die Wandbreite, die auf jeder Seite der Öffnung zur Verfügung steht"
+   }
+  },
+  {
+   "code": "wicket",
+   "kind": "element",
+   "label": {
+    "en": "Wicket door",
+    "de": "Schlupftür"
+   },
+   "simple": {
+    "en": "A small door for people, cut into the larger one",
+    "de": "Eine kleine Tür für Personen, in das große Tor eingelassen"
+   }
+  },
+  {
+   "code": "cable.exit",
+   "kind": "property",
+   "label": {
+    "en": "Cable exit",
+    "de": "Kabelaustritt"
+   },
+   "simple": {
+    "en": "The side where the motor cable comes out",
+    "de": "Die Seite, auf der das Motorkabel austritt"
+   }
+  },
+  {
+   "code": "intermediate-slat",
+   "kind": "element",
+   "label": {
+    "en": "Intermediate slat",
+    "de": "Zwischenlamelle"
+   },
+   "simple": {
+    "en": "A slat of the curtain between the first and the last one",
+    "de": "Eine Lamelle des Behangs zwischen der ersten und der letzten"
+   }
+  },
+  {
+   "code": "color.final-slat",
+   "kind": "property",
+   "label": {
+    "en": "Final slat colour",
+    "de": "Farbe der Endleiste"
+   },
+   "simple": {
+    "en": "The colour of the last slat at the bottom of the curtain",
+    "de": "Die Farbe der letzten Lamelle unten am Behang"
+   }
+  },
+  {
+   "code": "color.thermal-treatment",
+   "kind": "property",
+   "label": {
+    "en": "Colour heat treatment",
+    "de": "Wärmebehandlung der Farbe"
+   },
+   "simple": {
+    "en": "How the colour is baked on, which changes how long it lasts",
+    "de": "Wie die Farbe eingebrannt wird, was die Haltbarkeit verändert"
+   }
+  },
+  {
+   "code": "color.custom",
+   "kind": "value",
+   "label": {
+    "en": "Custom colour",
+    "de": "Sonderfarbe (nach Maß)"
+   },
+   "simple": {
+    "en": "A colour that is not in the standard range, made to order",
+    "de": "Eine Farbe außerhalb des Standardsortiments, auf Bestellung gefertigt"
+   }
+  },
+  {
+   "code": "lock.type",
+   "kind": "property",
+   "label": {
+    "en": "Locking device",
+    "de": "Verriegelung"
+   },
+   "simple": {
+    "en": "What keeps the product shut",
+    "de": "Was das Produkt geschlossen hält"
+   }
+  },
+  {
+   "code": "lock.bolt",
+   "kind": "value",
+   "label": {
+    "en": "Bolt lock",
+    "de": "Riegel"
+   },
+   "simple": {
+    "en": "A bolt that slides to hold the product shut",
+    "de": "Ein Riegel, der das Produkt geschlossen hält"
+   }
+  },
+  {
+   "code": "lock.keyed",
+   "kind": "value",
+   "label": {
+    "en": "Key lock",
+    "de": "Schloss mit Schlüssel"
+   },
+   "simple": {
+    "en": "A lock that is opened with a key",
+    "de": "Ein Schloss, das mit einem Schlüssel geöffnet wird"
+   }
+  },
+  {
+   "code": "handle",
+   "kind": "element",
+   "label": {
+    "en": "Handle",
+    "de": "Griff"
+   },
+   "simple": {
+    "en": "The part you take hold of to move the product",
+    "de": "Das Teil, das man anfasst, um das Produkt zu bewegen"
+   }
+  },
+  {
+   "code": "dimension.length",
+   "kind": "property",
+   "label": {
+    "en": "Length",
+    "de": "Länge"
+   },
+   "simple": {
+    "en": "The size along the longest side",
+    "de": "Das Maß entlang der längsten Seite"
+   }
+  },
+  {
+   "code": "lighting.led.gutter",
+   "kind": "value",
+   "label": {
+    "en": "LED in the gutter",
+    "de": "LED in der Dachrinne"
+   },
+   "simple": {
+    "en": "Light strips built into the gutter",
+    "de": "In die Dachrinne integrierte Lichtbänder"
+   }
+  },
+  {
+   "code": "lighting.spots",
+   "kind": "value",
+   "label": {
+    "en": "Spotlights",
+    "de": "Spots"
+   },
+   "simple": {
+    "en": "Small lights set into the structure",
+    "de": "Kleine Leuchten, in die Konstruktion eingelassen"
+   }
+  },
+  {
+   "code": "accessory.fan",
+   "kind": "property",
+   "label": {
+    "en": "Fan",
+    "de": "Ventilator"
+   },
+   "simple": {
+    "en": "A fan fixed under the roof",
+    "de": "Ein unter dem Dach befestigter Ventilator"
+   }
+  },
+  {
+   "code": "accessory.power-socket",
+   "kind": "property",
+   "label": {
+    "en": "Power socket in a post",
+    "de": "Steckdose im Pfosten"
+   },
+   "simple": {
+    "en": "A socket built into a post",
+    "de": "Eine in einen Pfosten eingebaute Steckdose"
+   }
+  },
+  {
+   "code": "structure.door-profile",
+   "kind": "element",
+   "label": {
+    "en": "Door profile between two screens",
+    "de": "Türprofil zwischen zwei Screens"
+   },
+   "simple": {
+    "en": "The upright where a door opens between two screens",
+    "de": "Das Profil, an dem sich eine Tür zwischen zwei Screens öffnet"
+   }
+  },
+  {
+   "code": "structure.post-foot",
+   "kind": "element",
+   "label": {
+    "en": "Post foot",
+    "de": "Pfostenfuß"
+   },
+   "simple": {
+    "en": "The base that holds a post on the ground",
+    "de": "Der Fuß, der einen Pfosten am Boden hält"
+   }
+  },
+  {
+   "code": "sliding-wall",
+   "kind": "element",
+   "label": {
+    "en": "Sliding wall",
+    "de": "Schiebewand"
+   },
+   "simple": {
+    "en": "A wall of panels that slide to open or close a side",
+    "de": "Eine Wand aus Paneelen, die eine Seite öffnen oder schließen"
+   }
+  },
+  {
+   "code": "fabric.window",
+   "kind": "element",
+   "label": {
+    "en": "Transparent window in a fabric",
+    "de": "Transparentes Fenster im Stoff"
+   },
+   "simple": {
+    "en": "A clear panel set into the fabric to see through it",
+    "de": "Eine durchsichtige Fläche im Stoff zum Hindurchsehen"
+   }
+  },
+  {
+   "code": "drainage",
+   "kind": "element",
+   "label": {
+    "en": "Water drainage",
+    "de": "Wasserableitung"
+   },
+   "simple": {
+    "en": "The pipes that carry rain water away",
+    "de": "Die Rohre, die das Regenwasser ableiten"
+   }
+  },
+  {
+   "code": "accessory.speaker",
+   "kind": "property",
+   "label": {
+    "en": "Speaker",
+    "de": "Lautsprecher"
+   },
+   "simple": {
+    "en": "A loudspeaker built into the structure",
+    "de": "Ein in die Konstruktion eingebauter Lautsprecher"
+   }
+  },
+  {
+   "code": "sensor",
+   "kind": "property",
+   "label": {
+    "en": "Sensor",
+    "de": "Sensor"
+   },
+   "simple": {
+    "en": "A device that measures wind, sun or rain",
+    "de": "Ein Gerät, das Wind, Sonne oder Regen misst"
+   }
+  },
+  {
+   "code": "accessory.remote",
+   "kind": "property",
+   "label": {
+    "en": "Remote control",
+    "de": "Fernbedienung"
+   },
+   "simple": {
+    "en": "A handset that controls the product from a distance",
+    "de": "Ein Handsender, der das Produkt aus der Ferne steuert"
+   }
+  }
+ ],
+ "ecoSchemes": {
+  "status": "informative",
+  "description": {
+   "en": "Codes of take-back schemes (eco-contribution, spec section 9.7) that tariffs commonly use as the `scheme` of an eco line. Informative: the codes of a tariff are free, and this list does not replace the supplier's own declarations.",
+   "de": "Codes von Rücknahmesystemen (Umweltbeitrag, Spezifikation Abschnitt 9.7), die Tarife üblicherweise als `scheme` einer Eco-Zeile verwenden. Informativ: Die Codes eines Tarifs sind frei, und diese Liste ersetzt nicht die Angaben des Lieferanten."
+  },
+  "schemes": [
+   {
+    "code": "FR-REP-PMCB",
+    "country": "FR",
+    "label": {
+     "en": "Building products and materials (extended producer responsibility)",
+     "de": "Bauprodukte und Baumaterialien (erweiterte Herstellerverantwortung)"
+    }
+   },
+   {
+    "code": "FR-DEEE",
+    "country": "FR",
+    "label": {
+     "en": "Electrical and electronic equipment",
+     "de": "Elektro- und Elektronikgeräte"
+    }
+   },
+   {
+    "code": "FR-DEA",
+    "country": "FR",
+    "label": {
+     "en": "Furniture",
+     "de": "Möbel"
+    }
+   }
+  ]
+ }
+}

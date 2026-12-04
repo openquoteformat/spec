@@ -1,0 +1,25 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "zenith_shutters",
+    "version": "1.0"
+  },
+  "files": [
+    {
+      "path": "conformance/cases.json",
+      "sha256": "436caae0e7a7e96ee80efcf3517da792356ecb8b3c52688e283ce58b379eb1e5"
+    },
+    {
+      "path": "tariff.json",
+      "sha256": "dea40b33439391485e369a0a0d2463672ee95a03242d0af2dc781f105d0331d4"
+    },
+    {
+      "path": "tariff/blocks.json",
+      "sha256": "16bc0df4cbc3f971136bdd63a20542d5da236ab1f37d771848759acc2feb26a7"
+    },
+    {
+      "path": "tariff/tables.json",
+      "sha256": "906cf4d9f834c14013ff12d521b0426b85a553c866f6bbd2f1e29b3ee88dbbd0"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "p1-pergola-defaults",
+      "description": "A pergola alone with every default. Weight: roof 18 kg/m2 x 14 m2 = 252, plus 4 posts x 14.5 = 58, so 310 kg. The eco-contribution, 0.018 per kg of structure, is 5.58: a line of its own, outside unitTotal, and reported per scheme. Expected values computed by hand.",
+      "input": { "product": "bioclim_px" },
+      "expect": {
+        "status": "ok", "unitTotal": "8310.00", "orderCode": "PX-4000x3500-ral7016",
+        "lines": [ { "id": "base", "amount": "8310.00", "discountCode": "pergola" },
+                   { "id": "eco_pmcb", "kind": "eco", "amount": "5.58", "scheme": "FR-REP-PMCB", "taxCategory": "standard" } ],
+        "eco": [ { "scheme": "FR-REP-PMCB", "taxCategory": "standard", "unitAmount": "5.58", "total": "5.58" } ],
+        "measures": [ { "id": "weight", "unit": "KGM", "value": 310, "total": 310 } ],
+        "messages": [],
+        "components": { "left_screen": [], "right_screen": [], "front_screen": [] },
+        "visual": {
+          "type": "pergola/bioclimatic", "supplier": "demo", "model": "px",
+          "width": 4000, "depth": 3500, "height": 2500, "posts": 4,
+          "structureColor": { "ral": "7016" }, "bladeColor": { "ral": "7016" }, "bladeAngle": 0, "led": "none"
+        }
+      } },
+    { "id": "p2-pergola-with-screens",
+      "description": "Products in a product: a left screen placed by the user and a front screen brought by an option of the pergola. Dimensions and colour come from the pergola. Weights: pergola 18 x 15.75 + 58 = 341.5 kg; left screen 0.52 x 7.943 m2 + 4.2 x 3.38 = 18.32636 kg; front screen 0.38 x 10.011 m2 + 4.2 x 4.26 = 21.69618 kg; the pergola measure adds them up (381.52254). Eco per scheme: building products 6.15 + 0.33 + 0.39 = 6.87, electrical equipment 2 motors x 0.35 = 0.70; none of it is in unitTotal.",
+      "input": { "product": "bioclim_px",
+                 "values": { "width": 4500, "lighting": "led", "front_closure": "screen" },
+                 "components": { "left_screen": [ { "product": "screen_zip", "values": { "fabric": "s1_black" } } ] } },
+      "expect": {
+        "status": "ok", "unitTotal": "13595.00", "total": "13595.00",
+        "lines": [
+          { "id": "base", "amount": "9730.00", "discountCode": "pergola" },
+          { "id": "lighting", "amount": "490.00", "discountCode": "accessories" },
+          { "id": "screen_fitting", "kind": "fee", "amount": "120.00", "discountCode": "pergola" },
+          { "id": "eco_pmcb", "kind": "eco", "amount": "6.15", "scheme": "FR-REP-PMCB" }
+        ],
+        "eco": [
+          { "scheme": "FR-REP-PMCB", "taxCategory": "standard", "unitAmount": "6.87", "total": "6.87" },
+          { "scheme": "FR-DEEE", "taxCategory": "standard", "unitAmount": "0.70", "total": "0.70" }
+        ],
+        "measures": [ { "id": "weight", "unit": "KGM", "value": 381.52254, "total": 381.52254 } ],
+        "messages": [],
+        "components": {
+          "left_screen": [ {
+            "status": "ok", "unitTotal": "1575.00", "orderCode": "SZ-3380x2350-s1_black",
+            "properties": {
+              "width": { "value": 3380, "origin": "bound" },
+              "height": { "value": 2350, "origin": "bound" },
+              "fabric": { "value": "s1_black", "origin": "input" },
+              "box_color": { "value": "ral7016", "origin": "default" },
+              "operation": { "value": "motor_radio", "allowed": ["crank", "motor_radio"] }
+            },
+            "lines": [
+              { "id": "base", "amount": "1270.00", "discountCode": "screen" },
+              { "id": "fabric", "amount": "95.00", "discountCode": "fabric" },
+              { "id": "operation", "amount": "210.00", "discountCode": "motor" },
+              { "id": "eco_pmcb", "kind": "eco", "amount": "0.33", "scheme": "FR-REP-PMCB" },
+              { "id": "eco_deee", "kind": "eco", "amount": "0.35", "scheme": "FR-DEEE" }
+            ],
+            "measures": [ { "id": "weight", "unit": "KGM", "value": 18.32636, "total": 18.32636 } ] } ],
+          "right_screen": [],
+          "front_screen": [ {
+            "status": "ok", "unitTotal": "1680.00",
+            "properties": {
+              "width": { "value": 4260, "origin": "bound" },
+              "fabric": { "value": "s5_grey", "origin": "default" },
+              "operation": { "value": "motor_radio", "allowed": ["motor_radio"] }
+            },
+            "lines": [
+              { "id": "base", "amount": "1470.00" },
+              { "id": "operation", "amount": "210.00" },
+              { "id": "eco_pmcb", "amount": "0.39" },
+              { "id": "eco_deee", "amount": "0.35" }
+            ],
+            "measures": [ { "id": "weight", "unit": "KGM", "value": 21.69618, "total": 21.69618 } ] } ]
+        },
+        "visual": {
+          "type": "pergola/bioclimatic", "supplier": "demo", "model": "px",
+          "width": 4500, "depth": 3500, "height": 2500, "posts": 4,
+          "structureColor": { "ral": "7016" }, "bladeColor": { "ral": "7016" }, "bladeAngle": 0, "led": "perimeter"
+        }
+      } },
+    { "id": "p3-screen-alone",
+      "description": "The same screen product sold alone: dimensions are entered, its own default colour applies, and the rule about the pergola stays silent. Weight 0.38 x 7.5 m2 + 4.2 x 3 = 15.45 kg; eco 15.45 x 0.018 = 0.2781, rounded to 0.28, plus 0.35 for the radio motor.",
+      "input": { "product": "screen_zip", "values": { "width": 3000, "height": 2500 } },
+      "expect": {
+        "status": "ok", "unitTotal": "1290.00", "orderCode": "SZ-3000x2500-s5_grey",
+        "properties": { "box_color": { "value": "ral9016", "origin": "default" }, "width": { "origin": "input" } },
+        "lines": [ { "id": "base", "amount": "1080.00" }, { "id": "operation", "amount": "210.00" },
+                   { "id": "eco_pmcb", "amount": "0.28" }, { "id": "eco_deee", "amount": "0.35" } ],
+        "eco": [ { "scheme": "FR-REP-PMCB", "unitAmount": "0.28", "total": "0.28" }, { "scheme": "FR-DEEE", "unitAmount": "0.35", "total": "0.35" } ],
+        "measures": [ { "id": "weight", "unit": "KGM", "value": 15.45, "total": 15.45 } ],
+        "messages": []
+      } },
+    { "id": "p4-no-power",
+      "description": "A rule of the child reads the parent: a motorised screen in a pergola without power supply is forbidden, and blocks the whole item.",
+      "input": { "product": "bioclim_px", "values": { "power_supply": false },
+                 "components": { "left_screen": [ { "product": "screen_zip" } ] } },
+      "expect": {
+        "status": "blocked", "unitTotal": "9850.00",
+        "lines": [ { "id": "base", "amount": "8310.00" }, { "id": "screen_fitting", "amount": "60.00" }, { "id": "eco_pmcb", "amount": "5.58" } ],
+        "messages": [],
+        "components": { "left_screen": [ {
+          "status": "blocked", "unitTotal": "1480.00",
+          "messages": [ { "code": "rule", "rule": "needs_power", "severity": "error", "on": "operation" } ] } ] }
+      } },
+    { "id": "p5-locked-binding",
+      "description": "The width of a side screen is locked by the pergola: an explicit width is rejected. A crank is possible at this width and has no surcharge.",
+      "input": { "product": "bioclim_px",
+                 "components": { "left_screen": [ { "product": "screen_zip", "values": { "width": 2000, "operation": "crank" } } ] } },
+      "expect": {
+        "status": "ok", "unitTotal": "9640.00",
+        "components": { "left_screen": [ {
+          "status": "ok", "unitTotal": "1270.00",
+          "properties": { "width": { "value": 3380, "origin": "bound" }, "operation": { "value": "crank", "origin": "input" } },
+          "lines": [ { "id": "base", "amount": "1270.00" }, { "id": "eco_pmcb", "amount": "0.31" } ] } ] }
+      } },
+    { "id": "p6-binding-rejected",
+      "description": "A 7 m pergola asks for a 6760 mm front screen, wider than the screen product allows: the binding is rejected and the price is unavailable. The eco lines do not depend on the missing price and are still produced. Weight 18 x 24.5 + 6 x 14.5 = 528 kg, above 400: the information message about lifting equipment.",
+      "input": { "product": "bioclim_px", "values": { "width": 7000, "front_closure": "screen" } },
+      "expect": {
+        "status": "blocked", "unitTotal": null,
+        "lines": [ { "id": "base", "amount": "13270.00" }, { "id": "screen_fitting", "amount": "60.00" }, { "id": "eco_pmcb", "amount": "9.50" } ],
+        "messages": [ { "code": "rule", "rule": "heavy", "severity": "info" } ],
+        "components": { "front_screen": [ {
+          "status": "blocked", "unitTotal": null,
+          "properties": { "width": { "value": 6760, "origin": "bound" }, "operation": { "allowed": ["motor_radio"] } },
+          "lines": [ { "id": "operation", "amount": "210.00" }, { "id": "eco_pmcb", "amount": "0.62" }, { "id": "eco_deee", "amount": "0.35" } ],
+          "messages": [ { "code": "binding-rejected", "on": "width" }, { "code": "price-unavailable", "on": "base" } ] } ] },
+        "visual": {
+          "type": "pergola/bioclimatic", "supplier": "demo", "model": "px",
+          "width": 7000, "depth": 3500, "height": 2500, "posts": 4,
+          "structureColor": { "ral": "7016" }, "bladeColor": { "ral": "7016" }, "bladeAngle": 0, "led": "none"
+        }
+      } },
+    { "id": "p7-too-many-instances",
+      "description": "Two screens on a side that accepts one: the second is ignored and reported.",
+      "input": { "product": "bioclim_px",
+                 "components": { "left_screen": [ { "product": "screen_zip" }, { "product": "screen_zip" } ] } },
+      "expect": {
+        "status": "blocked", "unitTotal": "9850.00",
+        "messages": [ { "code": "component-count", "severity": "error", "on": "left_screen" } ],
+        "components": { "left_screen": [ { "unitTotal": "1480.00" } ] }
+      } },
+    { "id": "p8-max-area",
+      "description": "7000 x 4500 is 31.5 m2: forbidden, with the area in the message. The structure weighs 18 x 31.5 + 6 x 14.5 = 654 kg: the information message about lifting equipment comes too.",
+      "input": { "product": "bioclim_px", "values": { "width": 7000, "projection": 4500 } },
+      "expect": {
+        "status": "blocked", "unitTotal": "15910.00",
+        "messages": [ { "code": "rule", "rule": "max_area", "severity": "error", "on": "width" }, { "code": "rule", "rule": "heavy", "severity": "info" } ]
+      } },
+    { "id": "p9-two-screens-two-pergolas",
+      "description": "Two identical pergolas (quantity 2), 6000 x 4500 (27 m2, 4 posts), with a grey left screen and a black right screen, both 4380 x 2350. Weights: pergola 18 x 27 + 58 = 544 kg; left 0.38 x 10.293 m2 + 4.2 x 4.38 = 22.30734 kg; right 0.52 x 10.293 + 18.396 = 23.74836 kg; one unit 590.0557 kg, two units 1180.1114 kg (no rounding). More than 400 kg: the information message. Prices: 13370.00 + 2 x 60.00 for the fitting + 1680.00 + 1775.00 = 16945.00 for one, 33890.00 for two. Eco-contribution, never in these totals: building products 9.79 + 0.40 + 0.43 = 10.62 per unit, 21.24 for two; electrical equipment 0.35 + 0.35 = 0.70 per unit, 1.40 for two.",
+      "input": { "product": "bioclim_px", "quantity": 2, "values": { "width": 6000, "projection": 4500 },
+                 "components": { "left_screen": [ { "product": "screen_zip" } ],
+                                 "right_screen": [ { "product": "screen_zip", "values": { "fabric": "s1_black" } } ] } },
+      "expect": {
+        "status": "ok", "unitTotal": "16945.00", "total": "33890.00",
+        "lines": [
+          { "id": "base", "amount": "13370.00" },
+          { "id": "screen_fitting", "amount": "120.00" },
+          { "id": "eco_pmcb", "kind": "eco", "amount": "9.79", "scheme": "FR-REP-PMCB", "taxCategory": "standard" }
+        ],
+        "eco": [
+          { "scheme": "FR-REP-PMCB", "taxCategory": "standard", "unitAmount": "10.62", "total": "21.24" },
+          { "scheme": "FR-DEEE", "taxCategory": "standard", "unitAmount": "0.70", "total": "1.40" }
+        ],
+        "measures": [ { "id": "weight", "unit": "KGM", "value": 590.0557, "total": 1180.1114 } ],
+        "messages": [ { "code": "rule", "rule": "heavy", "severity": "info" } ],
+        "components": {
+          "left_screen": [ { "unitTotal": "1680.00", "measures": [ { "id": "weight", "unit": "KGM", "value": 22.30734, "total": 22.30734 } ] } ],
+          "right_screen": [ { "unitTotal": "1775.00", "measures": [ { "id": "weight", "unit": "KGM", "value": 23.74836, "total": 23.74836 } ] } ]
+        }
+      } }
+  ]
+}

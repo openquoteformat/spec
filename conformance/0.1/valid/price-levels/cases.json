@@ -1,0 +1,87 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "p1-all",
+      "description": "base 100.00 and A 20.00 are level 0. B is 10 % of the lines of a lower level (level 0): 10 % of 120.00 = 12.00. C is level 2, 5 % of the lines of level 0 and 1: 5 % of 132.00 = 6.60. B is declared before A: the order of the properties does not matter; the lines stay in the usual order (base, then the properties as declared: B, A, C). Total 100.00 + 12.00 + 20.00 + 6.60 = 138.60.",
+      "input": {
+        "product": "surcharges"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "138.60",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00"
+          },
+          {
+            "id": "b",
+            "amount": "12.00"
+          },
+          {
+            "id": "a",
+            "amount": "20.00"
+          },
+          {
+            "id": "c",
+            "amount": "6.60"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p2-without-a",
+      "description": "Without A: B is 10 % of 100.00 = 10.00; C is 5 % of 110.00 = 5.50. Total 115.50.",
+      "input": {
+        "product": "surcharges",
+        "values": {
+          "a": false
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "115.50",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00"
+          },
+          {
+            "id": "b",
+            "amount": "10.00"
+          },
+          {
+            "id": "c",
+            "amount": "5.50"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p3-only-c",
+      "description": "Only C: 5 % of 100.00 = 5.00.",
+      "input": {
+        "product": "surcharges",
+        "values": {
+          "a": false,
+          "b": false
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "105.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "100.00"
+          },
+          {
+            "id": "c",
+            "amount": "5.00"
+          }
+        ]
+      }
+    }
+  ]
+}

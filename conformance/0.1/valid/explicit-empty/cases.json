@@ -1,0 +1,118 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "x1-defaults",
+      "description": "Nothing entered: the defaults apply. col is red (price 5.00), n is 3. Total 10.00 + 5.00.",
+      "input": {
+        "product": "lamp"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "15.00",
+        "ignored": [],
+        "properties": {
+          "col": {
+            "value": "red",
+            "origin": "default"
+          },
+          "n": {
+            "value": 3,
+            "origin": "default"
+          }
+        },
+        "lines": [
+          {
+            "id": "base",
+            "amount": "10.00"
+          },
+          {
+            "id": "col",
+            "amount": "5.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "x2-choose-nothing",
+      "description": "col is null in the input: empty on purpose. The value is null, the origin is input, the default does not apply, so there is no price line. Nothing is put back silently. Total 10.00.",
+      "input": {
+        "product": "lamp",
+        "values": {
+          "col": null
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "10.00",
+        "ignored": [],
+        "properties": {
+          "col": {
+            "value": null,
+            "origin": "input",
+            "allowed": [
+              "white",
+              "red"
+            ]
+          }
+        },
+        "lines": [
+          {
+            "id": "base",
+            "amount": "10.00"
+          }
+        ],
+        "messages": []
+      }
+    },
+    {
+      "id": "x3-required",
+      "description": "n is required and null in the input: it is empty, so required gives an error and the configuration is blocked. The prices do not depend on n.",
+      "input": {
+        "product": "lamp",
+        "values": {
+          "n": null
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "15.00",
+        "ignored": [],
+        "properties": {
+          "n": {
+            "value": null,
+            "origin": "input"
+          }
+        },
+        "messages": [
+          {
+            "code": "required",
+            "on": "n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "x4-boolean",
+      "description": "A boolean is never empty: false exists. A null for b is a wrong JSON type: it is ignored and listed, and b stays false.",
+      "input": {
+        "product": "lamp",
+        "values": {
+          "b": null
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "ignored": [
+          "b"
+        ],
+        "properties": {
+          "b": {
+            "value": false,
+            "origin": "none"
+          }
+        }
+      }
+    }
+  ]
+}

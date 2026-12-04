@@ -1,0 +1,53 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "tree_demo", "version": "1",
+    "label": "Range tree, descriptions and visual descriptor (fictitious)",
+    "currency": "EUR", "defaultLanguage": "en", "languages": ["en", "de"], "defaultDiscountCode": "std"
+  },
+  "supplier": { "id": "demo", "name": "Demo Joinery (fictitious)" },
+  "discountCodes": [ { "id": "std", "label": "Standard" } ],
+  "ranges": [
+    { "id": "windows", "label": "Windows", "display": "grid",
+      "description": { "default": "All our windows.", "simple": "Windows for every room." },
+      "ranges": [
+        { "id": "casements", "label": "Casement windows", "display": "images",
+          "ranges": [
+            { "id": "casements_pvc", "label": "PVC", "display": "list", "products": ["casement_pvc"] },
+            { "id": "casements_alu", "label": "Aluminium", "products": ["casement_alu"] }
+          ] },
+        { "id": "fixed", "label": "Fixed windows", "products": ["fixed_pane"] }
+      ] }
+  ],
+  "blocks": {
+    "window_look": {
+      "visual": { "type": "window/casement", "supplier": "demo", "frame": { "depth": 70, "colour": "colour" } }
+    }
+  },
+  "products": {
+    "casement_pvc": {
+      "label": "PVC casement window",
+      "description": { "default": { "en": "Casement window in PVC.", "de": "Drehfenster aus Kunststoff." }, "simple": "A window that opens like a door.", "factory": false },
+      "use": ["window_look"],
+      "properties": [
+        { "id": "width", "type": "number", "unit": "MMT", "default": 1000 },
+        { "id": "leaves", "type": "choice", "default": "1",
+          "description": "One or two opening leaves.",
+          "values": [ { "id": "1", "label": "1 leaf" }, { "id": "2", "label": "2 leaves", "description": { "default": "Two leaves, a central mullion.", "detailed": "Two leaves, 90 mm mullion, shoot bolts." } } ] },
+        { "id": "colour", "type": "choice", "default": "white", "values": [ { "id": "white" }, { "id": "oak" } ] }
+      ],
+      "lines": [ { "id": "base", "kind": "base", "price": "250.00", "description": "Frame, leaves and hardware." } ],
+      "visual": { "type": "window/casement/2-leaf", "model": "pvc-70", "leaves": "number(leaves)", "width": "width", "frame": { "depth": 70, "colour": "colour", "sill": true } }
+    },
+    "casement_alu": {
+      "label": "Aluminium casement window",
+      "use": ["window_look"],
+      "properties": [ { "id": "colour", "type": "choice", "default": "white", "values": [ { "id": "white" }, { "id": "grey" } ] } ],
+      "lines": [ { "id": "base", "kind": "base", "price": "420.00" } ]
+    },
+    "fixed_pane": {
+      "label": "Fixed window",
+      "lines": [ { "id": "base", "kind": "base", "price": "120.00" } ]
+    }
+  }
+}

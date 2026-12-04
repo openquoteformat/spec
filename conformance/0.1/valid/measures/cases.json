@@ -1,0 +1,39 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "m1-glass-weight",
+      "description": "1200 x 1000 double glazing: area 1.2 m2; glass 20 kg/m2 x 1.2 = 24; frame 7.5; weight 31.5 kg, below the limit of 40. The carriage is 0.50 per kg: 15.75. No instance: nothing is added.",
+      "input": { "product": "window", "values": { "glass": "double" } },
+      "expect": {
+        "status": "ok", "unitTotal": "215.75", "total": "215.75",
+        "measures": [ { "id": "area", "unit": "MTK", "value": 1.2, "total": 1.2 }, { "id": "weight", "unit": "KGM", "value": 31.5, "total": 31.5 } ],
+        "lines": [ { "id": "base", "amount": "200.00" }, { "id": "carriage", "amount": "15.75" } ],
+        "messages": []
+      } },
+    { "id": "m2-shutters-and-quantity",
+      "description": "Triple glazing: 30 x 1.2 + 7.5 = 43.5 kg. Two shutters, the second one 1500 wide, the first 1000 wide: the first weighs 3.2 + 5 = 8.2 kg, the second 3.2 + 7.5 = 10.7 kg; the window adds them up: 43.5 + 8.2 + 10.7 = 62.4 kg per unit. Quantity 3: the total is 187.2 kg. The area is not defined by the shutters, so it is the window's own. Carriage 0.50 x 62.4 = 31.20. Prices: 200.00 + 31.20 + 80.00 + 80.00 = 391.20 for one unit.",
+      "input": { "product": "window", "quantity": 3, "values": { "glass": "triple" },
+                "components": { "shutter": [ { "product": "shutter" }, { "product": "shutter", "values": { "width": 1500 } } ] } },
+      "expect": {
+        "status": "ok", "unitTotal": "391.20", "total": "1173.60",
+        "measures": [ { "id": "area", "unit": "MTK", "value": 1.2, "total": 3.6 }, { "id": "weight", "unit": "KGM", "value": 62.4, "total": 187.2 } ],
+        "lines": [ { "id": "base", "amount": "200.00" }, { "id": "carriage", "amount": "31.20" } ],
+        "messages": [ { "code": "rule", "rule": "heavy", "severity": "warning", "on": "glass" } ],
+        "components": {
+          "shutter": [
+            { "unitTotal": "80.00", "measures": [ { "id": "weight", "unit": "KGM", "value": 8.2, "total": 8.2 } ] },
+            { "unitTotal": "80.00", "measures": [ { "id": "weight", "unit": "KGM", "value": 10.7, "total": 10.7 } ] }
+          ]
+        }
+      } },
+    { "id": "m3-unknown-glass",
+      "description": "No glass chosen: the lookup gives null, so the weight is null (value and total), the carriage is unavailable and so are the totals. The rule 'heavy' is silent (null is not true).",
+      "input": { "product": "window" },
+      "expect": {
+        "status": "blocked", "unitTotal": null, "total": null,
+        "measures": [ { "id": "area", "unit": "MTK", "value": 1.2, "total": 1.2 }, { "id": "weight", "unit": "KGM", "value": null, "total": null } ],
+        "lines": [ { "id": "base", "amount": "200.00" } ],
+        "messages": [ { "code": "price-unavailable", "on": "carriage" } ]
+      } }
+  ]
+}
