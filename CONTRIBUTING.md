@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. Please keep every change in English, keep the conformance fixtures and the test suites green (see README.md), and use only fictitious examples (no real supplier or brand names). A change to the specification text needs matching conformance fixtures.
+Thank you for helping. Please keep every change in English, keep the conformance fixtures and the test suites green (see `AGENTS.md`), and use only fictitious examples (no real supplier or brand names). A change to the specification text needs matching conformance fixtures.
 
 ## Contributor licence agreement
 

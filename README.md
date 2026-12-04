@@ -95,3 +95,4 @@ The text may be shared and adapted with attribution; the schemas, examples and c
 
 Anyone may implement the specification (readers, writers, converters; closed or open source) free of charge, and the maintainer will not assert any rights against conforming implementations. The name "OpenQuote Format" and any "OQF" conformance label stay controlled by the maintainer: use the name to describe compatibility, not to imply endorsement. See [PATENTS.md](PATENTS.md). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md) (Signed-off-by and a contributor licence).
 
+For AI coding agents: read [AGENTS.md](AGENTS.md).
