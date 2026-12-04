@@ -58,7 +58,7 @@ for (const ex of ['roller-shutter', 'pergola', 'bicycle', 'window', 'entrance-do
   check(`${ex}/cases.json`, validators.cases, readJson(`examples/${ex}/cases.json`), true);
 }
 // the two showcase packages: tariff, cases (in conformance/), manifest and catalogues
-for (const ex of ['showcase-en', 'showcase-fr']) {
+for (const ex of ['showcase']) {
   check(`${ex}/tariff.json`, validators.tariff, readJson(`examples/${ex}/tariff.json`), true);
   check(`${ex}/conformance/cases.json`, validators.cases, readJson(`examples/${ex}/conformance/cases.json`), true);
   check(`${ex}/manifest.json`, validators.manifest, readJson(`examples/${ex}/manifest.json`), true);
@@ -281,7 +281,7 @@ check('section 12 result with performances and certifications', validators.resul
 
 // ---- c2. languages, translations, markets (specification, Part 1, sections 2.7, 2.8, 3)
 console.log('c2. languages, translations, markets');
-for (const rel of ['examples/window/translations/fr-BE.json', 'examples/window/translations/nl-BE.json', ...['showcase-en', 'showcase-fr'].flatMap((x) => fs.readdirSync(path.join(spec, 'examples', x, 'translations')).map((f) => `examples/${x}/translations/${f}`)), ...fs.readdirSync(path.join(spec, 'conformance/0.1/valid')).flatMap((x) => { const dir = path.join(spec, 'conformance/0.1/valid', x, 'translations'); return fs.existsSync(dir) ? fs.readdirSync(dir).map((f) => `conformance/0.1/valid/${x}/translations/${f}`) : []; })]) {
+for (const rel of ['examples/window/translations/fr-BE.json', 'examples/window/translations/nl-BE.json', ...['showcase'].flatMap((x) => fs.readdirSync(path.join(spec, 'examples', x, 'translations')).map((f) => `examples/${x}/translations/${f}`)), ...fs.readdirSync(path.join(spec, 'conformance/0.1/valid')).flatMap((x) => { const dir = path.join(spec, 'conformance/0.1/valid', x, 'translations'); return fs.existsSync(dir) ? fs.readdirSync(dir).map((f) => `conformance/0.1/valid/${x}/translations/${f}`) : []; })]) {
   check(rel, validators.translation, readJson(rel), true);
 }
 for (const tag of ['fr', 'fr-BE', 'nl-BE', 'de-CH', 'fr-CA', 'zh-Hant-TW', 'fil']) check(`language tag ${tag}`, sub('tariff', 'languageTag'), tag, true);
@@ -482,7 +482,7 @@ console.log('e. the reference reader refuses the wrong tariffs too');
     else { okCount++; console.log(`  ok   reader refuses: ${name}`); }
   }
   // and the other way round: the tariffs that the schema accepts and that are valid are accepted by both
-  for (const rel of ['examples/roller-shutter/tariff.json', 'examples/pergola/tariff.json', 'examples/bicycle/tariff.json', 'examples/window/tariff.json', 'examples/entrance-door/tariff.json', 'examples/showcase-en/tariff.json', 'examples/showcase-fr/tariff.json', ...fs.readdirSync(path.join(spec, 'conformance/0.1/valid')).filter((x) => fs.existsSync(path.join(spec, 'conformance/0.1/valid', x, 'tariff.json'))).map((x) => `conformance/0.1/valid/${x}/tariff.json`)]) {
+  for (const rel of ['examples/roller-shutter/tariff.json', 'examples/pergola/tariff.json', 'examples/bicycle/tariff.json', 'examples/window/tariff.json', 'examples/entrance-door/tariff.json', 'examples/showcase/tariff.json', ...fs.readdirSync(path.join(spec, 'conformance/0.1/valid')).filter((x) => fs.existsSync(path.join(spec, 'conformance/0.1/valid', x, 'tariff.json'))).map((x) => `conformance/0.1/valid/${x}/tariff.json`)]) {
     const d = readJson(rel);
     if (validators.tariff(d) && readerValid(path.join(spec, rel))) { okCount++; console.log(`  ok   schema and reader both accept ${rel}`); }
     else fail(`schema and reader disagree on ${rel}`);

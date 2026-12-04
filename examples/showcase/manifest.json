@@ -1,7 +1,7 @@
 {
   "oqf": "0.1",
   "tariff": {
-    "id": "showcase_fr",
+    "id": "showcase",
     "version": "1"
   },
   "files": [
@@ -19,23 +19,23 @@
     },
     {
       "path": "README.md",
-      "sha256": "56b9957e0e4cbe58d2b45ce3216f1a2912e416acc608b412ab4af610bb8d1832"
+      "sha256": "c7d30811fc24df6d10b35c1c1a760315c4cb594ea69928dfc4f7d539adc364a9"
     },
     {
       "path": "tariff.json",
-      "sha256": "519a13fd76fa6163a641a4af99fc628cf173afc3ab27c635045729bd602d7789"
+      "sha256": "26957e2297d2147151bceb1b61bf9334bedcd1e8b9c74886d31530e6376370dd"
     },
     {
       "path": "translations/de.json",
       "sha256": "74818e475c55e77b41476c238c59fbfc6de279d5146c9c7458687ba3c4530a78"
     },
     {
-      "path": "translations/en.json",
-      "sha256": "bee54d89875a87f582e25436345a0b68b8e52c1a6106199ebc411019da259045"
-    },
-    {
       "path": "translations/fr-BE.json",
       "sha256": "cbc7bc672c620752bead18abf1465dbd99e77a976faad0bad085030b6af7d0e2"
+    },
+    {
+      "path": "translations/fr.json",
+      "sha256": "8355121240ad9f93610c8538befd6f587e5eea9661dacee89dc37bb8d0fbbd8f"
     }
   ]
 }

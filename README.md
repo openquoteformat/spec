@@ -70,7 +70,7 @@ node guides/tools/check-ai-brief.mjs                 # every JSON example of the
 | [pergola](examples/pergola/) | **Products in a product**: side screens placed by the user, a front screen brought by an option; the same screen is also sold alone |
 | [window](examples/window/) | A casement window with a roller shutter as a component (the shutter's `visual` has `mount: "top"`), a visual for the 3D renderers, weight and eco per scheme |
 | [entrance-door](examples/entrance-door/) | An entrance door: panel model, hand and swing, colours, a visual, weight and eco per scheme |
-| [showcase-en](examples/showcase-en/), [showcase-fr](examples/showcase-fr/) | A showcase package with one simple and one complete product for every product family (24 products, 93 cases), in English and in French as the primary language |
+| [showcase](examples/showcase/) | A showcase package with one simple and one complete product for every product family (24 products, 93 cases), English and French inline |
 | [bicycle](examples/bicycle/) | Another trade, **three levels** (bike → wheel → tyre), several instances of one component, a rule that reads two levels up |
 
 ## Principles

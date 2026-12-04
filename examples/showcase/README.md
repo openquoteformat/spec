@@ -1,13 +1,13 @@
-# Showcase tariff, French primary language (`showcase-fr`)
+# Showcase tariff (`showcase`)
 
-A complete, fictitious tariff that shows what OpenQuote Format looks like for every supported product family. Supplier: **Menuiseries Exemple SARL** (fictitious, no real company, brand or product). Prices are invented but sit in the plausible range of each trade; every amount is exclusive of tax. Currency EUR.
+A complete, fictitious tariff that shows what OpenQuote Format looks like for every supported product family. Supplier: **Example Openings Ltd** (fictitious, no real company, brand or product). Prices are invented but sit in the plausible range of each trade; every amount is exclusive of tax. Currency EUR.
 
-**Why a French twin?** This package has exactly the same products, options, rules and prices as [`showcase-en`](../showcase-en/), but it is written the way a French manufacturer would write it: `defaultLanguage` is `fr`, so every plain text of the tariff (table rows, the supplier name, a text without a language key) is French, the ids stay English-like technical names, and English is the second inline language. The repository is English first, so this README is English on purpose. The point is to show that **the primary language of a tariff is the author's choice** and that a reader falls back to it.
+English and French are both written inline, so one package serves both audiences: the viewer picks the language from the browser (`defaultLanguage` is `en`, the fallback).
 
 ## What is in it
 
 - **24 products** in 11 product families (3 + 6 + 2 leaf ranges under 3 top ranges, nested two levels deep, with `display` hints). Each family has a **simple** product (a grid price and a few choices) and a **complete** one (everything the format can express for that trade); a few products are also sold inside others (components).
-- **Languages:** the English and the French texts are written **inline** in `tariff.json` (objects such as `{ "en": "...", "fr": "..." }`, with `simple`/`technical` wordings, description variants and ICU messages with plurals). Two kinds of **catalogue** complete them: `translations/de.json` (German, `"review": "machine"`) and `translations/fr-BE.json` (a few Belgian words that override `fr`). Because a table cell cannot be a multilingual object, the names of the rows of the colour and fabric tables are in the primary language in the table and in the other inline language in `translations/en.json`.
+- **Languages:** the English and the French texts are written **inline** in `tariff.json` (objects such as `{ "en": "...", "fr": "..." }`, with `simple`/`technical` wordings, description variants and ICU messages with plurals). Two kinds of **catalogue** complete them: `translations/de.json` (German, `"review": "machine"`) and `translations/fr-BE.json` (a few Belgian words that override `fr`). Because a table cell cannot be a multilingual object, the names of the rows of the colour and fabric tables are in the primary language in the table and in the other inline language in `translations/fr.json`.
 - **Markets:** `FR` (default), `BE`, `DE`. Eco-contributions per country (`FR-REP-PMCB`, `FR-DEEE`, `BE-WEEE`), a solar-control glazing sold in France only (blocked elsewhere), an acoustic glazing orderable elsewhere with a warning, frosted glass and a solar motor hidden in Germany, adjustable louvres with a warning in Germany.
 - **93 conformance cases** in `conformance/cases.json`: at least three per product (defaults, a richer configuration, an edge: maximum size, a forbidden combination, a size on request, a market restriction). The expected values were produced by the reference reader; **24 of them were also computed by hand** from the price formulas, at least one for every product (each such case says "Hand-computed" in its description and gives the arithmetic).
 
@@ -75,13 +75,13 @@ Not shown here, on purpose: an order file (see the pergola example), several sup
 From the root of the workspace (Node 22 or later, nothing to install):
 
 ```bash
-node tools/reader/bin/oqf.js validate spec/examples/showcase-fr        # 0 errors, 0 warnings; also runs the cases
-node tools/reader/bin/oqf.js test spec/examples/showcase-fr            # the 93 cases
-node tools/reader/bin/oqf.js verdict spec/examples/showcase-fr
-node tools/viewer/bin/oqf-view.js spec/examples/showcase-fr            # the viewer, in a browser
+node tools/reader/bin/oqf.js validate spec/examples/showcase        # 0 errors, 0 warnings; also runs the cases
+node tools/reader/bin/oqf.js test spec/examples/showcase            # the 93 cases
+node tools/reader/bin/oqf.js verdict spec/examples/showcase
+node tools/viewer/bin/oqf-view.js spec/examples/showcase            # the viewer, in a browser
 ```
 
-The package has a `manifest.json` with the SHA-256 of its files: after editing a file, regenerate it with `node tools/reader/scripts/make-manifest.js spec/examples/showcase-fr showcase_fr 1`.
+The package has a `manifest.json` with the SHA-256 of its files: after editing a file, regenerate it with `node tools/reader/scripts/make-manifest.js spec/examples/showcase showcase 1`.
 
 ## Licence
 
