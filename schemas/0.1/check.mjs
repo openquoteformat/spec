@@ -53,7 +53,7 @@ const readJson = (p) => JSON.parse(fs.readFileSync(path.join(spec, p), 'utf8'));
 
 // ---- b. official examples
 console.log('b. official examples');
-for (const ex of ['roller-shutter', 'pergola', 'bicycle', 'window', 'entrance-door']) {
+for (const ex of ['roller-shutter', 'pergola', 'bicycle', 'window', 'entrance-door', 'kitchen-cabinet', 'bathroom-vanity', 'office-bench', 'fitted-wardrobe', 'car']) {
   check(`${ex}/tariff.json`, validators.tariff, readJson(`examples/${ex}/tariff.json`), true);
   check(`${ex}/cases.json`, validators.cases, readJson(`examples/${ex}/cases.json`), true);
 }

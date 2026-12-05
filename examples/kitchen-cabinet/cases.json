@@ -1,0 +1,74 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "k1-defaults",
+      "description": "A 600 mm base cabinet with nothing entered: its fronts (a laminate front, the first product accepted) and its worktop are products of their own, placed by the tariff. Front 85.00 x 0.6 x 0.716 m² = 36.52; worktop 69.00 x 0.6 m = 41.40. The eco-contribution of the cabinet counts the carcass and its fronts (22.2 + 6.0144 kg x 0.05 = 1.41); the worktop carries its own (6.696 kg x 0.05 = 0.33).",
+      "input": { "product": "base_unit" },
+      "expect": {
+        "status": "ok", "unitTotal": "204.92", "orderCode": "BU-w600-doors-white",
+        "lines": [ { "id": "base", "amount": "118.00", "discountCode": "cabinet" }, { "id": "eco_dea", "kind": "eco", "amount": "1.41" } ],
+        "eco": [ { "scheme": "FR-DEA", "taxCategory": "standard", "unitAmount": "1.74", "total": "1.74" } ],
+        "components": {
+          "fronts": [ { "unitTotal": "45.52",
+                        "properties": { "width": { "value": 600, "origin": "bound" }, "height": { "value": 716, "origin": "bound" } },
+                        "lines": [ { "id": "base", "amount": "36.52", "discountCode": "front" }, { "id": "handle", "amount": "9.00" } ] } ],
+          "top": [ { "unitTotal": "41.40", "orderCode": "WT-laminate-600x620",
+                     "lines": [ { "id": "base", "amount": "41.40" }, { "id": "eco_dea", "kind": "eco", "amount": "0.33" } ] } ],
+          "inserts": []
+        },
+        "visual": { "type": "furniture/kitchen-base", "width": 600, "height": 720, "depth": 560, "plinth": 100, "layout": "doors", "doors": 2, "drawers": 0,
+                    "carcassColor": { "hex": "#eeede8" }, "frontColor": { "hex": "#f2f1ec", "finish": "matt" }, "handle": "bar",
+                    "worktop": { "present": true, "thickness": 38, "color": { "hex": "#a7a49d", "finish": "matt" }, "sink": false } }
+      } },
+    { "id": "k2-another-front-product",
+      "description": "The user puts a lacquered front (another product accepted by the same component) with a priced colour and the handleless rail, a quartz worktop and two cutlery inserts in the three drawers. Front 160.00 x 0.8 x 0.716 m² = 91.65; quartz 340.00 x 0.8 m = 272.00; inserts of an 800 mm drawer 29.00, one in solid oak (+38.00).",
+      "input": { "product": "base_unit", "values": { "width": "w800", "layout": "drawers3", "carcass_color": "anthracite", "plinth": "p150" },
+                 "components": { "fronts": [ { "product": "front_lacquer", "values": { "color": "ral3005", "handle": "gola" } } ],
+                                 "top": [ { "values": { "material": "quartz" } } ],
+                                 "inserts": [ { "values": { "finish": "oak" } }, {} ] } },
+      "expect": {
+        "status": "ok", "unitTotal": "840.65",
+        "lines": [ { "id": "base", "amount": "139.00" }, { "id": "layout", "amount": "185.00" }, { "id": "carcass_color", "amount": "18.00" }, { "id": "eco_dea", "amount": "2.11" } ],
+        "eco": [ { "scheme": "FR-DEA", "unitAmount": "3.30" } ],
+        "components": {
+          "fronts": [ { "unitTotal": "130.65",
+                        "lines": [ { "id": "base", "amount": "91.65" }, { "id": "handle", "amount": "24.00" }, { "id": "color", "amount": "15.00" } ] } ],
+          "top": [ { "unitTotal": "272.00", "lines": [ { "id": "base", "amount": "272.00" }, { "id": "eco_dea", "amount": "1.19" } ] } ],
+          "inserts": [ { "unitTotal": "67.00" }, { "unitTotal": "29.00" } ]
+        }
+      } },
+    { "id": "k3-rules-on-two-levels",
+      "description": "A rule of the cabinet counts its inserts (one drawer, two inserts) and a rule of the oak front refuses the handleless rail: both block, each on its own level. The worktop length of 0.45 m is charged as 0.5 m (step 0.1).",
+      "input": { "product": "base_unit", "values": { "width": "w450", "layout": "drawer_door" },
+                 "components": { "fronts": [ { "product": "front_oak", "values": { "handle": "gola" } } ], "inserts": [ {}, {} ] } },
+      "expect": {
+        "status": "blocked", "unitTotal": "349.16",
+        "messages": [ { "code": "rule", "rule": "too_many_inserts", "severity": "error" } ],
+        "components": {
+          "fronts": [ { "status": "blocked", "unitTotal": "91.66", "lines": [ { "id": "base", "amount": "67.66" }, { "id": "handle", "amount": "24.00" } ],
+                        "messages": [ { "code": "rule", "rule": "oak_no_gola", "severity": "error", "on": "handle" } ] } ],
+          "top": [ { "unitTotal": "34.50" } ],
+          "inserts": [ { "unitTotal": "22.00" }, { "unitTotal": "22.00" } ]
+        }
+      } },
+    { "id": "k4-value-not-allowed-no-worktop",
+      "description": "A sink cabinet needs 600 mm at least: on a 300 mm cabinet the choice is rejected and the default applies. Without a worktop the component has no instance. The small front is charged its minimum area of 0.25 m² (85.00 x 0.25 = 21.25).",
+      "input": { "product": "base_unit", "values": { "width": "w300", "layout": "sink", "with_worktop": false } },
+      "expect": {
+        "status": "ok", "unitTotal": "122.25",
+        "properties": { "layout": { "value": "doors", "origin": "default" } },
+        "components": { "fronts": [ { "unitTotal": "30.25", "lines": [ { "id": "base", "amount": "21.25" }, { "id": "handle", "amount": "9.00" } ] } ], "top": [] }
+      } },
+    { "id": "k5-bound-values",
+      "description": "A sink cabinet: the sink cut-out of the worktop is set by the cabinet (locked) and charged by the worktop (oak 60.00); the depth of the worktop is only a default, the user changes it to 650 mm.",
+      "input": { "product": "base_unit", "values": { "width": "w900", "layout": "sink" }, "components": { "top": [ { "values": { "material": "oak", "depth": 650 } } ] } },
+      "expect": {
+        "status": "ok", "unitTotal": "484.87",
+        "components": {
+          "top": [ { "unitTotal": "230.10", "orderCode": "WT-oak-900x650",
+                     "properties": { "sink_cutout": { "value": true, "origin": "bound" }, "depth": { "value": 650 } },
+                     "lines": [ { "id": "base", "amount": "170.10" }, { "id": "sink_cutout", "amount": "60.00" }, { "id": "eco_dea", "amount": "0.82" } ] } ]
+        }
+      } }
+  ]
+}

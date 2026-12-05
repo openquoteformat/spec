@@ -1,0 +1,92 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "c1-trim-first",
+      "description": "The trim level is required and has no default: nothing is priced until it is chosen.",
+      "input": { "product": "sedan" },
+      "expect": {
+        "status": "blocked", "unitTotal": null,
+        "messages": [ { "code": "required", "severity": "error", "on": "trim" }, { "code": "price-unavailable", "severity": "error", "on": "base" } ]
+      } },
+    { "id": "c2-essential",
+      "description": "Essential: petrol engine, 16\" steel wheels and halogen lights by default; the packs of the higher trims are not offered, nor are the sunroof, the 18\" wheels or the premium matt paint.",
+      "input": { "product": "sedan", "values": { "trim": "essential" } },
+      "expect": {
+        "status": "ok", "unitTotal": "24900.00", "orderCode": "SD-essential-petrol-white-r16",
+        "lines": [ { "id": "base", "amount": "24900.00" } ],
+        "properties": {
+          "engine": { "value": "petrol", "origin": "default", "allowed": ["petrol", "hybrid"] },
+          "wheels": { "value": "r16", "origin": "default", "allowed": ["r16", "r17"] },
+          "roof": { "allowed": ["standard"] },
+          "headlights": { "value": "halogen", "allowed": ["halogen", "led"] },
+          "pack_tech": { "visible": false }, "pack_sport": { "visible": false }, "pack_winter": { "visible": true }
+        },
+        "performances": [ { "id": "co2", "value": 128, "unitText": "g/km", "standard": "WLTP" } ],
+        "visual": { "type": "car/sedan", "trim": "essential", "bodyColor": { "hex": "#f1f1ee", "finish": "gloss" }, "roof": "standard", "roofColor": { "hex": null },
+                    "wheels": { "diameter": 16, "style": "steel-cover", "color": { "hex": "#c9ccd0" } }, "headlights": "halogen", "tintedWindows": false,
+                    "roofBars": false, "towbar": false, "mirrorColor": { "hex": null }, "chromeTrim": false }
+      } },
+    { "id": "c3-packs-include-remove-suggest",
+      "description": "Medium with the Winter and Sport packs. Included: heated seats and wheel (Winter), 19\" wheels and sport seats (Sport) are free and locked, so the user's 'no' for the heated seats is rejected. Removed: the 17\" wheels the user asked for are no longer offered with the Sport pack (rejected). Suggested: the tinted windows are ticked by the Sport pack and charged 290.00; the user may untick them.",
+      "input": { "product": "sedan", "values": { "trim": "medium", "pack_winter": true, "pack_sport": true, "heated_seats": "no", "wheels": "r17", "paint": "red" } },
+      "expect": {
+        "status": "ok", "unitTotal": "30980.00",
+        "lines": [ { "id": "base", "amount": "28400.00" }, { "id": "pack_winter", "amount": "450.00" }, { "id": "pack_sport", "amount": "1490.00" },
+                   { "id": "paint", "amount": "350.00" }, { "id": "tinted_windows", "amount": "290.00" } ],
+        "properties": {
+          "heated_seats": { "value": "yes", "origin": "default", "allowed": ["yes"] },
+          "heated_wheel": { "value": "yes", "allowed": ["yes"] },
+          "wheels": { "value": "r19", "origin": "default", "allowed": ["r19"] },
+          "sport_seats": { "value": "yes", "allowed": ["yes"] },
+          "tinted_windows": { "value": "yes", "origin": "default", "allowed": ["no", "yes"] }
+        },
+        "performances": [ { "id": "co2", "value": 132 } ],
+        "visual": { "type": "car/sedan", "trim": "medium", "bodyColor": { "hex": "#b3202a", "finish": "gloss" }, "roof": "standard", "roofColor": { "hex": null },
+                    "wheels": { "diameter": 19, "style": "alloy-sport", "color": { "hex": "#222326" } }, "headlights": "led", "tintedWindows": true,
+                    "roofBars": false, "towbar": false, "mirrorColor": { "hex": null }, "chromeTrim": false }
+      } },
+    { "id": "c4-premium-pack-price-changes",
+      "description": "Premium includes the hybrid engine, metallic paints, 18\" wheels, LED, tinted windows, heated seats and navigation (free, and 'no' is not offered). The Tech pack costs less on Premium (590.00 instead of 990.00) because its navigation is already there, and it lowers the price of the 360° camera from 390.00 to 190.00. The matt paint and the panoramic roof are Premium only.",
+      "input": { "product": "sedan", "values": { "trim": "premium", "pack_tech": true, "camera_360": true, "paint": "matt_grey", "roof": "panoramic", "contrast_roof": true } },
+      "expect": {
+        "status": "ok", "unitTotal": "37970.00", "orderCode": "SD-premium-hybrid-matt_grey-r18",
+        "lines": [ { "id": "base", "amount": "33900.00" }, { "id": "pack_tech", "amount": "590.00" }, { "id": "paint", "amount": "1490.00" },
+                   { "id": "roof", "amount": "1350.00" }, { "id": "contrast_roof", "amount": "450.00" }, { "id": "camera_360", "amount": "190.00" } ],
+        "properties": {
+          "engine": { "value": "hybrid", "allowed": ["hybrid"] },
+          "navigation": { "value": "yes", "allowed": ["yes"] },
+          "adaptive_cruise": { "value": "yes", "allowed": ["yes"] },
+          "pack_winter": { "visible": false }
+        },
+        "performances": [ { "id": "co2", "value": 104 } ],
+        "visual": { "type": "car/sedan", "trim": "premium", "bodyColor": { "hex": "#6d7176", "finish": "matt" }, "roof": "panoramic", "roofColor": { "hex": "#141414" },
+                    "wheels": { "diameter": 18, "style": "alloy-twin", "color": { "hex": "#b9bcc0" } }, "headlights": "led", "tintedWindows": true,
+                    "roofBars": false, "towbar": false, "mirrorColor": { "hex": "#141414" }, "chromeTrim": true }
+      } },
+    { "id": "c5-option-absorbed-by-pack",
+      "description": "Heated seats chosen alone cost 290.00. The same input with the Winter pack: the seats are absorbed by the pack (not charged twice, the input is not rejected), and the pack (450.00) is cheaper than seats and wheel bought apart (480.00). This case and the next one differ only by the pack.",
+      "input": { "product": "sedan", "values": { "trim": "medium", "heated_seats": "yes", "camera_360": true } },
+      "expect": {
+        "status": "ok", "unitTotal": "29080.00",
+        "lines": [ { "id": "base", "amount": "28400.00" }, { "id": "heated_seats", "amount": "290.00" }, { "id": "camera_360", "amount": "390.00" } ],
+        "properties": { "heated_seats": { "value": "yes", "origin": "input" }, "heated_wheel": { "value": "no" } }
+      } },
+    { "id": "c5b-option-absorbed-by-pack",
+      "description": "The previous input plus the Winter pack.",
+      "input": { "product": "sedan", "values": { "trim": "medium", "heated_seats": "yes", "pack_winter": true, "camera_360": true } },
+      "expect": {
+        "status": "ok", "unitTotal": "29240.00",
+        "lines": [ { "id": "base", "amount": "28400.00" }, { "id": "pack_winter", "amount": "450.00" }, { "id": "camera_360", "amount": "390.00" } ],
+        "properties": { "heated_seats": { "value": "yes", "origin": "input" }, "heated_wheel": { "value": "yes", "origin": "default" } }
+      } },
+    { "id": "c6-not-in-this-trim",
+      "description": "On Essential the 18\" wheels are rejected and the Sport pack, not offered, is kept silently without effect (§11.1). Options bought alone: hybrid engine, navigation, towbar; the towbar on the hybrid gives a warning.",
+      "input": { "product": "sedan", "values": { "trim": "essential", "wheels": "r18", "pack_sport": true, "towbar": true, "engine": "hybrid", "navigation": "yes" } },
+      "expect": {
+        "status": "ok", "unitTotal": "28780.00",
+        "lines": [ { "id": "base", "amount": "24900.00" }, { "id": "engine", "amount": "2500.00" }, { "id": "navigation", "amount": "690.00" }, { "id": "towbar", "amount": "690.00" } ],
+        "properties": { "wheels": { "value": "r16" }, "pack_sport": { "visible": false } },
+        "messages": [ { "code": "rule", "rule": "towbar_hybrid", "severity": "warning", "on": "towbar" } ]
+      } }
+  ]
+}

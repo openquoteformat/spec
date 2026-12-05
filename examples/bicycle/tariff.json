@@ -57,6 +57,9 @@
         { "id": "dynamo", "type": "boolean", "visibleWhen": "wheel_position == 'front'", "discountCode": "accessory", "price": "59.00",
           "label": { "en": "Hub dynamo", "fr": "Dynamo de moyeu", "de": "Nabendynamo" } }
       ],
+      "computed": [
+        { "id": "tyre_model", "expr": "tyre.model" }
+      ],
       "components": [
         { "id": "tyre", "label": { "en": "Tyre", "fr": "Pneu", "de": "Reifen" }, "accepts": ["tyre"], "presentWhen": true,
           "bind": { "diameter": { "expr": "diameter", "locked": true } } }
@@ -90,7 +93,7 @@
           ] },
         { "id": "colour", "type": "choice", "default": "black",
           "label": { "en": "Colour", "fr": "Couleur", "de": "Farbe" },
-          "values": [ { "id": "black", "label": { "en": "Black", "fr": "Noir", "de": "Schwarz" } }, { "id": "red", "label": { "en": "Red", "fr": "Rouge", "de": "Rot" }, "price": "30.00" } ] },
+          "values": [ { "id": "black", "label": { "en": "Black", "fr": "Noir", "de": "Schwarz" }, "data": { "hex": "#1f2124" } }, { "id": "red", "label": { "en": "Red", "fr": "Rouge", "de": "Rot" }, "data": { "hex": "#b3262e" }, "price": "30.00" } ] },
         { "id": "mudguards", "type": "boolean", "discountCode": "accessory", "price": "22.00",
           "default": [ { "when": "usage == 'city'", "value": true }, false ],
           "label": { "en": "Mudguards", "fr": "Garde-boue", "de": "Schutzbleche" } }
@@ -112,7 +115,13 @@
         { "id": "rack", "kind": "fee", "label": { "en": "Rack fitting", "fr": "Pose du porte-bagages", "de": "Montage des Gepäckträgers" },
           "discountCode": "accessory", "when": "count(bags) > 0", "price": "15.00 * count(bags)" }
       ],
-      "orderCode": "CB-{frame_size}-{colour}"
+      "orderCode": "CB-{frame_size}-{colour}",
+      "visual": {
+        "type": "bicycle/city",
+        "frameSize": "frame_size", "wheelDiameter": "wheel_diameter", "color": { "hex": "colour.hex" }, "usage": "usage",
+        "mudguards": "mudguards", "panniers": "count(bags)", "rim": "front_wheel.rim", "dynamo": "front_wheel.dynamo",
+        "tyre": "front_wheel.tyre_model"
+      }
     }
   }
 }

@@ -1,0 +1,204 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "demo_wardrobe", "version": "2026.1",
+    "label": { "en": "Demo fitted wardrobes 2026 (fictitious supplier, fictitious prices)", "fr": "Démo dressings sur mesure 2026 (fournisseur fictif, prix fictifs)" },
+    "currency": "EUR", "defaultLanguage": "en", "languages": ["en", "fr"],
+    "defaultDiscountCode": "carcass"
+  },
+  "supplier": { "id": "demo", "name": "Demo Interiors (fictitious)" },
+  "discountCodes": [
+    { "id": "carcass", "label": { "en": "Carcasses", "fr": "Caissons" } },
+    { "id": "fittings", "label": { "en": "Inner fittings", "fr": "Aménagements intérieurs" } },
+    { "id": "doors", "label": { "en": "Doors", "fr": "Portes" } },
+    { "id": "lighting", "label": { "en": "Lighting", "fr": "Éclairage" } }
+  ],
+  "ranges": [
+    { "id": "storage", "label": { "en": "Made-to-measure storage", "fr": "Rangement sur mesure" },
+      "ranges": [
+        { "id": "wardrobes", "label": { "en": "Fitted wardrobes", "fr": "Dressings et placards" }, "products": ["wardrobe"] },
+        { "id": "fittings", "label": { "en": "Fittings and doors", "fr": "Aménagements et portes" },
+          "products": ["bay_shelves", "bay_hanging", "bay_drawers", "sliding_doors", "hinged_doors"] }
+      ] }
+  ],
+  "blocks": {
+    "bay_common": {
+      "properties": [
+        { "id": "width", "type": "number", "integer": true, "unit": "MMT", "min": 300, "max": 1200, "default": 800, "required": true, "label": { "en": "Bay width", "fr": "Largeur de la travée" } },
+        { "id": "height", "type": "number", "integer": true, "unit": "MMT", "min": 1800, "max": 2700, "default": 2400, "required": true, "label": { "en": "Height", "fr": "Hauteur" } }
+      ]
+    },
+    "door_common": {
+      "properties": [
+        { "id": "width", "type": "number", "integer": true, "unit": "MMT", "min": 1000, "max": 4000, "default": 2000, "required": true, "label": { "en": "Opening width", "fr": "Largeur de l'ouverture" } },
+        { "id": "height", "type": "number", "integer": true, "unit": "MMT", "min": 2000, "max": 2700, "default": 2400, "required": true, "label": { "en": "Height", "fr": "Hauteur" } },
+        { "id": "leaves", "type": "number", "integer": true, "min": 2, "max": 4, "default": 2, "required": true, "label": { "en": "Leaves", "fr": "Vantaux" } },
+        { "id": "panel", "type": "choice", "default": "white", "label": { "en": "Door panel", "fr": "Panneau de porte" },
+          "valuesFrom": { "table": "panels", "id": "ref", "label": "name" } }
+      ],
+      "computed": [
+        { "id": "area", "expr": "width * height / 1000000" },
+        { "id": "hex", "expr": "lookup(panels, panel, hex)" },
+        { "id": "texture", "expr": "lookup(panels, panel, texture)" },
+        { "id": "mirror", "expr": "panel == 'mirror'" }
+      ],
+      "measures": { "weight": { "unit": "KGM", "label": { "en": "Weight", "fr": "Poids" }, "value": "lookup(panels, panel, kg_m2) * area" } }
+    }
+  },
+  "products": {
+    "bay_shelves": {
+      "label": { "en": "Shelving bay", "fr": "Travée étagères" },
+      "discountCode": "fittings", "use": ["bay_common"],
+      "constants": { "kind": "shelves" },
+      "properties": [
+        { "id": "shelves", "type": "choice", "default": "s5", "label": { "en": "Shelves", "fr": "Étagères" },
+          "values": [ { "id": "s5", "label": { "en": "5 shelves", "fr": "5 étagères" } },
+                      { "id": "s7", "label": { "en": "7 shelves", "fr": "7 étagères" }, "price": "match width >= 800 { true => 32.00; else => 24.00 }" } ] }
+      ],
+      "lines": [ { "id": "base", "kind": "base", "label": { "en": "Shelving bay", "fr": "Travée étagères" },
+                   "price": { "rate": "0.11", "quantity": "width", "unit": "MMT", "minQuantity": "450" } } ]
+    },
+    "bay_hanging": {
+      "label": { "en": "Hanging bay", "fr": "Travée penderie" },
+      "discountCode": "fittings", "use": ["bay_common"],
+      "constants": { "kind": "hanging" },
+      "properties": [
+        { "id": "rails", "type": "choice", "default": "single", "label": { "en": "Hanging rails", "fr": "Tringles" },
+          "values": [ { "id": "single", "label": { "en": "One long rail", "fr": "Une tringle, penderie longue" } },
+                      { "id": "double", "label": { "en": "Two rails, short hanging", "fr": "Deux tringles, penderie courte" }, "price": "35.00", "allowedWhen": "height >= 2200" } ] },
+        { "id": "lift", "type": "boolean", "default": false, "label": { "en": "Pull-down rail", "fr": "Tringle escamotable" }, "price": "149.00" }
+      ],
+      "lines": [ { "id": "base", "kind": "base", "label": { "en": "Hanging bay", "fr": "Travée penderie" },
+                   "price": { "rate": "0.08", "quantity": "width", "unit": "MMT", "minQuantity": "450" } } ],
+      "rules": [
+        { "id": "lift_needs_height", "when": "lift and height < 2300", "effect": "forbid", "on": "lift",
+          "message": { "en": "A pull-down rail needs a bay 2300 mm high at least.", "fr": "Une tringle escamotable demande une travée de 2300 mm au moins." } }
+      ]
+    },
+    "bay_drawers": {
+      "label": { "en": "Drawer bay", "fr": "Travée tiroirs" },
+      "discountCode": "fittings", "use": ["bay_common"],
+      "constants": { "kind": "drawers" },
+      "properties": [
+        { "id": "drawers", "type": "choice", "default": "d3", "label": { "en": "Drawers", "fr": "Tiroirs" },
+          "values": [ { "id": "d3", "label": { "en": "3 drawers under shelves", "fr": "3 tiroirs sous étagères" } },
+                      { "id": "d5", "label": { "en": "5 drawers under shelves", "fr": "5 tiroirs sous étagères" }, "price": "95.00" } ] }
+      ],
+      "lines": [ { "id": "base", "kind": "base", "label": { "en": "Drawer bay", "fr": "Travée tiroirs" },
+                   "price": { "rate": "0.30", "quantity": "width", "unit": "MMT", "minQuantity": "450" } } ],
+      "rules": [
+        { "id": "drawers_max_width", "when": "width > 1000", "effect": "forbid", "on": "width",
+          "message": { "en": "Drawers are made up to 1000 mm wide.", "fr": "Les tiroirs se font jusqu'à 1000 mm de large." } }
+      ]
+    },
+    "sliding_doors": {
+      "label": { "en": "Sliding doors", "fr": "Portes coulissantes" },
+      "discountCode": "doors", "use": ["door_common"],
+      "lines": [
+        { "id": "base", "kind": "base", "label": { "en": "Sliding door panels", "fr": "Panneaux coulissants" },
+          "price": { "rate": "lookup(panels, panel, per_m2)", "quantity": "area", "unit": "MTK" } },
+        { "id": "track", "kind": "fee", "label": { "en": "Top and bottom track", "fr": "Rails haut et bas" },
+          "price": { "rate": "42.00", "quantity": "width / 1000", "unit": "MTR", "quantityStep": "0.5" } }
+      ]
+    },
+    "hinged_doors": {
+      "label": { "en": "Hinged doors", "fr": "Portes battantes" },
+      "discountCode": "doors", "use": ["door_common"],
+      "properties": [
+        { "id": "soft_close", "type": "boolean", "default": true, "label": { "en": "Soft-close hinges", "fr": "Charnières à amortisseur" }, "price": "9.00 * leaves" }
+      ],
+      "lines": [
+        { "id": "base", "kind": "base", "label": { "en": "Door leaves", "fr": "Vantaux" },
+          "price": { "rate": "lookup(panels, panel, per_m2)", "quantity": "area", "unit": "MTK" } },
+        { "id": "hinges", "kind": "fee", "label": { "en": "Hinges and handles", "fr": "Charnières et poignées" }, "price": "18.00 * leaves" }
+      ],
+      "rules": [
+        { "id": "leaf_too_wide", "when": "width / leaves > 650", "effect": "forbid", "on": "leaves",
+          "message": { "en": "A hinged leaf is 650 mm wide at most: add leaves.", "fr": "Un vantail battant fait 650 mm de large au plus : ajoutez des vantaux." } }
+      ]
+    },
+    "wardrobe": {
+      "label": { "en": "Fitted wardrobe", "fr": "Dressing sur mesure" },
+      "description": { "default": { "en": "A carcass made to measure, split into bays: each bay and the doors are products of their own, sized by the wardrobe.", "fr": "Un caisson sur mesure partagé en travées : chaque travée et les portes sont des produits, dimensionnés par le dressing." } },
+      "discountCode": "carcass",
+      "properties": [
+        { "id": "width", "type": "number", "integer": true, "unit": "MMT", "min": 1000, "max": 4000, "default": 2000, "required": true, "label": { "en": "Width", "fr": "Largeur" } },
+        { "id": "height", "type": "number", "integer": true, "unit": "MMT", "min": 2000, "max": 2700, "default": 2400, "required": true, "label": { "en": "Height", "fr": "Hauteur" } },
+        { "id": "depth", "type": "choice", "default": "d600", "label": { "en": "Depth", "fr": "Profondeur" },
+          "values": [ { "id": "d450", "label": { "en": "450 mm (cupboard)", "fr": "450 mm (placard)" }, "data": { "mm": 450 } },
+                      { "id": "d600", "label": { "en": "600 mm (wardrobe)", "fr": "600 mm (penderie)" }, "data": { "mm": 600 }, "price": "0.04 * width" } ] },
+        { "id": "bays", "type": "choice", "default": "b3", "required": true, "label": { "en": "Bays", "fr": "Travées" },
+          "values": [ { "id": "b2", "label": { "en": "2 bays", "fr": "2 travées" }, "data": { "n": 2 }, "allowedWhen": "width <= 2400" },
+                      { "id": "b3", "label": { "en": "3 bays", "fr": "3 travées" }, "data": { "n": 3 }, "allowedWhen": "width >= 1350 and width <= 3600" },
+                      { "id": "b4", "label": { "en": "4 bays", "fr": "4 travées" }, "data": { "n": 4 }, "allowedWhen": "width >= 1800" } ] },
+        { "id": "carcass_color", "type": "choice", "default": "white", "label": { "en": "Carcass colour", "fr": "Couleur du caisson" },
+          "values": [ { "id": "white", "label": { "en": "White", "fr": "Blanc" }, "data": { "hex": "#f0efea", "texture": "matt" } },
+                      { "id": "oak", "label": { "en": "Natural oak", "fr": "Chêne naturel" }, "data": { "hex": "#c8a477", "texture": "wood" }, "price": "0.06 * width" },
+                      { "id": "graphite", "label": { "en": "Graphite", "fr": "Graphite" }, "data": { "hex": "#3d3f42", "texture": "matt" }, "price": "0.06 * width" } ] },
+        { "id": "doors", "type": "choice", "default": "sliding", "label": { "en": "Doors", "fr": "Portes" },
+          "values": [ { "id": "none", "label": { "en": "Open, no doors", "fr": "Ouvert, sans porte" } },
+                      { "id": "sliding", "label": { "en": "Sliding", "fr": "Coulissantes" } },
+                      { "id": "hinged", "label": { "en": "Hinged", "fr": "Battantes" } } ] },
+        { "id": "led", "type": "boolean", "default": false, "discountCode": "lighting", "label": { "en": "LED strip in each bay", "fr": "Bandeau LED dans chaque travée" }, "price": "38.00 * bays.n" }
+      ],
+      "computed": [
+        { "id": "n", "expr": "bays.n" },
+        { "id": "bay_width", "expr": "round(width / n)" },
+        { "id": "depth_mm", "expr": "depth.mm" },
+        { "id": "carcass_kg", "expr": "round((2 * height + 2 * width + (n - 1) * height) * depth_mm * 0.000012, 0.01)" }
+      ],
+      "components": [
+        { "id": "bay", "label": { "en": "Bay", "fr": "Travée" }, "accepts": ["bay_shelves", "bay_hanging", "bay_drawers"], "positions": ["b1", "b2", "b3", "b4"],
+          "presentWhen": "match position { 'b1', 'b2' => true; 'b3' => n >= 3; else => n >= 4 }",
+          "bind": { "width": { "expr": "bay_width", "locked": true }, "height": { "expr": "height", "locked": true } } },
+        { "id": "sliding", "label": { "en": "Sliding doors", "fr": "Portes coulissantes" }, "accepts": ["sliding_doors"], "presentWhen": "doors == 'sliding'",
+          "bind": { "width": { "expr": "width", "locked": true }, "height": { "expr": "height", "locked": true }, "leaves": { "expr": "if width > 2400 then 3 else 2" } } },
+        { "id": "hinged", "label": { "en": "Hinged doors", "fr": "Portes battantes" }, "accepts": ["hinged_doors"], "presentWhen": "doors == 'hinged'",
+          "bind": { "width": { "expr": "width", "locked": true }, "height": { "expr": "height", "locked": true }, "leaves": { "expr": "2 * n" } } }
+      ],
+      "rules": [
+        { "id": "sliding_needs_depth", "when": "doors == 'sliding' and depth_mm < 600 and any_of(bay, kind == 'hanging')", "effect": "warn", "on": "depth",
+          "message": { "en": "Hangers need 600 mm with sliding doors: at 450 mm they rub the doors.", "fr": "Les cintres demandent 600 mm avec des portes coulissantes : à 450 mm ils frottent les portes." } }
+      ],
+      "measures": { "weight": { "unit": "KGM", "label": { "en": "Weight", "fr": "Poids" }, "value": "carcass_kg" } },
+      "lines": [
+        { "id": "base", "kind": "base", "label": { "en": "Carcass", "fr": "Caisson" },
+          "price": { "rate": "0.165", "quantity": "width", "unit": "MMT", "minQuantity": "1200" } },
+        { "id": "eco_dea", "kind": "eco", "scheme": "FR-DEA", "taxCategory": "standard", "label": { "en": "Eco-contribution, furniture", "fr": "Éco-contribution, ameublement" },
+          "price": { "rate": "0.05", "quantity": "measure.weight", "unit": "KGM" } },
+        { "id": "eco_deee", "kind": "eco", "scheme": "FR-DEEE", "taxCategory": "standard", "label": { "en": "Eco-contribution, electrical equipment", "fr": "Éco-contribution, équipements électriques" },
+          "when": "led", "price": "0.42" }
+      ],
+      "orderCode": "WR-{width}x{height}-{depth}-{bays}-{doors}",
+      "visual": {
+        "type": "furniture/wardrobe",
+        "width": "width", "height": "height", "depth": "depth_mm",
+        "bays": [
+          { "kind": "if present(bay_b1) then bay_b1.kind else 'none'" },
+          { "kind": "if present(bay_b2) then bay_b2.kind else 'none'" },
+          { "kind": "if present(bay_b3) then bay_b3.kind else 'none'" },
+          { "kind": "if present(bay_b4) then bay_b4.kind else 'none'" }
+        ],
+        "doors": "doors",
+        "carcassColor": { "hex": "carcass_color.hex", "finish": "carcass_color.texture" },
+        "doorColor": { "hex": "if_null(sliding.hex, if_null(hinged.hex, carcass_color.hex))", "finish": "if_null(sliding.texture, if_null(hinged.texture, carcass_color.texture))" },
+        "mirrorDoors": "if_null(sliding.mirror, if_null(hinged.mirror, false))",
+        "led": "led"
+      }
+    }
+  },
+  "tables": {
+    "panels": {
+      "type": "rows",
+      "columns": [ { "id": "ref", "type": "text" }, { "id": "name", "type": "text" }, { "id": "per_m2", "type": "number" },
+                   { "id": "kg_m2", "type": "number" }, { "id": "hex", "type": "text" }, { "id": "texture", "type": "text" } ],
+      "key": "ref",
+      "rows": [
+        ["white", "White melamine", 62, 11, "#f3f2ee", "matt"],
+        ["oak", "Natural oak melamine", 74, 11, "#c8a477", "wood"],
+        ["mirror", "Silver mirror", 118, 16, "#cfd6da", "gloss"],
+        ["black_glass", "Black lacquered glass", 139, 16, "#1d1e20", "gloss"]
+      ]
+    }
+  }
+}

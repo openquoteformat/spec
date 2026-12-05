@@ -1,0 +1,55 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "o1-defaults",
+      "description": "A bench of 4 seats with nothing entered: the tariff places one desktop at each of the positions p1 to p4 (p5 and p6 exist only for 6 seats), with the width, depth and finish of the bench, locked. Desktop 95.00 x 1.4 x 0.8 m² = 106.40. Weight: frame 14 x 2 + 6 = 34 kg plus 4 desktops of 19.04 kg; furniture eco-contribution 110.16 x 0.05 = 5.51.",
+      "input": { "product": "bench" },
+      "expect": {
+        "status": "ok", "unitTotal": "1115.60", "orderCode": "BN-s4-w1400xd800-white-white",
+        "lines": [ { "id": "base", "amount": "690.00" }, { "id": "eco_dea", "kind": "eco", "amount": "5.51" } ],
+        "components": {
+          "desk_p1": [ { "unitTotal": "106.40",
+                         "properties": { "width": { "value": 1400, "origin": "bound" }, "depth": { "value": 800, "origin": "bound" }, "finish": { "value": "white", "origin": "bound" } } } ],
+          "desk_p4": [ { "unitTotal": "106.40" } ],
+          "desk_p5": [], "desk_p6": [], "screens": [], "storage": []
+        },
+        "visual": { "type": "furniture/desk-bench", "seats": 4, "deskWidth": 1400, "deskDepth": 800, "height": 740,
+                    "topColor": { "hex": "#f1f1ee", "finish": "matt" }, "frameColor": { "hex": "#eeeeea" }, "electric": false,
+                    "desks": [ { "present": true, "power": false }, { "present": true, "power": false }, { "present": true, "power": false },
+                               { "present": true, "power": false }, { "present": false, "power": false }, { "present": false, "power": false } ],
+                    "screens": { "count": 0, "height": 400, "color": { "hex": "#8d9094" } }, "pedestals": 0, "pedestalColor": { "hex": "#eeeeea" } }
+      } },
+    { "id": "o2-six-seats-electric",
+      "description": "Six electric sit-stand seats (390.00 x 6), an aluminium frame, walnut desktops (240.00 x 1.6 x 0.8 = 307.20), power on two desks, which brings the shared cable tray (45.00 x 3 pairs), three screens and three pedestals. The electrical eco-contributions of the desks go up to the bench beside its own (1.10 x 6 = 6.60).",
+      "input": { "product": "bench", "values": { "seats": "s6", "desk_width": "w1600", "top_finish": "walnut", "frame": "alu", "height_adjust": "electric" },
+                 "components": { "desk_p1": [ { "values": { "power": "sockets_usb", "cable_flap": true } } ], "desk_p4": [ { "values": { "power": "sockets" } } ],
+                                 "screens": [ { "values": { "height": "h600", "fabric": "blue" } }, { "values": { "fabric": "blue" } }, { "values": { "fabric": "blue" } } ],
+                                 "storage": [ {}, {}, { "values": { "lock": false, "drawers": "d2" } } ] } },
+      "expect": {
+        "status": "ok", "unitTotal": "6969.20",
+        "lines": [ { "id": "base", "amount": "950.00" }, { "id": "frame", "amount": "100.00" }, { "id": "height_adjust", "amount": "2340.00" },
+                   { "id": "cable_tray", "kind": "fee", "amount": "135.00" }, { "id": "eco_dea", "amount": "15.83" }, { "id": "eco_deee", "amount": "6.60" } ],
+        "eco": [ { "scheme": "FR-DEA", "unitAmount": "15.83" }, { "scheme": "FR-DEEE", "unitAmount": "7.02" } ],
+        "components": {
+          "desk_p1": [ { "unitTotal": "430.20", "lines": [ { "id": "base", "amount": "307.20" }, { "id": "power", "amount": "89.00" }, { "id": "cable_flap", "amount": "34.00" }, { "id": "eco_deee", "amount": "0.21" } ] } ],
+          "desk_p6": [ { "unitTotal": "307.20" } ],
+          "screens": [ { "unitTotal": "304.00" }, { "unitTotal": "256.00" }, { "unitTotal": "256.00" } ],
+          "storage": [ { "unitTotal": "207.00" }, { "unitTotal": "207.00" }, { "unitTotal": "189.00" } ]
+        },
+        "visual": { "type": "furniture/desk-bench", "seats": 6, "deskWidth": 1600, "deskDepth": 800, "height": 740,
+                    "topColor": { "hex": "#6b4a35", "finish": "wood" }, "frameColor": { "hex": "#b8bbbe" }, "electric": true,
+                    "desks": [ { "present": true, "power": true }, { "present": true, "power": false }, { "present": true, "power": false },
+                               { "present": true, "power": true }, { "present": true, "power": false }, { "present": true, "power": false } ],
+                    "screens": { "count": 3, "height": 600, "color": { "hex": "#2f5566" } }, "pedestals": 3, "pedestalColor": { "hex": "#b8bbbe" } }
+      } },
+    { "id": "o3-rules-count-the-children",
+      "description": "Two seats are one pair: a second screen is refused, three pedestals for two seats only warn. The screens take the desk width of the bench (0.16 x 1400 = 224.00).",
+      "input": { "product": "bench", "values": { "seats": "s2", "desk_depth": "d700" }, "components": { "screens": [ {}, {} ], "storage": [ {}, {}, {} ] } },
+      "expect": {
+        "status": "blocked", "unitTotal": "1675.20",
+        "messages": [ { "code": "rule", "rule": "one_screen_per_pair", "severity": "error", "text": "One screen per pair of desks at most (1 here)." },
+                      { "code": "rule", "rule": "pedestal_per_seat", "severity": "warning" } ],
+        "components": { "desk_p1": [ { "unitTotal": "93.10" } ], "desk_p3": [], "screens": [ { "unitTotal": "224.00" }, { "unitTotal": "224.00" } ] }
+      } }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "demo_car", "version": "2026.1",
+    "label": { "en": "Demo car 2026 (fictitious maker, fictitious prices)", "fr": "Démo automobile 2026 (constructeur fictif, prix fictifs)" },
+    "currency": "EUR", "defaultLanguage": "en", "languages": ["en", "fr"],
+    "defaultDiscountCode": "car"
+  },
+  "supplier": { "id": "demo", "name": "Demo Motors (fictitious)" },
+  "discountCodes": [
+    { "id": "car", "label": { "en": "Vehicles", "fr": "Véhicules" } },
+    { "id": "options", "label": { "en": "Factory options", "fr": "Options d'usine" } },
+    { "id": "accessories", "label": { "en": "Accessories", "fr": "Accessoires" } }
+  ],
+  "ranges": [
+    { "id": "cars", "label": { "en": "Cars", "fr": "Voitures" },
+      "ranges": [ { "id": "sedans", "label": { "en": "Sedans", "fr": "Berlines" }, "products": ["sedan"] } ] }
+  ],
+  "products": {
+    "sedan": {
+      "label": { "en": "Sedan", "fr": "Berline" },
+      "description": { "default": {
+        "en": "A four-door sedan. The trim level is chosen first: it sets the base price and changes which options are offered, their defaults and their prices. Packs include options (free and locked), change the price of another, remove values that no longer apply and suggest others.",
+        "fr": "Une berline quatre portes. On choisit d'abord la finition : elle fixe le prix de base et change les options proposées, leurs valeurs par défaut et leurs prix. Les packs incluent des options (gratuites et non retirables), changent le prix d'une autre, retirent des valeurs devenues sans objet et en suggèrent d'autres." } },
+      "discountCode": "car",
+      "groups": [
+        { "id": "trim", "label": { "en": "Trim level", "fr": "Finition" } },
+        { "id": "engine", "label": { "en": "Engine", "fr": "Motorisation" } },
+        { "id": "exterior", "label": { "en": "Exterior", "fr": "Extérieur" } },
+        { "id": "packs", "label": { "en": "Option packs", "fr": "Packs d'options" } },
+        { "id": "comfort", "label": { "en": "Comfort and technology", "fr": "Confort et technologie" } },
+        { "id": "accessories", "label": { "en": "Accessories", "fr": "Accessoires" } }
+      ],
+      "properties": [
+        { "id": "trim", "type": "choice", "required": true, "group": "trim", "label": { "en": "Trim level", "fr": "Finition" },
+          "values": [
+            { "id": "essential", "media": [{ "path": "media/trim-essential.svg", "role": "icon" }], "label": { "en": "Essential", "fr": "Essentielle" } },
+            { "id": "medium", "media": [{ "path": "media/trim-medium.svg", "role": "icon" }], "label": { "en": "Medium", "fr": "Medium" } },
+            { "id": "premium", "media": [{ "path": "media/trim-premium.svg", "role": "icon" }], "label": { "en": "Premium", "fr": "Premium" } }
+          ] },
+
+        { "id": "engine", "type": "choice", "group": "engine", "discountCode": "options", "label": { "en": "Engine", "fr": "Motorisation" },
+          "default": [ { "when": "trim == 'premium'", "value": "hybrid" }, "petrol" ],
+          "values": [
+            { "id": "petrol", "media": [{ "path": "media/engine-petrol.svg", "role": "icon" }], "label": { "en": "Petrol 110 hp", "fr": "Essence 110 ch" }, "allowedWhen": "trim != 'premium'" },
+            { "id": "hybrid", "media": [{ "path": "media/engine-hybrid.svg", "role": "icon" }], "label": { "en": "Hybrid 140 hp", "fr": "Hybride 140 ch" }, "price": "if trim == 'premium' then 0 else 2500.00" }
+          ] },
+
+        { "id": "pack_winter", "type": "boolean", "group": "packs", "discountCode": "options", "visibleWhen": "trim != 'premium'",
+          "label": { "en": "Winter pack: heated front seats and steering wheel", "fr": "Pack Hiver : sièges avant et volant chauffants" }, "price": "450.00" },
+        { "id": "pack_tech", "type": "boolean", "group": "packs", "discountCode": "options", "visibleWhen": "trim != 'essential'",
+          "label": { "en": "Tech pack: navigation and adaptive cruise control, 360° camera at a reduced price", "fr": "Pack Tech : navigation et régulateur adaptatif, caméra 360° à prix réduit" },
+          "price": "if trim == 'premium' then 590.00 else 990.00" },
+        { "id": "pack_sport", "type": "boolean", "group": "packs", "discountCode": "options", "visibleWhen": "trim != 'essential'",
+          "label": { "en": "Sport pack: 19\" black wheels and sport seats, tinted windows suggested", "fr": "Pack Sport : jantes 19\" noires et sièges sport, vitres surteintées suggérées" }, "price": "1490.00" },
+
+        { "id": "paint", "type": "choice", "group": "exterior", "discountCode": "options", "label": { "en": "Paint", "fr": "Peinture" },
+          "default": [ { "when": "trim == 'premium'", "value": "blue_metal" }, "white" ],
+          "values": [
+            { "id": "white", "label": { "en": "Glacier white", "fr": "Blanc Glacier" }, "data": { "hex": "#f1f1ee", "finish": "gloss" } },
+            { "id": "red", "label": { "en": "Volcano red", "fr": "Rouge Volcan" }, "data": { "hex": "#b3202a", "finish": "gloss" }, "price": "350.00" },
+            { "id": "grey_metal", "label": { "en": "Graphite grey metallic", "fr": "Gris Graphite métallisé" }, "data": { "hex": "#5b5f64", "finish": "metallic" }, "price": "if trim == 'premium' then 0 else 690.00" },
+            { "id": "blue_metal", "label": { "en": "Night blue metallic", "fr": "Bleu Nuit métallisé" }, "data": { "hex": "#1d2b4a", "finish": "metallic" }, "price": "if trim == 'premium' then 0 else 690.00" },
+            { "id": "black_metal", "label": { "en": "Onyx black metallic", "fr": "Noir Onyx métallisé" }, "data": { "hex": "#16171a", "finish": "metallic" }, "price": "if trim == 'premium' then 0 else 690.00" },
+            { "id": "matt_grey", "label": { "en": "Matt slate grey", "fr": "Gris Ardoise mat" }, "data": { "hex": "#6d7176", "finish": "matt" }, "price": "1490.00", "allowedWhen": "trim == 'premium'" }
+          ] },
+
+        { "id": "wheels", "type": "choice", "group": "exterior", "discountCode": "options", "label": { "en": "Wheels", "fr": "Jantes" },
+          "default": [ { "when": "if_null(pack_sport, false)", "value": "r19" }, { "when": "trim == 'premium'", "value": "r18" }, { "when": "trim == 'medium'", "value": "r17" }, "r16" ],
+          "values": [
+            { "id": "r16", "media": [{ "path": "media/wheels-r16.svg", "role": "icon" }], "label": { "en": "16\" steel with covers", "fr": "16\" tôle avec enjoliveurs" }, "data": { "d": 16, "style": "steel-cover", "hex": "#c9ccd0" },
+              "allowedWhen": "trim == 'essential'" },
+            { "id": "r17", "media": [{ "path": "media/wheels-r17.svg", "role": "icon" }], "label": { "en": "17\" alloy, 5 spokes", "fr": "17\" alliage 5 branches" }, "data": { "d": 17, "style": "alloy-5", "hex": "#c9ccd0" },
+              "allowedWhen": "trim != 'premium' and not if_null(pack_sport, false)", "price": "if trim == 'essential' then 450.00 else 0" },
+            { "id": "r18", "media": [{ "path": "media/wheels-r18.svg", "role": "icon" }], "label": { "en": "18\" alloy, twin spokes", "fr": "18\" alliage bi-branches" }, "data": { "d": 18, "style": "alloy-twin", "hex": "#b9bcc0" },
+              "allowedWhen": "trim != 'essential' and not if_null(pack_sport, false)", "price": "if trim == 'premium' then 0 else 790.00" },
+            { "id": "r19", "media": [{ "path": "media/wheels-r19.svg", "role": "icon" }], "label": { "en": "19\" sport, black", "fr": "19\" sport, noires" }, "data": { "d": 19, "style": "alloy-sport", "hex": "#222326" },
+              "allowedWhen": "if_null(pack_sport, false)" }
+          ] },
+
+        { "id": "roof", "type": "choice", "group": "exterior", "discountCode": "options", "label": { "en": "Roof", "fr": "Toit" },
+          "default": "standard",
+          "values": [
+            { "id": "standard", "media": [{ "path": "media/roof-standard.svg", "role": "icon" }], "label": { "en": "Standard", "fr": "Standard" } },
+            { "id": "sunroof", "media": [{ "path": "media/roof-sunroof.svg", "role": "icon" }], "label": { "en": "Sliding sunroof", "fr": "Toit ouvrant" }, "price": "850.00", "allowedWhen": "trim != 'essential'" },
+            { "id": "panoramic", "media": [{ "path": "media/roof-panoramic.svg", "role": "icon" }], "label": { "en": "Panoramic glass roof", "fr": "Toit vitré panoramique" }, "price": "1350.00", "allowedWhen": "trim == 'premium'" }
+          ] },
+        { "id": "contrast_roof", "type": "boolean", "group": "exterior", "discountCode": "options", "visibleWhen": "trim != 'essential'",
+          "label": { "en": "Black contrast roof and mirrors", "fr": "Toit et rétroviseurs noirs contrastés" }, "price": "450.00" },
+
+        { "id": "headlights", "type": "choice", "group": "exterior", "discountCode": "options", "label": { "en": "Headlights", "fr": "Projecteurs" },
+          "default": [ { "when": "trim == 'essential'", "value": "halogen" }, "led" ],
+          "values": [
+            { "id": "halogen", "media": [{ "path": "media/headlights-halogen.svg", "role": "icon" }], "label": { "en": "Halogen", "fr": "Halogène" }, "allowedWhen": "trim == 'essential'" },
+            { "id": "led", "media": [{ "path": "media/headlights-led.svg", "role": "icon" }], "label": { "en": "Full LED", "fr": "Full LED" }, "price": "if trim == 'essential' then 590.00 else 0" }
+          ] },
+        { "id": "tinted_windows", "type": "choice", "group": "exterior", "discountCode": "options", "label": { "en": "Tinted rear windows", "fr": "Vitres arrière surteintées" },
+          "default": [ { "when": "trim == 'premium' or if_null(pack_sport, false)", "value": "yes" }, "no" ],
+          "values": [
+            { "id": "no", "media": [{ "path": "media/tinted-windows-no.svg", "role": "icon" }], "label": { "en": "No", "fr": "Non" }, "allowedWhen": "trim != 'premium'" },
+            { "id": "yes", "media": [{ "path": "media/tinted-windows-yes.svg", "role": "icon" }], "label": { "en": "Yes", "fr": "Oui" }, "price": "if trim == 'premium' then 0 else 290.00" }
+          ] },
+
+        { "id": "heated_seats", "type": "choice", "group": "comfort", "discountCode": "options", "label": { "en": "Heated front seats", "fr": "Sièges avant chauffants" },
+          "default": [ { "when": "if_null(pack_winter, false) or trim == 'premium'", "value": "yes" }, "no" ],
+          "values": [
+            { "id": "no", "media": [{ "path": "media/heated-seats-no.svg", "role": "icon" }], "label": { "en": "No", "fr": "Non" }, "allowedWhen": "not if_null(pack_winter, false) and trim != 'premium'" },
+            { "id": "yes", "media": [{ "path": "media/heated-seats-yes.svg", "role": "icon" }], "label": { "en": "Yes", "fr": "Oui" }, "price": "if if_null(pack_winter, false) or trim == 'premium' then 0 else 290.00" }
+          ] },
+        { "id": "heated_wheel", "type": "choice", "group": "comfort", "discountCode": "options", "label": { "en": "Heated steering wheel", "fr": "Volant chauffant" },
+          "default": [ { "when": "if_null(pack_winter, false) or trim == 'premium'", "value": "yes" }, "no" ],
+          "values": [
+            { "id": "no", "media": [{ "path": "media/heated-wheel-no.svg", "role": "icon" }], "label": { "en": "No", "fr": "Non" }, "allowedWhen": "not if_null(pack_winter, false) and trim != 'premium'" },
+            { "id": "yes", "media": [{ "path": "media/heated-wheel-yes.svg", "role": "icon" }], "label": { "en": "Yes", "fr": "Oui" }, "price": "if if_null(pack_winter, false) or trim == 'premium' then 0 else 190.00" }
+          ] },
+        { "id": "sport_seats", "type": "choice", "group": "comfort", "discountCode": "options", "visibleWhen": "trim != 'essential'", "label": { "en": "Sport seats", "fr": "Sièges sport" },
+          "default": [ { "when": "if_null(pack_sport, false)", "value": "yes" }, "no" ],
+          "values": [
+            { "id": "no", "media": [{ "path": "media/sport-seats-no.svg", "role": "icon" }], "label": { "en": "No", "fr": "Non" }, "allowedWhen": "not if_null(pack_sport, false)" },
+            { "id": "yes", "media": [{ "path": "media/sport-seats-yes.svg", "role": "icon" }], "label": { "en": "Yes", "fr": "Oui" }, "price": "if if_null(pack_sport, false) then 0 else 790.00" }
+          ] },
+        { "id": "navigation", "type": "choice", "group": "comfort", "discountCode": "options", "label": { "en": "Navigation", "fr": "Navigation" },
+          "default": [ { "when": "if_null(pack_tech, false) or trim == 'premium'", "value": "yes" }, "no" ],
+          "values": [
+            { "id": "no", "media": [{ "path": "media/navigation-no.svg", "role": "icon" }], "label": { "en": "No", "fr": "Non" }, "allowedWhen": "not if_null(pack_tech, false) and trim != 'premium'" },
+            { "id": "yes", "media": [{ "path": "media/navigation-yes.svg", "role": "icon" }], "label": { "en": "Yes", "fr": "Oui" }, "price": "if if_null(pack_tech, false) or trim == 'premium' then 0 else 690.00" }
+          ] },
+        { "id": "adaptive_cruise", "type": "choice", "group": "comfort", "discountCode": "options", "visibleWhen": "trim != 'essential'", "label": { "en": "Adaptive cruise control", "fr": "Régulateur adaptatif" },
+          "default": [ { "when": "if_null(pack_tech, false)", "value": "yes" }, "no" ],
+          "values": [
+            { "id": "no", "media": [{ "path": "media/adaptive-cruise-no.svg", "role": "icon" }], "label": { "en": "No", "fr": "Non" }, "allowedWhen": "not if_null(pack_tech, false)" },
+            { "id": "yes", "media": [{ "path": "media/adaptive-cruise-yes.svg", "role": "icon" }], "label": { "en": "Yes", "fr": "Oui" }, "price": "if if_null(pack_tech, false) then 0 else 590.00" }
+          ] },
+        { "id": "camera_360", "type": "boolean", "group": "comfort", "discountCode": "options", "visibleWhen": "trim != 'essential'",
+          "label": { "en": "360° camera", "fr": "Caméra 360°" }, "price": "if if_null(pack_tech, false) then 190.00 else 390.00" },
+
+        { "id": "towbar", "type": "boolean", "group": "accessories", "discountCode": "accessories", "label": { "en": "Detachable towbar", "fr": "Attelage démontable" }, "price": "690.00" },
+        { "id": "roof_bars", "type": "boolean", "group": "accessories", "discountCode": "accessories", "label": { "en": "Roof bars", "fr": "Barres de toit" }, "price": "240.00" }
+      ],
+      "computed": [
+        { "id": "wheel_d", "expr": "wheels.d" }
+      ],
+      "rules": [
+        { "id": "sport_needs_led", "when": "if_null(pack_sport, false) and roof == 'sunroof' and contrast_roof", "effect": "info",
+          "message": { "en": "With the Sport pack and the contrast roof, the sunroof frame is black.", "fr": "Avec le pack Sport et le toit contrasté, le cadre du toit ouvrant est noir." } },
+        { "id": "towbar_hybrid", "when": "towbar and engine == 'hybrid'", "effect": "warn", "on": "towbar",
+          "message": { "en": "Towing capacity of the hybrid: 750 kg braked.", "fr": "Capacité de remorquage de l'hybride : 750 kg freiné." } }
+      ],
+      "performances": {
+        "co2": { "label": { "en": "CO₂ emissions (WLTP)", "fr": "Émissions de CO₂ (WLTP)" }, "unitText": "g/km", "standard": "WLTP",
+                 "value": "(if engine == 'hybrid' then 102 else 128) + (if wheel_d >= 19 then 4 else if wheel_d >= 18 then 2 else 0)" }
+      },
+      "lines": [
+        { "id": "base", "kind": "base", "label": { "en": "Sedan", "fr": "Berline" },
+          "price": "match trim { 'essential' => 24900.00; 'medium' => 28400.00; 'premium' => 33900.00 }" }
+      ],
+      "orderCode": "SD-{trim}-{engine}-{paint}-{wheels}",
+      "visual": {
+        "type": "car/sedan",
+        "trim": "trim",
+        "bodyColor": { "hex": "paint.hex", "finish": "paint.finish" },
+        "roof": "roof",
+        "roofColor": { "hex": "if contrast_roof then '#141414' else null" },
+        "wheels": { "diameter": "wheel_d", "style": "wheels.style", "color": { "hex": "wheels.hex" } },
+        "headlights": "headlights",
+        "tintedWindows": "tinted_windows == 'yes'",
+        "roofBars": "roof_bars",
+        "towbar": "towbar",
+        "mirrorColor": { "hex": "if contrast_roof then '#141414' else null" },
+        "chromeTrim": "trim == 'premium'"
+      }
+    }
+  }
+}

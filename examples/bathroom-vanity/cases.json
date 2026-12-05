@@ -1,0 +1,60 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "b1-defaults",
+      "description": "An 800 mm oak vanity unit, wall-hung, two drawers: its basin top (ceramic, the first product accepted) is placed by the tariff; no mirror and no tap, which gives an information message. Basin 189.00 + 0.15 x (800 - 600) = 219.00. Weight: 6 + 0.018 x 800 + 3 x 2 = 26.4 kg, plus the basin 0.018 x 800 + 4 = 18.4 kg.",
+      "input": { "product": "vanity_unit" },
+      "expect": {
+        "status": "ok", "unitTotal": "633.00", "orderCode": "VU-w800-oak-d2",
+        "lines": [ { "id": "base", "amount": "299.00" }, { "id": "drawers", "amount": "65.00" }, { "id": "finish", "amount": "50.00" }, { "id": "eco_dea", "kind": "eco", "amount": "2.10" } ],
+        "messages": [ { "code": "rule", "rule": "no_tap", "severity": "info" } ],
+        "components": {
+          "basin": [ { "unitTotal": "219.00",
+                       "properties": { "width": { "value": 800, "origin": "bound" }, "basins": { "value": "single", "origin": "bound" } } } ],
+          "mirror": [], "taps": []
+        },
+        "visual": { "type": "furniture/vanity", "width": 800, "height": 500, "depth": 460, "mount": "wall", "drawers": 2,
+                    "carcassColor": { "hex": "#c19a6b", "finish": "wood" }, "frontColor": { "hex": "#c19a6b", "finish": "wood" }, "handle": "gola",
+                    "basin": { "kind": "ceramic", "count": 1, "color": { "hex": "#f6f6f3", "finish": "gloss" } },
+                    "mirror": { "kind": "none", "width": 0, "height": 0, "led": false },
+                    "taps": { "count": 0, "color": { "hex": "#d9dcdf", "finish": "gloss" } } }
+      } },
+    { "id": "b2-double-basin-and-cabinet",
+      "description": "A 1200 mm unit on legs with a double solid-surface basin (0.42 x 1200 = 504.00, second basin 140.00), a mirror cabinet 900 mm high with LED and an inner socket (0.38 x 1200 = 456.00) and two brass taps. The electrical eco-contribution of the cabinet goes up to the unit, beside its furniture one.",
+      "input": { "product": "vanity_unit", "values": { "width": "w1200", "basin_type": "double", "finish": "green", "mount": "floor" },
+                 "components": { "basin": [ { "product": "basin_solid", "values": { "color": "stone" } } ],
+                                 "mirror": [ { "product": "mirror_cabinet", "values": { "led": true, "height": "h900" } } ],
+                                 "taps": [ { "values": { "finish": "brass" } }, { "values": { "finish": "brass" } } ] } },
+      "expect": {
+        "status": "ok", "unitTotal": "2318.00",
+        "eco": [ { "scheme": "FR-DEA", "unitAmount": "3.40" }, { "scheme": "FR-DEEE", "unitAmount": "0.42" } ],
+        "components": {
+          "basin": [ { "unitTotal": "704.00", "lines": [ { "id": "base", "amount": "504.00" }, { "id": "color", "amount": "60.00" }, { "id": "second_basin", "kind": "fee", "amount": "140.00" } ] } ],
+          "mirror": [ { "unitTotal": "655.00", "properties": { "width": { "value": 1200 } } } ],
+          "taps": [ { "unitTotal": "199.00" }, { "unitTotal": "199.00" } ]
+        },
+        "visual": { "type": "furniture/vanity", "width": 1200, "height": 500, "depth": 460, "mount": "floor", "drawers": 2,
+                    "carcassColor": { "hex": "#3e5345", "finish": "matt" }, "frontColor": { "hex": "#3e5345", "finish": "matt" }, "handle": "gola",
+                    "basin": { "kind": "solid", "count": 2, "color": { "hex": "#9d9a93", "finish": "matt" } },
+                    "mirror": { "kind": "cabinet", "width": 1200, "height": 900, "led": true },
+                    "taps": { "count": 2, "color": { "hex": "#b8975a", "finish": "satin" } } }
+      } },
+    { "id": "b3-rules-read-the-children",
+      "description": "Rules of the unit read its components: two taps on a single basin is refused; a mirror made wider than the unit (900 mm, a default the user changed) only warns.",
+      "input": { "product": "vanity_unit", "values": { "width": "w600", "drawers": "d1", "finish": "white", "handle": "bar" },
+                 "components": { "mirror": [ { "product": "mirror", "values": { "width": 900 } } ], "taps": [ {}, {} ] } },
+      "expect": {
+        "status": "blocked", "unitTotal": "826.00",
+        "messages": [ { "code": "rule", "rule": "one_tap_per_basin", "severity": "error", "text": "2 taps for 1 basin(s): one tap per basin." },
+                      { "code": "rule", "rule": "mirror_too_wide", "severity": "warning" } ],
+        "components": { "mirror": [ { "unitTotal": "108.00" } ] }
+      } },
+    { "id": "b4-double-needs-width",
+      "description": "A double basin needs a 1200 mm unit: on 800 mm the choice is rejected.",
+      "input": { "product": "vanity_unit", "values": { "basin_type": "double" } },
+      "expect": {
+        "status": "ok", "unitTotal": "633.00",
+        "properties": { "basin_type": { "value": "single", "allowed": ["single"] } }
+      } }
+  ]
+}

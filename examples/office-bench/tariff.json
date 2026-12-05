@@ -1,0 +1,175 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "demo_office", "version": "2026.1",
+    "label": { "en": "Demo office furniture 2026 (fictitious supplier, fictitious prices)", "fr": "Démo mobilier de bureau 2026 (fournisseur fictif, prix fictifs)" },
+    "currency": "EUR", "defaultLanguage": "en", "languages": ["en", "fr"],
+    "defaultDiscountCode": "desk"
+  },
+  "supplier": { "id": "demo", "name": "Demo Office (fictitious)" },
+  "discountCodes": [
+    { "id": "desk", "label": { "en": "Desks", "fr": "Bureaux" } },
+    { "id": "screen", "label": { "en": "Acoustic screens", "fr": "Écrans acoustiques" } },
+    { "id": "storage", "label": { "en": "Storage", "fr": "Rangements" } },
+    { "id": "electric", "label": { "en": "Electrification", "fr": "Électrification" } }
+  ],
+  "ranges": [
+    { "id": "office", "label": { "en": "Office", "fr": "Bureau" },
+      "ranges": [
+        { "id": "workstations", "label": { "en": "Bench workstations", "fr": "Postes bench" }, "products": ["bench"] },
+        { "id": "parts", "label": { "en": "Desktops and accessories", "fr": "Plateaux et accessoires" }, "products": ["desktop", "acoustic_screen", "pedestal"] }
+      ] }
+  ],
+  "products": {
+    "desktop": {
+      "label": { "en": "Desktop", "fr": "Plateau de bureau" },
+      "discountCode": "desk",
+      "properties": [
+        { "id": "width", "type": "number", "integer": true, "unit": "MMT", "min": 1000, "max": 1800, "default": 1400, "required": true, "label": { "en": "Width", "fr": "Largeur" } },
+        { "id": "depth", "type": "number", "integer": true, "unit": "MMT", "min": 600, "max": 900, "default": 800, "required": true, "label": { "en": "Depth", "fr": "Profondeur" } },
+        { "id": "finish", "type": "choice", "default": "white", "label": { "en": "Top finish", "fr": "Finition du plateau" },
+          "valuesFrom": { "table": "tops", "id": "ref", "label": "name" } },
+        { "id": "power", "type": "choice", "default": "none", "discountCode": "electric", "label": { "en": "Power module", "fr": "Bloc de prises" },
+          "values": [
+            { "id": "none", "label": { "en": "None", "fr": "Aucun" } },
+            { "id": "sockets", "label": { "en": "2 sockets", "fr": "2 prises" }, "price": "59.00" },
+            { "id": "sockets_usb", "label": { "en": "2 sockets + USB-C", "fr": "2 prises + USB-C" }, "price": "89.00" }
+          ] },
+        { "id": "cable_flap", "type": "boolean", "default": false, "label": { "en": "Cable flap", "fr": "Trappe passe-câbles" }, "price": "34.00" }
+      ],
+      "computed": [ { "id": "area", "expr": "width * depth / 1000000" } ],
+      "measures": { "weight": { "unit": "KGM", "label": { "en": "Weight", "fr": "Poids" }, "value": "17 * area" } },
+      "lines": [
+        { "id": "base", "kind": "base", "label": { "en": "Desktop", "fr": "Plateau" },
+          "price": { "rate": "lookup(tops, finish, per_m2)", "quantity": "area", "unit": "MTK" } },
+        { "id": "eco_deee", "kind": "eco", "scheme": "FR-DEEE", "taxCategory": "standard", "label": { "en": "Eco-contribution, electrical equipment", "fr": "Éco-contribution, équipements électriques" },
+          "when": "power != 'none'", "price": "0.21" }
+      ]
+    },
+    "acoustic_screen": {
+      "label": { "en": "Acoustic screen", "fr": "Écran acoustique" },
+      "discountCode": "screen",
+      "properties": [
+        { "id": "width", "type": "number", "integer": true, "unit": "MMT", "min": 1000, "max": 1800, "default": 1400, "required": true, "label": { "en": "Width", "fr": "Largeur" } },
+        { "id": "height", "type": "choice", "default": "h400", "label": { "en": "Height above the desk", "fr": "Hauteur au-dessus du plateau" },
+          "values": [ { "id": "h400", "label": { "en": "400 mm", "fr": "400 mm" }, "data": { "mm": 400 } },
+                      { "id": "h600", "label": { "en": "600 mm", "fr": "600 mm" }, "data": { "mm": 600 }, "price": "48.00" } ] },
+        { "id": "fabric", "type": "choice", "default": "grey", "label": { "en": "Fabric", "fr": "Tissu" },
+          "values": [
+            { "id": "grey", "label": { "en": "Felt grey", "fr": "Feutre gris" }, "data": { "hex": "#8d9094" } },
+            { "id": "blue", "label": { "en": "Felt petrol blue", "fr": "Feutre bleu pétrole" }, "data": { "hex": "#2f5566" } },
+            { "id": "ochre", "label": { "en": "Felt ochre", "fr": "Feutre ocre" }, "data": { "hex": "#c3953f" } }
+          ] }
+      ],
+      "computed": [ { "id": "height_mm", "expr": "height.mm" }, { "id": "hex", "expr": "fabric.hex" } ],
+      "lines": [ { "id": "base", "kind": "base", "label": { "en": "Acoustic screen", "fr": "Écran acoustique" },
+                   "price": { "rate": "0.16", "quantity": "width", "unit": "MMT" } } ],
+      "certifications": [
+        { "id": "fire", "scheme": "EN-13501-1", "label": { "en": "Fire classification B-s2,d0", "fr": "Classement au feu B-s2,d0" }, "reference": "EN 13501-1" }
+      ]
+    },
+    "pedestal": {
+      "label": { "en": "Mobile pedestal", "fr": "Caisson mobile" },
+      "discountCode": "storage",
+      "properties": [
+        { "id": "drawers", "type": "choice", "default": "d3", "label": { "en": "Drawers", "fr": "Tiroirs" },
+          "values": [ { "id": "d2", "label": { "en": "2 drawers (1 for files)", "fr": "2 tiroirs (dont 1 dossiers suspendus)" } },
+                      { "id": "d3", "label": { "en": "3 drawers", "fr": "3 tiroirs" } } ] },
+        { "id": "lock", "type": "boolean", "default": true, "label": { "en": "Central lock", "fr": "Serrure centralisée" }, "price": "18.00" }
+      ],
+      "lines": [ { "id": "base", "kind": "base", "label": { "en": "Mobile pedestal", "fr": "Caisson mobile" }, "price": "189.00" } ],
+      "measures": { "weight": { "unit": "KGM", "label": { "en": "Weight", "fr": "Poids" }, "value": "24" } }
+    },
+    "bench": {
+      "label": { "en": "Bench workstation", "fr": "Poste de travail bench" },
+      "description": { "default": { "en": "Face-to-face desks on one shared frame: each desktop, screen and pedestal is a product of its own.", "fr": "Des bureaux face à face sur une structure commune : chaque plateau, écran et caisson est un produit." } },
+      "discountCode": "desk",
+      "properties": [
+        { "id": "seats", "type": "choice", "default": "s4", "required": true, "label": { "en": "Seats", "fr": "Postes" },
+          "values": [ { "id": "s2", "label": { "en": "2 seats", "fr": "2 postes" }, "data": { "n": 2 } },
+                      { "id": "s4", "label": { "en": "4 seats", "fr": "4 postes" }, "data": { "n": 4 } },
+                      { "id": "s6", "label": { "en": "6 seats", "fr": "6 postes" }, "data": { "n": 6 } } ] },
+        { "id": "desk_width", "type": "choice", "default": "w1400", "label": { "en": "Desk width", "fr": "Largeur des plateaux" },
+          "values": [ { "id": "w1200", "label": { "en": "1200 mm", "fr": "1200 mm" }, "data": { "mm": 1200 } },
+                      { "id": "w1400", "label": { "en": "1400 mm", "fr": "1400 mm" }, "data": { "mm": 1400 } },
+                      { "id": "w1600", "label": { "en": "1600 mm", "fr": "1600 mm" }, "data": { "mm": 1600 } } ] },
+        { "id": "desk_depth", "type": "choice", "default": "d800", "label": { "en": "Desk depth", "fr": "Profondeur des plateaux" },
+          "values": [ { "id": "d700", "label": { "en": "700 mm", "fr": "700 mm" }, "data": { "mm": 700 } },
+                      { "id": "d800", "label": { "en": "800 mm", "fr": "800 mm" }, "data": { "mm": 800 } } ] },
+        { "id": "top_finish", "type": "choice", "default": "white", "label": { "en": "Top finish", "fr": "Finition des plateaux" },
+          "valuesFrom": { "table": "tops", "id": "ref", "label": "name" } },
+        { "id": "frame", "type": "choice", "default": "white", "label": { "en": "Frame colour", "fr": "Couleur de la structure" },
+          "values": [ { "id": "white", "label": { "en": "White", "fr": "Blanc" }, "data": { "hex": "#eeeeea" } },
+                      { "id": "black", "label": { "en": "Black", "fr": "Noir" }, "data": { "hex": "#222222" } },
+                      { "id": "alu", "label": { "en": "Aluminium", "fr": "Aluminium" }, "data": { "hex": "#b8bbbe" }, "price": "match seats { 's2' => 40.00; 's4' => 70.00; 's6' => 100.00 }" } ] },
+        { "id": "height_adjust", "type": "choice", "default": "fixed", "discountCode": "electric", "label": { "en": "Height", "fr": "Hauteur" },
+          "values": [ { "id": "fixed", "label": { "en": "Fixed, 740 mm", "fr": "Fixe, 740 mm" } },
+                      { "id": "electric", "label": { "en": "Electric sit-stand", "fr": "Assis-debout électrique" }, "price": "390.00 * seats.n" } ] }
+      ],
+      "computed": [
+        { "id": "n", "expr": "seats.n" },
+        { "id": "pairs", "expr": "n / 2" },
+        { "id": "dw", "expr": "desk_width.mm" },
+        { "id": "dd", "expr": "desk_depth.mm" },
+        { "id": "frame_kg", "expr": "14 * pairs + 6" }
+      ],
+      "components": [
+        { "id": "desk", "label": { "en": "Desktop", "fr": "Plateau" }, "accepts": ["desktop"], "positions": ["p1", "p2", "p3", "p4", "p5", "p6"],
+          "presentWhen": "match position { 'p1', 'p2' => true; 'p3', 'p4' => n >= 4; else => n >= 6 }",
+          "bind": { "width": { "expr": "dw", "locked": true }, "depth": { "expr": "dd", "locked": true }, "finish": { "expr": "top_finish", "locked": true } } },
+        { "id": "screens", "label": { "en": "Acoustic screens", "fr": "Écrans acoustiques" }, "accepts": ["acoustic_screen"], "max": 3,
+          "bind": { "width": { "expr": "dw", "locked": true } } },
+        { "id": "storage", "label": { "en": "Pedestals", "fr": "Caissons" }, "accepts": ["pedestal"], "max": 6 }
+      ],
+      "rules": [
+        { "id": "one_screen_per_pair", "when": "count(screens) > pairs", "effect": "forbid", "on": "seats",
+          "message": { "en": "One screen per pair of desks at most ({pairs} here).", "fr": "Un écran par paire de bureaux au plus ({pairs} ici)." } },
+        { "id": "pedestal_per_seat", "when": "count(storage) > n", "effect": "warn",
+          "message": { "en": "More pedestals than seats.", "fr": "Plus de caissons que de postes." } }
+      ],
+      "measures": { "weight": { "unit": "KGM", "label": { "en": "Weight", "fr": "Poids" }, "value": "frame_kg + if height_adjust == 'electric' then 11 * n else 0" } },
+      "lines": [
+        { "id": "base", "kind": "base", "label": { "en": "Bench frame", "fr": "Structure bench" },
+          "price": "match seats { 's2' => 420.00; 's4' => 690.00; 's6' => 950.00 }" },
+        { "id": "cable_tray", "kind": "fee", "label": { "en": "Shared cable tray", "fr": "Goulotte commune" }, "discountCode": "electric",
+          "when": "any_of(desk, power != 'none')", "price": "45.00 * pairs" },
+        { "id": "eco_dea", "kind": "eco", "scheme": "FR-DEA", "taxCategory": "standard", "label": { "en": "Eco-contribution, furniture", "fr": "Éco-contribution, ameublement" },
+          "price": { "rate": "0.05", "quantity": "measure.weight", "unit": "KGM" } },
+        { "id": "eco_deee", "kind": "eco", "scheme": "FR-DEEE", "taxCategory": "standard", "label": { "en": "Eco-contribution, electrical equipment", "fr": "Éco-contribution, équipements électriques" },
+          "when": "height_adjust == 'electric'", "price": "1.10 * n" }
+      ],
+      "orderCode": "BN-{seats}-{desk_width}x{desk_depth}-{top_finish}-{frame}",
+      "visual": {
+        "type": "furniture/desk-bench",
+        "seats": "n", "deskWidth": "dw", "deskDepth": "dd", "height": "740",
+        "topColor": { "hex": "lookup(tops, top_finish, hex)", "finish": "lookup(tops, top_finish, texture)" },
+        "frameColor": { "hex": "frame.hex" },
+        "electric": "height_adjust == 'electric'",
+        "desks": [
+          { "present": "present(desk_p1)", "power": "if present(desk_p1) then desk_p1.power != 'none' else false" },
+          { "present": "present(desk_p2)", "power": "if present(desk_p2) then desk_p2.power != 'none' else false" },
+          { "present": "present(desk_p3)", "power": "if present(desk_p3) then desk_p3.power != 'none' else false" },
+          { "present": "present(desk_p4)", "power": "if present(desk_p4) then desk_p4.power != 'none' else false" },
+          { "present": "present(desk_p5)", "power": "if present(desk_p5) then desk_p5.power != 'none' else false" },
+          { "present": "present(desk_p6)", "power": "if present(desk_p6) then desk_p6.power != 'none' else false" }
+        ],
+        "screens": { "count": "count(screens)", "height": "if_null(screens.height_mm, 400)", "color": { "hex": "if_null(screens.hex, '#8d9094')" } },
+        "pedestals": "count(storage)",
+        "pedestalColor": { "hex": "frame.hex" }
+      }
+    }
+  },
+  "tables": {
+    "tops": {
+      "type": "rows",
+      "columns": [ { "id": "ref", "type": "text" }, { "id": "name", "type": "text" }, { "id": "per_m2", "type": "number" },
+                   { "id": "hex", "type": "text" }, { "id": "texture", "type": "text" } ],
+      "key": "ref",
+      "rows": [
+        ["white", "White melamine", 95, "#f1f1ee", "matt"],
+        ["oak", "Oak melamine", 110, "#c8a477", "wood"],
+        ["walnut", "Walnut veneer", 240, "#6b4a35", "wood"]
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "w1-defaults",
+      "description": "A 2000 mm wardrobe with nothing entered: three bays of 667 mm (2000 / 3, rounded) and sliding doors are placed by the tariff, sized by the wardrobe and locked. Shelving bay 0.11 x 667 = 73.37; door panels 62.00 x 2.0 x 2.4 m² = 297.60, track 42.00 x 2.0 m = 84.00. The furniture eco-contribution counts the carcass (97.92 kg) and its doors (52.80 kg): 150.72 x 0.05 = 7.54.",
+      "input": { "product": "wardrobe" },
+      "expect": {
+        "status": "ok", "unitTotal": "1011.71", "orderCode": "WR-2000x2400-d600-b3-sliding",
+        "lines": [ { "id": "base", "amount": "330.00" }, { "id": "depth", "amount": "80.00" }, { "id": "eco_dea", "kind": "eco", "amount": "7.54" } ],
+        "components": {
+          "bay_b1": [ { "unitTotal": "73.37",
+                        "properties": { "width": { "value": 667, "origin": "bound" }, "height": { "value": 2400, "origin": "bound" } } } ],
+          "bay_b3": [ { "unitTotal": "73.37" } ], "bay_b4": [],
+          "sliding": [ { "unitTotal": "381.60", "lines": [ { "id": "base", "amount": "297.60" }, { "id": "track", "kind": "fee", "amount": "84.00" } ] } ],
+          "hinged": []
+        },
+        "visual": { "type": "furniture/wardrobe", "width": 2000, "height": 2400, "depth": 600,
+                    "bays": [ { "kind": "shelves" }, { "kind": "shelves" }, { "kind": "shelves" }, { "kind": "none" } ],
+                    "doors": "sliding", "carcassColor": { "hex": "#f0efea", "finish": "matt" }, "doorColor": { "hex": "#f3f2ee", "finish": "matt" },
+                    "mirrorDoors": false, "led": false }
+      } },
+    { "id": "w2-four-bays-mirror",
+      "description": "A 3200 mm oak wardrobe with four bays of 800 mm, each a different product: short hanging, five drawers, a pull-down rail, seven shelves. The mirror sliding doors get three leaves (a default of the wardrobe above 2400 mm) and a track of 3.2 m charged 3.5 m (step 0.5). LED in each bay (38.00 x 4) with its electrical eco-contribution.",
+      "input": { "product": "wardrobe", "values": { "width": 3200, "height": 2500, "bays": "b4", "carcass_color": "oak", "led": true },
+                 "components": { "bay_b1": [ { "product": "bay_hanging", "values": { "rails": "double" } } ], "bay_b2": [ { "product": "bay_drawers", "values": { "drawers": "d5" } } ],
+                                 "bay_b3": [ { "product": "bay_hanging", "values": { "lift": true } } ], "bay_b4": [ { "values": { "shelves": "s7" } } ],
+                                 "sliding": [ { "values": { "panel": "mirror" } } ] } },
+      "expect": {
+        "status": "ok", "unitTotal": "2858.00",
+        "lines": [ { "id": "base", "amount": "528.00" }, { "id": "depth", "amount": "128.00" }, { "id": "carcass_color", "amount": "192.00" }, { "id": "led", "amount": "152.00" },
+                   { "id": "eco_dea", "amount": "13.20" }, { "id": "eco_deee", "amount": "0.42" } ],
+        "components": {
+          "bay_b1": [ { "unitTotal": "99.00" } ], "bay_b2": [ { "unitTotal": "335.00" } ],
+          "bay_b3": [ { "unitTotal": "213.00" } ], "bay_b4": [ { "unitTotal": "120.00" } ],
+          "sliding": [ { "unitTotal": "1091.00", "properties": { "leaves": { "value": 3 } }, "lines": [ { "id": "base", "amount": "944.00" }, { "id": "track", "amount": "147.00" } ] } ]
+        },
+        "visual": { "type": "furniture/wardrobe", "width": 3200, "height": 2500, "depth": 600,
+                    "bays": [ { "kind": "hanging" }, { "kind": "drawers" }, { "kind": "hanging" }, { "kind": "shelves" } ],
+                    "doors": "sliding", "carcassColor": { "hex": "#c8a477", "finish": "wood" }, "doorColor": { "hex": "#cfd6da", "finish": "gloss" },
+                    "mirrorDoors": true, "led": true }
+      } },
+    { "id": "w3-rules-in-the-children",
+      "description": "Each child checks itself: a pull-down rail in a bay 2200 mm high is refused by the hanging bay; two hinged leaves on 1600 mm (800 mm each) are refused by the doors, whose leaf count was only a default of the wardrobe (4) that the user changed.",
+      "input": { "product": "wardrobe", "values": { "width": 1600, "height": 2200, "depth": "d450", "bays": "b2", "doors": "hinged", "carcass_color": "graphite" },
+                 "components": { "bay_b1": [ { "product": "bay_hanging", "values": { "lift": true } } ], "hinged": [ { "values": { "panel": "black_glass", "leaves": 2 } } ] } },
+      "expect": {
+        "status": "blocked", "unitTotal": "1204.28",
+        "components": {
+          "bay_b1": [ { "status": "blocked", "messages": [ { "code": "rule", "rule": "lift_needs_height", "severity": "error", "on": "lift" } ] } ],
+          "bay_b2": [ { "status": "ok", "unitTotal": "88.00" } ],
+          "hinged": [ { "status": "blocked", "unitTotal": "543.28", "lines": [ { "id": "base", "amount": "489.28" }, { "id": "soft_close", "amount": "18.00" }, { "id": "hinges", "amount": "36.00" } ],
+                        "messages": [ { "code": "rule", "rule": "leaf_too_wide", "severity": "error", "on": "leaves" } ] } ],
+          "sliding": []
+        },
+        "visual": { "type": "furniture/wardrobe", "width": 1600, "height": 2200, "depth": 450,
+                    "bays": [ { "kind": "hanging" }, { "kind": "shelves" }, { "kind": "none" }, { "kind": "none" } ],
+                    "doors": "hinged", "carcassColor": { "hex": "#3d3f42", "finish": "matt" }, "doorColor": { "hex": "#1d1e20", "finish": "gloss" },
+                    "mirrorDoors": false, "led": false }
+      } },
+    { "id": "w4-allowed-values-and-warning",
+      "description": "Two bays are not made above 2400 mm: on 2800 mm the choice is rejected and the default (3 bays of 933 mm) applies. A hanging bay behind sliding doors at 450 mm deep only warns.",
+      "input": { "product": "wardrobe", "values": { "width": 2800, "depth": "d450", "bays": "b2" }, "components": { "bay_b1": [ { "product": "bay_hanging" } ] } },
+      "expect": {
+        "status": "ok", "unitTotal": "1284.54",
+        "properties": { "bays": { "value": "b3", "allowed": ["b3", "b4"] } },
+        "messages": [ { "code": "rule", "rule": "sliding_needs_depth", "severity": "warning", "on": "depth" } ],
+        "components": { "bay_b1": [ { "unitTotal": "74.64" } ], "sliding": [ { "unitTotal": "542.64", "lines": [ { "id": "base", "amount": "416.64" }, { "id": "track", "amount": "126.00" } ] } ] }
+      } }
+  ]
+}

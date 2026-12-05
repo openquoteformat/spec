@@ -1,0 +1,187 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "demo_bathroom", "version": "2026.1",
+    "label": { "en": "Demo bathrooms 2026 (fictitious supplier, fictitious prices)", "fr": "Démo salles de bain 2026 (fournisseur fictif, prix fictifs)" },
+    "currency": "EUR", "defaultLanguage": "en", "languages": ["en", "fr"],
+    "defaultDiscountCode": "furniture"
+  },
+  "supplier": { "id": "demo", "name": "Demo Bathrooms (fictitious)" },
+  "discountCodes": [
+    { "id": "furniture", "label": { "en": "Bathroom furniture", "fr": "Meubles de salle de bain" } },
+    { "id": "ceramics", "label": { "en": "Basins", "fr": "Vasques" } },
+    { "id": "mirrors", "label": { "en": "Mirrors and lighting", "fr": "Miroirs et éclairage" } },
+    { "id": "taps", "label": { "en": "Taps", "fr": "Robinetterie" } }
+  ],
+  "ranges": [
+    { "id": "bathroom", "label": { "en": "Bathroom", "fr": "Salle de bain" },
+      "ranges": [
+        { "id": "vanities", "label": { "en": "Vanity units", "fr": "Meubles vasque" }, "products": ["vanity_unit"] },
+        { "id": "basins", "label": { "en": "Basin tops", "fr": "Plans vasque" }, "products": ["basin_ceramic", "basin_solid"] },
+        { "id": "mirrors", "label": { "en": "Mirrors", "fr": "Miroirs" }, "products": ["mirror", "mirror_cabinet"] },
+        { "id": "taps", "label": { "en": "Taps", "fr": "Robinetterie" }, "products": ["mixer_tap"] }
+      ] }
+  ],
+  "blocks": {
+    "basin_common": {
+      "properties": [
+        { "id": "width", "type": "number", "integer": true, "unit": "MMT", "min": 600, "max": 1400, "default": 800, "required": true,
+          "label": { "en": "Width", "fr": "Largeur" } },
+        { "id": "basins", "type": "choice", "default": "single", "required": true, "label": { "en": "Basins", "fr": "Vasques" },
+          "values": [
+            { "id": "single", "label": { "en": "Single basin", "fr": "Simple vasque" }, "data": { "n": 1 } },
+            { "id": "double", "label": { "en": "Double basin", "fr": "Double vasque" }, "data": { "n": 2 }, "allowedWhen": "width >= 1200" }
+          ] }
+      ],
+      "computed": [ { "id": "basin_count", "expr": "basins.n" } ]
+    },
+    "mirror_common": {
+      "properties": [
+        { "id": "width", "type": "number", "integer": true, "unit": "MMT", "min": 400, "max": 1400, "default": 800, "required": true,
+          "label": { "en": "Width", "fr": "Largeur" } },
+        { "id": "height", "type": "choice", "default": "h700", "label": { "en": "Height", "fr": "Hauteur" },
+          "values": [ { "id": "h700", "label": { "en": "700 mm", "fr": "700 mm" }, "data": { "mm": 700 } },
+                      { "id": "h900", "label": { "en": "900 mm", "fr": "900 mm" }, "data": { "mm": 900 }, "price": "35.00" } ] },
+        { "id": "led", "type": "boolean", "default": false, "label": { "en": "LED lighting", "fr": "Éclairage LED" }, "price": "119.00" }
+      ],
+      "computed": [ { "id": "height_mm", "expr": "height.mm" } ]
+    }
+  },
+  "products": {
+    "basin_ceramic": {
+      "label": { "en": "Ceramic basin top", "fr": "Plan vasque céramique" },
+      "discountCode": "ceramics", "use": ["basin_common"],
+      "constants": { "kind": "ceramic", "hex": "#f6f6f3", "texture": "gloss" },
+      "lines": [
+        { "id": "base", "kind": "base", "label": { "en": "Ceramic basin top", "fr": "Plan vasque céramique" },
+          "price": "match basins { 'double' => 389.00 + 0.10 * (width - 1200); else => 189.00 + 0.15 * (width - 600) }" }
+      ],
+      "measures": { "weight": { "unit": "KGM", "label": { "en": "Weight", "fr": "Poids" }, "value": "0.018 * width + 4 * basin_count" } }
+    },
+    "basin_solid": {
+      "label": { "en": "Solid-surface basin top", "fr": "Plan vasque en Solid Surface" },
+      "discountCode": "ceramics", "use": ["basin_common"],
+      "constants": { "kind": "solid" },
+      "properties": [
+        { "id": "color", "type": "choice", "default": "white", "label": { "en": "Colour", "fr": "Couleur" },
+          "values": [
+            { "id": "white", "label": { "en": "Matt white", "fr": "Blanc mat" }, "data": { "hex": "#f4f3ef" } },
+            { "id": "stone", "label": { "en": "Stone grey", "fr": "Gris pierre" }, "data": { "hex": "#9d9a93" }, "price": "60.00" },
+            { "id": "black", "label": { "en": "Matt black", "fr": "Noir mat" }, "data": { "hex": "#2a2a2a" }, "price": "60.00" }
+          ] }
+      ],
+      "computed": [ { "id": "hex", "expr": "color.hex" }, { "id": "texture", "expr": "'matt'" } ],
+      "lines": [
+        { "id": "base", "kind": "base", "label": { "en": "Solid-surface basin top", "fr": "Plan vasque en Solid Surface" },
+          "price": { "rate": "0.42", "quantity": "width", "unit": "MMT", "minQuantity": "700" } },
+        { "id": "second_basin", "kind": "fee", "label": { "en": "Second basin", "fr": "Seconde vasque" }, "when": "basin_count == 2", "price": "140.00" }
+      ],
+      "measures": { "weight": { "unit": "KGM", "label": { "en": "Weight", "fr": "Poids" }, "value": "0.022 * width + 3 * basin_count" } }
+    },
+    "mirror": {
+      "label": { "en": "Mirror", "fr": "Miroir" },
+      "discountCode": "mirrors", "use": ["mirror_common"],
+      "constants": { "kind": "mirror" },
+      "lines": [
+        { "id": "base", "kind": "base", "label": { "en": "Mirror", "fr": "Miroir" }, "price": { "rate": "0.12", "quantity": "width", "unit": "MMT", "minQuantity": "600" } },
+        { "id": "eco_deee", "kind": "eco", "scheme": "FR-DEEE", "taxCategory": "standard", "label": { "en": "Eco-contribution, electrical equipment", "fr": "Éco-contribution, équipements électriques" },
+          "when": "led", "price": "0.42" }
+      ]
+    },
+    "mirror_cabinet": {
+      "label": { "en": "Mirror cabinet", "fr": "Armoire de toilette" },
+      "discountCode": "mirrors", "use": ["mirror_common"],
+      "constants": { "kind": "cabinet" },
+      "properties": [
+        { "id": "sockets", "type": "boolean", "default": true, "label": { "en": "Inner socket", "fr": "Prise intérieure" }, "price": "45.00" }
+      ],
+      "lines": [
+        { "id": "base", "kind": "base", "label": { "en": "Mirror cabinet", "fr": "Armoire de toilette" }, "price": { "rate": "0.38", "quantity": "width", "unit": "MMT", "minQuantity": "600" } },
+        { "id": "eco_deee", "kind": "eco", "scheme": "FR-DEEE", "taxCategory": "standard", "label": { "en": "Eco-contribution, electrical equipment", "fr": "Éco-contribution, équipements électriques" },
+          "when": "led or sockets", "price": "0.42" }
+      ]
+    },
+    "mixer_tap": {
+      "label": { "en": "Basin mixer tap", "fr": "Mitigeur de lavabo" },
+      "discountCode": "taps",
+      "properties": [
+        { "id": "finish", "type": "choice", "default": "chrome", "label": { "en": "Finish", "fr": "Finition" },
+          "values": [
+            { "id": "chrome", "label": { "en": "Chrome", "fr": "Chromé" }, "data": { "hex": "#d9dcdf", "texture": "gloss" } },
+            { "id": "black", "label": { "en": "Matt black", "fr": "Noir mat" }, "data": { "hex": "#1f1f1f", "texture": "matt" }, "price": "40.00" },
+            { "id": "brass", "label": { "en": "Brushed brass", "fr": "Laiton brossé" }, "data": { "hex": "#b8975a", "texture": "satin" }, "price": "70.00" }
+          ] }
+      ],
+      "computed": [ { "id": "hex", "expr": "finish.hex" }, { "id": "texture", "expr": "finish.texture" } ],
+      "lines": [ { "id": "base", "kind": "base", "label": { "en": "Basin mixer tap", "fr": "Mitigeur de lavabo" }, "price": "129.00" } ]
+    },
+    "vanity_unit": {
+      "label": { "en": "Vanity unit", "fr": "Meuble vasque" },
+      "description": { "default": { "en": "A vanity unit 500 mm high that holds a basin top, a mirror and its taps, each a product of its own.", "fr": "Un meuble vasque de 500 mm de haut qui reçoit un plan vasque, un miroir et sa robinetterie, chacun étant un produit." } },
+      "discountCode": "furniture",
+      "constants": { "height_mm": 500, "depth_mm": 460 },
+      "properties": [
+        { "id": "width", "type": "choice", "default": "w800", "required": true, "label": { "en": "Width", "fr": "Largeur" },
+          "values": [
+            { "id": "w600", "label": { "en": "600 mm", "fr": "600 mm" }, "data": { "mm": 600 } },
+            { "id": "w800", "label": { "en": "800 mm", "fr": "800 mm" }, "data": { "mm": 800 } },
+            { "id": "w1000", "label": { "en": "1000 mm", "fr": "1000 mm" }, "data": { "mm": 1000 } },
+            { "id": "w1200", "label": { "en": "1200 mm", "fr": "1200 mm" }, "data": { "mm": 1200 } }
+          ] },
+        { "id": "mount", "type": "choice", "default": "wall", "label": { "en": "Fixing", "fr": "Pose" },
+          "values": [ { "id": "wall", "label": { "en": "Wall-hung", "fr": "Suspendu" } },
+                      { "id": "floor", "label": { "en": "On legs", "fr": "Sur pieds" }, "price": "49.00" } ] },
+        { "id": "drawers", "type": "choice", "default": "d2", "label": { "en": "Drawers", "fr": "Tiroirs" },
+          "values": [ { "id": "d1", "label": { "en": "1 drawer", "fr": "1 tiroir" }, "data": { "n": 1 } },
+                      { "id": "d2", "label": { "en": "2 drawers", "fr": "2 tiroirs" }, "data": { "n": 2 }, "price": "65.00" } ] },
+        { "id": "finish", "type": "choice", "default": "oak", "label": { "en": "Front finish", "fr": "Finition des façades" },
+          "values": [
+            { "id": "white", "label": { "en": "Gloss white", "fr": "Blanc brillant" }, "data": { "hex": "#f3f2ee", "texture": "gloss" } },
+            { "id": "oak", "label": { "en": "Natural oak", "fr": "Chêne naturel" }, "data": { "hex": "#c19a6b", "texture": "wood" }, "price": "match width { 'w600' => 40.00; 'w800' => 50.00; else => 65.00 }" },
+            { "id": "green", "label": { "en": "Matt forest green", "fr": "Vert forêt mat" }, "data": { "hex": "#3e5345", "texture": "matt" }, "price": "match width { 'w600' => 30.00; 'w800' => 38.00; else => 48.00 }" }
+          ] },
+        { "id": "handle", "type": "choice", "default": "gola", "label": { "en": "Handle", "fr": "Poignée" },
+          "values": [ { "id": "gola", "label": { "en": "Handleless", "fr": "Sans poignée" } },
+                      { "id": "bar", "label": { "en": "Bar handle", "fr": "Poignée barre" }, "price": "12.00" } ] },
+        { "id": "basin_type", "type": "choice", "default": "single", "label": { "en": "Basins", "fr": "Vasques" },
+          "values": [ { "id": "single", "label": { "en": "Single", "fr": "Simple" } },
+                      { "id": "double", "label": { "en": "Double", "fr": "Double" }, "allowedWhen": "width.mm >= 1200" } ] }
+      ],
+      "computed": [ { "id": "width_mm", "expr": "width.mm" }, { "id": "tap_count", "expr": "count(taps)" }, { "id": "basin_n", "expr": "basin.basin_count" } ],
+      "components": [
+        { "id": "basin", "label": { "en": "Basin top", "fr": "Plan vasque" }, "accepts": ["basin_ceramic", "basin_solid"], "presentWhen": true,
+          "bind": { "width": { "expr": "width_mm", "locked": true }, "basins": { "expr": "basin_type", "locked": true } } },
+        { "id": "mirror", "label": { "en": "Mirror", "fr": "Miroir" }, "accepts": ["mirror", "mirror_cabinet"], "max": 1,
+          "bind": { "width": { "expr": "width_mm" } } },
+        { "id": "taps", "label": { "en": "Taps", "fr": "Robinetterie" }, "accepts": ["mixer_tap"], "max": 2 }
+      ],
+      "rules": [
+        { "id": "one_tap_per_basin", "when": "tap_count > basin_n", "effect": "forbid",
+          "message": { "en": "{tap_count} taps for {basin_n} basin(s): one tap per basin.", "fr": "{tap_count} mitigeurs pour {basin_n} vasque(s) : un mitigeur par vasque." } },
+        { "id": "no_tap", "when": "count(taps) == 0", "effect": "info",
+          "message": { "en": "No tap chosen: remember to order one.", "fr": "Aucun mitigeur choisi : pensez à en commander un." } },
+        { "id": "mirror_too_wide", "when": "present(mirror) and mirror.width > width_mm", "effect": "warn",
+          "message": { "en": "The mirror is wider than the vanity unit.", "fr": "Le miroir est plus large que le meuble." } }
+      ],
+      "measures": { "weight": { "unit": "KGM", "label": { "en": "Weight", "fr": "Poids" }, "value": "6 + 0.018 * width_mm + 3 * drawers.n" } },
+      "lines": [
+        { "id": "base", "kind": "base", "label": { "en": "Vanity unit", "fr": "Meuble vasque" },
+          "price": "match width { 'w600' => 259.00; 'w800' => 299.00; 'w1000' => 349.00; 'w1200' => 399.00 }" },
+        { "id": "eco_dea", "kind": "eco", "scheme": "FR-DEA", "taxCategory": "standard", "label": { "en": "Eco-contribution, furniture", "fr": "Éco-contribution, ameublement" },
+          "price": "match width { 'w600', 'w800' => 2.10; else => 3.40 }" }
+      ],
+      "orderCode": "VU-{width}-{finish}-{drawers}",
+      "visual": {
+        "type": "furniture/vanity",
+        "width": "width_mm", "height": "height_mm", "depth": "depth_mm",
+        "mount": "mount", "drawers": "drawers.n",
+        "carcassColor": { "hex": "finish.hex", "finish": "finish.texture" },
+        "frontColor": { "hex": "finish.hex", "finish": "finish.texture" },
+        "handle": "handle",
+        "basin": { "kind": "basin.kind", "count": "basin.basin_count", "color": { "hex": "if_null(basin.hex, '#f6f6f3')", "finish": "if_null(basin.texture, 'gloss')" } },
+        "mirror": { "kind": "if present(mirror) then mirror.kind else 'none'", "width": "if_null(mirror.width, 0)", "height": "if_null(mirror.height_mm, 0)", "led": "if_null(mirror.led, false)" },
+        "taps": { "count": "count(taps)", "color": { "hex": "if_null(taps.hex, '#d9dcdf')", "finish": "if_null(taps.texture, 'gloss')" } }
+      }
+    }
+  }
+}

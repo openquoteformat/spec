@@ -1,0 +1,241 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "demo_kitchen", "version": "2026.1",
+    "label": { "en": "Demo kitchens 2026 (fictitious supplier, fictitious prices)", "fr": "Démo cuisines 2026 (fournisseur fictif, prix fictifs)" },
+    "currency": "EUR", "defaultLanguage": "en", "languages": ["en", "fr"],
+    "defaultDiscountCode": "cabinet"
+  },
+  "supplier": { "id": "demo", "name": "Demo Kitchens (fictitious)" },
+  "discountCodes": [
+    { "id": "cabinet", "label": { "en": "Cabinets", "fr": "Caissons" } },
+    { "id": "front", "label": { "en": "Fronts", "fr": "Façades" } },
+    { "id": "worktop", "label": { "en": "Worktops", "fr": "Plans de travail" } },
+    { "id": "fitting", "label": { "en": "Interior fittings", "fr": "Aménagements intérieurs" } }
+  ],
+  "ranges": [
+    { "id": "kitchen", "label": { "en": "Kitchen", "fr": "Cuisine" },
+      "ranges": [
+        { "id": "cabinets", "label": { "en": "Base cabinets", "fr": "Meubles bas" }, "products": ["base_unit"] },
+        { "id": "fronts", "label": { "en": "Fronts", "fr": "Façades" }, "products": ["front_laminate", "front_lacquer", "front_oak"] },
+        { "id": "worktops", "label": { "en": "Worktops", "fr": "Plans de travail" }, "products": ["worktop"] },
+        { "id": "fittings", "label": { "en": "Interior fittings", "fr": "Aménagements intérieurs" }, "products": ["cutlery_insert"] }
+      ] }
+  ],
+  "blocks": {
+    "front_common": {
+      "properties": [
+        { "id": "width", "type": "number", "integer": true, "unit": "MMT", "min": 300, "max": 900, "default": 600, "required": true,
+          "label": { "en": "Width", "fr": "Largeur" } },
+        { "id": "height", "type": "number", "integer": true, "unit": "MMT", "min": 300, "max": 900, "default": 716, "required": true,
+          "label": { "en": "Height", "fr": "Hauteur" } },
+        { "id": "handle", "type": "choice", "default": "bar", "discountCode": "front",
+          "label": { "en": "Handle", "fr": "Poignée" },
+          "values": [
+            { "id": "bar", "label": { "en": "Steel bar handle", "fr": "Poignée barre inox" }, "price": "9.00" },
+            { "id": "knob", "label": { "en": "Black knob", "fr": "Bouton noir" }, "price": "6.00" },
+            { "id": "gola", "label": { "en": "Handleless (recessed rail)", "fr": "Sans poignée (rail encastré)" }, "price": "24.00" }
+          ] }
+      ],
+      "computed": [
+        { "id": "area", "expr": "width * height / 1000000" }
+      ],
+      "measures": {
+        "weight": { "unit": "KGM", "label": { "en": "Weight", "fr": "Poids" }, "value": "14 * area" }
+      }
+    }
+  },
+  "products": {
+    "front_laminate": {
+      "label": { "en": "Laminate front", "fr": "Façade stratifiée" },
+      "discountCode": "front", "use": ["front_common"],
+      "properties": [
+        { "id": "color", "type": "choice", "default": "white", "required": true, "label": { "en": "Colour", "fr": "Couleur" },
+          "values": [
+            { "id": "white", "label": { "en": "Matt white", "fr": "Blanc mat" }, "data": { "hex": "#f2f1ec", "texture": "matt" } },
+            { "id": "sage", "label": { "en": "Sage green", "fr": "Vert sauge" }, "data": { "hex": "#9aa88e", "texture": "matt" } },
+            { "id": "graphite", "label": { "en": "Graphite", "fr": "Graphite" }, "data": { "hex": "#3b3d40", "texture": "matt" } }
+          ] }
+      ],
+      "computed": [ { "id": "hex", "expr": "color.hex" }, { "id": "texture", "expr": "color.texture" } ],
+      "lines": [
+        { "id": "base", "kind": "base", "label": { "en": "Laminate front", "fr": "Façade stratifiée" },
+          "price": { "rate": "85.00", "quantity": "area", "unit": "MTK", "minQuantity": "0.25" } }
+      ]
+    },
+    "front_lacquer": {
+      "label": { "en": "Lacquered front", "fr": "Façade laquée" },
+      "discountCode": "front", "use": ["front_common"],
+      "properties": [
+        { "id": "color", "type": "choice", "default": "ral9010", "required": true, "label": { "en": "Colour", "fr": "Couleur" },
+          "values": [
+            { "id": "ral9010", "label": { "en": "Gloss white RAL 9010", "fr": "Blanc brillant RAL 9010" }, "data": { "hex": "#f1ece1", "texture": "gloss" } },
+            { "id": "ral5011", "label": { "en": "Gloss steel blue RAL 5011", "fr": "Bleu acier brillant RAL 5011" }, "data": { "hex": "#1a2b3c", "texture": "gloss" } },
+            { "id": "ral3005", "label": { "en": "Satin wine red RAL 3005", "fr": "Rouge vin satiné RAL 3005" }, "data": { "hex": "#5e2028", "texture": "satin" }, "price": "15.00" }
+          ] }
+      ],
+      "computed": [ { "id": "hex", "expr": "color.hex" }, { "id": "texture", "expr": "color.texture" } ],
+      "lines": [
+        { "id": "base", "kind": "base", "label": { "en": "Lacquered front", "fr": "Façade laquée" },
+          "price": { "rate": "160.00", "quantity": "area", "unit": "MTK", "minQuantity": "0.25" } }
+      ]
+    },
+    "front_oak": {
+      "label": { "en": "Oak veneer front", "fr": "Façade placage chêne" },
+      "discountCode": "front", "use": ["front_common"],
+      "properties": [
+        { "id": "color", "type": "choice", "default": "natural", "required": true, "label": { "en": "Shade", "fr": "Teinte" },
+          "values": [
+            { "id": "natural", "label": { "en": "Natural oak", "fr": "Chêne naturel" }, "data": { "hex": "#c49a6c", "texture": "wood" } },
+            { "id": "smoked", "label": { "en": "Smoked oak", "fr": "Chêne fumé" }, "data": { "hex": "#6e5040", "texture": "wood" } }
+          ] }
+      ],
+      "computed": [ { "id": "hex", "expr": "color.hex" }, { "id": "texture", "expr": "color.texture" } ],
+      "rules": [
+        { "id": "oak_no_gola", "when": "handle == 'gola'", "effect": "forbid", "on": "handle",
+          "message": { "en": "The recessed rail is not available on veneer fronts.", "fr": "Le rail encastré n'est pas disponible sur les façades plaquées." } }
+      ],
+      "lines": [
+        { "id": "base", "kind": "base", "label": { "en": "Oak veneer front", "fr": "Façade placage chêne" },
+          "price": { "rate": "210.00", "quantity": "area", "unit": "MTK", "minQuantity": "0.25" } }
+      ]
+    },
+    "worktop": {
+      "label": { "en": "Worktop", "fr": "Plan de travail" },
+      "discountCode": "worktop",
+      "properties": [
+        { "id": "length", "type": "number", "integer": true, "unit": "MMT", "min": 300, "max": 4100, "default": 1200, "required": true,
+          "label": { "en": "Length", "fr": "Longueur" } },
+        { "id": "depth", "type": "number", "integer": true, "unit": "MMT", "min": 600, "max": 900, "default": 620, "required": true,
+          "label": { "en": "Depth", "fr": "Profondeur" } },
+        { "id": "material", "type": "choice", "default": "laminate", "required": true, "label": { "en": "Material", "fr": "Matériau" },
+          "valuesFrom": { "table": "worktops", "id": "ref", "label": "name" } },
+        { "id": "sink_cutout", "type": "boolean", "label": { "en": "Sink cut-out", "fr": "Découpe d'évier" }, "price": "lookup(worktops, material, cutout)" }
+      ],
+      "computed": [
+        { "id": "length_m", "expr": "length / 1000" },
+        { "id": "thickness", "expr": "lookup(worktops, material, thickness)" },
+        { "id": "hex", "expr": "lookup(worktops, material, hex)" },
+        { "id": "texture", "expr": "lookup(worktops, material, texture)" }
+      ],
+      "measures": {
+        "weight": { "unit": "KGM", "label": { "en": "Weight", "fr": "Poids" }, "value": "lookup(worktops, material, kg_m2) * length * depth / 1000000" }
+      },
+      "lines": [
+        { "id": "base", "kind": "base", "label": { "en": "Worktop", "fr": "Plan de travail" },
+          "price": { "rate": "lookup(worktops, material, per_metre)", "quantity": "length_m", "unit": "MTR", "quantityStep": "0.1" } },
+        { "id": "eco_dea", "kind": "eco", "scheme": "FR-DEA", "taxCategory": "standard", "label": { "en": "Eco-contribution, furniture", "fr": "Éco-contribution, ameublement" },
+          "price": { "rate": "0.05", "quantity": "measure.weight", "unit": "KGM" } }
+      ],
+      "orderCode": "WT-{material}-{length}x{depth}"
+    },
+    "cutlery_insert": {
+      "label": { "en": "Cutlery insert", "fr": "Range-couverts" },
+      "discountCode": "fitting",
+      "properties": [
+        { "id": "drawer_width", "type": "number", "integer": true, "unit": "MMT", "min": 300, "max": 900, "default": 600, "required": true,
+          "label": { "en": "Drawer width", "fr": "Largeur du tiroir" } },
+        { "id": "finish", "type": "choice", "default": "grey", "label": { "en": "Finish", "fr": "Finition" },
+          "values": [
+            { "id": "grey", "label": { "en": "Grey plastic", "fr": "Plastique gris" } },
+            { "id": "oak", "label": { "en": "Solid oak", "fr": "Chêne massif" }, "price": "38.00" }
+          ] }
+      ],
+      "lines": [
+        { "id": "base", "kind": "base", "label": { "en": "Cutlery insert", "fr": "Range-couverts" },
+          "price": "match drawer_width { 300, 400, 450 => 22.00; else => 29.00 }" }
+      ]
+    },
+    "base_unit": {
+      "label": { "en": "Base cabinet", "fr": "Meuble bas" },
+      "description": { "default": { "en": "Base cabinet 720 mm high on adjustable legs: carcass, fronts, worktop and fittings are each a product of their own.", "fr": "Meuble bas de 720 mm sur pieds réglables : caisson, façades, plan de travail et aménagements sont chacun un produit." } },
+      "discountCode": "cabinet",
+      "constants": { "carcass_height": 720, "depth": 560 },
+      "properties": [
+        { "id": "width", "type": "choice", "default": "w600", "required": true, "label": { "en": "Width", "fr": "Largeur" },
+          "values": [
+            { "id": "w300", "label": { "en": "300 mm", "fr": "300 mm" }, "data": { "mm": 300 } },
+            { "id": "w450", "label": { "en": "450 mm", "fr": "450 mm" }, "data": { "mm": 450 } },
+            { "id": "w600", "label": { "en": "600 mm", "fr": "600 mm" }, "data": { "mm": 600 } },
+            { "id": "w800", "label": { "en": "800 mm", "fr": "800 mm" }, "data": { "mm": 800 } },
+            { "id": "w900", "label": { "en": "900 mm", "fr": "900 mm" }, "data": { "mm": 900 } }
+          ] },
+        { "id": "layout", "type": "choice", "default": "doors", "required": true, "label": { "en": "Layout", "fr": "Composition" },
+          "values": [
+            { "id": "doors", "label": { "en": "Door(s)", "fr": "Porte(s)" } },
+            { "id": "drawers3", "label": { "en": "3 drawers", "fr": "3 tiroirs" }, "price": "match width { 'w300' => 140.00; else => 185.00 }" },
+            { "id": "drawer_door", "label": { "en": "1 drawer over door(s)", "fr": "1 tiroir sur porte(s)" }, "price": "75.00" },
+            { "id": "sink", "label": { "en": "Sink cabinet", "fr": "Meuble sous-évier" }, "allowedWhen": "width.mm >= 600", "price": "40.00" }
+          ] },
+        { "id": "carcass_color", "type": "choice", "default": "white", "label": { "en": "Carcass colour", "fr": "Couleur du caisson" },
+          "values": [
+            { "id": "white", "label": { "en": "White", "fr": "Blanc" }, "data": { "hex": "#eeede8" } },
+            { "id": "grey", "label": { "en": "Light grey", "fr": "Gris clair" }, "data": { "hex": "#b9bbbb" } },
+            { "id": "anthracite", "label": { "en": "Anthracite", "fr": "Anthracite" }, "data": { "hex": "#3a3c3f" }, "price": "18.00" }
+          ] },
+        { "id": "plinth", "type": "choice", "default": "p100", "label": { "en": "Plinth height", "fr": "Hauteur de socle" },
+          "values": [
+            { "id": "p100", "label": { "en": "100 mm", "fr": "100 mm" }, "data": { "mm": 100 } },
+            { "id": "p150", "label": { "en": "150 mm", "fr": "150 mm" }, "data": { "mm": 150 } }
+          ] },
+        { "id": "with_worktop", "type": "boolean", "default": true, "label": { "en": "With worktop", "fr": "Avec plan de travail" } }
+      ],
+      "computed": [
+        { "id": "width_mm", "expr": "width.mm" },
+        { "id": "door_count", "expr": "if width_mm >= 600 then 2 else 1" },
+        { "id": "drawers", "expr": "match layout { 'drawers3' => 3; 'drawer_door' => 1; else => 0 }" },
+        { "id": "carcass_kg", "expr": "9 + 0.022 * width_mm + 2.5 * drawers" }
+      ],
+      "components": [
+        { "id": "fronts", "label": { "en": "Fronts", "fr": "Façades" }, "accepts": ["front_laminate", "front_lacquer", "front_oak"], "presentWhen": true,
+          "bind": { "width": { "expr": "width_mm", "locked": true }, "height": { "expr": "carcass_height - 4", "locked": true } } },
+        { "id": "top", "label": { "en": "Worktop", "fr": "Plan de travail" }, "accepts": ["worktop"], "presentWhen": "with_worktop",
+          "bind": { "length": { "expr": "width_mm", "locked": true }, "depth": { "expr": "620" },
+                    "sink_cutout": { "expr": "layout == 'sink'", "locked": true } } },
+        { "id": "inserts", "label": { "en": "Cutlery inserts", "fr": "Range-couverts" }, "accepts": ["cutlery_insert"], "max": 3,
+          "visibleWhen": "drawers > 0",
+          "bind": { "drawer_width": { "expr": "width_mm", "locked": true } } }
+      ],
+      "rules": [
+        { "id": "too_many_inserts", "when": "count(inserts) > drawers", "effect": "forbid",
+          "message": { "en": "{drawers} drawer(s) only: remove a cutlery insert.", "fr": "{drawers} tiroir(s) seulement : retirez un range-couverts." } }
+      ],
+      "measures": {
+        "weight": { "unit": "KGM", "label": { "en": "Weight", "fr": "Poids" }, "value": "carcass_kg" }
+      },
+      "lines": [
+        { "id": "base", "kind": "base", "label": { "en": "Base cabinet carcass", "fr": "Caisson de meuble bas" },
+          "price": "match width { 'w300' => 92.00; 'w450' => 104.00; 'w600' => 118.00; 'w800' => 139.00; 'w900' => 151.00 }" },
+        { "id": "eco_dea", "kind": "eco", "scheme": "FR-DEA", "taxCategory": "standard", "label": { "en": "Eco-contribution, furniture", "fr": "Éco-contribution, ameublement" },
+          "description": { "en": "Per kilogram of the carcass and its fronts (the worktop carries its own).", "fr": "Par kilogramme du caisson et de ses façades (le plan de travail porte la sienne)." },
+          "price": { "rate": "0.05", "quantity": "carcass_kg + sum_of(fronts, 14 * area)", "unit": "KGM" } }
+      ],
+      "orderCode": "BU-{width}-{layout}-{carcass_color}",
+      "visual": {
+        "type": "furniture/kitchen-base",
+        "width": "width_mm", "height": "carcass_height", "depth": "depth",
+        "plinth": "plinth.mm",
+        "layout": "layout", "doors": "door_count", "drawers": "drawers",
+        "carcassColor": { "hex": "carcass_color.hex" },
+        "frontColor": { "hex": "fronts.hex", "finish": "fronts.texture" },
+        "handle": "fronts.handle",
+        "worktop": { "present": "present(top)", "thickness": "if present(top) then top.thickness else 0",
+                     "color": { "hex": "if_null(top.hex, '#cccccc')", "finish": "if_null(top.texture, 'satin')" }, "sink": "layout == 'sink'" }
+      }
+    }
+  },
+  "tables": {
+    "worktops": {
+      "type": "rows",
+      "columns": [ { "id": "ref", "type": "text" }, { "id": "name", "type": "text" }, { "id": "per_metre", "type": "number" },
+                   { "id": "thickness", "type": "number" }, { "id": "kg_m2", "type": "number" }, { "id": "cutout", "type": "number" },
+                   { "id": "hex", "type": "text" }, { "id": "texture", "type": "text" } ],
+      "key": "ref",
+      "rows": [
+        ["laminate", "Laminate 38 mm, concrete look", 69, 38, 18, 35, "#a7a49d", "matt"],
+        ["oak", "Solid oak 40 mm", 189, 40, 28, 60, "#b8875a", "wood"],
+        ["quartz", "Quartz 20 mm, white", 340, 20, 48, 120, "#ecebe6", "gloss"]
+      ]
+    }
+  }
+}
