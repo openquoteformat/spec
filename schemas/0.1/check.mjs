@@ -22,7 +22,7 @@ try {
 }
 
 const ID = 'https://openquoteformat.github.io/spec/schemas/0.1/';
-const names = ['tariff', 'result', 'cases', 'conditions', 'manifest', 'order', 'acknowledgement', 'translation'];
+const names = ['tariff', 'result', 'cases', 'conditions', 'agreement', 'manifest', 'order', 'acknowledgement', 'translation'];
 const ajv = new Ajv2020({ strict: true, allowUnionTypes: true, allErrors: false });
 const schemas = {};
 for (const n of names) {
@@ -92,6 +92,66 @@ console.log('b2. orders');
   w = copy(ack); delete w.acknowledgement.supplierOrder; check('wrong: accepted without supplierOrder', validators.acknowledgement, w, false);
   w = copy(ack); w.items[0].status = 'changed'; check('wrong: changed item without result', validators.acknowledgement, w, false);
   w = copy(ack); w.items[0].status = 'rejected'; check('wrong: rejected item without message', validators.acknowledgement, w, false);
+}
+
+// ---- b2a. baskets (specification, Part 1, section 9.9): the document members, a result, a case, an order
+console.log('b2a. baskets');
+{
+  const copy = (x) => JSON.parse(JSON.stringify(x));
+  const rel = 'conformance/0.1/valid/basket-lines';
+  const tariff = readJson(`${rel}/tariff.json`);
+  const cases = readJson(`${rel}/cases.json`);
+  check('basket tariff', validators.tariff, tariff, true);
+  check('basket cases', validators.cases, cases, true);
+  let w = copy(tariff); w.basketLines[0].kind = 'eco'; check('wrong: basket line of kind eco', validators.tariff, w, false);
+  w = copy(tariff); w.basketLines[0].scheme = 'X-1'; check('wrong: basket line with a scheme', validators.tariff, w, false);
+  w = copy(tariff); w.basketLines[0].markets = { only: ['FR'] }; check('wrong: basket line with markets', validators.tariff, w, false);
+  w = copy(tariff); delete w.basketRules[0].when; check('wrong: basket rule without when', validators.tariff, w, false);
+  w = copy(tariff); w.basketRules[0].combination = { of: ['a', 'b'], forbidden: [[1, 2]] }; check('wrong: basket rule with a combination', validators.tariff, w, false);
+  w = copy(cases); w.cases[0].input.items = 'x'; check('wrong: basket input with items not an array', validators.cases, w, false);
+  w = copy(cases); w.cases[0].expect.itemsTotal = 5; check('wrong: basket expect with a number total', validators.cases, w, false);
+  w = copy(cases); w.cases[0].expect.surprise = 1; check('wrong: basket expect with an unknown member', validators.cases, w, false);
+  const result = { oqf: '0.1', tariff: { id: 'basket_demo', version: '1' }, status: 'ok', items: [], messages: [], lines: [], itemsTotal: '0.00', total: '0.00' };
+  check('basket result', sub('result', 'basketResult'), result, true);
+  w = copy(result); delete w.total; check('wrong: basket result without total', sub('result', 'basketResult'), w, false);
+  w = copy(result); w.lines = [{ id: 'f', kind: 'eco', amount: '1.00' }]; check('wrong: basket result line of kind eco', sub('result', 'basketResult'), w, false);
+  const order = readJson('examples/pergola/order.json');
+  order.order.market = 'FR';
+  order.basket = { lines: [{ id: 'carriage', kind: 'fee', amount: '45.00', discountCode: 'std', visibility: 'customer' }], itemsTotal: '300.00', total: '345.00' };
+  check('order with a basket and a market', validators.order, order, true);
+  w = copy(order); delete w.basket.total; check('wrong: order basket without total', validators.order, w, false);
+}
+
+// ---- b2b. supplier agreements (specification, Part 1, section 13.1): the examples, and wrong documents
+console.log('b2b. supplier agreements');
+const AGREEMENT_FILES = fs.readdirSync(path.join(spec, 'examples/supplier-agreements/agreements')).sort().map((f) => `examples/supplier-agreements/agreements/${f}`);
+{
+  const copy = (x) => JSON.parse(JSON.stringify(x));
+  for (const rel of AGREEMENT_FILES) check(rel, validators.agreement, readJson(rel), true);
+  check('supplier-agreements/tariff.json', validators.tariff, readJson('examples/supplier-agreements/tariff.json'), true);
+  check('supplier-agreements/conditions.json', validators.conditions, readJson('examples/supplier-agreements/conditions.json'), true);
+  check('supplier-agreements/cases.json', validators.cases, readJson('examples/supplier-agreements/cases.json'), true);
+  const a = readJson('examples/supplier-agreements/agreements/be-autumn-2026.json');
+  let w = copy(a); delete w.supplier; check('wrong: agreement without supplier', validators.agreement, w, false);
+  w = copy(a); w.advantages = []; check('wrong: agreement without advantage', validators.agreement, w, false);
+  w = copy(a); w.advantages[0].effect = { discount: [5], waive: true }; check('wrong: advantage with two effects', validators.agreement, w, false);
+  w = copy(a); w.advantages[0].effect = {}; check('wrong: advantage without effect', validators.agreement, w, false);
+  w = copy(a); w.activation = { mode: 'code' }; check('wrong: code activation without codeSha256', validators.agreement, w, false);
+  w = copy(a); w.activation = { mode: 'automatic', codeSha256: 'a'.repeat(64) }; check('wrong: codeSha256 outside the mode code', validators.agreement, w, false);
+  w = copy(a); w.advantages[0].combine = { mode: 'best' }; check('wrong: best without group', validators.agreement, w, false);
+  w = copy(a); w.advantages[0].target = { property: 'color' }; w.advantages[0].target.value = 'x'; w.advantages[0].target = { value: 'x' }; check('wrong: target value without property', validators.agreement, w, false);
+  w = copy(a); w.advantages[0].target = { all: true, range: 'screens' }; check('wrong: target all with another member', validators.agreement, w, false);
+  w = copy(a); w.advantages[0].target = { kind: 'eco' }; check('wrong: target of kind eco', validators.agreement, w, false);
+  w = copy(a); w.advantages[0].visibility = 'everyone'; check('wrong: visibility value', validators.agreement, w, false);
+  w = copy(a); w.for = { markets: ['UK'] }; w.for.markets = ['be']; check('wrong: market in lower case', validators.agreement, w, false);
+  w = copy(a); w.advantages[0].surprise = 1; check('wrong: unknown advantage member', validators.agreement, w, false);
+  w = copy(a); w['x-note'] = 'ok'; check('extension member of an agreement', validators.agreement, w, true);
+  const order = readJson('examples/pergola/order.json');
+  order.agreements = [{ id: 'be-autumn-2026', version: '1', codes: ['AUTOMNE26'] }];
+  order.purchaseTotal = '555.04';
+  check('order with agreements and a purchase total', validators.order, order, true);
+  w = copy(order); w.agreements = []; check('wrong: order with an empty list of agreements', validators.order, w, false);
+  w = copy(order); w.purchaseTotal = 555.04; check('wrong: order purchase total as a number', validators.order, w, false);
 }
 
 // ---- b3. grids with several axes, combination rules (specification, Part 1, sections 7.1 and 10.1)
@@ -267,6 +327,10 @@ check('net on a line, a property and a value', validators.tariff, prodWith({ lin
 check('result with the status on-request, a request message, a net line, a component with positions', validators.result, { ...sec12, status: 'on-request', unitTotal: null, total: null,
   messages: [{ code: 'price-on-request', severity: 'request', on: 'x' }], lines: [{ ...sec12.lines[0], net: true }],
   components: [{ id: 'store_l1', of: 'store', position: 'l1', instances: [] }] }, true);
+check('component with an assembly', sub('tariff', 'component'), { id: 'shutter', accepts: ['rs'], assembly: 'integrated' }, true);
+check('component with the assembly supplied and positions', sub('tariff', 'component'), { id: 'store', accepts: ['screen'], positions: ['l1', 'l2'], assembly: 'supplied' }, true);
+check('result with the assembly of a component, also of an instance', validators.result, { ...sec12, components: [{ id: 'shutter', assembly: 'integrated', instances: [{ ...inst, components: [{ id: 'x', assembly: 'supplied', instances: [] }] }] }] }, true);
+check('expect with the assembly of components', validators.cases, { oqf: '0.1', cases: [{ id: 'a', input: { product: 'p' }, expect: { assembly: { shutter: 'integrated', leg: null } } }] }, true);
 check('expect with the status on-request and net', validators.cases, { oqf: '0.1', cases: [{ id: 'a', input: { product: 'p' }, expect: { status: 'on-request', lines: [{ id: 'x', net: true }], messages: [{ severity: 'request' }] } }] }, true);
 check('price: a JSON boolean is a literal (section 5)', sub('tariff', 'price'), true, true);
 for (const tag of ['de', 'en-GB', 'zh-Hant-TW', 'nl-BE']) check(`language tag ${tag}`, sub('tariff', 'languageTag'), tag, true);
@@ -377,6 +441,9 @@ const bad = [
   ['semantic code with a capital', validators.tariff, propDoc({ id: 'n', type: 'number', semantic: 'Final-slat' })],
   ['semantic code starting with a digit', validators.tariff, propDoc({ id: 'n', type: 'number', semantic: '1abc' })],
   ['semantic code longer than 128 characters', validators.tariff, propDoc({ id: 'n', type: 'number', semantic: 'a'.repeat(129) })],
+  ['component with an unknown assembly', validators.tariff, prodWith({ components: [{ id: 'c', accepts: ['x'], assembly: 'glued' }] })],
+  ['result component with an unknown assembly', validators.result, { ...sec12, components: [{ id: 'c', assembly: 'glued', instances: [] }] }],
+  ['expect with an unknown assembly', validators.cases, { oqf: '0.1', cases: [{ id: 'a', input: { product: 'p' }, expect: { assembly: { c: 'glued' } } }] }],
   ['component with a single position', validators.tariff, prodWith({ components: [{ id: 'c', accepts: ['x'], positions: ['a'] }] })],
   ['component with the same position twice', validators.tariff, prodWith({ components: [{ id: 'c', accepts: ['x'], positions: ['a', 'a'] }] })],
   ['position that is not an identifier', validators.tariff, prodWith({ components: [{ id: 'c', accepts: ['x'], positions: ['A', 'b'] }] })],
@@ -488,6 +555,60 @@ console.log('e. the reference reader refuses the wrong tariffs too');
     else fail(`schema and reader disagree on ${rel}`);
   }
   console.log(`  (${compared} wrong tariffs compared)`);
+}
+
+// ---- e2. the reader and the schema agree on supplier agreements
+console.log('e2. the reference reader and the agreements');
+{
+  const { validateAgreement, loadTariff } = await import(path.join(here, '..', '..', '..', 'tools', 'reader', 'src', 'index.js'));
+  const tariff = loadTariff(path.join(spec, 'examples/supplier-agreements/tariff.json'));
+  for (const rel of AGREEMENT_FILES) {
+    if (validators.agreement(readJson(rel)) && validateAgreement(readJson(rel), tariff).valid) { okCount++; console.log(`  ok   schema and reader both accept ${rel}`); }
+    else fail(`schema and reader disagree on ${rel}`);
+  }
+  let schemaRefused = 0;
+  let readerOnly = 0;
+  for (const f of fs.readdirSync(path.join(spec, 'conformance/0.1/invalid-agreements')).sort()) {
+    const d = readJson(`conformance/0.1/invalid-agreements/${f}`);
+    if (validateAgreement(d, tariff).valid) { fail(`the reader accepts the wrong agreement ${f}`); continue; }
+    okCount++;
+    if (validators.agreement(d)) readerOnly++; else schemaRefused++;
+  }
+  console.log(`  (every wrong agreement is refused by the reader: ${schemaRefused} also by the schema, ${readerOnly} by the reader only, as rule 12 needs the tariff or the calendar)`);
+}
+
+// ---- e3. the reader and the schema agree on dealer conditions with restrictions (section 13.3, rule 13)
+console.log('e3. the reference reader and the dealer conditions');
+{
+  const { validateConditions, loadTariff, evaluate } = await import(path.join(here, '..', '..', '..', 'tools', 'reader', 'src', 'index.js'));
+  const dir = 'conformance/0.1/valid/dealer-restrictions';
+  const tariff = loadTariff(path.join(spec, dir, 'tariff.json'));
+  const cases = readJson(`${dir}/cases.json`).cases;
+  const conditions = cases[0].conditions;
+  if (validators.conditions(conditions) && validateConditions(conditions, tariff).valid) { okCount++; console.log('  ok   schema and reader both accept the conditions of dealer-restrictions'); }
+  else fail('schema and reader disagree on the conditions of dealer-restrictions');
+  // the results with restrictions (members `restrictions` of a property, `restriction` of a message) match the result schema
+  for (const c of cases) check(`result of dealer-restrictions/${c.id}`, validators.result, evaluate(tariff, c.input, { conditions: c.conditions, date: c.context?.date }), true);
+  // the layers of conditions (section 13.4): every document of the cases of conditions-layers is accepted by the schema and the reader
+  {
+    const ldir = 'conformance/0.1/valid/conditions-layers';
+    const ltariff = loadTariff(path.join(spec, ldir, 'tariff.json'));
+    const docs = new Map();
+    for (const c of readJson(`${ldir}/cases.json`).cases) for (const d of [c.conditions].flat()) docs.set(d.id, d);
+    for (const [id, d] of docs) {
+      if (validators.conditions(d) && validateConditions(d, ltariff).valid) { okCount++; console.log(`  ok   schema and reader both accept the ${d.layer} layer '${id}' of conditions-layers`); }
+      else fail(`schema and reader disagree on the layer '${id}' of conditions-layers`);
+    }
+  }
+  let schemaRefused = 0;
+  let readerOnly = 0;
+  for (const f of fs.readdirSync(path.join(spec, 'conformance/0.1/invalid-conditions')).sort()) {
+    const d = readJson(`conformance/0.1/invalid-conditions/${f}`);
+    if (validateConditions(d, tariff).valid) { fail(`the reader accepts the wrong conditions ${f}`); continue; }
+    okCount++;
+    if (validators.conditions(d)) readerOnly++; else schemaRefused++;
+  }
+  console.log(`  (every wrong conditions document is refused by the reader: ${schemaRefused} also by the schema, ${readerOnly} by the reader only, as rule 13 needs the tariff or the calendar)`);
 }
 
 console.log(`\nsummary: ${okCount} checks passed, ${failures} failed, ${bad.length} wrong documents tried`);

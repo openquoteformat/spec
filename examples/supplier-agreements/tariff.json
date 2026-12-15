@@ -1,0 +1,74 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "demo_screens", "version": "2026.1",
+    "label": "Demo screens 2026 (fictitious supplier, fictitious prices)",
+    "currency": "EUR", "defaultLanguage": "en",
+    "markets": ["BE", "FR", "LU"],
+    "defaultDiscountCode": "std"
+  },
+  "supplier": { "id": "demo", "name": "Demo Screens (fictitious)" },
+  "discountCodes": [
+    { "id": "std", "label": "Screens" },
+    { "id": "col", "label": "Colours" },
+    { "id": "svc", "label": "Services and carriage" },
+    { "id": "eco", "label": "Eco-contribution" }
+  ],
+  "ranges": [
+    { "id": "outdoor", "label": "Outdoor", "ranges": [
+      { "id": "screens", "label": "Screens", "products": ["screen_zip", "screen_box"] },
+      { "id": "stores", "label": "Awnings", "products": ["awning"] }
+    ] }
+  ],
+  "tables": {
+    "base_zip": { "type": "grid",
+      "axes": [ { "id": "width", "values": [2000, 3000, 4000], "lookup": "ceil" },
+                { "id": "height", "values": [2000, 3000], "lookup": "ceil" } ],
+      "values": [ ["800.00", "900.00"], ["1000.00", "1120.00"], ["1200.00", "1340.00"] ] }
+  },
+  "products": {
+    "screen_zip": {
+      "label": "Zip screen",
+      "properties": [
+        { "id": "width", "label": "Width", "type": "number", "unit": "MMT", "min": 2000, "max": 4000, "default": 3000 },
+        { "id": "height", "label": "Height", "type": "number", "unit": "MMT", "min": 2000, "max": 3000, "default": 2000 },
+        { "id": "color", "label": "Frame colour", "type": "choice", "discountCode": "col", "default": "white",
+          "values": [
+            { "id": "white", "label": "White" },
+            { "id": "ral_7016", "label": "Anthracite grey (RAL 7016)", "price": "120.00" },
+            { "id": "ral_9005", "label": "Jet black (RAL 9005)", "price": "120.00" }
+          ] },
+        { "id": "operation", "label": "Operation", "type": "choice", "semantic": "operation", "default": "crank",
+          "values": [
+            { "id": "crank", "label": "Crank", "semantic": "operation.crank" },
+            { "id": "radio", "label": "Radio motor", "semantic": "operation.motor.radio", "price": "200.00" }
+          ] }
+      ],
+      "lines": [
+        { "id": "base", "kind": "base", "label": "Zip screen", "price": { "grid": "base_zip", "at": ["width", "height"] } },
+        { "id": "eco", "kind": "eco", "scheme": "DEMO-ECO", "label": "Eco-contribution", "price": "2.00", "discountCode": "eco" }
+      ]
+    },
+    "screen_box": {
+      "label": "Box screen",
+      "properties": [ { "id": "width", "label": "Width", "type": "number", "unit": "MMT", "min": 1000, "max": 3000, "default": 2000 } ],
+      "lines": [ { "id": "base", "kind": "base", "label": "Box screen", "price": "500.00" } ]
+    },
+    "awning": {
+      "label": "Awning",
+      "properties": [
+        { "id": "color", "label": "Fabric colour", "type": "choice", "discountCode": "col", "default": "white",
+          "values": [ { "id": "white", "label": "White" }, { "id": "ral_7016", "label": "Anthracite grey (RAL 7016)", "price": "150.00" } ] }
+      ],
+      "lines": [ { "id": "base", "kind": "base", "label": "Awning", "price": "420.00" } ]
+    }
+  },
+  "basketLines": [
+    { "id": "transport", "label": "Carriage (free from 500.00)", "discountCode": "svc",
+      "when": "count(items) > 0 and sum_of(items, item.total) < 500", "price": "50.00" },
+    { "id": "lacquer_install_screens", "label": "Lacquering set-up, screens", "discountCode": "svc",
+      "when": "any_of(items, item.product == 'screen_zip' and color != 'white')", "price": "90.00" },
+    { "id": "lacquer_install_stores", "label": "Lacquering set-up, awnings", "discountCode": "svc",
+      "when": "any_of(items, item.product == 'awning' and color != 'white')", "price": "70.00" }
+  ]
+}

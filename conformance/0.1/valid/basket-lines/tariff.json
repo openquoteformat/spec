@@ -1,0 +1,183 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "basket_demo",
+    "version": "1",
+    "label": "Basket lines (fictitious)",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "demo",
+    "name": "Demo Windows (fictitious)"
+  },
+  "discountCodes": [
+    {
+      "id": "std",
+      "label": "Standard"
+    }
+  ],
+  "products": {
+    "window": {
+      "label": "Window",
+      "properties": [
+        {
+          "id": "width",
+          "type": "number",
+          "unit": "MMT",
+          "min": 300,
+          "max": 3000,
+          "default": 1000
+        },
+        {
+          "id": "height",
+          "type": "number",
+          "unit": "MMT",
+          "min": 300,
+          "max": 3000,
+          "default": 1000
+        },
+        {
+          "id": "finish",
+          "type": "choice",
+          "values": [
+            {
+              "id": "standard",
+              "label": "Standard white"
+            },
+            {
+              "id": "lacquer",
+              "label": "Lacquered"
+            }
+          ],
+          "default": "standard"
+        },
+        {
+          "id": "palette",
+          "type": "choice",
+          "values": [
+            {
+              "id": "preferred",
+              "label": "Preferred list"
+            },
+            {
+              "id": "special",
+              "label": "Outside the preferred list"
+            }
+          ],
+          "default": "preferred"
+        },
+        {
+          "id": "printed",
+          "type": "boolean"
+        }
+      ],
+      "measures": {
+        "area": {
+          "unit": "MTK",
+          "label": "Area",
+          "value": "width * height / 1000000"
+        }
+      },
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Window",
+          "price": {
+            "rate": "300.00",
+            "quantity": "measure.area",
+            "unit": "MTK"
+          }
+        }
+      ]
+    },
+    "spare": {
+      "label": "Spare part",
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Spare part",
+          "price": "35.00"
+        }
+      ]
+    }
+  },
+  "basketLines": [
+    {
+      "id": "lacquer_fee",
+      "label": "Lacquering set-up (once, whatever the quantities)",
+      "net": true,
+      "price": {
+        "grid": "lacquer_fee",
+        "at": [
+          "sum_of(items, if finish == 'lacquer' then quantity else 0)"
+        ]
+      }
+    },
+    {
+      "id": "off_list_fee",
+      "label": "Colour outside the preferred list",
+      "when": "any_of(items, palette == 'special')",
+      "price": "150.00"
+    },
+    {
+      "id": "print_setup",
+      "label": "Print set-up (once per order)",
+      "when": "any_of(items, printed)",
+      "price": "90.00"
+    },
+    {
+      "id": "spare_parts_fee",
+      "label": "Spare-parts order",
+      "when": "count(items) > 0 and all_of(items, item.product == 'spare')",
+      "price": "160.00"
+    },
+    {
+      "id": "carriage",
+      "label": "Carriage (free from 1500.00)",
+      "when": "count(items) > 0 and sum_of(items, item.total) < 1500",
+      "price": "45.00"
+    },
+    {
+      "id": "volume_discount",
+      "label": "Volume discount (60 m² or more)",
+      "when": "sum_of(items, measure.area * quantity) >= 60",
+      "price": "- sum_of(items, item.total) * 3 / 100"
+    }
+  ],
+  "basketRules": [
+    {
+      "id": "minimum",
+      "effect": "forbid",
+      "on": "carriage",
+      "when": "count(items) > 0 and sum_of(items, item.total) < 50",
+      "message": "The minimum order amount is 50.00."
+    }
+  ],
+  "tables": {
+    "lacquer_fee": {
+      "type": "grid",
+      "axes": [
+        {
+          "id": "pieces",
+          "values": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "lookup": "floor"
+        }
+      ],
+      "values": [
+        "0.00",
+        "220.00",
+        "110.00",
+        "0.00"
+      ]
+    }
+  }
+}

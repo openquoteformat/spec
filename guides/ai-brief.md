@@ -394,7 +394,7 @@ The discount code of a line is the first defined among: the line (or value), the
 }
 ```
 
-Use a component when the thing has its own options or limits, or is also sold alone; a simple accessory is an option (a property with a price). `accepts` lists product ids (at least one, no cycle). Who decides the instances: **without `presentWhen` the user places** between `min` (default 0) and `max` (default 1) instances; **with `presentWhen` the tariff decides**: one instance when the expression is true, and then `min` is 0 or absent and `max` 1 or absent. `bind` gives values to properties of the child, **computed in the parent**: `locked: true` forbids the user to change it; without it, the value is the child's first default, which the user may override. The child reads its parent with `parent.<name>`. The total of an item includes its instances.
+Use a component when the thing has its own options or limits, or is also sold alone; a simple accessory is an option (a property with a price). `accepts` lists product ids (at least one, no cycle). Who decides the instances: **without `presentWhen` the user places** between `min` (default 0) and `max` (default 1) instances (**`"max": null` means no maximum**; a `min` above the `max` that is not written, as `"min": 2` alone, is an error: write `"max": null` or a number); **with `presentWhen` the tariff decides**: one instance when the expression is true, and then `min` is 0 or absent and `max` 1 or absent. `bind` gives values to properties of the child, **computed in the parent**: `locked: true` forbids the user to change it; without it, the value is the child's first default, which the user may override. The child reads its parent with `parent.<name>`. The total of an item includes its instances. **One article, not two products:** when the source prices separately two things that are made and delivered together as one article (a window and its built-in roller shutter, a pergola and its side screens), write ONE product with a component, `bind` for the sizes, and `"assembly": "integrated"` (built into the parent) or `"supplied"` (delivered with it, fitted on site); if the source does not say which, leave `assembly` out and ask. `assembly` changes no price; programs show the instances under their parent, never as articles of their own.
 
 **Several identical places** (the four sides): `"positions": ["left", "right"]` makes `panel_left`, `panel_right` (ids `<id>_<position>`, and the name `position` inside `bind`). `count(panel)`, `present(panel)` and the aggregates `sum_of(panel, width)`, `count_of`, `any_of`, `all_of`, `min_of`, `max_of` accept the base id; `panel_left.width` reads one place.
 
@@ -661,6 +661,99 @@ The messages are `'fr_BE': use a hyphen, not an underscore`, `'EU': not a countr
 { "id": "bad", "effect": "info", "when": "true", "message": "{width, plural, one {# mm}}" }
 ```
 
+### 3.23 Charges over the whole quote or order: `basketLines` and `basketRules`
+
+A fee due **once per order**, a fee in tiers by the number of pieces of the order, a carriage that is free above an amount, a discount above a surface in total: no product can carry them, because they read **all the items**. They are `basketLines` (priced like lines, never multiplied by a quantity) and `basketRules` at the root of the tariff. They read only `market` and the aggregates over the name `items`; the second argument of an aggregate is read in the scope of each item (its properties, `quantity`, `measure.x`, plus `item.product` and `item.total`). An item whose product has no such name reads `null`, which never counts. **Do not add a manual input such as `order_value` to a product for this.**
+
+<!-- check: tariff -->
+```json
+{
+  "basketLines": [
+    { "id": "set_up_fee", "label": "Set-up (once per order)", "net": true,
+      "price": { "grid": "set_up", "at": ["sum_of(items, if width > 2000 then quantity else 0)"] } },
+    { "id": "carriage", "label": "Carriage (free from 1500.00)",
+      "when": "count(items) > 0 and sum_of(items, item.total) < 1500", "price": "45.00" },
+    { "id": "spare_only", "label": "Spare-parts order",
+      "when": "count(items) > 0 and all_of(items, item.product == 'spare')", "price": "160.00" }
+  ],
+  "basketRules": [
+    { "id": "minimum", "effect": "forbid", "on": "carriage",
+      "when": "count(items) > 0 and sum_of(items, item.total) < 50", "message": "The minimum order amount is 50.00." }
+  ],
+  "tables": { "set_up": { "type": "grid", "axes": [ { "id": "pieces", "values": [0, 1, 2, 3], "lookup": "floor" } ],
+                          "values": ["0.00", "220.00", "110.00", "0.00"] } },
+  "products": { "spare": { "label": "Spare part", "lines": [ { "id": "base", "kind": "base", "price": "35.00" } ] } }
+}
+```
+
+Tiers by a number are a `grid` with a `floor` axis whose first value is 0 (the cell of "none"): above, 220.00 for 1 piece, 110.00 for 2, nothing from 3. Pieces are `sum_of(items, if e then quantity else 0)`, items are `count_of(items, e)`. Evaluate with `oqf basket <tariff> <basket.json>` and test with a case whose `input` is `{ "items": [ { "product": "shutter", "values": { } } ] }` and whose `expect` has `status`, `itemsTotal`, `total`, `lines`, `messages`, `items`. Amounts are list amounts, before the dealer conditions: a threshold on a net purchase amount is outside 0.1.
+
+<!-- check: tariff error="unknown name 'width'" -->
+```json
+{ "basketLines": [ { "id": "wide", "when": "width > 1000", "price": "5.00" } ] }
+```
+
+`basketLines[0].when: width: unknown name 'width' (a basket reads 'market' and the aggregates over 'items', section 9.9)`. Write `any_of(items, width > 1000)`.
+
+### 3.24 Supplier agreements: advantages on the purchase price
+
+A promotion on a range, a discount on one colour, a negotiated net price for one dealer, a carriage waived in one country, a code typed at a trade show: these are **not** tariff members and **not** dealer conditions. They go in a separate document, a **supplier agreement**, that acts on the **purchase price** only, in the same pass as the dealer conditions (one rounding). Never change a list price of the tariff for it. An agreement has a header (`agreement`, `supplier`, `tariff`, optional `for` and `activation`) and `advantages`; an advantage has a `target` (which lines), an `effect` (exactly one of `discount`, `netPrice`, `waive`, `amountOff`, `message`), and optionally a `period`, a `when`, a `combine` (`stack`, `best` with a `group`, `exclusive`) and a `visibility` (`dealer` by default: not shown to the customer).
+
+<!-- check: agreement -->
+```json
+{
+  "oqf": "0.1",
+  "agreement": { "id": "spring-2026", "version": "1", "validFrom": "2026-03-01", "validTo": "2026-05-31" },
+  "supplier": "demo",
+  "tariff": { "id": "demo_shutters" },
+  "advantages": [
+    { "id": "spring-5", "label": "Spring: 5 % on roller shutters",
+      "target": { "range": "roller" }, "effect": { "discount": [5] },
+      "combine": { "mode": "best", "group": "season" } },
+    { "id": "april-10", "period": { "from": "2026-04-01", "to": "2026-04-30" },
+      "target": { "range": "roller" }, "effect": { "discount": [10] },
+      "combine": { "mode": "best", "group": "season" } }
+  ]
+}
+```
+
+The reader is given the agreement, the date on which the order is launched at the supplier (never the clock) and the dealer conditions. Here on 10 April the two advantages are in the same `best` group: only the better one applies, the other is refused with the reason `best-of:season`. The discounts of the conditions come first, then those of the agreements, and the result is rounded once: 155.00 x 0.9 x 0.9 = 125.55.
+
+<!-- check: agreement-run -->
+```json
+{
+  "input": { "product": "shutter" },
+  "conditions": { "oqf": "0.1", "supplier": "demo", "codes": { "*": { "discounts": ["10"], "coefficient": "2" } } },
+  "agreements": ["spring-2026"],
+  "context": { "date": "2026-04-10" },
+  "expect": { "lines": { "base": ["125.55", "251.10"] }, "purchaseTotal": "125.55", "saleTotal": "251.10" }
+}
+```
+
+Do not mix effects, and name only what the tariff has:
+
+<!-- check: agreement error="exactly one of" -->
+```json
+{
+  "oqf": "0.1",
+  "agreement": { "id": "wrong", "version": "1" },
+  "supplier": "demo", "tariff": { "id": "demo_shutters" },
+  "advantages": [ { "id": "a", "target": { "range": "roller" }, "effect": { "discount": [5], "waive": true } } ]
+}
+```
+
+<!-- check: agreement error="unknown product 'shutters'" -->
+```json
+{
+  "oqf": "0.1",
+  "agreement": { "id": "wrong", "version": "1" },
+  "supplier": "demo", "tariff": { "id": "demo_shutters" },
+  "advantages": [ { "id": "a", "target": { "product": "shutters" }, "effect": { "discount": [5] } } ]
+}
+```
+
+A code typed by the dealer is written in the agreement as a fingerprint, never in clear: `"activation": { "mode": "code", "codeSha256": "<64 hex digits>" }`, the SHA-256 of the text `<agreement id>:<CODE>` in upper case (`printf '%s' 'spring-2026:SPRING26' | shasum -a 256`). A net price (`"netPrice"`) is an amount or `{ "grid": "<table of the agreement>", "at": ["width", "height"] }` and is best marked `"combine": { "mode": "exclusive" }`. A net line (`net: true`) only accepts an advantage that names it (`target.line`). Check with `oqf agreement <agreement.json> <tariff.json>` and apply with `oqf price <tariff.json> <input.json> --conditions <file> --agreement <file> --date YYYY-MM-DD`.
+
 ## 4. Expressions in one page
 
 One small total language: no loop, no assignment, no clock. Used in every member that accepts an expression (`visibleWhen`, `allowedWhen`, `when`, `required`, `min`, `max`, `default`, `price`, `computed`, rules...). A JSON `true`, `false` or number is a literal; **a string is an expression**. A text literal inside an expression uses single quotes: `'radio'`.
@@ -719,7 +812,7 @@ Messages below are the real ones of `oqf validate` (the path before each message
 { "id": "index", "type": "boolean" }
 ```
 
-`property id 'index' is a reserved word`. Reserved: `true false null if then else match in and or not parent row quantity position index measure performance market`. Write `item_index`.
+`property id 'index' is a reserved word`. Reserved: `true false null if then else match in and or not parent row quantity position index measure performance market item`. Write `item_index`.
 
 **3. A name that does not resolve (typo, wrong property).**
 

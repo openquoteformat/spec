@@ -5,9 +5,10 @@ JSON Schema draft 2020-12. Normative text: `../../spec/0.1/en/oqf-0.1.md`. The s
 | File | Describes | Spec |
 |---|---|---|
 | `tariff.schema.json` | Root tariff document. Also holds the shared `$defs` used by the other schemas (identifier, decimal string, label, expression, price forms, properties, components, tables...). Included files (`tariff/*.json`) validate against `tariff.schema.json#/$defs/includedFile`. | 1.2, 2-10 |
-| `result.schema.json` | Result of one evaluation (configured item); component instances are recursive (`#/$defs/instance`). | 12 |
-| `cases.schema.json` | Conformance case file, with the evaluation input (`#/$defs/input`). | 11.1, 14 |
+| `result.schema.json` | Result of one evaluation (configured item); component instances are recursive (`#/$defs/instance`). The result of a basket is `#/$defs/basketResult`. | 12, 9.9 |
+| `cases.schema.json` | Conformance case file, with the evaluation input (`#/$defs/input`; `#/$defs/basketInput` and `#/$defs/basketExpect` for a basket case). | 11.1, 14, 9.9 |
 | `conditions.schema.json` | Dealer conditions (discounts and coefficients per discount code). | 13 |
+| `agreement.schema.json` | Supplier agreement: advantages on the purchase price, with who they are for, when, on what, and how they combine. | 13.1, 15 rule 12 |
 | `manifest.schema.json` | `manifest.json` of a package. | 1.1 |
 | `order.schema.json` | Order: configured items sent by a dealer to a supplier. | Part 2, 2-3 |
 | `acknowledgement.schema.json` | The supplier's answer to an order. | Part 2, 5 |

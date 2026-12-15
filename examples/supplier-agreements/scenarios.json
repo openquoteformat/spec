@@ -1,0 +1,1145 @@
+{
+ "oqf": "0.1",
+ "description": "Supplier agreements (Part 1 section 13.1) applied to the results of the package: each scenario evaluates `input` (an item, or a basket when it has `items`), applies `conditions.json` (unless `conditions` is false) and the listed files of `agreements/` in that order, with `context` (date of the order at the supplier, codes typed, dealer, groups, market, choices of the dealer). `expect` gives, for each line id, [purchase, sale], the totals, per line the benefits as '<advantage> <status> [reason]' in the order of processing, and per agreement its trace. Every amount was computed by hand from Part 1 section 13 and 13.1 (the description gives the computation).",
+ "scenarios": [
+  {
+   "id": "autumn-5",
+   "description": "Example 1. A 3000 x 2000 zip screen, base 1000.00 (code std: discounts 38.5 and 5, coefficient 2) in Belgium on 2 October: the autumn promotion adds 5 % to the cascade. Purchase 1000.00 x 0.615 x 0.95 x 0.95 = 555.0375, rounded once: 555.04; sale 555.04 x 2 = 1110.08. The eco line is touched by nothing: 2.00 and 2.00.",
+   "input": {
+    "product": "screen_zip",
+    "market": "BE"
+   },
+   "agreements": [
+    "be-autumn-2026"
+   ],
+   "context": {
+    "date": "2026-10-02"
+   },
+   "expect": {
+    "lines": {
+     "base": [
+      "555.04",
+      "1110.08"
+     ],
+     "eco": [
+      "2.00",
+      "2.00"
+     ]
+    },
+    "purchaseTotal": "555.04",
+    "saleTotal": "1110.08",
+    "benefits": {
+     "base": [
+      "autumn-screens applied"
+     ]
+    },
+    "agreements": {
+     "be-autumn-2026": {
+      "status": "active",
+      "applied": [
+       "autumn-screens"
+      ],
+      "refused": [],
+      "inactive": [
+       {
+        "advantage": "ral7016-zip",
+        "reason": "no-target"
+       },
+       {
+        "advantage": "franco-be-300",
+        "reason": "no-target"
+       },
+       {
+        "advantage": "lacquer-offered",
+        "reason": "out-of-period"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "best-of-two",
+   "description": "Example 7. With the loyalty bonus too, 5 % and 8 % are in the same group 'season' and reach the same line: only the better one applies. 1000.00 x 0.615 x 0.95 x 0.92 = 537.51; sale 1075.02. The 5 % is refused 'best-of:season'.",
+   "input": {
+    "product": "screen_zip",
+    "market": "BE"
+   },
+   "agreements": [
+    "be-autumn-2026",
+    "loyalty-2026"
+   ],
+   "context": {
+    "date": "2026-10-02"
+   },
+   "expect": {
+    "lines": {
+     "base": [
+      "537.51",
+      "1075.02"
+     ],
+     "eco": [
+      "2.00",
+      "2.00"
+     ]
+    },
+    "purchaseTotal": "537.51",
+    "saleTotal": "1075.02",
+    "benefits": {
+     "base": [
+      "autumn-screens refused best-of:season",
+      "loyalty-screens applied"
+     ]
+    },
+    "agreements": {
+     "be-autumn-2026": {
+      "status": "active",
+      "applied": [],
+      "refused": [
+       {
+        "advantage": "autumn-screens",
+        "reason": "best-of:season"
+       }
+      ],
+      "inactive": [
+       {
+        "advantage": "ral7016-zip",
+        "reason": "no-target"
+       },
+       {
+        "advantage": "franco-be-300",
+        "reason": "no-target"
+       },
+       {
+        "advantage": "lacquer-offered",
+        "reason": "out-of-period"
+       }
+      ]
+     },
+     "loyalty-2026": {
+      "status": "active",
+      "applied": [
+       "loyalty-screens"
+      ],
+      "refused": [],
+      "inactive": []
+     }
+    }
+   }
+  },
+  {
+   "id": "after-promotion",
+   "description": "The same on 10 November: the autumn promotion ended on 31 October (out-of-period), only the 8 % remains: 537.51 and 1075.02.",
+   "input": {
+    "product": "screen_zip",
+    "market": "BE"
+   },
+   "agreements": [
+    "be-autumn-2026",
+    "loyalty-2026"
+   ],
+   "context": {
+    "date": "2026-11-10"
+   },
+   "expect": {
+    "lines": {
+     "base": [
+      "537.51",
+      "1075.02"
+     ]
+    },
+    "purchaseTotal": "537.51",
+    "saleTotal": "1075.02",
+    "benefits": {
+     "base": [
+      "loyalty-screens applied"
+     ]
+    },
+    "agreements": {
+     "be-autumn-2026": {
+      "status": "active",
+      "applied": [],
+      "refused": [],
+      "inactive": [
+       {
+        "advantage": "autumn-screens",
+        "reason": "out-of-period"
+       },
+       {
+        "advantage": "ral7016-zip",
+        "reason": "no-target"
+       },
+       {
+        "advantage": "franco-be-300",
+        "reason": "no-target"
+       },
+       {
+        "advantage": "lacquer-offered",
+        "reason": "no-target"
+       }
+      ]
+     },
+     "loyalty-2026": {
+      "status": "active",
+      "applied": [
+       "loyalty-screens"
+      ],
+      "refused": [],
+      "inactive": []
+     }
+    }
+   }
+  },
+  {
+   "id": "colour-half-price",
+   "description": "Example 2. A zip screen in RAL 7016 on 1 December (the promotion is over): the colour supplement 120.00 (code col: discount 10) is 120.00 x 0.9 = 108.00, half price with the agreement: 54.00; sale 108.00. The base line (584.25, sale 1168.50) is not touched.",
+   "input": {
+    "product": "screen_zip",
+    "market": "BE",
+    "values": {
+     "color": "ral_7016"
+    }
+   },
+   "agreements": [
+    "be-autumn-2026"
+   ],
+   "context": {
+    "date": "2026-12-01"
+   },
+   "expect": {
+    "lines": {
+     "base": [
+      "584.25",
+      "1168.50"
+     ],
+     "color": [
+      "54.00",
+      "108.00"
+     ]
+    },
+    "purchaseTotal": "638.25",
+    "saleTotal": "1276.50",
+    "benefits": {
+     "color": [
+      "ral7016-zip applied"
+     ]
+    },
+    "agreements": {
+     "be-autumn-2026": {
+      "status": "active",
+      "applied": [
+       "ral7016-zip"
+      ],
+      "refused": [],
+      "inactive": [
+       {
+        "advantage": "autumn-screens",
+        "reason": "out-of-period"
+       },
+       {
+        "advantage": "franco-be-300",
+        "reason": "no-target"
+       },
+       {
+        "advantage": "lacquer-offered",
+        "reason": "out-of-period"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "net-price-client",
+   "description": "Example 3. Dealer D-0042 has a negotiated price for the zip screen: the table gives 740.00 for 3000 x 2000 and the advantage is exclusive, so the autumn promotion and the loyalty bonus are refused on that line. Purchase 740.00, sale 1480.00.",
+   "input": {
+    "product": "screen_zip",
+    "market": "BE"
+   },
+   "agreements": [
+    "client-d0042",
+    "be-autumn-2026",
+    "loyalty-2026"
+   ],
+   "context": {
+    "date": "2026-10-02",
+    "dealer": "D-0042"
+   },
+   "expect": {
+    "lines": {
+     "base": [
+      "740.00",
+      "1480.00"
+     ],
+     "eco": [
+      "2.00",
+      "2.00"
+     ]
+    },
+    "purchaseTotal": "740.00",
+    "saleTotal": "1480.00",
+    "benefits": {
+     "base": [
+      "net-zip-client applied",
+      "autumn-screens refused exclusive",
+      "loyalty-screens refused exclusive"
+     ]
+    },
+    "agreements": {
+     "client-d0042": {
+      "status": "active",
+      "applied": [
+       "net-zip-client"
+      ],
+      "refused": [],
+      "inactive": []
+     },
+     "be-autumn-2026": {
+      "status": "active",
+      "applied": [],
+      "refused": [
+       {
+        "advantage": "autumn-screens",
+        "reason": "exclusive"
+       }
+      ],
+      "inactive": [
+       {
+        "advantage": "ral7016-zip",
+        "reason": "no-target"
+       },
+       {
+        "advantage": "franco-be-300",
+        "reason": "no-target"
+       },
+       {
+        "advantage": "lacquer-offered",
+        "reason": "out-of-period"
+       }
+      ]
+     },
+     "loyalty-2026": {
+      "status": "active",
+      "applied": [],
+      "refused": [
+       {
+        "advantage": "loyalty-screens",
+        "reason": "exclusive"
+       }
+      ],
+      "inactive": []
+     }
+    }
+   }
+  },
+  {
+   "id": "net-price-and-colour",
+   "description": "The net price covers the line 'base' only. With RAL 7016 the colour line (120.00 x 0.9 = 108.00) still takes the better of 5 % and 8 % (8 %: 99.36) and then half price: 49.68; sale 99.36. Totals 740.00 + 49.68 = 789.68 and 1480.00 + 99.36 = 1579.36.",
+   "input": {
+    "product": "screen_zip",
+    "market": "BE",
+    "values": {
+     "color": "ral_7016"
+    }
+   },
+   "agreements": [
+    "client-d0042",
+    "be-autumn-2026",
+    "loyalty-2026"
+   ],
+   "context": {
+    "date": "2026-10-02",
+    "dealer": "D-0042"
+   },
+   "expect": {
+    "lines": {
+     "base": [
+      "740.00",
+      "1480.00"
+     ],
+     "color": [
+      "49.68",
+      "99.36"
+     ]
+    },
+    "purchaseTotal": "789.68",
+    "saleTotal": "1579.36",
+    "benefits": {
+     "color": [
+      "autumn-screens refused best-of:season",
+      "ral7016-zip applied",
+      "loyalty-screens applied"
+     ]
+    },
+    "agreements": {
+     "client-d0042": {
+      "status": "active",
+      "applied": [
+       "net-zip-client"
+      ],
+      "refused": [],
+      "inactive": []
+     },
+     "be-autumn-2026": {
+      "status": "active",
+      "applied": [
+       "ral7016-zip"
+      ],
+      "refused": [
+       {
+        "advantage": "autumn-screens",
+        "reason": "exclusive"
+       }
+      ],
+      "inactive": [
+       {
+        "advantage": "franco-be-300",
+        "reason": "no-target"
+       },
+       {
+        "advantage": "lacquer-offered",
+        "reason": "out-of-period"
+       }
+      ]
+     },
+     "loyalty-2026": {
+      "status": "active",
+      "applied": [
+       "loyalty-screens"
+      ],
+      "refused": [],
+      "inactive": []
+     }
+    }
+   }
+  },
+  {
+   "id": "other-dealer",
+   "description": "Another dealer loads the same files: the client agreement is not for D-0007 (not-for-dealer), and only the 8 % applies: 537.51 and 1075.02.",
+   "input": {
+    "product": "screen_zip",
+    "market": "BE"
+   },
+   "agreements": [
+    "client-d0042",
+    "be-autumn-2026",
+    "loyalty-2026"
+   ],
+   "context": {
+    "date": "2026-10-02",
+    "dealer": "D-0007"
+   },
+   "expect": {
+    "lines": {
+     "base": [
+      "537.51",
+      "1075.02"
+     ]
+    },
+    "purchaseTotal": "537.51",
+    "saleTotal": "1075.02",
+    "agreements": {
+     "client-d0042": {
+      "status": "inactive",
+      "reason": "not-for-dealer",
+      "applied": [],
+      "refused": [],
+      "inactive": []
+     },
+     "loyalty-2026": {
+      "status": "active",
+      "applied": [
+       "loyalty-screens"
+      ],
+      "refused": [],
+      "inactive": []
+     }
+    }
+   }
+  },
+  {
+   "id": "franco-300",
+   "description": "Example 4. A basket of one awning (list 420.00, below the 500.00 franco: the tariff has a carriage line of 50.00, code svc: discount 20, coefficient 1.5, so 40.00 and 60.00). In Belgium from 300 the agreement waives the carriage: 0.00 and 0.00. The awning: 420.00 x 0.58425 = 245.385, rounded 245.39; sale 490.78. Totals 245.39 and 490.78.",
+   "input": {
+    "market": "BE",
+    "items": [
+     {
+      "product": "awning"
+     }
+    ]
+   },
+   "agreements": [
+    "be-autumn-2026"
+   ],
+   "context": {
+    "date": "2026-10-02"
+   },
+   "expect": {
+    "lines": {
+     "transport": [
+      "0.00",
+      "0.00"
+     ]
+    },
+    "items": [
+     {
+      "lines": {
+       "base": [
+        "245.39",
+        "490.78"
+       ]
+      }
+     }
+    ],
+    "purchaseTotal": "245.39",
+    "saleTotal": "490.78",
+    "benefits": {
+     "transport": [
+      "franco-be-300 applied"
+     ]
+    },
+    "agreements": {
+     "be-autumn-2026": {
+      "status": "active",
+      "applied": [
+       "franco-be-300"
+      ],
+      "refused": [],
+      "inactive": [
+       {
+        "advantage": "autumn-screens",
+        "reason": "no-target"
+       },
+       {
+        "advantage": "ral7016-zip",
+        "reason": "no-target"
+       },
+       {
+        "advantage": "lacquer-offered",
+        "reason": "out-of-period"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "franco-not-in-france",
+   "description": "The same basket in France: the agreement is for Belgium (not-for-market), the carriage costs 40.00 for the dealer and 60.00 on sale. Totals 245.39 + 40.00 = 285.39 and 490.78 + 60.00 = 550.78.",
+   "input": {
+    "market": "FR",
+    "items": [
+     {
+      "product": "awning"
+     }
+    ]
+   },
+   "agreements": [
+    "be-autumn-2026"
+   ],
+   "context": {
+    "date": "2026-10-02"
+   },
+   "expect": {
+    "lines": {
+     "transport": [
+      "40.00",
+      "60.00"
+     ]
+    },
+    "items": [
+     {
+      "lines": {
+       "base": [
+        "245.39",
+        "490.78"
+       ]
+      }
+     }
+    ],
+    "purchaseTotal": "285.39",
+    "saleTotal": "550.78",
+    "agreements": {
+     "be-autumn-2026": {
+      "status": "inactive",
+      "reason": "not-for-market",
+      "applied": [],
+      "refused": [],
+      "inactive": []
+     }
+    }
+   }
+  },
+  {
+   "id": "lacquer-offered",
+   "description": "Example 5. In November the lacquering set-up of screens (90.00) and of awnings (70.00) is offered: svc lines 72.00 and 56.00 for the dealer become 0.00. The advantage is marked visible to the customer. Items: screen in RAL 7016 584.25 + 54.00 (half-price supplement), awning in RAL 7016 245.39 + 135.00 (the supplement is for zip screens only). Totals 638.25 + 380.39 = 1018.64 and 1276.50 + 760.78 = 2037.28.",
+   "input": {
+    "market": "BE",
+    "items": [
+     {
+      "product": "screen_zip",
+      "values": {
+       "color": "ral_7016"
+      }
+     },
+     {
+      "product": "awning",
+      "values": {
+       "color": "ral_7016"
+      }
+     }
+    ]
+   },
+   "agreements": [
+    "be-autumn-2026"
+   ],
+   "context": {
+    "date": "2026-11-10"
+   },
+   "expect": {
+    "lines": {
+     "lacquer_install_screens": [
+      "0.00",
+      "0.00"
+     ],
+     "lacquer_install_stores": [
+      "0.00",
+      "0.00"
+     ]
+    },
+    "items": [
+     {
+      "lines": {
+       "base": [
+        "584.25",
+        "1168.50"
+       ],
+       "color": [
+        "54.00",
+        "108.00"
+       ]
+      }
+     },
+     {
+      "lines": {
+       "base": [
+        "245.39",
+        "490.78"
+       ],
+       "color": [
+        "135.00",
+        "270.00"
+       ]
+      }
+     }
+    ],
+    "purchaseTotal": "1018.64",
+    "saleTotal": "2037.28",
+    "benefits": {
+     "lacquer_install_screens": [
+      "lacquer-offered applied"
+     ],
+     "lacquer_install_stores": [
+      "lacquer-offered applied"
+     ]
+    },
+    "visible": {
+     "lacquer_install_screens": [
+      "lacquer-offered"
+     ]
+    },
+    "agreements": {
+     "be-autumn-2026": {
+      "status": "active",
+      "applied": [
+       "ral7016-zip",
+       "lacquer-offered"
+      ],
+      "refused": [],
+      "inactive": [
+       {
+        "advantage": "autumn-screens",
+        "reason": "out-of-period"
+       },
+       {
+        "advantage": "franco-be-300",
+        "reason": "no-target"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "lacquer-not-yet",
+   "description": "The same basket in October: the offer has not started (out-of-period); the set-up lines cost 72.00 and 56.00 (sale 108.00 and 84.00). The screen takes the 5 % of the season on both its lines (base 555.04, sale 1110.08; colour 120.00 x 0.9 x 0.95 x 0.5 = 51.30, sale 102.60); the awning is not in range screens (245.39 and 135.00). Items 606.34 + 380.39 = 986.73 and 1212.68 + 760.78 = 1973.46; with the two set-up lines 1114.73 and 2165.46.",
+   "input": {
+    "market": "BE",
+    "items": [
+     {
+      "product": "screen_zip",
+      "values": {
+       "color": "ral_7016"
+      }
+     },
+     {
+      "product": "awning",
+      "values": {
+       "color": "ral_7016"
+      }
+     }
+    ]
+   },
+   "agreements": [
+    "be-autumn-2026"
+   ],
+   "context": {
+    "date": "2026-10-02"
+   },
+   "expect": {
+    "lines": {
+     "lacquer_install_screens": [
+      "72.00",
+      "108.00"
+     ],
+     "lacquer_install_stores": [
+      "56.00",
+      "84.00"
+     ]
+    },
+    "items": [
+     {
+      "lines": {
+       "base": [
+        "555.04",
+        "1110.08"
+       ],
+       "color": [
+        "51.30",
+        "102.60"
+       ]
+      }
+     },
+     {
+      "lines": {
+       "base": [
+        "245.39",
+        "490.78"
+       ],
+       "color": [
+        "135.00",
+        "270.00"
+       ]
+      }
+     }
+    ],
+    "purchaseTotal": "1114.73",
+    "saleTotal": "2165.46",
+    "agreements": {
+     "be-autumn-2026": {
+      "status": "active",
+      "applied": [
+       "autumn-screens",
+       "ral7016-zip"
+      ],
+      "refused": [],
+      "inactive": [
+       {
+        "advantage": "franco-be-300",
+        "reason": "no-target"
+       },
+       {
+        "advantage": "lacquer-offered",
+        "reason": "out-of-period"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "code-given",
+   "description": "Example 6. The trade-show offer needs a code: AUTOMNE26 (typed in lower case with spaces it is the same code). 3 % on everything: 1000.00 x 0.58425 x 0.97 = 566.7225, rounded 566.72; sale 1133.44. The eco line is not touched.",
+   "input": {
+    "product": "screen_zip"
+   },
+   "agreements": [
+    "salon-2026"
+   ],
+   "context": {
+    "date": "2026-10-15",
+    "codes": [
+     " automne26 "
+    ]
+   },
+   "expect": {
+    "lines": {
+     "base": [
+      "566.72",
+      "1133.44"
+     ],
+     "eco": [
+      "2.00",
+      "2.00"
+     ]
+    },
+    "purchaseTotal": "566.72",
+    "saleTotal": "1133.44",
+    "benefits": {
+     "base": [
+      "salon-3 applied"
+     ]
+    },
+    "visible": {
+     "base": [
+      "salon-3"
+     ]
+    },
+    "agreements": {
+     "salon-2026": {
+      "status": "active",
+      "applied": [
+       "salon-3"
+      ],
+      "refused": [],
+      "inactive": []
+     }
+    }
+   }
+  },
+  {
+   "id": "code-missing",
+   "description": "Without the code, nothing applies: 584.25 and 1168.50 (code-missing).",
+   "input": {
+    "product": "screen_zip"
+   },
+   "agreements": [
+    "salon-2026"
+   ],
+   "context": {
+    "date": "2026-10-15"
+   },
+   "expect": {
+    "lines": {
+     "base": [
+      "584.25",
+      "1168.50"
+     ]
+    },
+    "purchaseTotal": "584.25",
+    "saleTotal": "1168.50",
+    "agreements": {
+     "salon-2026": {
+      "status": "inactive",
+      "reason": "code-missing",
+      "applied": [],
+      "refused": [],
+      "inactive": []
+     }
+    }
+   }
+  },
+  {
+   "id": "code-wrong",
+   "description": "A wrong code is the same as no code.",
+   "input": {
+    "product": "screen_zip"
+   },
+   "agreements": [
+    "salon-2026"
+   ],
+   "context": {
+    "date": "2026-10-15",
+    "codes": [
+     "AUTOMNE27"
+    ]
+   },
+   "expect": {
+    "lines": {
+     "base": [
+      "584.25",
+      "1168.50"
+     ]
+    },
+    "purchaseTotal": "584.25",
+    "saleTotal": "1168.50",
+    "agreements": {
+     "salon-2026": {
+      "status": "inactive",
+      "reason": "code-missing",
+      "applied": [],
+      "refused": [],
+      "inactive": []
+     }
+    }
+   }
+  },
+  {
+   "id": "code-expired",
+   "description": "The right code on 2 November: the offer ended on 31 October (out-of-period).",
+   "input": {
+    "product": "screen_zip"
+   },
+   "agreements": [
+    "salon-2026"
+   ],
+   "context": {
+    "date": "2026-11-02",
+    "codes": [
+     "AUTOMNE26"
+    ]
+   },
+   "expect": {
+    "lines": {
+     "base": [
+      "584.25",
+      "1168.50"
+     ]
+    },
+    "purchaseTotal": "584.25",
+    "saleTotal": "1168.50",
+    "agreements": {
+     "salon-2026": {
+      "status": "inactive",
+      "reason": "out-of-period",
+      "applied": [],
+      "refused": [],
+      "inactive": []
+     }
+    }
+   }
+  },
+  {
+   "id": "stack-with-code",
+   "description": "The code stacks with the best of the season: 1000.00 x 0.58425 x 0.92 x 0.97 = 521.3847, rounded once: 521.38; sale 1042.76.",
+   "input": {
+    "product": "screen_zip",
+    "market": "BE"
+   },
+   "agreements": [
+    "be-autumn-2026",
+    "loyalty-2026",
+    "salon-2026"
+   ],
+   "context": {
+    "date": "2026-10-15",
+    "codes": [
+     "AUTOMNE26"
+    ]
+   },
+   "expect": {
+    "lines": {
+     "base": [
+      "521.38",
+      "1042.76"
+     ]
+    },
+    "purchaseTotal": "521.38",
+    "saleTotal": "1042.76",
+    "benefits": {
+     "base": [
+      "autumn-screens refused best-of:season",
+      "loyalty-screens applied",
+      "salon-3 applied"
+     ]
+    },
+    "agreements": {
+     "salon-2026": {
+      "status": "active",
+      "applied": [
+       "salon-3"
+      ],
+      "refused": [],
+      "inactive": []
+     }
+    }
+   }
+  },
+  {
+   "id": "gold-voucher",
+   "description": "A group, an amount off and a message. A radio motor (200.00, code std: 116.85) loses 50.00: 66.85; sale 133.70. The semantic code 'operation.motor' covers 'operation.motor.radio'. The message reaches every line without changing a price. Totals 584.25 + 66.85 = 651.10 and 1168.50 + 133.70 = 1302.20.",
+   "input": {
+    "product": "screen_zip",
+    "values": {
+     "operation": "radio"
+    }
+   },
+   "agreements": [
+    "gold-2026"
+   ],
+   "context": {
+    "date": "2026-10-02",
+    "groups": [
+     "gold"
+    ]
+   },
+   "expect": {
+    "lines": {
+     "base": [
+      "584.25",
+      "1168.50"
+     ],
+     "operation": [
+      "66.85",
+      "133.70"
+     ]
+    },
+    "purchaseTotal": "651.10",
+    "saleTotal": "1302.20",
+    "benefits": {
+     "base": [
+      "gold-note applied"
+     ],
+     "operation": [
+      "gold-note applied",
+      "motor-voucher applied"
+     ]
+    },
+    "agreements": {
+     "gold-2026": {
+      "status": "active",
+      "applied": [
+       "motor-voucher",
+       "gold-note"
+      ],
+      "refused": [],
+      "inactive": [
+       {
+        "advantage": "bonus-box",
+        "reason": "not-chosen"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "gold-not-in-group",
+   "description": "Without the group 'gold' the agreement is not for this dealer (not-for-group).",
+   "input": {
+    "product": "screen_zip",
+    "values": {
+     "operation": "radio"
+    }
+   },
+   "agreements": [
+    "gold-2026"
+   ],
+   "context": {
+    "date": "2026-10-02",
+    "groups": [
+     "silver"
+    ]
+   },
+   "expect": {
+    "lines": {
+     "base": [
+      "584.25",
+      "1168.50"
+     ],
+     "operation": [
+      "116.85",
+      "233.70"
+     ]
+    },
+    "purchaseTotal": "701.10",
+    "saleTotal": "1402.20",
+    "agreements": {
+     "gold-2026": {
+      "status": "inactive",
+      "reason": "not-for-group",
+      "applied": [],
+      "refused": [],
+      "inactive": []
+     }
+    }
+   }
+  },
+  {
+   "id": "dealer-choice",
+   "description": "The dealer ticks 'bonus-box' (activation dealer-choice): 500.00 x 0.58425 = 292.125; x 0.96 = 280.44; sale 560.88.",
+   "input": {
+    "product": "screen_box"
+   },
+   "agreements": [
+    "gold-2026"
+   ],
+   "context": {
+    "date": "2026-10-02",
+    "groups": [
+     "gold"
+    ],
+    "choices": [
+     "bonus-box"
+    ]
+   },
+   "expect": {
+    "lines": {
+     "base": [
+      "280.44",
+      "560.88"
+     ]
+    },
+    "purchaseTotal": "280.44",
+    "saleTotal": "560.88",
+    "benefits": {
+     "base": [
+      "gold-note applied",
+      "bonus-box applied"
+     ]
+    },
+    "agreements": {
+     "gold-2026": {
+      "status": "active",
+      "applied": [
+       "gold-note",
+       "bonus-box"
+      ],
+      "refused": [],
+      "inactive": [
+       {
+        "advantage": "motor-voucher",
+        "reason": "no-target"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "no-conditions",
+   "description": "Without dealer conditions (discounts none, coefficient 1) the agreements still work on the list amount: the 8 % takes 1000.00 to 920.00; the sale is the same.",
+   "input": {
+    "product": "screen_zip",
+    "market": "BE"
+   },
+   "agreements": [
+    "loyalty-2026"
+   ],
+   "context": {
+    "date": "2026-10-02"
+   },
+   "expect": {
+    "lines": {
+     "base": [
+      "920.00",
+      "920.00"
+     ]
+    },
+    "purchaseTotal": "920.00",
+    "saleTotal": "920.00",
+    "agreements": {
+     "loyalty-2026": {
+      "status": "active",
+      "applied": [
+       "loyalty-screens"
+      ],
+      "refused": [],
+      "inactive": []
+     }
+    }
+   },
+   "conditions": false
+  }
+ ]
+}

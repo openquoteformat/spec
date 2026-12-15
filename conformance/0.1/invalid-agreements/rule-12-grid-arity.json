@@ -1,0 +1,62 @@
+{
+  "oqf": "0.1",
+  "agreement": {
+    "id": "inv",
+    "version": "1",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31"
+  },
+  "supplier": "demo",
+  "tariff": {
+    "id": "demo_screens"
+  },
+  "advantages": [
+    {
+      "id": "a1",
+      "target": {
+        "range": "screens"
+      },
+      "effect": {
+        "netPrice": {
+          "grid": "t",
+          "at": [
+            "width"
+          ]
+        }
+      }
+    }
+  ],
+  "tables": {
+    "t": {
+      "type": "grid",
+      "axes": [
+        {
+          "id": "w",
+          "values": [
+            1,
+            2
+          ],
+          "lookup": "ceil"
+        },
+        {
+          "id": "h",
+          "values": [
+            1,
+            2
+          ],
+          "lookup": "ceil"
+        }
+      ],
+      "values": [
+        [
+          "1.00",
+          "2.00"
+        ],
+        [
+          "3.00",
+          "4.00"
+        ]
+      ]
+    }
+  }
+}

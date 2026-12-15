@@ -1,0 +1,31 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "a-defaults",
+      "description": "A 3000 x 2000 white zip screen: the grid gives 1000.00; the eco line is kept out of the total.",
+      "input": { "product": "screen_zip" },
+      "expect": { "status": "ok", "unitTotal": "1000.00", "total": "1000.00",
+        "lines": [ { "id": "base", "amount": "1000.00", "discountCode": "std" }, { "id": "eco", "kind": "eco", "amount": "2.00", "discountCode": "eco" } ] } },
+    { "id": "b-ral7016-radio",
+      "description": "RAL 7016 adds 120.00 (code col), a radio motor 200.00 (code std): 1000.00 + 120.00 + 200.00.",
+      "input": { "product": "screen_zip", "values": { "color": "ral_7016", "operation": "radio" } },
+      "expect": { "status": "ok", "unitTotal": "1320.00", "total": "1320.00",
+        "lines": [ { "id": "base", "amount": "1000.00" }, { "id": "color", "amount": "120.00", "discountCode": "col" }, { "id": "operation", "amount": "200.00", "discountCode": "std" }, { "id": "eco", "amount": "2.00" } ] } },
+    { "id": "c-basket-awning",
+      "description": "A basket of one awning (420.00, below the 500.00 franco): the carriage line of the basket, 50.00.",
+      "input": { "market": "BE", "items": [ { "product": "awning" } ] },
+      "expect": { "status": "ok", "itemsTotal": "420.00", "total": "470.00",
+        "lines": [ { "id": "transport", "amount": "50.00", "discountCode": "svc" } ],
+        "items": [ { "status": "ok", "unitTotal": "420.00" } ] } },
+    { "id": "d-basket-lacquer",
+      "description": "A screen and an awning, both in RAL 7016: 1120.00 + 570.00 = 1690.00, no carriage (above 500.00), and the lacquering set-up of each family (90.00 and 70.00).",
+      "input": { "market": "BE", "items": [ { "product": "screen_zip", "values": { "color": "ral_7016" } }, { "product": "awning", "values": { "color": "ral_7016" } } ] },
+      "expect": { "status": "ok", "itemsTotal": "1690.00", "total": "1850.00",
+        "lines": [ { "id": "lacquer_install_screens", "amount": "90.00" }, { "id": "lacquer_install_stores", "amount": "70.00" } ],
+        "items": [ { "status": "ok", "unitTotal": "1120.00" }, { "status": "ok", "unitTotal": "570.00" } ] } },
+    { "id": "e-box",
+      "description": "A box screen: a fixed 500.00.",
+      "input": { "product": "screen_box" },
+      "expect": { "status": "ok", "unitTotal": "500.00", "total": "500.00", "lines": [ { "id": "base", "amount": "500.00" } ] } }
+  ]
+}

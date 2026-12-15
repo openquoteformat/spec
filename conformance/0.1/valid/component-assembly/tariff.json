@@ -1,0 +1,165 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "component_assembly",
+    "version": "1",
+    "label": "Component assembly",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "demo",
+    "name": "Demo Joinery"
+  },
+  "discountCodes": [
+    {
+      "id": "std",
+      "label": "Standard"
+    }
+  ],
+  "products": {
+    "bay_block": {
+      "label": "Bay block (window with an integrated roller shutter)",
+      "properties": [
+        {
+          "id": "width",
+          "type": "number",
+          "min": 600,
+          "max": 2000,
+          "default": 1200
+        },
+        {
+          "id": "height",
+          "type": "number",
+          "min": 900,
+          "max": 2400,
+          "default": 1500
+        }
+      ],
+      "constants": {
+        "box_height": 180
+      },
+      "computed": [
+        {
+          "id": "window_height",
+          "expr": "height - box_height"
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Window",
+          "price": "window_height * 0.5"
+        }
+      ],
+      "components": [
+        {
+          "id": "shutter",
+          "label": "Roller shutter",
+          "accepts": [
+            "shutter_unit"
+          ],
+          "max": 1,
+          "assembly": "integrated",
+          "bind": {
+            "width": {
+              "expr": "width",
+              "locked": true
+            },
+            "height": {
+              "expr": "height",
+              "locked": true
+            }
+          }
+        }
+      ]
+    },
+    "pergola": {
+      "label": "Pergola (side screens supplied with it)",
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Structure",
+          "price": "1000.00"
+        }
+      ],
+      "components": [
+        {
+          "id": "screen",
+          "label": "Side screen",
+          "accepts": [
+            "screen_unit"
+          ],
+          "max": 2,
+          "assembly": "supplied",
+          "positions": [
+            "left",
+            "right"
+          ]
+        }
+      ]
+    },
+    "table": {
+      "label": "Table (a component that does not say)",
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Top",
+          "price": "300.00"
+        }
+      ],
+      "components": [
+        {
+          "id": "leg",
+          "label": "Leg",
+          "accepts": [
+            "screen_unit"
+          ],
+          "max": null
+        }
+      ]
+    },
+    "shutter_unit": {
+      "label": "Roller shutter",
+      "properties": [
+        {
+          "id": "width",
+          "type": "number",
+          "min": 600,
+          "max": 2000,
+          "default": 1200
+        },
+        {
+          "id": "height",
+          "type": "number",
+          "min": 900,
+          "max": 2400,
+          "default": 1500
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Shutter",
+          "price": "30.00 + width * 0.05"
+        }
+      ]
+    },
+    "screen_unit": {
+      "label": "Screen",
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Screen",
+          "price": "100.00"
+        }
+      ]
+    }
+  }
+}

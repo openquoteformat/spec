@@ -1,0 +1,17 @@
+{
+  "oqf": "0.1",
+  "agreement": { "id": "salon-2026", "version": "1",
+                 "label": { "en": "Trade-show offer", "fr": "Offre salon" },
+                 "validFrom": "2026-10-01", "validTo": "2026-10-31" },
+  "supplier": "demo",
+  "tariff": { "id": "demo_screens" },
+  "activation": { "mode": "code", "codeSha256": "0b74dd70a21cbf8e6623e7bfdc1d79f939cef2241a9f25996eb344496e880667",
+                  "hint": { "en": "Code given on the stand", "fr": "Code remis sur le stand" } },
+  "advantages": [
+    { "id": "salon-3",
+      "label": { "en": "Trade-show offer: 3 % on everything", "fr": "Offre salon : 3 % sur tout" },
+      "target": { "all": true },
+      "effect": { "discount": [3] },
+      "visibility": "customer" }
+  ]
+}

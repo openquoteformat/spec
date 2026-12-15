@@ -434,9 +434,10 @@
             "rs_box"
           ],
           "max": 1,
+          "assembly": "integrated",
           "description": {
-            "en": "Box above the window, in the colour of the outside joinery.",
-            "fr": "Coffre au-dessus de la fenêtre, dans la teinte de la menuiserie extérieure."
+            "en": "Shutter made and delivered with the window, one article: box above the window, in the colour of the outside joinery.",
+            "fr": "Volet fabriqué et livré avec la fenêtre, un seul article : coffre au-dessus de la fenêtre, dans la teinte de la menuiserie extérieure."
           },
           "bind": {
             "width": {

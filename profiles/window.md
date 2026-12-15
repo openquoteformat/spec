@@ -13,7 +13,7 @@ width × height, material, number of sashes and opening type, colours inside/out
 | Glazing | `glazing` | `type` (double, triple), `ug`, `safety`, `obscured` |
 | Colours | `color.inside`, `color.outside` | palette refs |
 | Hardware | `handle` | `model`, `color`, `lock` |
-| Integrated items | slots `shutter`, `screen` | optional host for `roller-shutter` / `screen` |
+| Integrated items | slots `shutter`, `screen` | optional host for `roller-shutter` / `screen`; the component states its `assembly` (see [Bay block](#bay-block-a-window-with-an-integrated-shutter)) |
 
 ## Plain-language examples
 | Trade term | Plain wording |
@@ -22,6 +22,7 @@ width × height, material, number of sashes and opening type, colours inside/out
 | Sash | Part of the window that opens |
 | Frame | Fixed frame set in the wall |
 | Glazing bars | Decorative bars that draw small panes on the glass |
+| Bay block (« bloc-baie ») | One unit: a window made shorter by the height of a roller-shutter box, with the shutter built into its frame |
 
 ## Visual descriptor
 
@@ -78,6 +79,37 @@ Example, in a tariff (the strings are expressions):
 ```
 
 Strings are expressions (spec §12.1): quote the literals (`"'casement'"`), write bare names for properties. A roller shutter offered with the window is a component whose own `visual` has `mount: "top"`.
+
+## Bay block: a window with an integrated shutter
+
+A **bay block** is **one article**: a window shortened by the height of the roller-shutter box, and the shutter built into its frame, made and delivered together. Write it as **one product with components**, not as two products priced side by side: two lines would make a reader believe that the shutter is a separate piece to make, order and fit. The shutter is a component with `"assembly": "integrated"` (spec §6), and the height of the window is reduced by the height of the box with a locked `bind`:
+
+```json
+{
+  "id": "bay_block",
+  "label": "Bay block",
+  "properties": [
+    { "id": "width", "type": "number", "min": 600, "max": 2400, "default": 1200 },
+    { "id": "height", "type": "number", "min": 900, "max": 2600, "default": 1500 },
+    { "id": "box_height", "type": "number", "min": 137, "max": 250, "default": 180 }
+  ],
+  "components": [
+    { "id": "window", "semantic": "window", "accepts": ["pvc_1", "pvc_2"], "min": 1, "max": 1,
+      "bind": { "width": { "expr": "width", "locked": true },
+                "height": { "expr": "height - box_height", "locked": true } } },
+    { "id": "shutter", "semantic": "shutter", "accepts": ["rs_box"], "min": 1, "max": 1,
+      "assembly": "integrated",
+      "bind": { "width": { "expr": "width", "locked": true },
+                "height": { "expr": "height", "locked": true } } }
+  ]
+}
+```
+
+`height` is the overall height of the unit; the window is `height - box_height` high and the shutter covers the whole unit. The unit total of the bay block includes both instances (spec §9.3), and a program shows the window and the shutter under the bay block, the shutter as "of which a roller shutter, integrated" (spec §12.4). When a supplier's window product already holds the shutter as a component (as in the example of this repository), the same `assembly` goes on that component. When the source does not say whether the shutter is built in or only delivered with the window, use no `assembly` and ask the supplier. For a shutter delivered with the window and fitted on site, write `"assembly": "supplied"`. A [roller shutter](roller-shutter.md) sold alone is a product of its own, with no `assembly`.
+
+## Entry path
+
+An example of `steps` for a window (spec §5.7): `dimensions` (width, height), `appearance` (material, colours, glazing), `installation` (installation type, hardware). The side on which a sash opens is asked at the order and not at the quote: `required: true`, `stage: "order"`, `prompt: "recommended"`; it changes no price. Optional extras (glazing bars, integrated shutter) are `prompt: "optional"`.
 
 ## Measures
 

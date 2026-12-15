@@ -1,0 +1,47 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "entry_path",
+    "version": "1.0",
+    "label": "Entry path: steps and the force of a question (fictitious supplier, fictitious prices)",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": { "id": "epdemo", "name": "epdemo demo (fictitious)" },
+  "discountCodes": [ { "id": "std", "label": "Standard" } ],
+  "blocks": {
+    "common": {
+      "groups": [ { "id": "size", "label": "Size" } ],
+      "steps": [ { "id": "dimensions", "label": "Dimensions", "groups": [ "size" ] } ],
+      "properties": [
+        { "id": "width", "type": "number", "label": "Width", "group": "size", "unit": "MMT", "required": true },
+        { "id": "height", "type": "number", "label": "Height", "group": "size", "unit": "MMT", "required": true }
+      ]
+    }
+  },
+  "products": {
+    "window": {
+      "label": "Window",
+      "use": [ "common" ],
+      "groups": [ { "id": "look", "label": "Look" }, { "id": "fitting", "label": "Fitting" } ],
+      "steps": [
+        { "id": "appearance", "label": "Appearance", "groups": [ "look" ] },
+        { "id": "installation", "label": "Installation", "groups": [ "fitting" ] }
+      ],
+      "properties": [
+        { "id": "colour", "type": "choice", "label": "Colour", "group": "look", "prompt": "recommended", "default": "white",
+          "values": [ { "id": "white" }, { "id": "black", "price": "10.00" } ] },
+        { "id": "opening_side", "type": "choice", "label": "Opening side", "group": "fitting", "stage": "order", "required": true, "prompt": "recommended",
+          "values": [ { "id": "left" }, { "id": "right" } ] },
+        { "id": "alarm", "type": "boolean", "label": "Alarm contact", "prompt": "optional", "price": "5.00" }
+      ],
+      "lines": [ { "id": "base", "kind": "base", "price": "100.00" } ]
+    },
+    "plain": {
+      "label": "Plain product without steps",
+      "properties": [ { "id": "n", "type": "number", "label": "Count", "default": 1 } ],
+      "lines": [ { "id": "base", "kind": "base", "price": "20.00" } ]
+    }
+  }
+}

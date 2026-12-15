@@ -1,0 +1,459 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "one-window",
+      "description": "one window: carriage is charged below the franco",
+      "input": {
+        "items": [
+          {
+            "product": "window",
+            "values": {}
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "itemsTotal": "300.00",
+        "total": "345.00",
+        "lines": [
+          {
+            "id": "carriage",
+            "amount": "45.00",
+            "kind": "fee",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "messages": [],
+        "items": [
+          {
+            "status": "ok",
+            "unitTotal": "300.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lacquer-one-piece",
+      "description": "one lacquered piece: 220.00, once, net",
+      "input": {
+        "items": [
+          {
+            "product": "window",
+            "values": {
+              "finish": "lacquer"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "itemsTotal": "300.00",
+        "total": "565.00",
+        "lines": [
+          {
+            "id": "lacquer_fee",
+            "amount": "220.00",
+            "net": true
+          },
+          {
+            "id": "carriage",
+            "amount": "45.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lacquer-two-items",
+      "description": "two lacquered pieces in two items: 110.00",
+      "input": {
+        "items": [
+          {
+            "product": "window",
+            "values": {
+              "finish": "lacquer"
+            }
+          },
+          {
+            "product": "window",
+            "values": {
+              "finish": "lacquer"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "itemsTotal": "600.00",
+        "total": "755.00",
+        "lines": [
+          {
+            "id": "lacquer_fee",
+            "amount": "110.00"
+          },
+          {
+            "id": "carriage",
+            "amount": "45.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lacquer-three-pieces-one-item",
+      "description": "one lacquered item with a quantity of 3: three pieces, no fee (0.00 is not a line)",
+      "input": {
+        "items": [
+          {
+            "product": "window",
+            "values": {
+              "finish": "lacquer"
+            },
+            "quantity": 3
+          }
+        ]
+      },
+      "expect": {
+        "itemsTotal": "900.00",
+        "total": "945.00",
+        "lines": [
+          {
+            "id": "carriage",
+            "amount": "45.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lacquer-mixed",
+      "description": "a lacquered window and a standard one: one piece is lacquered",
+      "input": {
+        "items": [
+          {
+            "product": "window",
+            "values": {}
+          },
+          {
+            "product": "window",
+            "values": {
+              "finish": "lacquer"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "itemsTotal": "600.00",
+        "total": "865.00",
+        "lines": [
+          {
+            "id": "lacquer_fee",
+            "amount": "220.00"
+          },
+          {
+            "id": "carriage",
+            "amount": "45.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "outside-preferred-list",
+      "description": "a colour outside the preferred list: 150.00 once, however many items",
+      "input": {
+        "items": [
+          {
+            "product": "window",
+            "values": {
+              "palette": "special"
+            }
+          },
+          {
+            "product": "window",
+            "values": {
+              "palette": "special"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "itemsTotal": "600.00",
+        "total": "795.00",
+        "lines": [
+          {
+            "id": "off_list_fee",
+            "amount": "150.00"
+          },
+          {
+            "id": "carriage",
+            "amount": "45.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "print-set-up",
+      "description": "a printed window: the set-up fee once",
+      "input": {
+        "items": [
+          {
+            "product": "window",
+            "values": {
+              "printed": true
+            }
+          },
+          {
+            "product": "window",
+            "values": {
+              "printed": true
+            }
+          }
+        ]
+      },
+      "expect": {
+        "itemsTotal": "600.00",
+        "total": "735.00",
+        "lines": [
+          {
+            "id": "print_setup",
+            "amount": "90.00"
+          },
+          {
+            "id": "carriage",
+            "amount": "45.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "spare-parts-order",
+      "description": "an order made only of spare parts: 160.00",
+      "input": {
+        "items": [
+          {
+            "product": "spare",
+            "quantity": 2
+          }
+        ]
+      },
+      "expect": {
+        "itemsTotal": "70.00",
+        "total": "275.00",
+        "lines": [
+          {
+            "id": "spare_parts_fee",
+            "amount": "160.00"
+          },
+          {
+            "id": "carriage",
+            "amount": "45.00"
+          }
+        ],
+        "messages": []
+      }
+    },
+    {
+      "id": "spare-part-and-window",
+      "description": "a spare part with a window is not a spare-parts order",
+      "input": {
+        "items": [
+          {
+            "product": "window",
+            "values": {}
+          },
+          {
+            "product": "spare"
+          }
+        ]
+      },
+      "expect": {
+        "itemsTotal": "335.00",
+        "total": "380.00",
+        "lines": [
+          {
+            "id": "carriage",
+            "amount": "45.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "minimum-order",
+      "description": "below the minimum order amount: the rule forbids, the lines are still computed",
+      "input": {
+        "items": [
+          {
+            "product": "spare"
+          }
+        ]
+      },
+      "expect": {
+        "status": "blocked",
+        "itemsTotal": "35.00",
+        "total": "240.00",
+        "lines": [
+          {
+            "id": "spare_parts_fee",
+            "amount": "160.00"
+          },
+          {
+            "id": "carriage",
+            "amount": "45.00"
+          }
+        ],
+        "messages": [
+          {
+            "code": "rule",
+            "rule": "minimum",
+            "severity": "error",
+            "on": "carriage"
+          }
+        ]
+      }
+    },
+    {
+      "id": "franco-reached",
+      "description": "the franco is reached at exactly 1500.00: no carriage",
+      "input": {
+        "items": [
+          {
+            "product": "window",
+            "values": {},
+            "quantity": 5
+          }
+        ]
+      },
+      "expect": {
+        "itemsTotal": "1500.00",
+        "total": "1500.00",
+        "lines": []
+      }
+    },
+    {
+      "id": "franco-not-reached",
+      "description": "1200.00 is below the franco",
+      "input": {
+        "items": [
+          {
+            "product": "window",
+            "values": {},
+            "quantity": 4
+          }
+        ]
+      },
+      "expect": {
+        "itemsTotal": "1200.00",
+        "total": "1245.00",
+        "lines": [
+          {
+            "id": "carriage",
+            "amount": "45.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "volume-discount-below",
+      "description": "54 m² in all: no volume discount",
+      "input": {
+        "items": [
+          {
+            "product": "window",
+            "values": {
+              "width": 3000,
+              "height": 2000
+            },
+            "quantity": 9
+          }
+        ]
+      },
+      "expect": {
+        "itemsTotal": "16200.00",
+        "total": "16200.00",
+        "lines": []
+      }
+    },
+    {
+      "id": "volume-discount",
+      "description": "60 m² in all (10 windows of 6 m²): 3 % of the items total, as a negative line",
+      "input": {
+        "items": [
+          {
+            "product": "window",
+            "values": {
+              "width": 3000,
+              "height": 2000
+            },
+            "quantity": 10
+          }
+        ]
+      },
+      "expect": {
+        "status": "ok",
+        "itemsTotal": "18000.00",
+        "total": "17460.00",
+        "lines": [
+          {
+            "id": "volume_discount",
+            "amount": "-540.00"
+          }
+        ],
+        "items": [
+          {
+            "status": "ok",
+            "unitTotal": "1800.00",
+            "total": "18000.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blocked-item",
+      "description": "an item that is blocked blocks the basket; the basket lines are still computed",
+      "input": {
+        "items": [
+          {
+            "product": "window",
+            "values": {
+              "width": 3100
+            }
+          }
+        ]
+      },
+      "expect": {
+        "status": "blocked",
+        "lines": [
+          {
+            "id": "carriage",
+            "amount": "45.00"
+          }
+        ],
+        "items": [
+          {
+            "status": "blocked",
+            "messages": [
+              {
+                "code": "out-of-range",
+                "severity": "error",
+                "on": "width"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "empty-basket",
+      "description": "no item: no line, no message, a total of zero",
+      "input": {
+        "items": []
+      },
+      "expect": {
+        "status": "ok",
+        "itemsTotal": "0.00",
+        "total": "0.00",
+        "lines": [],
+        "messages": [],
+        "items": []
+      }
+    }
+  ]
+}

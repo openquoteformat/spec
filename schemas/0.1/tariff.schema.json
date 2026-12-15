@@ -58,6 +58,20 @@
       "additionalProperties": {
         "$ref": "#/$defs/table"
       }
+    },
+    "basketLines": {
+      "description": "Section 9.9: charges that depend on all the items of a quote or an order.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/basketLine"
+      }
+    },
+    "basketRules": {
+      "description": "Section 9.9: rules over all the items of a quote or an order.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/basketRule"
+      }
     }
   },
   "required": [
@@ -172,8 +186,13 @@
             "photo",
             "icon",
             "drawing",
-            "document"
+            "document",
+            "model"
           ]
+        },
+        "fallback": {
+          "description": "Section 2.4: path of an image used where the program cannot show a 3D model.",
+          "$ref": "#/$defs/nonEmptyString"
         },
         "label": {
           "$ref": "#/$defs/label"
@@ -1199,6 +1218,13 @@
                 "order"
               ]
             },
+            "prompt": {
+              "description": "Section 5.7: recommended (default) or optional; never changes a calculation.",
+              "enum": [
+                "recommended",
+                "optional"
+              ]
+            },
             "visibleWhen": {
               "$ref": "#/$defs/expression"
             },
@@ -1293,6 +1319,13 @@
                 "order"
               ]
             },
+            "prompt": {
+              "description": "Section 5.7: recommended (default) or optional; never changes a calculation.",
+              "enum": [
+                "recommended",
+                "optional"
+              ]
+            },
             "visibleWhen": {
               "$ref": "#/$defs/expression"
             },
@@ -1376,6 +1409,13 @@
                 "order"
               ]
             },
+            "prompt": {
+              "description": "Section 5.7: recommended (default) or optional; never changes a calculation.",
+              "enum": [
+                "recommended",
+                "optional"
+              ]
+            },
             "visibleWhen": {
               "$ref": "#/$defs/expression"
             },
@@ -1441,6 +1481,13 @@
               "enum": [
                 "quote",
                 "order"
+              ]
+            },
+            "prompt": {
+              "description": "Section 5.7: recommended (default) or optional; never changes a calculation.",
+              "enum": [
+                "recommended",
+                "optional"
               ]
             },
             "visibleWhen": {
@@ -1517,7 +1564,11 @@
           "minimum": 0
         },
         "max": {
-          "type": "integer",
+          "description": "Section 6: absent means 1; null means no maximum.",
+          "type": [
+            "integer",
+            "null"
+          ],
           "minimum": 0
         },
         "presentWhen": {
@@ -1563,6 +1614,13 @@
         },
         "markets": {
           "$ref": "#/$defs/marketRestriction"
+        },
+        "assembly": {
+          "description": "Section 6: how the instance reaches the customer; presentation only, it changes no calculation.",
+          "enum": [
+            "integrated",
+            "supplied"
+          ]
         }
       },
       "required": [
@@ -1616,6 +1674,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/group"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
           }
         },
         "properties": {
@@ -1694,6 +1758,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/group"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
           }
         },
         "properties": {
@@ -2374,6 +2444,14 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 128
+        },
+        "fidelity": {
+          "description": "Section 12.1 what the author guarantees of the visual data (literal).",
+          "enum": [
+            "realistic",
+            "similar",
+            "example"
+          ]
         }
       }
     },
@@ -2573,6 +2651,126 @@
         "^x-": {}
       },
       "additionalProperties": false
+    },
+    "step": {
+      "description": "Section 5.7 step of the entry path: an ordered list of groups.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "description": {
+          "$ref": "#/$defs/description"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "groups"
+      ],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "basketLine": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "kind": {
+          "enum": [
+            "fee"
+          ]
+        },
+        "when": {
+          "$ref": "#/$defs/expression"
+        },
+        "price": {
+          "$ref": "#/$defs/price"
+        },
+        "discountCode": {
+          "$ref": "#/$defs/key"
+        },
+        "visibility": {
+          "enum": [
+            "customer",
+            "dealer"
+          ]
+        },
+        "showZero": {
+          "type": "boolean"
+        },
+        "net": {
+          "type": "boolean"
+        },
+        "description": {
+          "$ref": "#/$defs/description"
+        },
+        "taxCategory": {
+          "$ref": "#/$defs/taxCategory"
+        }
+      },
+      "required": [
+        "id",
+        "price"
+      ],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false,
+      "description": "Section 9.9: a line of the basket: the members of a line without scheme and markets; its kind is fee or absent."
+    },
+    "basketRule": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "when": {
+          "$ref": "#/$defs/expression"
+        },
+        "effect": {
+          "enum": [
+            "forbid",
+            "warn",
+            "info",
+            "request"
+          ]
+        },
+        "message": {
+          "$ref": "#/$defs/label"
+        },
+        "on": {
+          "$ref": "#/$defs/identifier"
+        },
+        "showOnQuote": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "effect",
+        "message",
+        "when"
+      ],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false,
+      "description": "Section 9.9: a rule of the basket: a rule with a condition `when`; `on` names a basket line."
     }
   }
 }

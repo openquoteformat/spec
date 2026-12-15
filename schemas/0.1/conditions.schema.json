@@ -2,11 +2,23 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://openquoteformat.github.io/spec/schemas/0.1/conditions.schema.json",
   "title": "OpenQuote Format 0.1 - dealer conditions",
-  "description": "Section 13. Discounts and coefficients per discount code; \"*\" applies to codes not listed.",
+  "description": "Section 13. Discounts and coefficients per discount code; \"*\" applies to codes not listed. Section 13.3: restrictions of products, ranges, properties and values. Section 13.4: several documents are layers applied in cascade.",
   "type": "object",
   "properties": {
     "oqf": {
       "const": "0.1"
+    },
+    "id": {
+      "$ref": "tariff.schema.json#/$defs/key",
+      "description": "Section 13.4. Names the document in the trace of the layers."
+    },
+    "layer": {
+      "enum": [
+        "supplier",
+        "program",
+        "dealer"
+      ],
+      "description": "Section 13.4. Who holds these conditions; several documents are applied in cascade: supplier, then program, then dealer. Default: supplier."
     },
     "supplier": {
       "$ref": "tariff.schema.json#/$defs/key"
@@ -39,17 +51,24 @@
             }
           },
           "coefficient": {
-            "$ref": "tariff.schema.json#/$defs/decimalOrNumber"
+            "$ref": "tariff.schema.json#/$defs/decimalOrNumber",
+            "description": "Absent: the coefficient of an earlier layer (section 13.4), 1 when no layer gives one."
           }
         },
         "required": [
-          "discounts",
-          "coefficient"
+          "discounts"
         ],
         "patternProperties": {
           "^x-": {}
         },
         "additionalProperties": false
+      }
+    },
+    "restrictions": {
+      "type": "array",
+      "description": "Section 13.3. What the dealer may not quote, or must be warned about.",
+      "items": {
+        "$ref": "#/$defs/restriction"
       }
     }
   },
@@ -61,5 +80,158 @@
   "patternProperties": {
     "^x-": {}
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$defs": {
+    "restriction": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "tariff.schema.json#/$defs/key"
+        },
+        "target": {
+          "type": "object",
+          "properties": {
+            "range": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              ]
+            },
+            "product": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              ]
+            },
+            "property": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              ]
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              ]
+            }
+          },
+          "minProperties": 1,
+          "dependentRequired": {
+            "value": [
+              "property"
+            ]
+          },
+          "additionalProperties": false
+        },
+        "mode": {
+          "enum": [
+            "hide",
+            "block",
+            "warn"
+          ]
+        },
+        "by": {
+          "enum": [
+            "supplier",
+            "program",
+            "dealer"
+          ]
+        },
+        "reason": {
+          "$ref": "tariff.schema.json#/$defs/key"
+        },
+        "message": {
+          "$ref": "tariff.schema.json#/$defs/label"
+        },
+        "tariff": {
+          "$ref": "tariff.schema.json#/$defs/key"
+        },
+        "markets": {
+          "type": "array",
+          "items": {
+            "$ref": "tariff.schema.json#/$defs/countryCode"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "exceptMarkets": {
+          "type": "array",
+          "items": {
+            "$ref": "tariff.schema.json#/$defs/countryCode"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "period": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "$ref": "tariff.schema.json#/$defs/isoDate"
+            },
+            "to": {
+              "$ref": "tariff.schema.json#/$defs/isoDate"
+            }
+          },
+          "minProperties": 1,
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "target"
+      ],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false,
+      "dependentSchemas": {
+        "markets": {
+          "properties": {
+            "exceptMarkets": false
+          }
+        }
+      }
+    }
+  }
 }

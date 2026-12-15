@@ -1,0 +1,277 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "veltra_shading",
+    "version": "2027.1",
+    "label": {
+      "en": "Veltra Shading 2027 (fictitious supplier, fictitious prices)",
+      "fr": "Veltra Shading 2027 (fournisseur fictif, prix fictifs)"
+    },
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "markets": [
+      "FR",
+      "BE"
+    ],
+    "defaultMarket": "FR",
+    "defaultDiscountCode": "pergola"
+  },
+  "supplier": {
+    "id": "veltra",
+    "name": "Veltra Shading (fictitious)"
+  },
+  "discountCodes": [
+    {
+      "id": "pergola",
+      "label": {
+        "en": "Pergolas",
+        "fr": "Pergolas"
+      }
+    },
+    {
+      "id": "accessory",
+      "label": {
+        "en": "Accessories",
+        "fr": "Accessoires"
+      }
+    },
+    {
+      "id": "screen",
+      "label": {
+        "en": "Screens",
+        "fr": "Screens"
+      }
+    },
+    {
+      "id": "awning",
+      "label": {
+        "en": "Awnings",
+        "fr": "Stores bannes"
+      }
+    }
+  ],
+  "ranges": [
+    {
+      "id": "pergolas",
+      "label": {
+        "en": "Pergolas",
+        "fr": "Pergolas"
+      },
+      "products": [
+        "pergola",
+        "pergola_xl"
+      ]
+    },
+    {
+      "id": "screens",
+      "label": {
+        "en": "Screens",
+        "fr": "Screens"
+      },
+      "products": [
+        "screen_zip",
+        "screen_indoor"
+      ]
+    },
+    {
+      "id": "awnings",
+      "label": {
+        "en": "Awnings",
+        "fr": "Stores bannes"
+      },
+      "products": [
+        "awning"
+      ]
+    }
+  ],
+  "products": {
+    "pergola": {
+      "label": {
+        "en": "Bioclimatic pergola",
+        "fr": "Pergola bioclimatique"
+      },
+      "discountCode": "pergola",
+      "properties": [
+        {
+          "id": "color",
+          "type": "choice",
+          "label": {
+            "en": "Frame colour",
+            "fr": "Couleur de l’ossature"
+          },
+          "default": "white",
+          "values": [
+            {
+              "id": "white",
+              "label": {
+                "en": "White",
+                "fr": "Blanc"
+              }
+            },
+            {
+              "id": "anthracite",
+              "label": {
+                "en": "Anthracite",
+                "fr": "Anthracite"
+              },
+              "price": "180.00"
+            },
+            {
+              "id": "bronze",
+              "label": {
+                "en": "Bronze",
+                "fr": "Bronze"
+              },
+              "price": "260.00"
+            }
+          ]
+        },
+        {
+          "id": "lighting",
+          "type": "boolean",
+          "label": {
+            "en": "LED lighting",
+            "fr": "Éclairage LED"
+          },
+          "price": "333.33",
+          "discountCode": "accessory"
+        },
+        {
+          "id": "heating",
+          "type": "boolean",
+          "label": {
+            "en": "Radiant heater",
+            "fr": "Chauffage radiant"
+          },
+          "price": "890.00",
+          "discountCode": "accessory"
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": {
+            "en": "Pergola",
+            "fr": "Pergola"
+          },
+          "price": "4210.00"
+        },
+        {
+          "id": "install_kit",
+          "kind": "base",
+          "label": {
+            "en": "Installation kit (net)",
+            "fr": "Kit de pose (net)"
+          },
+          "price": "150.00",
+          "net": true
+        }
+      ]
+    },
+    "pergola_xl": {
+      "label": {
+        "en": "Pergola XL",
+        "fr": "Pergola XL"
+      },
+      "discountCode": "pergola",
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": {
+            "en": "Pergola XL",
+            "fr": "Pergola XL"
+          },
+          "price": "7450.00"
+        }
+      ]
+    },
+    "screen_zip": {
+      "label": {
+        "en": "Zip screen",
+        "fr": "Screen zip"
+      },
+      "discountCode": "screen",
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": {
+            "en": "Zip screen",
+            "fr": "Screen zip"
+          },
+          "price": "990.00"
+        }
+      ]
+    },
+    "screen_indoor": {
+      "label": {
+        "en": "Indoor screen",
+        "fr": "Screen intérieur"
+      },
+      "discountCode": "screen",
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": {
+            "en": "Indoor screen",
+            "fr": "Screen intérieur"
+          },
+          "price": "420.00"
+        }
+      ]
+    },
+    "awning": {
+      "label": {
+        "en": "Folding-arm awning",
+        "fr": "Store banne"
+      },
+      "discountCode": "awning",
+      "properties": [
+        {
+          "id": "fabric",
+          "type": "choice",
+          "label": {
+            "en": "Fabric",
+            "fr": "Toile"
+          },
+          "default": "plain",
+          "values": [
+            {
+              "id": "plain",
+              "label": {
+                "en": "Plain",
+                "fr": "Unie"
+              }
+            },
+            {
+              "id": "striped",
+              "label": {
+                "en": "Striped",
+                "fr": "Rayée"
+              },
+              "price": "120.00"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": {
+            "en": "Awning",
+            "fr": "Store banne"
+          },
+          "price": "1650.00"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "oqf": "0.1",
+  "agreement": { "id": "gold-2026", "version": "1",
+                 "label": { "en": "Gold partners 2026", "fr": "Partenaires gold 2026" },
+                 "validFrom": "2026-01-01", "validTo": "2026-12-31" },
+  "supplier": "demo",
+  "tariff": { "id": "demo_screens" },
+  "for": { "groups": ["gold"] },
+  "advantages": [
+    { "id": "motor-voucher",
+      "label": { "en": "Radio motor: 50.00 off", "fr": "Moteur radio : 50,00 en moins" },
+      "target": { "semantic": "operation.motor" },
+      "effect": { "amountOff": "50.00" },
+      "priority": 1 },
+    { "id": "gold-note",
+      "label": { "en": "Gold delivery time", "fr": "Délai de livraison gold" },
+      "target": { "all": true },
+      "effect": { "message": { "en": "Gold partner: delivery within 10 working days", "fr": "Partenaire gold : livraison sous 10 jours ouvrés" } } },
+    { "id": "bonus-box",
+      "label": { "en": "Box screens: 4 % (to choose)", "fr": "Stores coffre : 4 % (à choisir)" },
+      "target": { "product": "screen_box" },
+      "effect": { "discount": [4] },
+      "activation": { "mode": "dealer-choice" } }
+  ]
+}

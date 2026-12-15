@@ -20,6 +20,8 @@
 //   case       one conformance case, run against the last tariff built above it
 //   input      one input, evaluated against the last tariff built above it (must not fail)
 //   bench      a CSV price bench, run against the last tariff built above it
+//   agreement  a supplier agreement, checked against the last tariff built above it (error="text" and warning="text" as for a tariff)
+//   agreement-run  { input, conditions?, agreements: [ids of the agreements written above], context?, expect: { lines: { id: [purchase, sale] }, purchaseTotal?, saleTotal? } }
 //   manifest   a manifest.json: must name the tariff id and version of the skeleton and list files with a sha256
 // `error="text"`: validation (or, for a case, the run) must fail with a message that contains the text.
 // `warning="text"`: validation must pass with a warning that contains the text.
@@ -31,7 +33,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const reader = join(here, '..', '..', '..', 'tools', 'reader', 'src');
-const { loadTariff, validateTariff, evaluate, runCases, parseBenchTable, runBench } = await import(join(reader, 'index.js'));
+const { loadTariff, validateTariff, evaluate, evaluateBasket, runCases, parseBenchTable, runBench, validateAgreement, applyConditions } = await import(join(reader, 'index.js'));
 const { formatIssue } = await import(join(reader, 'validate.js'));
 
 const show = process.argv.includes('--show');
@@ -43,7 +45,7 @@ function blocksOf(file) {
   const lines = readFileSync(file, 'utf8').split('\n');
   const out = [];
   for (let i = 0; i < lines.length; i++) {
-    const m = /^<!--\s*check:\s*(\w+)\s*(.*?)\s*-->\s*$/.exec(lines[i]);
+    const m = /^<!--\s*check:\s*([\w-]+)\s*(.*?)\s*-->\s*$/.exec(lines[i]);
     if (!m) continue;
     const attr = (name) => new RegExp(`${name}="([^"]*)"`).exec(m[2])?.[1];
     const open = /^```(\w*)\s*$/.exec(lines[i + 1] ?? '');
@@ -106,6 +108,7 @@ const summary = [];
 for (const file of files) {
   const blocks = blocksOf(file);
   let skeleton = null;
+  const agreements = new Map(); // the valid agreements written above, by id (for agreement-run)
   let last = null; // last tariff document built successfully (context of case, input, bench)
   let n = 0;
   for (const b of blocks) {
@@ -137,11 +140,13 @@ for (const file of files) {
       case 'case':
       case 'input':
       case 'bench':
+      case 'agreement':
+      case 'agreement-run':
       case 'manifest': break;
       default: fail(file, b, `unknown kind ${b.kind}`); continue;
     }
     if (b.kind === 'skeleton') skeleton = data;
-    if (doc === null && !['case', 'input', 'bench', 'manifest'].includes(b.kind)) {
+    if (doc === null && !['case', 'input', 'bench', 'agreement', 'agreement-run', 'manifest'].includes(b.kind)) {
       fail(file, b, 'no skeleton above this example');
       continue;
     }
@@ -157,6 +162,35 @@ for (const file of files) {
       } else if (!r.ok) fail(file, b, `invalid: ${r.errors.join(' | ')}`);
       else last = doc;
       if (b.error && !r.ok) { /* a wrong example does not become the context */ }
+      continue;
+    }
+    if (b.kind === 'agreement' || b.kind === 'agreement-run') {
+      const ctx = last ?? skeleton;
+      if (!ctx) { fail(file, b, 'no tariff above this example'); continue; }
+      const t = loadTariff(clone(ctx));
+      if (b.kind === 'agreement') {
+        const v = validateAgreement(data, t);
+        const errors = v.errors.map(formatIssue);
+        const warnings = v.warnings.map(formatIssue);
+        if (b.error) {
+          if (v.valid) fail(file, b, `expected an error containing "${b.error}", but the agreement is valid`);
+          else if (!errors.some((m) => m.includes(b.error))) fail(file, b, `no error contains "${b.error}"; got: ${errors.join(' | ')}`);
+        } else if (b.warning) {
+          if (!v.valid) fail(file, b, `expected a valid agreement with a warning, got: ${errors.join(' | ')}`);
+          else if (!warnings.some((m) => m.includes(b.warning))) fail(file, b, `no warning contains "${b.warning}"; got: ${warnings.join(' | ')}`);
+        } else if (!v.valid) fail(file, b, `invalid: ${errors.join(' | ')}`);
+        else agreements.set(data.agreement.id, data);
+      } else {
+        try {
+          const result = Array.isArray(data.input.items) ? evaluateBasket(t, data.input) : evaluate(t, data.input);
+          const priced = applyConditions(t, result, data.conditions ?? null, { ...(data.context ?? {}), agreements: data.agreements.map((id) => agreements.get(id)) });
+          const got = Object.fromEntries(priced.lines.map((l) => [l.id, [l.purchase, l.sale]]));
+          for (const [id, want] of Object.entries(data.expect.lines ?? {})) if (JSON.stringify(got[id]) !== JSON.stringify(want)) fail(file, b, `line ${id}: expected ${JSON.stringify(want)}, got ${JSON.stringify(got[id])}`);
+          for (const k of ['purchaseTotal', 'saleTotal']) if (data.expect[k] !== undefined && priced[k] !== data.expect[k]) fail(file, b, `${k}: expected ${data.expect[k]}, got ${priced[k]}`);
+        } catch (e) {
+          fail(file, b, `error: ${e.message}`);
+        }
+      }
       continue;
     }
     if (b.kind === 'manifest') {

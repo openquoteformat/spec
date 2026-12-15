@@ -25,12 +25,14 @@ A profile is the shared model of a product type: elements, slots, semantic codes
 
 ## Visual descriptor conventions
 
-The `visual` of a product (spec §12.1) has three reserved literal members (`type`, `supplier`, `model`) and free members that the profiles recommend per type. The profiles `window`, `roller-shutter`, `pergola` and `entrance-door` fix their member set (recommended); the others are **provisional**. A renderer chooses its drawing by the longest known prefix of `type` and ignores members it does not know.
+The `visual` of a product (spec §12.1) has four reserved literal members (`type`, `supplier`, `model`, `fidelity`) and free members that the profiles recommend per type. The profiles `window`, `roller-shutter`, `pergola` and `entrance-door` fix their member set (recommended); the others are **provisional**. A renderer chooses its drawing by the longest known prefix of `type` and ignores members it does not know.
 
 - **Dimensions** are in millimetres, angles in degrees, states (`open`) between 0 and 1.
 - **A colour value** is `{ "ral": "7016" }` (a RAL Classic number) or `{ "hex": "#383e42" }`, with an optional `finish`: `matt` | `satin` | `gloss` | `textured` | `wood`.
-- **Literals** in `visual` are expressions, so a text is quoted (`"'casement'"`); `type`, `supplier` and `model` are the exception and are plain texts.
+- **Literals** in `visual` are expressions, so a text is quoted (`"'casement'"`); `type`, `supplier`, `model` and `fidelity` are the exception and are plain texts.
 - **`mount`** (`top` | `front` | `left` | `right` | `back`) may be written on the `visual` of a **component** to say where it sits on its parent (a roller shutter on a window, a screen on a pergola).
+- **Common members** (spec §12.1.1), optional for every profile: `environment` (`support`, `reveals`, `lintel`, `depth`, `mounting`, `wallFinish`), `placement` (`anchor` on a three-by-three grid, `side` named as in the entry), the three layers of dimensions `opening`, `ordered` and `overall`, and `sides`. A profile keeps its own names where it has them (`mounting` of the roller shutter); `mount` above remains the coarse place of a component on its parent.
+- **Entry path** (spec §5.7). A profile MAY suggest `steps` (for a window: dimensions, appearance, installation) and which properties are `required`, `recommended` or `optional`. Properties that only manufacturing needs (such as the side on which a sash opens) are `required` with `stage` `order`: they do not hold up the quote.
 - **Performances and certifications.** The profiles `window`, `entrance-door`, `roller-shutter` and `pergola` recommend `performances` (spec §4.5: thermal, solar, acoustic, classes, loads) with their usual standards, and the `certifications` schemes (spec §4.6) that usually apply. The ids are recommended, not mandatory; a value or a mark is written only when the source states it.
 - **Measures and eco-contribution.** Each profile lists the usual `measures` (spec §4.4) and the take-back schemes that usually apply (spec §9.7); the scheme codes are listed, informatively, in [vocabulary.json](vocabulary.json) (`ecoSchemes`).
 

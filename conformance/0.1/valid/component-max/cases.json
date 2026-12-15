@@ -1,0 +1,254 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "bench-one-leg",
+      "description": "min 2 and max null: one leg is too few, whatever the missing maximum",
+      "input": {
+        "product": "bench",
+        "components": {
+          "leg": [
+            {
+              "product": "part"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "110.00",
+        "messages": [
+          {
+            "code": "component-count",
+            "severity": "error",
+            "on": "leg"
+          }
+        ],
+        "components": {
+          "leg": [
+            {
+              "status": "ok",
+              "unitTotal": "10.00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bench-two-legs",
+      "description": "exactly the minimum",
+      "input": {
+        "product": "bench",
+        "components": {
+          "leg": [
+            {
+              "product": "part"
+            },
+            {
+              "product": "part"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "120.00",
+        "messages": [],
+        "components": {
+          "leg": [
+            {
+              "status": "ok",
+              "unitTotal": "10.00"
+            },
+            {
+              "status": "ok",
+              "unitTotal": "10.00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bench-five-legs",
+      "description": "no maximum: five legs are all kept and priced",
+      "input": {
+        "product": "bench",
+        "components": {
+          "leg": [
+            {
+              "product": "part"
+            },
+            {
+              "product": "part"
+            },
+            {
+              "product": "part"
+            },
+            {
+              "product": "part"
+            },
+            {
+              "product": "part"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "150.00",
+        "messages": [],
+        "ignored": [],
+        "components": {
+          "leg": [
+            {
+              "status": "ok",
+              "unitTotal": "10.00"
+            },
+            {
+              "status": "ok",
+              "unitTotal": "10.00"
+            },
+            {
+              "status": "ok",
+              "unitTotal": "10.00"
+            },
+            {
+              "status": "ok",
+              "unitTotal": "10.00"
+            },
+            {
+              "status": "ok",
+              "unitTotal": "10.00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rack-no-shelf",
+      "description": "min absent is 0, max null: none is fine",
+      "input": {
+        "product": "rack"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "50.00",
+        "messages": [],
+        "components": {
+          "shelf": []
+        }
+      }
+    },
+    {
+      "id": "rack-four-shelves",
+      "description": "max null: four shelves",
+      "input": {
+        "product": "rack",
+        "components": {
+          "shelf": [
+            {
+              "product": "part"
+            },
+            {
+              "product": "part"
+            },
+            {
+              "product": "part"
+            },
+            {
+              "product": "part"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "90.00",
+        "messages": [],
+        "components": {
+          "shelf": [
+            {
+              "status": "ok",
+              "unitTotal": "10.00"
+            },
+            {
+              "status": "ok",
+              "unitTotal": "10.00"
+            },
+            {
+              "status": "ok",
+              "unitTotal": "10.00"
+            },
+            {
+              "status": "ok",
+              "unitTotal": "10.00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "plain-two-drawers",
+      "description": "max not written still means 1 (a tariff of 0.1 that does not write max keeps its meaning): the second drawer is beyond the maximum",
+      "input": {
+        "product": "plain",
+        "components": {
+          "drawer": [
+            {
+              "product": "part"
+            },
+            {
+              "product": "part"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "30.00",
+        "messages": [
+          {
+            "code": "component-count",
+            "severity": "error",
+            "on": "drawer"
+          }
+        ],
+        "components": {
+          "drawer": [
+            {
+              "status": "ok",
+              "unitTotal": "10.00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "plain-one-drawer",
+      "description": "one drawer is accepted",
+      "input": {
+        "product": "plain",
+        "components": {
+          "drawer": [
+            {
+              "product": "part"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "30.00",
+        "messages": [],
+        "components": {
+          "drawer": [
+            {
+              "status": "ok",
+              "unitTotal": "10.00"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

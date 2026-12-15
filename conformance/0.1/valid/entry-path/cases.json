@@ -1,0 +1,67 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "empty-quote",
+      "description": "Nothing entered at the quote stage. Steps come from the block first, then the product. Dimensions are required and empty: not complete. The opening side is an order-stage property: it does not hold up the quote. The unused optional alarm costs nothing. Total 100.00.",
+      "input": { "product": "window" },
+      "expect": {
+        "unitTotal": "100.00",
+        "steps": [
+          { "id": "dimensions", "complete": false },
+          { "id": "appearance", "complete": true },
+          { "id": "installation", "complete": true }
+        ]
+      }
+    },
+    {
+      "id": "sized-quote",
+      "description": "Width and height entered: the dimensions step is complete. The price is the same as without them: a step changes no calculation. Black adds 10.00. Total 110.00.",
+      "input": { "product": "window", "values": { "width": 1200, "height": 1000, "colour": "black" } },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "110.00",
+        "steps": [
+          { "id": "dimensions", "complete": true },
+          { "id": "appearance", "complete": true },
+          { "id": "installation", "complete": true }
+        ]
+      }
+    },
+    {
+      "id": "order-stage-empty",
+      "description": "At the order stage the opening side is required: the installation step is not complete and a required message is given. The price does not change. Total 100.00.",
+      "input": { "product": "window", "stage": "order", "values": { "width": 1200, "height": 1000 } },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "100.00",
+        "messages": [ { "code": "required", "on": "opening_side", "severity": "error" } ],
+        "steps": [
+          { "id": "dimensions", "complete": true },
+          { "id": "appearance", "complete": true },
+          { "id": "installation", "complete": false }
+        ]
+      }
+    },
+    {
+      "id": "order-stage-full",
+      "description": "Everything required is entered at the order stage, and the optional alarm is chosen: 100.00 + 5.00. All steps are complete.",
+      "input": { "product": "window", "stage": "order", "values": { "width": 1200, "height": 1000, "opening_side": "left", "alarm": true } },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "105.00",
+        "steps": [
+          { "id": "dimensions", "complete": true },
+          { "id": "appearance", "complete": true },
+          { "id": "installation", "complete": true }
+        ]
+      }
+    },
+    {
+      "id": "no-steps",
+      "description": "A product without steps has no steps in its result: the expected list is empty.",
+      "input": { "product": "plain" },
+      "expect": { "unitTotal": "20.00", "steps": [] }
+    }
+  ]
+}

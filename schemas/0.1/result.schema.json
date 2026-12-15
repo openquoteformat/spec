@@ -74,6 +74,48 @@
             "items": {
               "$ref": "tariff.schema.json#/$defs/valueId"
             }
+          },
+          "restrictions": {
+            "type": "array",
+            "description": "Section 13.3: the property itself (no `value`) or its values greyed out (`block`) or flagged (`warn`) by the restrictions of the dealer conditions.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "restriction": {
+                  "$ref": "tariff.schema.json#/$defs/key"
+                },
+                "mode": {
+                  "enum": [
+                    "hide",
+                    "block",
+                    "warn"
+                  ]
+                },
+                "by": {
+                  "enum": [
+                    "supplier",
+                    "program",
+                    "dealer"
+                  ]
+                },
+                "reason": {
+                  "$ref": "tariff.schema.json#/$defs/key"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "restriction",
+                "mode",
+                "by"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
           }
         },
         "required": [
@@ -107,6 +149,12 @@
           },
           "position": {
             "$ref": "tariff.schema.json#/$defs/identifier"
+          },
+          "assembly": {
+            "enum": [
+              "integrated",
+              "supplied"
+            ]
           }
         },
         "required": [
@@ -135,7 +183,8 @@
               "price-on-request",
               "unstable",
               "not-sold-in-market",
-              "market-warning"
+              "market-warning",
+              "restricted"
             ]
           },
           "rule": {
@@ -171,6 +220,26 @@
           },
           "showOnQuote": {
             "type": "boolean"
+          },
+          "restriction": {
+            "$ref": "tariff.schema.json#/$defs/key"
+          },
+          "mode": {
+            "enum": [
+              "hide",
+              "block",
+              "warn"
+            ]
+          },
+          "by": {
+            "enum": [
+              "supplier",
+              "program",
+              "dealer"
+            ]
+          },
+          "reason": {
+            "$ref": "tariff.schema.json#/$defs/key"
           }
         },
         "required": [
@@ -322,6 +391,29 @@
           "scheme",
           "unitAmount",
           "total"
+        ],
+        "patternProperties": {
+          "^x-": {}
+        },
+        "additionalProperties": false
+      }
+    },
+    "steps": {
+      "description": "Section 5.7: present only for a product that has steps.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "tariff.schema.json#/$defs/identifier"
+          },
+          "complete": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "complete"
         ],
         "patternProperties": {
           "^x-": {}
@@ -566,6 +658,48 @@
                 "items": {
                   "$ref": "tariff.schema.json#/$defs/valueId"
                 }
+              },
+              "restrictions": {
+                "type": "array",
+                "description": "Section 13.3: the property itself (no `value`) or its values greyed out (`block`) or flagged (`warn`) by the restrictions of the dealer conditions.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string"
+                    },
+                    "restriction": {
+                      "$ref": "tariff.schema.json#/$defs/key"
+                    },
+                    "mode": {
+                      "enum": [
+                        "hide",
+                        "block",
+                        "warn"
+                      ]
+                    },
+                    "by": {
+                      "enum": [
+                        "supplier",
+                        "program",
+                        "dealer"
+                      ]
+                    },
+                    "reason": {
+                      "$ref": "tariff.schema.json#/$defs/key"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "restriction",
+                    "mode",
+                    "by"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
               }
             },
             "required": [
@@ -599,6 +733,12 @@
               },
               "position": {
                 "$ref": "tariff.schema.json#/$defs/identifier"
+              },
+              "assembly": {
+                "enum": [
+                  "integrated",
+                  "supplied"
+                ]
               }
             },
             "required": [
@@ -627,7 +767,8 @@
                   "price-on-request",
                   "unstable",
                   "not-sold-in-market",
-                  "market-warning"
+                  "market-warning",
+                  "restricted"
                 ]
               },
               "rule": {
@@ -663,6 +804,26 @@
               },
               "showOnQuote": {
                 "type": "boolean"
+              },
+              "restriction": {
+                "$ref": "tariff.schema.json#/$defs/key"
+              },
+              "mode": {
+                "enum": [
+                  "hide",
+                  "block",
+                  "warn"
+                ]
+              },
+              "by": {
+                "enum": [
+                  "supplier",
+                  "program",
+                  "dealer"
+                ]
+              },
+              "reason": {
+                "$ref": "tariff.schema.json#/$defs/key"
               }
             },
             "required": [
@@ -814,6 +975,29 @@
               "scheme",
               "unitAmount",
               "total"
+            ],
+            "patternProperties": {
+              "^x-": {}
+            },
+            "additionalProperties": false
+          }
+        },
+        "steps": {
+          "description": "Section 5.7: present only for a product that has steps.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "tariff.schema.json#/$defs/identifier"
+              },
+              "complete": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "complete"
             ],
             "patternProperties": {
               "^x-": {}
@@ -995,6 +1179,246 @@
         "total",
         "ignored",
         "rejected"
+      ],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "basketResult": {
+      "description": "Section 9.9: the result of a basket.",
+      "type": "object",
+      "properties": {
+        "oqf": {
+          "const": "0.1"
+        },
+        "tariff": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "tariff.schema.json#/$defs/key"
+            },
+            "version": {
+              "$ref": "tariff.schema.json#/$defs/tariffVersion"
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ],
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false
+        },
+        "market": {
+          "$ref": "tariff.schema.json#/$defs/countryCode"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "blocked",
+            "on-request"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#"
+          }
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "enum": [
+                  "rule",
+                  "required",
+                  "out-of-range",
+                  "binding-rejected",
+                  "component-count",
+                  "price-unavailable",
+                  "price-on-request",
+                  "unstable",
+                  "not-sold-in-market",
+                  "market-warning",
+                  "restricted"
+                ]
+              },
+              "rule": {
+                "$ref": "tariff.schema.json#/$defs/identifier"
+              },
+              "severity": {
+                "enum": [
+                  "error",
+                  "warning",
+                  "info",
+                  "request"
+                ]
+              },
+              "on": {
+                "$ref": "tariff.schema.json#/$defs/identifier"
+              },
+              "instances": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "$ref": "tariff.schema.json#/$defs/identifier"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  ]
+                }
+              },
+              "text": {
+                "type": "string"
+              },
+              "showOnQuote": {
+                "type": "boolean"
+              },
+              "restriction": {
+                "$ref": "tariff.schema.json#/$defs/key"
+              },
+              "mode": {
+                "enum": [
+                  "hide",
+                  "block",
+                  "warn"
+                ]
+              },
+              "by": {
+                "enum": [
+                  "supplier",
+                  "program",
+                  "dealer"
+                ]
+              },
+              "reason": {
+                "$ref": "tariff.schema.json#/$defs/key"
+              }
+            },
+            "required": [
+              "code",
+              "severity"
+            ],
+            "patternProperties": {
+              "^x-": {}
+            },
+            "additionalProperties": false,
+            "if": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "const": "rule"
+                }
+              },
+              "required": [
+                "code"
+              ]
+            },
+            "then": {
+              "type": "object",
+              "properties": {
+                "rule": true,
+                "text": true
+              },
+              "required": [
+                "rule",
+                "text"
+              ]
+            },
+            "else": {
+              "type": "object",
+              "properties": {
+                "rule": false,
+                "showOnQuote": false
+              }
+            }
+          }
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "tariff.schema.json#/$defs/identifier"
+              },
+              "kind": {
+                "enum": [
+                  "fee"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "amount": {
+                "$ref": "tariff.schema.json#/$defs/decimalString"
+              },
+              "discountCode": {
+                "$ref": "tariff.schema.json#/$defs/key"
+              },
+              "visibility": {
+                "enum": [
+                  "customer",
+                  "dealer"
+                ]
+              },
+              "net": {
+                "type": "boolean"
+              },
+              "taxCategory": {
+                "$ref": "tariff.schema.json#/$defs/taxCategory"
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "amount",
+              "discountCode",
+              "visibility"
+            ],
+            "patternProperties": {
+              "^x-": {}
+            },
+            "additionalProperties": false
+          }
+        },
+        "itemsTotal": {
+          "anyOf": [
+            {
+              "$ref": "tariff.schema.json#/$defs/decimalString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total": {
+          "anyOf": [
+            {
+              "$ref": "tariff.schema.json#/$defs/decimalString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "oqf",
+        "tariff",
+        "status",
+        "items",
+        "messages",
+        "lines",
+        "itemsTotal",
+        "total"
       ],
       "patternProperties": {
         "^x-": {}

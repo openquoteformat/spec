@@ -1,0 +1,97 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "component_max",
+    "version": "1",
+    "label": "Component maximum",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "demo",
+    "name": "Demo Furniture"
+  },
+  "discountCodes": [
+    {
+      "id": "std",
+      "label": "Standard"
+    }
+  ],
+  "products": {
+    "bench": {
+      "label": "Bench (at least two legs, no maximum)",
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Seat",
+          "price": "100.00"
+        }
+      ],
+      "components": [
+        {
+          "id": "leg",
+          "label": "Leg",
+          "accepts": [
+            "part"
+          ],
+          "min": 2,
+          "max": null
+        }
+      ]
+    },
+    "rack": {
+      "label": "Rack (any number of shelves)",
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Frame",
+          "price": "50.00"
+        }
+      ],
+      "components": [
+        {
+          "id": "shelf",
+          "label": "Shelf",
+          "accepts": [
+            "part"
+          ],
+          "max": null
+        }
+      ]
+    },
+    "plain": {
+      "label": "Plain (max not written: one drawer)",
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Body",
+          "price": "20.00"
+        }
+      ],
+      "components": [
+        {
+          "id": "drawer",
+          "label": "Drawer",
+          "accepts": [
+            "part"
+          ]
+        }
+      ]
+    },
+    "part": {
+      "label": "Part",
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Part",
+          "price": "10.00"
+        }
+      ]
+    }
+  }
+}

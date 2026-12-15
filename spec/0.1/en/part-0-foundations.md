@@ -13,7 +13,7 @@ Contents: 1 Parts · 2 Normative references · 3 Terms and definitions · 4 Conf
 | Part | File | Content |
 |---|---|---|
 | 0 | `part-0-foundations.md` | References, terms, conformance (this file) |
-| 1 | `oqf-0.1.md` | Core: tariff document, expressions, evaluation, result, dealer conditions, conformance cases |
+| 1 | `oqf-0.1.md` | Core: tariff document, expressions, evaluation, result, dealer conditions, their layers and their restrictions, supplier agreements, conformance cases |
 | 2 | `part-2-order.md` | Order and acknowledgement |
 
 Profiles (`profiles/`), guides (`guides/`) and design notes (`spec/0.1/en/notes/`) are not normative.
@@ -95,6 +95,12 @@ Informative: EN 12216 (shutters, external blinds, internal blinds: terminology),
 
 **dealer conditions** — discounts and coefficients agreed between a supplier and a dealer; they are not part of a tariff (Part 1 §13).
 
+**layer of conditions** — one of several conditions documents applied together in cascade, held by the supplier, a program (a buying group) or the dealer itself: their discounts follow each other and their restrictions add up (Part 1 §13.4).
+
+**restriction** — a product, a range, an option or a value that the dealer conditions withdraw from what a dealer may quote, hidden, greyed out with a reason or flagged; decided by the supplier, the program or the dealer itself (Part 1 §13.3).
+
+**supplier agreement** — a document in which a supplier grants advantages on the purchase price (a promotion on a range, a negotiated net price, a franco), for a period and for some dealers, groups, markets or a code; it is not part of a tariff (Part 1 §13.1).
+
 **stage** — `quote` or `order`: whether an evaluation is made to price, or to manufacture (Part 1 §5.6).
 
 **input** — what the user explicitly chose or entered, given to an evaluation (Part 1 §11.1).
@@ -138,7 +144,7 @@ Informative: EN 12216 (shutters, external blinds, internal blinds: terminology),
 | **Tariff document** | it matches its schema and satisfies rules 1 to 9 and 11 of Part 1 §15 |
 | **Package** | its layout and manifest follow Part 1 §1.1, its tariff document conforms, and every case of its conformance files passes (rule 10) |
 | **Result** | it is what Part 1 §11 gives for some input and some conforming tariff |
-| **Conformance file**, **conditions document** | they follow Part 1 §14, §13 and their schemas |
+| **Conformance file**, **conditions document**, **agreement document** | they follow Part 1 §14, §13, §13.1 and their schemas |
 | **Order**, **acknowledgement** | they follow Part 2 and their schemas; for an order, the check of Part 2 §4 accepts it |
 
 ### 4.2 Programs
@@ -146,7 +152,7 @@ Informative: EN 12216 (shutters, external blinds, internal blinds: terminology),
 | Class | Conforms when |
 |---|---|
 | **Validator** | it declares valid every conforming tariff document and invalid every other |
-| **Reader, level 1 (pricing)** | it refuses invalid tariffs; for every conforming tariff and every input it returns the result of Part 1 §11 and §12; it passes every case of `examples/` and `conformance/`; when it applies dealer conditions it follows Part 1 §13. It reads a package given as a directory and a tariff document alone; reading the ZIP form (`.oqf`) is optional |
+| **Reader, level 1 (pricing)** | it refuses invalid tariffs; for every conforming tariff and every input it returns the result of Part 1 §11 and §12; it passes every case of `examples/` and `conformance/`; when it applies dealer conditions it follows Part 1 §13, applies their restrictions (§13.3) and applies several documents as layers in cascade (§13.4), and when it applies supplier agreements it follows Part 1 §13.1. It reads a package given as a directory and a tariff document alone; reading the ZIP form (`.oqf`) is optional |
 | **Reader, level 2 (ordering)** | level 1, and it writes conforming orders and checks orders as in Part 2 §4 |
 
 A reader is free in everything this specification does not define: how choices are shown, in which order, with which pictures, in two or three dimensions.
@@ -159,7 +165,7 @@ A claim of conformance states the specification version, the class and, for a re
 
 A document MAY carry members whose name starts with `x-`. A reader MUST ignore the extension members it does not know: it neither checks nor evaluates them. An extension MUST NOT change the result of an evaluation. A document that needs an extension to be evaluated correctly does not conform.
 
-This applies to every JSON object that this specification defines with a fixed list of members, including price forms, table axes and columns, default candidates, combinations and the nodes of the JSON form of expressions (Part 1 §8.7). It does not apply to an object whose members are names chosen by the author (`products`, `blocks`, `tables`, `constants`, `data`, `bind`, `visual`, `measures`, the `values` and `components` of an input, the `properties` and `components` of an expected result, the `codes` of dealer conditions) nor to the languages of a label or of a description text, nor to the variants of a description: a name there is an identifier, a key or a language tag, never an extension.
+This applies to every JSON object that this specification defines with a fixed list of members, including price forms, table axes and columns, default candidates, combinations and the nodes of the JSON form of expressions (Part 1 §8.7). It does not apply to an object whose members are names chosen by the author (`products`, `blocks`, `tables`, `constants`, `data`, `bind`, `visual`, `measures`, the `values` and `components` of an input, the `properties` and `components` of an expected result, the `codes` of dealer conditions, the `tables` of an agreement) nor to the languages of a label or of a description text, nor to the variants of a description: a name there is an identifier, a key or a language tag, never an extension.
 
 ---
 

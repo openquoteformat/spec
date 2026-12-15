@@ -1,0 +1,10 @@
+{
+  "oqf": "0.1", "supplier": "demo",
+  "validFrom": "2026-01-01", "validTo": "2026-12-31",
+  "codes": {
+    "std": { "discounts": ["38.5", "5"], "coefficient": "2" },
+    "col": { "discounts": ["10"], "coefficient": "2" },
+    "svc": { "discounts": ["20"], "coefficient": "1.5" },
+    "*":   { "discounts": [], "coefficient": "2" }
+  }
+}

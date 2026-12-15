@@ -1,0 +1,56 @@
+{
+  "oqf": "0.1",
+  "id": "dealer-own-2027",
+  "layer": "dealer",
+  "supplier": "veltra",
+  "validFrom": "2026-12-01",
+  "validTo": "2027-06-30",
+  "codes": {
+    "pergola": {
+      "discounts": [
+        "2.5"
+      ],
+      "coefficient": "2.2"
+    }
+  },
+  "restrictions": [
+    {
+      "id": "no-indoor",
+      "target": {
+        "product": "screen_indoor"
+      },
+      "mode": "hide",
+      "reason": "not-offered",
+      "message": {
+        "en": "We do not sell indoor screens.",
+        "fr": "Nous ne vendons pas de screens intérieurs."
+      }
+    },
+    {
+      "id": "bronze-not-quoted",
+      "target": {
+        "property": "color",
+        "value": "bronze"
+      },
+      "mode": "block",
+      "reason": "dealer-choice",
+      "message": {
+        "en": "We do not quote bronze.",
+        "fr": "Nous ne chiffrons pas le bronze."
+      }
+    },
+    {
+      "id": "anthracite-note",
+      "target": {
+        "property": "color",
+        "value": "anthracite"
+      },
+      "mode": "warn",
+      "reason": "delay",
+      "message": {
+        "en": "Anthracite: ask for stock.",
+        "fr": "Anthracite : demander le stock."
+      }
+    }
+  ]
+}

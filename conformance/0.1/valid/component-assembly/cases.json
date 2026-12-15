@@ -1,0 +1,137 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "bay-block-integrated",
+      "description": "The shutter of a bay block is integrated: its entry carries assembly integrated, and the unit total of the window is its own line (1320 x 0.5 = 660.00) plus the total of the shutter (30.00 + 1200 x 0.05 = 90.00). The assembly changes no amount.",
+      "input": {
+        "product": "bay_block",
+        "components": {
+          "shutter": [
+            {
+              "product": "shutter_unit"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "750.00",
+        "total": "750.00",
+        "lines": [
+          {
+            "id": "base",
+            "amount": "660.00"
+          }
+        ],
+        "assembly": {
+          "shutter": "integrated"
+        },
+        "components": {
+          "shutter": [
+            {
+              "status": "ok",
+              "unitTotal": "90.00",
+              "total": "90.00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bay-block-without-shutter",
+      "description": "The entry of a component carries its assembly even when it has no instance.",
+      "input": {
+        "product": "bay_block"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "660.00",
+        "assembly": {
+          "shutter": "integrated"
+        },
+        "components": {
+          "shutter": []
+        }
+      }
+    },
+    {
+      "id": "pergola-supplied-screens",
+      "description": "Each position of a component with assembly supplied carries it. The quantity of an instance is per parent: the left screen is two screens (total 200.00), the right one is one (100.00); the unit total of the pergola is 1000.00 + 200.00 + 100.00, and the article of 3 pergolas is 3900.00.",
+      "input": {
+        "product": "pergola",
+        "quantity": 3,
+        "components": {
+          "screen_left": [
+            {
+              "product": "screen_unit",
+              "quantity": 2
+            }
+          ],
+          "screen_right": [
+            {
+              "product": "screen_unit"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1300.00",
+        "total": "3900.00",
+        "assembly": {
+          "screen_left": "supplied",
+          "screen_right": "supplied"
+        },
+        "components": {
+          "screen_left": [
+            {
+              "unitTotal": "100.00",
+              "total": "200.00"
+            }
+          ],
+          "screen_right": [
+            {
+              "unitTotal": "100.00",
+              "total": "100.00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "table-assembly-not-stated",
+      "description": "A component that does not state its assembly has none in the result; nothing else differs.",
+      "input": {
+        "product": "table",
+        "components": {
+          "leg": [
+            {
+              "product": "screen_unit"
+            },
+            {
+              "product": "screen_unit"
+            }
+          ]
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "500.00",
+        "assembly": {
+          "leg": null
+        },
+        "components": {
+          "leg": [
+            {
+              "unitTotal": "100.00"
+            },
+            {
+              "unitTotal": "100.00"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

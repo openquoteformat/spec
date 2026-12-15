@@ -1,0 +1,38 @@
+{
+  "oqf": "0.1",
+  "tariff": { "id": "veltra_layers", "version": "2027.1", "currency": "EUR", "defaultLanguage": "en", "defaultDiscountCode": "pergola" },
+  "supplier": { "id": "veltra", "name": "Veltra Shading (fictitious)" },
+  "discountCodes": [
+    { "id": "pergola", "label": "Pergolas" },
+    { "id": "accessory", "label": "Accessories" },
+    { "id": "screen", "label": "Screens" }
+  ],
+  "ranges": [
+    { "id": "pergolas", "label": "Pergolas", "products": ["pergola"] },
+    { "id": "screens", "label": "Screens", "products": ["screen"] }
+  ],
+  "products": {
+    "pergola": {
+      "label": "Pergola",
+      "discountCode": "pergola",
+      "properties": [
+        { "id": "color", "type": "choice", "label": "Frame colour", "default": "white",
+          "values": [
+            { "id": "white", "label": "White" },
+            { "id": "anthracite", "label": "Anthracite", "price": "180.00" },
+            { "id": "bronze", "label": "Bronze", "price": "260.00" }
+          ] },
+        { "id": "lighting", "type": "boolean", "label": "LED lighting", "price": "333.33", "discountCode": "accessory" }
+      ],
+      "lines": [
+        { "id": "base", "kind": "base", "label": "Pergola", "price": "4210.00" },
+        { "id": "install_kit", "kind": "base", "label": "Installation kit (net)", "price": "150.00", "net": true }
+      ]
+    },
+    "screen": {
+      "label": "Screen",
+      "discountCode": "screen",
+      "lines": [ { "id": "base", "kind": "base", "label": "Screen", "price": "990.00" } ]
+    }
+  }
+}

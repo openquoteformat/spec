@@ -1,0 +1,22 @@
+{
+  "oqf": "0.1",
+  "agreement": { "id": "client-d0042", "version": "3",
+                 "label": { "en": "Negotiated prices, dealer D-0042", "fr": "Prix négociés, revendeur D-0042" },
+                 "validFrom": "2026-01-01", "validTo": "2026-12-31" },
+  "supplier": "demo",
+  "tariff": { "id": "demo_screens" },
+  "for": { "dealers": ["D-0042"] },
+  "tables": {
+    "net_zip_client": { "type": "grid",
+      "axes": [ { "id": "width", "values": [2000, 3000, 4000], "lookup": "ceil" },
+                { "id": "height", "values": [2000, 3000], "lookup": "ceil" } ],
+      "values": [ ["610.00", "690.00"], ["740.00", "830.00"], ["880.00", "990.00"] ] }
+  },
+  "advantages": [
+    { "id": "net-zip-client",
+      "label": { "en": "Negotiated price: zip screen", "fr": "Prix négocié : store zip" },
+      "target": { "product": "screen_zip", "line": "base" },
+      "effect": { "netPrice": { "grid": "net_zip_client", "at": ["width", "height"] } },
+      "combine": { "mode": "exclusive" } }
+  ]
+}

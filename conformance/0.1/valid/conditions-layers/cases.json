@@ -1,0 +1,1890 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "supplier-only",
+      "description": "The conditions of the supplier alone, given as a list of one layer: 35 % on pergola lines with a coefficient of 1.8, 20 % on accessories with 2; the installation kit is net (no discount, the coefficient still applies). Each line carries its layer, each item its purchase after the layer.",
+      "conditions": [
+        {
+          "oqf": "0.1",
+          "id": "veltra-dealers-2027",
+          "layer": "supplier",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-12-31",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "35"
+              ],
+              "coefficient": "1.8"
+            },
+            "accessory": {
+              "discounts": [
+                "20"
+              ],
+              "coefficient": "2"
+            },
+            "*": {
+              "discounts": [
+                "30"
+              ],
+              "coefficient": "1.7"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "screens-be",
+              "target": {
+                "range": "screens"
+              },
+              "markets": [
+                "BE"
+              ],
+              "mode": "block",
+              "reason": "market",
+              "message": "Screens are not sold in Belgium."
+            },
+            {
+              "id": "anthracite-stop",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "block",
+              "reason": "discontinued",
+              "message": "Anthracite is discontinued."
+            },
+            {
+              "id": "bronze-delay",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Bronze: eight weeks of delay."
+            }
+          ]
+        }
+      ],
+      "context": {
+        "date": "2027-03-15"
+      },
+      "input": {
+        "product": "pergola",
+        "values": {
+          "lighting": true
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "4693.33",
+        "purchaseTotal": "3153.16",
+        "saleTotal": "5729.02",
+        "lines": [
+          {
+            "id": "base",
+            "purchase": "2736.50",
+            "sale": "4925.70",
+            "layers": [
+              {
+                "layer": "supplier",
+                "id": "veltra-dealers-2027",
+                "code": "pergola",
+                "discounts": [
+                  "35"
+                ],
+                "coefficient": "1.8",
+                "purchase": "2736.50"
+              }
+            ]
+          },
+          {
+            "id": "install_kit",
+            "purchase": "150.00",
+            "sale": "270.00",
+            "layers": [
+              {
+                "layer": "supplier",
+                "id": "veltra-dealers-2027",
+                "code": "pergola",
+                "discounts": [],
+                "coefficient": "1.8",
+                "purchase": "150.00"
+              }
+            ]
+          },
+          {
+            "id": "lighting",
+            "purchase": "266.66",
+            "sale": "533.32",
+            "layers": [
+              {
+                "layer": "supplier",
+                "id": "veltra-dealers-2027",
+                "code": "accessory",
+                "discounts": [
+                  "20"
+                ],
+                "coefficient": "2",
+                "purchase": "266.66"
+              }
+            ]
+          }
+        ],
+        "purchaseByLayer": [
+          {
+            "layer": "supplier",
+            "id": "veltra-dealers-2027",
+            "purchaseUnitTotal": "3153.16",
+            "purchaseTotal": "3153.16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dealer-only",
+      "description": "The conditions of the dealer alone: 2.5 % and a coefficient of 2.2 on pergola lines; the accessory code is in none of its rules: no discount and a coefficient of 1.",
+      "conditions": [
+        {
+          "oqf": "0.1",
+          "id": "dealer-own-2027",
+          "layer": "dealer",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-06-30",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "2.5"
+              ],
+              "coefficient": "2.2"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "bronze-not-quoted",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "block",
+              "reason": "dealer-choice",
+              "message": "We do not quote bronze."
+            },
+            {
+              "id": "anthracite-note",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Anthracite: ask for stock."
+            }
+          ]
+        }
+      ],
+      "context": {
+        "date": "2027-03-15"
+      },
+      "input": {
+        "product": "pergola",
+        "values": {
+          "lighting": true
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "purchaseTotal": "4588.08",
+        "saleTotal": "9693.78",
+        "lines": [
+          {
+            "id": "base",
+            "purchase": "4104.75",
+            "sale": "9030.45"
+          },
+          {
+            "id": "install_kit",
+            "purchase": "150.00",
+            "sale": "330.00"
+          },
+          {
+            "id": "lighting",
+            "purchase": "333.33",
+            "sale": "333.33",
+            "layers": [
+              {
+                "layer": "dealer",
+                "id": "dealer-own-2027",
+                "discounts": [],
+                "purchase": "333.33"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "supplier-and-dealer",
+      "description": "Supplier then dealer: the discounts follow each other (4210 x 0.65 x 0.975 = 2668.0875, rounded once: 2668.09); the coefficient is the one of the last layer that gives one for the code: 2.2 of the dealer on pergola lines, 2 of the supplier on the accessory (the dealer has no rule for it).",
+      "conditions": [
+        {
+          "oqf": "0.1",
+          "id": "veltra-dealers-2027",
+          "layer": "supplier",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-12-31",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "35"
+              ],
+              "coefficient": "1.8"
+            },
+            "accessory": {
+              "discounts": [
+                "20"
+              ],
+              "coefficient": "2"
+            },
+            "*": {
+              "discounts": [
+                "30"
+              ],
+              "coefficient": "1.7"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "screens-be",
+              "target": {
+                "range": "screens"
+              },
+              "markets": [
+                "BE"
+              ],
+              "mode": "block",
+              "reason": "market",
+              "message": "Screens are not sold in Belgium."
+            },
+            {
+              "id": "anthracite-stop",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "block",
+              "reason": "discontinued",
+              "message": "Anthracite is discontinued."
+            },
+            {
+              "id": "bronze-delay",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Bronze: eight weeks of delay."
+            }
+          ]
+        },
+        {
+          "oqf": "0.1",
+          "id": "dealer-own-2027",
+          "layer": "dealer",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-06-30",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "2.5"
+              ],
+              "coefficient": "2.2"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "bronze-not-quoted",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "block",
+              "reason": "dealer-choice",
+              "message": "We do not quote bronze."
+            },
+            {
+              "id": "anthracite-note",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Anthracite: ask for stock."
+            }
+          ]
+        }
+      ],
+      "context": {
+        "date": "2027-03-15"
+      },
+      "input": {
+        "product": "pergola",
+        "values": {
+          "lighting": true
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "purchaseTotal": "3084.75",
+        "saleTotal": "6733.12",
+        "lines": [
+          {
+            "id": "base",
+            "purchase": "2668.09",
+            "sale": "5869.80"
+          },
+          {
+            "id": "install_kit",
+            "purchase": "150.00",
+            "sale": "330.00"
+          },
+          {
+            "id": "lighting",
+            "purchase": "266.66",
+            "sale": "533.32",
+            "layers": [
+              {
+                "layer": "supplier",
+                "id": "veltra-dealers-2027",
+                "code": "accessory",
+                "discounts": [
+                  "20"
+                ],
+                "coefficient": "2",
+                "purchase": "266.66"
+              },
+              {
+                "layer": "dealer",
+                "id": "dealer-own-2027",
+                "discounts": [],
+                "purchase": "266.66"
+              }
+            ]
+          }
+        ],
+        "purchaseByLayer": [
+          {
+            "layer": "supplier",
+            "id": "veltra-dealers-2027",
+            "purchaseUnitTotal": "3153.16",
+            "purchaseTotal": "3153.16"
+          },
+          {
+            "layer": "dealer",
+            "id": "dealer-own-2027",
+            "purchaseUnitTotal": "3084.75",
+            "purchaseTotal": "3084.75"
+          }
+        ]
+      }
+    },
+    {
+      "id": "three-layers",
+      "description": "Supplier, program (a buying group: 3 % more on every code) and dealer, in cascade: 4210 x 0.65 x 0.97 x 0.975 = 2588.0446...; one rounding per line; the trace gives the purchase after each layer.",
+      "conditions": [
+        {
+          "oqf": "0.1",
+          "id": "veltra-dealers-2027",
+          "layer": "supplier",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-12-31",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "35"
+              ],
+              "coefficient": "1.8"
+            },
+            "accessory": {
+              "discounts": [
+                "20"
+              ],
+              "coefficient": "2"
+            },
+            "*": {
+              "discounts": [
+                "30"
+              ],
+              "coefficient": "1.7"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "screens-be",
+              "target": {
+                "range": "screens"
+              },
+              "markets": [
+                "BE"
+              ],
+              "mode": "block",
+              "reason": "market",
+              "message": "Screens are not sold in Belgium."
+            },
+            {
+              "id": "anthracite-stop",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "block",
+              "reason": "discontinued",
+              "message": "Anthracite is discontinued."
+            },
+            {
+              "id": "bronze-delay",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Bronze: eight weeks of delay."
+            }
+          ]
+        },
+        {
+          "oqf": "0.1",
+          "id": "buying-group",
+          "layer": "program",
+          "supplier": "veltra",
+          "codes": {
+            "*": {
+              "discounts": [
+                "3"
+              ]
+            }
+          }
+        },
+        {
+          "oqf": "0.1",
+          "id": "dealer-own-2027",
+          "layer": "dealer",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-06-30",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "2.5"
+              ],
+              "coefficient": "2.2"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "bronze-not-quoted",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "block",
+              "reason": "dealer-choice",
+              "message": "We do not quote bronze."
+            },
+            {
+              "id": "anthracite-note",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Anthracite: ask for stock."
+            }
+          ]
+        }
+      ],
+      "context": {
+        "date": "2027-03-15"
+      },
+      "input": {
+        "product": "pergola",
+        "values": {
+          "lighting": true
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "purchaseTotal": "2996.70",
+        "saleTotal": "6541.01",
+        "lines": [
+          {
+            "id": "base",
+            "purchase": "2588.04",
+            "sale": "5693.69",
+            "layers": [
+              {
+                "layer": "supplier",
+                "id": "veltra-dealers-2027",
+                "code": "pergola",
+                "discounts": [
+                  "35"
+                ],
+                "coefficient": "1.8",
+                "purchase": "2736.50"
+              },
+              {
+                "layer": "program",
+                "id": "buying-group",
+                "code": "*",
+                "discounts": [
+                  "3"
+                ],
+                "purchase": "2654.41"
+              },
+              {
+                "layer": "dealer",
+                "id": "dealer-own-2027",
+                "code": "pergola",
+                "discounts": [
+                  "2.5"
+                ],
+                "coefficient": "2.2",
+                "purchase": "2588.04"
+              }
+            ]
+          },
+          {
+            "id": "install_kit",
+            "purchase": "150.00",
+            "sale": "330.00"
+          },
+          {
+            "id": "lighting",
+            "purchase": "258.66",
+            "sale": "517.32"
+          }
+        ],
+        "purchaseByLayer": [
+          {
+            "layer": "supplier",
+            "id": "veltra-dealers-2027",
+            "purchaseUnitTotal": "3153.16",
+            "purchaseTotal": "3153.16"
+          },
+          {
+            "layer": "program",
+            "id": "buying-group",
+            "purchaseUnitTotal": "3063.07",
+            "purchaseTotal": "3063.07"
+          },
+          {
+            "layer": "dealer",
+            "id": "dealer-own-2027",
+            "purchaseUnitTotal": "2996.70",
+            "purchaseTotal": "2996.70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "layers-any-order",
+      "description": "The same three layers given in another order: they are applied supplier, program, dealer whatever the order of the list, with the same amounts.",
+      "conditions": [
+        {
+          "oqf": "0.1",
+          "id": "dealer-own-2027",
+          "layer": "dealer",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-06-30",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "2.5"
+              ],
+              "coefficient": "2.2"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "bronze-not-quoted",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "block",
+              "reason": "dealer-choice",
+              "message": "We do not quote bronze."
+            },
+            {
+              "id": "anthracite-note",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Anthracite: ask for stock."
+            }
+          ]
+        },
+        {
+          "oqf": "0.1",
+          "id": "buying-group",
+          "layer": "program",
+          "supplier": "veltra",
+          "codes": {
+            "*": {
+              "discounts": [
+                "3"
+              ]
+            }
+          }
+        },
+        {
+          "oqf": "0.1",
+          "id": "veltra-dealers-2027",
+          "layer": "supplier",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-12-31",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "35"
+              ],
+              "coefficient": "1.8"
+            },
+            "accessory": {
+              "discounts": [
+                "20"
+              ],
+              "coefficient": "2"
+            },
+            "*": {
+              "discounts": [
+                "30"
+              ],
+              "coefficient": "1.7"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "screens-be",
+              "target": {
+                "range": "screens"
+              },
+              "markets": [
+                "BE"
+              ],
+              "mode": "block",
+              "reason": "market",
+              "message": "Screens are not sold in Belgium."
+            },
+            {
+              "id": "anthracite-stop",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "block",
+              "reason": "discontinued",
+              "message": "Anthracite is discontinued."
+            },
+            {
+              "id": "bronze-delay",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Bronze: eight weeks of delay."
+            }
+          ]
+        }
+      ],
+      "context": {
+        "date": "2027-03-15"
+      },
+      "input": {
+        "product": "pergola",
+        "values": {
+          "lighting": true
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "purchaseTotal": "2996.70",
+        "saleTotal": "6541.01",
+        "purchaseByLayer": [
+          {
+            "layer": "supplier",
+            "id": "veltra-dealers-2027",
+            "purchaseUnitTotal": "3153.16",
+            "purchaseTotal": "3153.16"
+          },
+          {
+            "layer": "program",
+            "id": "buying-group",
+            "purchaseUnitTotal": "3063.07",
+            "purchaseTotal": "3063.07"
+          },
+          {
+            "layer": "dealer",
+            "id": "dealer-own-2027",
+            "purchaseUnitTotal": "2996.70",
+            "purchaseTotal": "2996.70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quantity",
+      "description": "Three pergolas with the three layers: each total after a layer is its unit total times the quantity.",
+      "conditions": [
+        {
+          "oqf": "0.1",
+          "id": "veltra-dealers-2027",
+          "layer": "supplier",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-12-31",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "35"
+              ],
+              "coefficient": "1.8"
+            },
+            "accessory": {
+              "discounts": [
+                "20"
+              ],
+              "coefficient": "2"
+            },
+            "*": {
+              "discounts": [
+                "30"
+              ],
+              "coefficient": "1.7"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "screens-be",
+              "target": {
+                "range": "screens"
+              },
+              "markets": [
+                "BE"
+              ],
+              "mode": "block",
+              "reason": "market",
+              "message": "Screens are not sold in Belgium."
+            },
+            {
+              "id": "anthracite-stop",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "block",
+              "reason": "discontinued",
+              "message": "Anthracite is discontinued."
+            },
+            {
+              "id": "bronze-delay",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Bronze: eight weeks of delay."
+            }
+          ]
+        },
+        {
+          "oqf": "0.1",
+          "id": "buying-group",
+          "layer": "program",
+          "supplier": "veltra",
+          "codes": {
+            "*": {
+              "discounts": [
+                "3"
+              ]
+            }
+          }
+        },
+        {
+          "oqf": "0.1",
+          "id": "dealer-own-2027",
+          "layer": "dealer",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-06-30",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "2.5"
+              ],
+              "coefficient": "2.2"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "bronze-not-quoted",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "block",
+              "reason": "dealer-choice",
+              "message": "We do not quote bronze."
+            },
+            {
+              "id": "anthracite-note",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Anthracite: ask for stock."
+            }
+          ]
+        }
+      ],
+      "context": {
+        "date": "2027-03-15"
+      },
+      "input": {
+        "product": "pergola",
+        "quantity": 3,
+        "values": {
+          "lighting": true
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "purchaseTotal": "8990.10",
+        "saleTotal": "19623.03",
+        "purchaseByLayer": [
+          {
+            "layer": "supplier",
+            "id": "veltra-dealers-2027",
+            "purchaseUnitTotal": "3153.16",
+            "purchaseTotal": "9459.48"
+          },
+          {
+            "layer": "program",
+            "id": "buying-group",
+            "purchaseUnitTotal": "3063.07",
+            "purchaseTotal": "9189.21"
+          },
+          {
+            "layer": "dealer",
+            "id": "dealer-own-2027",
+            "purchaseUnitTotal": "2996.70",
+            "purchaseTotal": "8990.10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "layers-and-agreement",
+      "description": "An agreement of the supplier (5 % on the pergolas in spring) acts after all the layers, on the same unrounded amount, then one rounding (not on the net installation kit, section 13.1); the purchase after each layer does not include it.",
+      "conditions": [
+        {
+          "oqf": "0.1",
+          "id": "veltra-dealers-2027",
+          "layer": "supplier",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-12-31",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "35"
+              ],
+              "coefficient": "1.8"
+            },
+            "accessory": {
+              "discounts": [
+                "20"
+              ],
+              "coefficient": "2"
+            },
+            "*": {
+              "discounts": [
+                "30"
+              ],
+              "coefficient": "1.7"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "screens-be",
+              "target": {
+                "range": "screens"
+              },
+              "markets": [
+                "BE"
+              ],
+              "mode": "block",
+              "reason": "market",
+              "message": "Screens are not sold in Belgium."
+            },
+            {
+              "id": "anthracite-stop",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "block",
+              "reason": "discontinued",
+              "message": "Anthracite is discontinued."
+            },
+            {
+              "id": "bronze-delay",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Bronze: eight weeks of delay."
+            }
+          ]
+        },
+        {
+          "oqf": "0.1",
+          "id": "buying-group",
+          "layer": "program",
+          "supplier": "veltra",
+          "codes": {
+            "*": {
+              "discounts": [
+                "3"
+              ]
+            }
+          }
+        },
+        {
+          "oqf": "0.1",
+          "id": "dealer-own-2027",
+          "layer": "dealer",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-06-30",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "2.5"
+              ],
+              "coefficient": "2.2"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "bronze-not-quoted",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "block",
+              "reason": "dealer-choice",
+              "message": "We do not quote bronze."
+            },
+            {
+              "id": "anthracite-note",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Anthracite: ask for stock."
+            }
+          ]
+        }
+      ],
+      "context": {
+        "date": "2027-03-15"
+      },
+      "agreements": [
+        {
+          "oqf": "0.1",
+          "agreement": {
+            "id": "spring-2027",
+            "version": "1",
+            "validFrom": "2027-03-01",
+            "validTo": "2027-04-30"
+          },
+          "supplier": "veltra",
+          "tariff": {
+            "id": "veltra_layers"
+          },
+          "advantages": [
+            {
+              "id": "spring-pergolas",
+              "target": {
+                "range": "pergolas"
+              },
+              "effect": {
+                "discount": [
+                  5
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "input": {
+        "product": "pergola",
+        "values": {
+          "lighting": true
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "purchaseTotal": "2854.37",
+        "saleTotal": "6230.47",
+        "purchaseByLayer": [
+          {
+            "layer": "supplier",
+            "id": "veltra-dealers-2027",
+            "purchaseUnitTotal": "3153.16",
+            "purchaseTotal": "3153.16"
+          },
+          {
+            "layer": "program",
+            "id": "buying-group",
+            "purchaseUnitTotal": "3063.07",
+            "purchaseTotal": "3063.07"
+          },
+          {
+            "layer": "dealer",
+            "id": "dealer-own-2027",
+            "purchaseUnitTotal": "2996.70",
+            "purchaseTotal": "2996.70"
+          }
+        ]
+      }
+    },
+    {
+      "id": "supplier-restriction-dealer-discount",
+      "description": "A restriction of the supplier holds with the discount of the dealer: in Belgium the screen is blocked by the supplier (by defaults to the layer of its document).",
+      "conditions": [
+        {
+          "oqf": "0.1",
+          "id": "veltra-dealers-2027",
+          "layer": "supplier",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-12-31",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "35"
+              ],
+              "coefficient": "1.8"
+            },
+            "accessory": {
+              "discounts": [
+                "20"
+              ],
+              "coefficient": "2"
+            },
+            "*": {
+              "discounts": [
+                "30"
+              ],
+              "coefficient": "1.7"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "screens-be",
+              "target": {
+                "range": "screens"
+              },
+              "markets": [
+                "BE"
+              ],
+              "mode": "block",
+              "reason": "market",
+              "message": "Screens are not sold in Belgium."
+            },
+            {
+              "id": "anthracite-stop",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "block",
+              "reason": "discontinued",
+              "message": "Anthracite is discontinued."
+            },
+            {
+              "id": "bronze-delay",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Bronze: eight weeks of delay."
+            }
+          ]
+        },
+        {
+          "oqf": "0.1",
+          "id": "dealer-own-2027",
+          "layer": "dealer",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-06-30",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "2.5"
+              ],
+              "coefficient": "2.2"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "bronze-not-quoted",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "block",
+              "reason": "dealer-choice",
+              "message": "We do not quote bronze."
+            },
+            {
+              "id": "anthracite-note",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Anthracite: ask for stock."
+            }
+          ]
+        }
+      ],
+      "context": {
+        "date": "2027-03-15"
+      },
+      "input": {
+        "product": "screen",
+        "market": "BE"
+      },
+      "expect": {
+        "status": "blocked",
+        "messages": [
+          {
+            "code": "restricted",
+            "severity": "error",
+            "restriction": "screens-be",
+            "mode": "block",
+            "by": "supplier",
+            "reason": "market",
+            "text": "Screens are not sold in Belgium."
+          }
+        ]
+      }
+    },
+    {
+      "id": "screen-elsewhere",
+      "description": "In France the screen is priced through both layers: 30 % of the supplier (code screen falls to *), nothing of the dealer, whose coefficient does not cover it: 1.7 of the supplier.",
+      "conditions": [
+        {
+          "oqf": "0.1",
+          "id": "veltra-dealers-2027",
+          "layer": "supplier",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-12-31",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "35"
+              ],
+              "coefficient": "1.8"
+            },
+            "accessory": {
+              "discounts": [
+                "20"
+              ],
+              "coefficient": "2"
+            },
+            "*": {
+              "discounts": [
+                "30"
+              ],
+              "coefficient": "1.7"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "screens-be",
+              "target": {
+                "range": "screens"
+              },
+              "markets": [
+                "BE"
+              ],
+              "mode": "block",
+              "reason": "market",
+              "message": "Screens are not sold in Belgium."
+            },
+            {
+              "id": "anthracite-stop",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "block",
+              "reason": "discontinued",
+              "message": "Anthracite is discontinued."
+            },
+            {
+              "id": "bronze-delay",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Bronze: eight weeks of delay."
+            }
+          ]
+        },
+        {
+          "oqf": "0.1",
+          "id": "buying-group",
+          "layer": "program",
+          "supplier": "veltra",
+          "codes": {
+            "*": {
+              "discounts": [
+                "3"
+              ]
+            }
+          }
+        },
+        {
+          "oqf": "0.1",
+          "id": "dealer-own-2027",
+          "layer": "dealer",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-06-30",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "2.5"
+              ],
+              "coefficient": "2.2"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "bronze-not-quoted",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "block",
+              "reason": "dealer-choice",
+              "message": "We do not quote bronze."
+            },
+            {
+              "id": "anthracite-note",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Anthracite: ask for stock."
+            }
+          ]
+        }
+      ],
+      "context": {
+        "date": "2027-03-15"
+      },
+      "input": {
+        "product": "screen",
+        "market": "FR"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "990.00",
+        "purchaseTotal": "672.21",
+        "saleTotal": "1142.76",
+        "messages": []
+      }
+    },
+    {
+      "id": "restriction-conflicts",
+      "description": "Bronze is warned by the supplier and blocked by the dealer: the strictest wins, block by the dealer. Anthracite is blocked by the supplier and only warned by the dealer: a layer never lifts a restriction of another, it stays blocked by the supplier.",
+      "conditions": [
+        {
+          "oqf": "0.1",
+          "id": "veltra-dealers-2027",
+          "layer": "supplier",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-12-31",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "35"
+              ],
+              "coefficient": "1.8"
+            },
+            "accessory": {
+              "discounts": [
+                "20"
+              ],
+              "coefficient": "2"
+            },
+            "*": {
+              "discounts": [
+                "30"
+              ],
+              "coefficient": "1.7"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "screens-be",
+              "target": {
+                "range": "screens"
+              },
+              "markets": [
+                "BE"
+              ],
+              "mode": "block",
+              "reason": "market",
+              "message": "Screens are not sold in Belgium."
+            },
+            {
+              "id": "anthracite-stop",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "block",
+              "reason": "discontinued",
+              "message": "Anthracite is discontinued."
+            },
+            {
+              "id": "bronze-delay",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Bronze: eight weeks of delay."
+            }
+          ]
+        },
+        {
+          "oqf": "0.1",
+          "id": "buying-group",
+          "layer": "program",
+          "supplier": "veltra",
+          "codes": {
+            "*": {
+              "discounts": [
+                "3"
+              ]
+            }
+          }
+        },
+        {
+          "oqf": "0.1",
+          "id": "dealer-own-2027",
+          "layer": "dealer",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-06-30",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "2.5"
+              ],
+              "coefficient": "2.2"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "bronze-not-quoted",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "block",
+              "reason": "dealer-choice",
+              "message": "We do not quote bronze."
+            },
+            {
+              "id": "anthracite-note",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Anthracite: ask for stock."
+            }
+          ]
+        }
+      ],
+      "context": {
+        "date": "2027-03-15"
+      },
+      "input": {
+        "product": "pergola",
+        "values": {
+          "lighting": true
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "properties": {
+          "color": {
+            "value": "white",
+            "allowed": [
+              "white"
+            ],
+            "restrictions": [
+              {
+                "value": "anthracite",
+                "restriction": "anthracite-stop",
+                "mode": "block",
+                "by": "supplier",
+                "reason": "discontinued",
+                "text": "Anthracite is discontinued."
+              },
+              {
+                "value": "bronze",
+                "restriction": "bronze-not-quoted",
+                "mode": "block",
+                "by": "dealer",
+                "reason": "dealer-choice",
+                "text": "We do not quote bronze."
+              }
+            ]
+          }
+        },
+        "messages": []
+      }
+    },
+    {
+      "id": "restriction-forced",
+      "description": "The input forces bronze: refused with the restriction of the dealer, the item is blocked.",
+      "conditions": [
+        {
+          "oqf": "0.1",
+          "id": "veltra-dealers-2027",
+          "layer": "supplier",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-12-31",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "35"
+              ],
+              "coefficient": "1.8"
+            },
+            "accessory": {
+              "discounts": [
+                "20"
+              ],
+              "coefficient": "2"
+            },
+            "*": {
+              "discounts": [
+                "30"
+              ],
+              "coefficient": "1.7"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "screens-be",
+              "target": {
+                "range": "screens"
+              },
+              "markets": [
+                "BE"
+              ],
+              "mode": "block",
+              "reason": "market",
+              "message": "Screens are not sold in Belgium."
+            },
+            {
+              "id": "anthracite-stop",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "block",
+              "reason": "discontinued",
+              "message": "Anthracite is discontinued."
+            },
+            {
+              "id": "bronze-delay",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Bronze: eight weeks of delay."
+            }
+          ]
+        },
+        {
+          "oqf": "0.1",
+          "id": "dealer-own-2027",
+          "layer": "dealer",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-06-30",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "2.5"
+              ],
+              "coefficient": "2.2"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "bronze-not-quoted",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "block",
+              "reason": "dealer-choice",
+              "message": "We do not quote bronze."
+            },
+            {
+              "id": "anthracite-note",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Anthracite: ask for stock."
+            }
+          ]
+        }
+      ],
+      "context": {
+        "date": "2027-03-15"
+      },
+      "input": {
+        "product": "pergola",
+        "values": {
+          "color": "bronze"
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "properties": {
+          "color": {
+            "value": "white",
+            "origin": "default"
+          }
+        },
+        "messages": [
+          {
+            "code": "restricted",
+            "severity": "error",
+            "on": "color",
+            "restriction": "bronze-not-quoted",
+            "mode": "block",
+            "by": "dealer",
+            "reason": "dealer-choice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dealer-layer-out-of-period",
+      "description": "On 1 August 2027 the conditions of the dealer have ended (valid to 30 June): the reader refuses the layers, it never prices with part of them.",
+      "conditions": [
+        {
+          "oqf": "0.1",
+          "id": "veltra-dealers-2027",
+          "layer": "supplier",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-12-31",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "35"
+              ],
+              "coefficient": "1.8"
+            },
+            "accessory": {
+              "discounts": [
+                "20"
+              ],
+              "coefficient": "2"
+            },
+            "*": {
+              "discounts": [
+                "30"
+              ],
+              "coefficient": "1.7"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "screens-be",
+              "target": {
+                "range": "screens"
+              },
+              "markets": [
+                "BE"
+              ],
+              "mode": "block",
+              "reason": "market",
+              "message": "Screens are not sold in Belgium."
+            },
+            {
+              "id": "anthracite-stop",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "block",
+              "reason": "discontinued",
+              "message": "Anthracite is discontinued."
+            },
+            {
+              "id": "bronze-delay",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Bronze: eight weeks of delay."
+            }
+          ]
+        },
+        {
+          "oqf": "0.1",
+          "id": "buying-group",
+          "layer": "program",
+          "supplier": "veltra",
+          "codes": {
+            "*": {
+              "discounts": [
+                "3"
+              ]
+            }
+          }
+        },
+        {
+          "oqf": "0.1",
+          "id": "dealer-own-2027",
+          "layer": "dealer",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-06-30",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "2.5"
+              ],
+              "coefficient": "2.2"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "bronze-not-quoted",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "block",
+              "reason": "dealer-choice",
+              "message": "We do not quote bronze."
+            },
+            {
+              "id": "anthracite-note",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Anthracite: ask for stock."
+            }
+          ]
+        }
+      ],
+      "context": {
+        "date": "2027-08-01"
+      },
+      "input": {
+        "product": "pergola",
+        "values": {
+          "lighting": true
+        }
+      },
+      "expect": {
+        "refused": true
+      }
+    },
+    {
+      "id": "supplier-layer-out-of-period",
+      "description": "On 15 December 2026 the conditions of the supplier are not yet in force: refused as well.",
+      "conditions": [
+        {
+          "oqf": "0.1",
+          "id": "veltra-dealers-2027",
+          "layer": "supplier",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-12-31",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "35"
+              ],
+              "coefficient": "1.8"
+            },
+            "accessory": {
+              "discounts": [
+                "20"
+              ],
+              "coefficient": "2"
+            },
+            "*": {
+              "discounts": [
+                "30"
+              ],
+              "coefficient": "1.7"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "screens-be",
+              "target": {
+                "range": "screens"
+              },
+              "markets": [
+                "BE"
+              ],
+              "mode": "block",
+              "reason": "market",
+              "message": "Screens are not sold in Belgium."
+            },
+            {
+              "id": "anthracite-stop",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "block",
+              "reason": "discontinued",
+              "message": "Anthracite is discontinued."
+            },
+            {
+              "id": "bronze-delay",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Bronze: eight weeks of delay."
+            }
+          ]
+        },
+        {
+          "oqf": "0.1",
+          "id": "dealer-own-2027",
+          "layer": "dealer",
+          "supplier": "veltra",
+          "validFrom": "2027-01-01",
+          "validTo": "2027-06-30",
+          "codes": {
+            "pergola": {
+              "discounts": [
+                "2.5"
+              ],
+              "coefficient": "2.2"
+            }
+          },
+          "restrictions": [
+            {
+              "id": "bronze-not-quoted",
+              "target": {
+                "property": "color",
+                "value": "bronze"
+              },
+              "mode": "block",
+              "reason": "dealer-choice",
+              "message": "We do not quote bronze."
+            },
+            {
+              "id": "anthracite-note",
+              "target": {
+                "property": "color",
+                "value": "anthracite"
+              },
+              "mode": "warn",
+              "reason": "delay",
+              "message": "Anthracite: ask for stock."
+            }
+          ]
+        }
+      ],
+      "context": {
+        "date": "2026-12-15"
+      },
+      "input": {
+        "product": "pergola",
+        "values": {
+          "lighting": true
+        }
+      },
+      "expect": {
+        "refused": true
+      }
+    }
+  ]
+}

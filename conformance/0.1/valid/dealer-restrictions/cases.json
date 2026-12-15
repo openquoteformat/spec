@@ -1,0 +1,1963 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    {
+      "id": "restrictions-listed",
+      "description": "Nothing restricted is chosen: the item is ok; the blocked radio motor and the blocked heater are listed with their reason, the warned anthracite too; the hidden wood effect is not allowed and is listed with the mode hide, so that a program leaves it out, the hidden LED strip is not visible. Priced with 40 % and a coefficient of 2.",
+      "conditions": {
+        "oqf": "0.1",
+        "supplier": "veltra",
+        "validFrom": "2026-01-01",
+        "validTo": "2027-12-31",
+        "codes": {
+          "std": {
+            "discounts": [
+              "40"
+            ],
+            "coefficient": "2"
+          }
+        },
+        "restrictions": [
+          {
+            "id": "no-xl",
+            "target": {
+              "product": "awning_xl"
+            },
+            "mode": "hide",
+            "reason": "not-offered"
+          },
+          {
+            "id": "screens-be",
+            "target": {
+              "range": "screens"
+            },
+            "markets": [
+              "BE"
+            ],
+            "mode": "block",
+            "reason": "market",
+            "message": {
+              "en": "Screens are not sold in Belgium through this dealer.",
+              "fr": "Les screens ne sont pas vendus en Belgique par ce revendeur."
+            }
+          },
+          {
+            "id": "screens-winter",
+            "target": {
+              "range": "screens"
+            },
+            "period": {
+              "from": "2027-01-01",
+              "to": "2027-02-28"
+            },
+            "mode": "block",
+            "reason": "season",
+            "message": "Screens cannot be ordered in January and February 2027."
+          },
+          {
+            "id": "no-heater",
+            "target": {
+              "product": "awning",
+              "property": "heater"
+            },
+            "mode": "block",
+            "reason": "not-offered",
+            "message": "Heaters are not in your contract."
+          },
+          {
+            "id": "no-led",
+            "target": {
+              "property": "led"
+            },
+            "mode": "hide",
+            "by": "dealer",
+            "reason": "dealer-choice",
+            "message": "We do not quote LED strips."
+          },
+          {
+            "id": "radio-gone",
+            "target": {
+              "property": "operation",
+              "value": "radio"
+            },
+            "mode": "block",
+            "reason": "discontinued",
+            "message": "Radio motor discontinued: choose the wired motor."
+          },
+          {
+            "id": "no-wood",
+            "target": {
+              "range": "awnings",
+              "property": "color",
+              "value": "wood"
+            },
+            "mode": "hide",
+            "reason": "not-offered",
+            "message": "Wood effect is not offered."
+          },
+          {
+            "id": "anthracite-delay",
+            "target": {
+              "property": "color",
+              "value": "anthracite"
+            },
+            "mode": "warn",
+            "by": "program",
+            "reason": "delay",
+            "message": "Anthracite: six weeks of delay."
+          }
+        ]
+      },
+      "context": {
+        "date": "2026-06-15"
+      },
+      "input": {
+        "product": "awning",
+        "values": {
+          "operation": "motor",
+          "color": "white"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1300.00",
+        "purchaseTotal": "780.00",
+        "saleTotal": "1560.00",
+        "properties": {
+          "operation": {
+            "value": "motor",
+            "allowed": [
+              "manual",
+              "motor"
+            ],
+            "restrictions": [
+              {
+                "value": "radio",
+                "restriction": "radio-gone",
+                "mode": "block",
+                "by": "supplier",
+                "reason": "discontinued",
+                "text": "Radio motor discontinued: choose the wired motor."
+              }
+            ]
+          },
+          "color": {
+            "value": "white",
+            "allowed": [
+              "white",
+              "anthracite"
+            ],
+            "restrictions": [
+              {
+                "value": "anthracite",
+                "restriction": "anthracite-delay",
+                "mode": "warn",
+                "by": "program",
+                "reason": "delay",
+                "text": "Anthracite: six weeks of delay."
+              },
+              {
+                "value": "wood",
+                "restriction": "no-wood",
+                "mode": "hide",
+                "by": "supplier",
+                "reason": "not-offered",
+                "text": "Wood effect is not offered."
+              }
+            ]
+          },
+          "heater": {
+            "visible": true,
+            "value": false,
+            "restrictions": [
+              {
+                "restriction": "no-heater",
+                "mode": "block",
+                "by": "supplier",
+                "reason": "not-offered",
+                "text": "Heaters are not in your contract."
+              }
+            ]
+          },
+          "led": {
+            "visible": false,
+            "value": null
+          }
+        },
+        "messages": []
+      }
+    },
+    {
+      "id": "default-restricted",
+      "description": "The first default of the colour, wood effect, is hidden: a restricted value is never a default, the next candidate, white, is taken.",
+      "conditions": {
+        "oqf": "0.1",
+        "supplier": "veltra",
+        "validFrom": "2026-01-01",
+        "validTo": "2027-12-31",
+        "codes": {
+          "std": {
+            "discounts": [
+              "40"
+            ],
+            "coefficient": "2"
+          }
+        },
+        "restrictions": [
+          {
+            "id": "no-xl",
+            "target": {
+              "product": "awning_xl"
+            },
+            "mode": "hide",
+            "reason": "not-offered"
+          },
+          {
+            "id": "screens-be",
+            "target": {
+              "range": "screens"
+            },
+            "markets": [
+              "BE"
+            ],
+            "mode": "block",
+            "reason": "market",
+            "message": {
+              "en": "Screens are not sold in Belgium through this dealer.",
+              "fr": "Les screens ne sont pas vendus en Belgique par ce revendeur."
+            }
+          },
+          {
+            "id": "screens-winter",
+            "target": {
+              "range": "screens"
+            },
+            "period": {
+              "from": "2027-01-01",
+              "to": "2027-02-28"
+            },
+            "mode": "block",
+            "reason": "season",
+            "message": "Screens cannot be ordered in January and February 2027."
+          },
+          {
+            "id": "no-heater",
+            "target": {
+              "product": "awning",
+              "property": "heater"
+            },
+            "mode": "block",
+            "reason": "not-offered",
+            "message": "Heaters are not in your contract."
+          },
+          {
+            "id": "no-led",
+            "target": {
+              "property": "led"
+            },
+            "mode": "hide",
+            "by": "dealer",
+            "reason": "dealer-choice",
+            "message": "We do not quote LED strips."
+          },
+          {
+            "id": "radio-gone",
+            "target": {
+              "property": "operation",
+              "value": "radio"
+            },
+            "mode": "block",
+            "reason": "discontinued",
+            "message": "Radio motor discontinued: choose the wired motor."
+          },
+          {
+            "id": "no-wood",
+            "target": {
+              "range": "awnings",
+              "property": "color",
+              "value": "wood"
+            },
+            "mode": "hide",
+            "reason": "not-offered",
+            "message": "Wood effect is not offered."
+          },
+          {
+            "id": "anthracite-delay",
+            "target": {
+              "property": "color",
+              "value": "anthracite"
+            },
+            "mode": "warn",
+            "by": "program",
+            "reason": "delay",
+            "message": "Anthracite: six weeks of delay."
+          }
+        ]
+      },
+      "context": {
+        "date": "2026-06-15"
+      },
+      "input": {
+        "product": "awning"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1000.00",
+        "properties": {
+          "color": {
+            "value": "white",
+            "origin": "default"
+          }
+        },
+        "messages": []
+      }
+    },
+    {
+      "id": "value-blocked-forced",
+      "description": "The input forces the blocked radio motor: refused with the message restricted (error) and its reason; the operation keeps its default, the item is blocked.",
+      "conditions": {
+        "oqf": "0.1",
+        "supplier": "veltra",
+        "validFrom": "2026-01-01",
+        "validTo": "2027-12-31",
+        "codes": {
+          "std": {
+            "discounts": [
+              "40"
+            ],
+            "coefficient": "2"
+          }
+        },
+        "restrictions": [
+          {
+            "id": "no-xl",
+            "target": {
+              "product": "awning_xl"
+            },
+            "mode": "hide",
+            "reason": "not-offered"
+          },
+          {
+            "id": "screens-be",
+            "target": {
+              "range": "screens"
+            },
+            "markets": [
+              "BE"
+            ],
+            "mode": "block",
+            "reason": "market",
+            "message": {
+              "en": "Screens are not sold in Belgium through this dealer.",
+              "fr": "Les screens ne sont pas vendus en Belgique par ce revendeur."
+            }
+          },
+          {
+            "id": "screens-winter",
+            "target": {
+              "range": "screens"
+            },
+            "period": {
+              "from": "2027-01-01",
+              "to": "2027-02-28"
+            },
+            "mode": "block",
+            "reason": "season",
+            "message": "Screens cannot be ordered in January and February 2027."
+          },
+          {
+            "id": "no-heater",
+            "target": {
+              "product": "awning",
+              "property": "heater"
+            },
+            "mode": "block",
+            "reason": "not-offered",
+            "message": "Heaters are not in your contract."
+          },
+          {
+            "id": "no-led",
+            "target": {
+              "property": "led"
+            },
+            "mode": "hide",
+            "by": "dealer",
+            "reason": "dealer-choice",
+            "message": "We do not quote LED strips."
+          },
+          {
+            "id": "radio-gone",
+            "target": {
+              "property": "operation",
+              "value": "radio"
+            },
+            "mode": "block",
+            "reason": "discontinued",
+            "message": "Radio motor discontinued: choose the wired motor."
+          },
+          {
+            "id": "no-wood",
+            "target": {
+              "range": "awnings",
+              "property": "color",
+              "value": "wood"
+            },
+            "mode": "hide",
+            "reason": "not-offered",
+            "message": "Wood effect is not offered."
+          },
+          {
+            "id": "anthracite-delay",
+            "target": {
+              "property": "color",
+              "value": "anthracite"
+            },
+            "mode": "warn",
+            "by": "program",
+            "reason": "delay",
+            "message": "Anthracite: six weeks of delay."
+          }
+        ]
+      },
+      "context": {
+        "date": "2026-06-15"
+      },
+      "input": {
+        "product": "awning",
+        "values": {
+          "operation": "radio",
+          "color": "white"
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "1000.00",
+        "properties": {
+          "operation": {
+            "value": "manual",
+            "origin": "default"
+          }
+        },
+        "messages": [
+          {
+            "code": "restricted",
+            "severity": "error",
+            "on": "operation",
+            "restriction": "radio-gone",
+            "mode": "block",
+            "by": "supplier",
+            "reason": "discontinued",
+            "text": "Radio motor discontinued: choose the wired motor."
+          }
+        ]
+      }
+    },
+    {
+      "id": "value-hidden-forced",
+      "description": "The input forces the hidden wood effect: refused as well, with the message restricted; the colour falls back to white.",
+      "conditions": {
+        "oqf": "0.1",
+        "supplier": "veltra",
+        "validFrom": "2026-01-01",
+        "validTo": "2027-12-31",
+        "codes": {
+          "std": {
+            "discounts": [
+              "40"
+            ],
+            "coefficient": "2"
+          }
+        },
+        "restrictions": [
+          {
+            "id": "no-xl",
+            "target": {
+              "product": "awning_xl"
+            },
+            "mode": "hide",
+            "reason": "not-offered"
+          },
+          {
+            "id": "screens-be",
+            "target": {
+              "range": "screens"
+            },
+            "markets": [
+              "BE"
+            ],
+            "mode": "block",
+            "reason": "market",
+            "message": {
+              "en": "Screens are not sold in Belgium through this dealer.",
+              "fr": "Les screens ne sont pas vendus en Belgique par ce revendeur."
+            }
+          },
+          {
+            "id": "screens-winter",
+            "target": {
+              "range": "screens"
+            },
+            "period": {
+              "from": "2027-01-01",
+              "to": "2027-02-28"
+            },
+            "mode": "block",
+            "reason": "season",
+            "message": "Screens cannot be ordered in January and February 2027."
+          },
+          {
+            "id": "no-heater",
+            "target": {
+              "product": "awning",
+              "property": "heater"
+            },
+            "mode": "block",
+            "reason": "not-offered",
+            "message": "Heaters are not in your contract."
+          },
+          {
+            "id": "no-led",
+            "target": {
+              "property": "led"
+            },
+            "mode": "hide",
+            "by": "dealer",
+            "reason": "dealer-choice",
+            "message": "We do not quote LED strips."
+          },
+          {
+            "id": "radio-gone",
+            "target": {
+              "property": "operation",
+              "value": "radio"
+            },
+            "mode": "block",
+            "reason": "discontinued",
+            "message": "Radio motor discontinued: choose the wired motor."
+          },
+          {
+            "id": "no-wood",
+            "target": {
+              "range": "awnings",
+              "property": "color",
+              "value": "wood"
+            },
+            "mode": "hide",
+            "reason": "not-offered",
+            "message": "Wood effect is not offered."
+          },
+          {
+            "id": "anthracite-delay",
+            "target": {
+              "property": "color",
+              "value": "anthracite"
+            },
+            "mode": "warn",
+            "by": "program",
+            "reason": "delay",
+            "message": "Anthracite: six weeks of delay."
+          }
+        ]
+      },
+      "context": {
+        "date": "2026-06-15"
+      },
+      "input": {
+        "product": "awning",
+        "values": {
+          "color": "wood"
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "1000.00",
+        "properties": {
+          "color": {
+            "value": "white",
+            "origin": "default"
+          }
+        },
+        "messages": [
+          {
+            "code": "restricted",
+            "severity": "error",
+            "on": "color",
+            "restriction": "no-wood",
+            "mode": "hide"
+          }
+        ]
+      }
+    },
+    {
+      "id": "value-warned",
+      "description": "Anthracite is warned: it is chosen and priced, with a warning that gives the reason.",
+      "conditions": {
+        "oqf": "0.1",
+        "supplier": "veltra",
+        "validFrom": "2026-01-01",
+        "validTo": "2027-12-31",
+        "codes": {
+          "std": {
+            "discounts": [
+              "40"
+            ],
+            "coefficient": "2"
+          }
+        },
+        "restrictions": [
+          {
+            "id": "no-xl",
+            "target": {
+              "product": "awning_xl"
+            },
+            "mode": "hide",
+            "reason": "not-offered"
+          },
+          {
+            "id": "screens-be",
+            "target": {
+              "range": "screens"
+            },
+            "markets": [
+              "BE"
+            ],
+            "mode": "block",
+            "reason": "market",
+            "message": {
+              "en": "Screens are not sold in Belgium through this dealer.",
+              "fr": "Les screens ne sont pas vendus en Belgique par ce revendeur."
+            }
+          },
+          {
+            "id": "screens-winter",
+            "target": {
+              "range": "screens"
+            },
+            "period": {
+              "from": "2027-01-01",
+              "to": "2027-02-28"
+            },
+            "mode": "block",
+            "reason": "season",
+            "message": "Screens cannot be ordered in January and February 2027."
+          },
+          {
+            "id": "no-heater",
+            "target": {
+              "product": "awning",
+              "property": "heater"
+            },
+            "mode": "block",
+            "reason": "not-offered",
+            "message": "Heaters are not in your contract."
+          },
+          {
+            "id": "no-led",
+            "target": {
+              "property": "led"
+            },
+            "mode": "hide",
+            "by": "dealer",
+            "reason": "dealer-choice",
+            "message": "We do not quote LED strips."
+          },
+          {
+            "id": "radio-gone",
+            "target": {
+              "property": "operation",
+              "value": "radio"
+            },
+            "mode": "block",
+            "reason": "discontinued",
+            "message": "Radio motor discontinued: choose the wired motor."
+          },
+          {
+            "id": "no-wood",
+            "target": {
+              "range": "awnings",
+              "property": "color",
+              "value": "wood"
+            },
+            "mode": "hide",
+            "reason": "not-offered",
+            "message": "Wood effect is not offered."
+          },
+          {
+            "id": "anthracite-delay",
+            "target": {
+              "property": "color",
+              "value": "anthracite"
+            },
+            "mode": "warn",
+            "by": "program",
+            "reason": "delay",
+            "message": "Anthracite: six weeks of delay."
+          }
+        ]
+      },
+      "context": {
+        "date": "2026-06-15"
+      },
+      "input": {
+        "product": "awning",
+        "values": {
+          "color": "anthracite"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1050.00",
+        "purchaseTotal": "630.00",
+        "saleTotal": "1260.00",
+        "messages": [
+          {
+            "code": "restricted",
+            "severity": "warning",
+            "on": "color",
+            "restriction": "anthracite-delay",
+            "mode": "warn",
+            "by": "program",
+            "text": "Anthracite: six weeks of delay."
+          }
+        ]
+      }
+    },
+    {
+      "id": "option-blocked-forced",
+      "description": "The heater is blocked: it stays visible with its default (no heater); an input that turns it on is refused.",
+      "conditions": {
+        "oqf": "0.1",
+        "supplier": "veltra",
+        "validFrom": "2026-01-01",
+        "validTo": "2027-12-31",
+        "codes": {
+          "std": {
+            "discounts": [
+              "40"
+            ],
+            "coefficient": "2"
+          }
+        },
+        "restrictions": [
+          {
+            "id": "no-xl",
+            "target": {
+              "product": "awning_xl"
+            },
+            "mode": "hide",
+            "reason": "not-offered"
+          },
+          {
+            "id": "screens-be",
+            "target": {
+              "range": "screens"
+            },
+            "markets": [
+              "BE"
+            ],
+            "mode": "block",
+            "reason": "market",
+            "message": {
+              "en": "Screens are not sold in Belgium through this dealer.",
+              "fr": "Les screens ne sont pas vendus en Belgique par ce revendeur."
+            }
+          },
+          {
+            "id": "screens-winter",
+            "target": {
+              "range": "screens"
+            },
+            "period": {
+              "from": "2027-01-01",
+              "to": "2027-02-28"
+            },
+            "mode": "block",
+            "reason": "season",
+            "message": "Screens cannot be ordered in January and February 2027."
+          },
+          {
+            "id": "no-heater",
+            "target": {
+              "product": "awning",
+              "property": "heater"
+            },
+            "mode": "block",
+            "reason": "not-offered",
+            "message": "Heaters are not in your contract."
+          },
+          {
+            "id": "no-led",
+            "target": {
+              "property": "led"
+            },
+            "mode": "hide",
+            "by": "dealer",
+            "reason": "dealer-choice",
+            "message": "We do not quote LED strips."
+          },
+          {
+            "id": "radio-gone",
+            "target": {
+              "property": "operation",
+              "value": "radio"
+            },
+            "mode": "block",
+            "reason": "discontinued",
+            "message": "Radio motor discontinued: choose the wired motor."
+          },
+          {
+            "id": "no-wood",
+            "target": {
+              "range": "awnings",
+              "property": "color",
+              "value": "wood"
+            },
+            "mode": "hide",
+            "reason": "not-offered",
+            "message": "Wood effect is not offered."
+          },
+          {
+            "id": "anthracite-delay",
+            "target": {
+              "property": "color",
+              "value": "anthracite"
+            },
+            "mode": "warn",
+            "by": "program",
+            "reason": "delay",
+            "message": "Anthracite: six weeks of delay."
+          }
+        ]
+      },
+      "context": {
+        "date": "2026-06-15"
+      },
+      "input": {
+        "product": "awning",
+        "values": {
+          "heater": true
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "1000.00",
+        "properties": {
+          "heater": {
+            "visible": true,
+            "value": false
+          }
+        },
+        "messages": [
+          {
+            "code": "restricted",
+            "severity": "error",
+            "on": "heater",
+            "restriction": "no-heater",
+            "mode": "block",
+            "text": "Heaters are not in your contract."
+          }
+        ]
+      }
+    },
+    {
+      "id": "option-hidden-forced",
+      "description": "The LED strip is hidden by the dealer itself: not visible, no line; an input that turns it on is refused.",
+      "conditions": {
+        "oqf": "0.1",
+        "supplier": "veltra",
+        "validFrom": "2026-01-01",
+        "validTo": "2027-12-31",
+        "codes": {
+          "std": {
+            "discounts": [
+              "40"
+            ],
+            "coefficient": "2"
+          }
+        },
+        "restrictions": [
+          {
+            "id": "no-xl",
+            "target": {
+              "product": "awning_xl"
+            },
+            "mode": "hide",
+            "reason": "not-offered"
+          },
+          {
+            "id": "screens-be",
+            "target": {
+              "range": "screens"
+            },
+            "markets": [
+              "BE"
+            ],
+            "mode": "block",
+            "reason": "market",
+            "message": {
+              "en": "Screens are not sold in Belgium through this dealer.",
+              "fr": "Les screens ne sont pas vendus en Belgique par ce revendeur."
+            }
+          },
+          {
+            "id": "screens-winter",
+            "target": {
+              "range": "screens"
+            },
+            "period": {
+              "from": "2027-01-01",
+              "to": "2027-02-28"
+            },
+            "mode": "block",
+            "reason": "season",
+            "message": "Screens cannot be ordered in January and February 2027."
+          },
+          {
+            "id": "no-heater",
+            "target": {
+              "product": "awning",
+              "property": "heater"
+            },
+            "mode": "block",
+            "reason": "not-offered",
+            "message": "Heaters are not in your contract."
+          },
+          {
+            "id": "no-led",
+            "target": {
+              "property": "led"
+            },
+            "mode": "hide",
+            "by": "dealer",
+            "reason": "dealer-choice",
+            "message": "We do not quote LED strips."
+          },
+          {
+            "id": "radio-gone",
+            "target": {
+              "property": "operation",
+              "value": "radio"
+            },
+            "mode": "block",
+            "reason": "discontinued",
+            "message": "Radio motor discontinued: choose the wired motor."
+          },
+          {
+            "id": "no-wood",
+            "target": {
+              "range": "awnings",
+              "property": "color",
+              "value": "wood"
+            },
+            "mode": "hide",
+            "reason": "not-offered",
+            "message": "Wood effect is not offered."
+          },
+          {
+            "id": "anthracite-delay",
+            "target": {
+              "property": "color",
+              "value": "anthracite"
+            },
+            "mode": "warn",
+            "by": "program",
+            "reason": "delay",
+            "message": "Anthracite: six weeks of delay."
+          }
+        ]
+      },
+      "context": {
+        "date": "2026-06-15"
+      },
+      "input": {
+        "product": "awning",
+        "values": {
+          "led": true
+        }
+      },
+      "expect": {
+        "status": "blocked",
+        "unitTotal": "1000.00",
+        "properties": {
+          "led": {
+            "visible": false,
+            "value": null
+          }
+        },
+        "messages": [
+          {
+            "code": "restricted",
+            "severity": "error",
+            "on": "led",
+            "restriction": "no-led",
+            "mode": "hide",
+            "by": "dealer",
+            "reason": "dealer-choice",
+            "text": "We do not quote LED strips."
+          }
+        ]
+      }
+    },
+    {
+      "id": "product-hidden",
+      "description": "The XL awning is hidden: not listed, and an item of it is blocked and flagged hidden.",
+      "conditions": {
+        "oqf": "0.1",
+        "supplier": "veltra",
+        "validFrom": "2026-01-01",
+        "validTo": "2027-12-31",
+        "codes": {
+          "std": {
+            "discounts": [
+              "40"
+            ],
+            "coefficient": "2"
+          }
+        },
+        "restrictions": [
+          {
+            "id": "no-xl",
+            "target": {
+              "product": "awning_xl"
+            },
+            "mode": "hide",
+            "reason": "not-offered"
+          },
+          {
+            "id": "screens-be",
+            "target": {
+              "range": "screens"
+            },
+            "markets": [
+              "BE"
+            ],
+            "mode": "block",
+            "reason": "market",
+            "message": {
+              "en": "Screens are not sold in Belgium through this dealer.",
+              "fr": "Les screens ne sont pas vendus en Belgique par ce revendeur."
+            }
+          },
+          {
+            "id": "screens-winter",
+            "target": {
+              "range": "screens"
+            },
+            "period": {
+              "from": "2027-01-01",
+              "to": "2027-02-28"
+            },
+            "mode": "block",
+            "reason": "season",
+            "message": "Screens cannot be ordered in January and February 2027."
+          },
+          {
+            "id": "no-heater",
+            "target": {
+              "product": "awning",
+              "property": "heater"
+            },
+            "mode": "block",
+            "reason": "not-offered",
+            "message": "Heaters are not in your contract."
+          },
+          {
+            "id": "no-led",
+            "target": {
+              "property": "led"
+            },
+            "mode": "hide",
+            "by": "dealer",
+            "reason": "dealer-choice",
+            "message": "We do not quote LED strips."
+          },
+          {
+            "id": "radio-gone",
+            "target": {
+              "property": "operation",
+              "value": "radio"
+            },
+            "mode": "block",
+            "reason": "discontinued",
+            "message": "Radio motor discontinued: choose the wired motor."
+          },
+          {
+            "id": "no-wood",
+            "target": {
+              "range": "awnings",
+              "property": "color",
+              "value": "wood"
+            },
+            "mode": "hide",
+            "reason": "not-offered",
+            "message": "Wood effect is not offered."
+          },
+          {
+            "id": "anthracite-delay",
+            "target": {
+              "property": "color",
+              "value": "anthracite"
+            },
+            "mode": "warn",
+            "by": "program",
+            "reason": "delay",
+            "message": "Anthracite: six weeks of delay."
+          }
+        ]
+      },
+      "context": {
+        "date": "2026-06-15"
+      },
+      "input": {
+        "product": "awning_xl"
+      },
+      "expect": {
+        "status": "blocked",
+        "hidden": true,
+        "messages": [
+          {
+            "code": "restricted",
+            "severity": "error",
+            "restriction": "no-xl",
+            "mode": "hide",
+            "reason": "not-offered"
+          }
+        ]
+      }
+    },
+    {
+      "id": "product-blocked-in-market",
+      "description": "In Belgium the screens are blocked (greyed out with a reason): the item is blocked, not hidden; the text is in the language of the input.",
+      "conditions": {
+        "oqf": "0.1",
+        "supplier": "veltra",
+        "validFrom": "2026-01-01",
+        "validTo": "2027-12-31",
+        "codes": {
+          "std": {
+            "discounts": [
+              "40"
+            ],
+            "coefficient": "2"
+          }
+        },
+        "restrictions": [
+          {
+            "id": "no-xl",
+            "target": {
+              "product": "awning_xl"
+            },
+            "mode": "hide",
+            "reason": "not-offered"
+          },
+          {
+            "id": "screens-be",
+            "target": {
+              "range": "screens"
+            },
+            "markets": [
+              "BE"
+            ],
+            "mode": "block",
+            "reason": "market",
+            "message": {
+              "en": "Screens are not sold in Belgium through this dealer.",
+              "fr": "Les screens ne sont pas vendus en Belgique par ce revendeur."
+            }
+          },
+          {
+            "id": "screens-winter",
+            "target": {
+              "range": "screens"
+            },
+            "period": {
+              "from": "2027-01-01",
+              "to": "2027-02-28"
+            },
+            "mode": "block",
+            "reason": "season",
+            "message": "Screens cannot be ordered in January and February 2027."
+          },
+          {
+            "id": "no-heater",
+            "target": {
+              "product": "awning",
+              "property": "heater"
+            },
+            "mode": "block",
+            "reason": "not-offered",
+            "message": "Heaters are not in your contract."
+          },
+          {
+            "id": "no-led",
+            "target": {
+              "property": "led"
+            },
+            "mode": "hide",
+            "by": "dealer",
+            "reason": "dealer-choice",
+            "message": "We do not quote LED strips."
+          },
+          {
+            "id": "radio-gone",
+            "target": {
+              "property": "operation",
+              "value": "radio"
+            },
+            "mode": "block",
+            "reason": "discontinued",
+            "message": "Radio motor discontinued: choose the wired motor."
+          },
+          {
+            "id": "no-wood",
+            "target": {
+              "range": "awnings",
+              "property": "color",
+              "value": "wood"
+            },
+            "mode": "hide",
+            "reason": "not-offered",
+            "message": "Wood effect is not offered."
+          },
+          {
+            "id": "anthracite-delay",
+            "target": {
+              "property": "color",
+              "value": "anthracite"
+            },
+            "mode": "warn",
+            "by": "program",
+            "reason": "delay",
+            "message": "Anthracite: six weeks of delay."
+          }
+        ]
+      },
+      "context": {
+        "date": "2026-06-15"
+      },
+      "input": {
+        "product": "zip_screen",
+        "market": "BE",
+        "language": "fr"
+      },
+      "expect": {
+        "status": "blocked",
+        "hidden": false,
+        "unitTotal": "800.00",
+        "messages": [
+          {
+            "code": "restricted",
+            "severity": "error",
+            "restriction": "screens-be",
+            "mode": "block",
+            "reason": "market",
+            "text": "Les screens ne sont pas vendus en Belgique par ce revendeur."
+          }
+        ]
+      }
+    },
+    {
+      "id": "product-other-market",
+      "description": "In France the restriction of Belgium does not apply.",
+      "conditions": {
+        "oqf": "0.1",
+        "supplier": "veltra",
+        "validFrom": "2026-01-01",
+        "validTo": "2027-12-31",
+        "codes": {
+          "std": {
+            "discounts": [
+              "40"
+            ],
+            "coefficient": "2"
+          }
+        },
+        "restrictions": [
+          {
+            "id": "no-xl",
+            "target": {
+              "product": "awning_xl"
+            },
+            "mode": "hide",
+            "reason": "not-offered"
+          },
+          {
+            "id": "screens-be",
+            "target": {
+              "range": "screens"
+            },
+            "markets": [
+              "BE"
+            ],
+            "mode": "block",
+            "reason": "market",
+            "message": {
+              "en": "Screens are not sold in Belgium through this dealer.",
+              "fr": "Les screens ne sont pas vendus en Belgique par ce revendeur."
+            }
+          },
+          {
+            "id": "screens-winter",
+            "target": {
+              "range": "screens"
+            },
+            "period": {
+              "from": "2027-01-01",
+              "to": "2027-02-28"
+            },
+            "mode": "block",
+            "reason": "season",
+            "message": "Screens cannot be ordered in January and February 2027."
+          },
+          {
+            "id": "no-heater",
+            "target": {
+              "product": "awning",
+              "property": "heater"
+            },
+            "mode": "block",
+            "reason": "not-offered",
+            "message": "Heaters are not in your contract."
+          },
+          {
+            "id": "no-led",
+            "target": {
+              "property": "led"
+            },
+            "mode": "hide",
+            "by": "dealer",
+            "reason": "dealer-choice",
+            "message": "We do not quote LED strips."
+          },
+          {
+            "id": "radio-gone",
+            "target": {
+              "property": "operation",
+              "value": "radio"
+            },
+            "mode": "block",
+            "reason": "discontinued",
+            "message": "Radio motor discontinued: choose the wired motor."
+          },
+          {
+            "id": "no-wood",
+            "target": {
+              "range": "awnings",
+              "property": "color",
+              "value": "wood"
+            },
+            "mode": "hide",
+            "reason": "not-offered",
+            "message": "Wood effect is not offered."
+          },
+          {
+            "id": "anthracite-delay",
+            "target": {
+              "property": "color",
+              "value": "anthracite"
+            },
+            "mode": "warn",
+            "by": "program",
+            "reason": "delay",
+            "message": "Anthracite: six weeks of delay."
+          }
+        ]
+      },
+      "context": {
+        "date": "2026-06-15"
+      },
+      "input": {
+        "product": "zip_screen",
+        "market": "FR"
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "800.00",
+        "purchaseTotal": "480.00",
+        "saleTotal": "960.00",
+        "messages": []
+      }
+    },
+    {
+      "id": "product-no-market",
+      "description": "Without a market a restriction that names markets does not apply: the evaluation is market-agnostic.",
+      "conditions": {
+        "oqf": "0.1",
+        "supplier": "veltra",
+        "validFrom": "2026-01-01",
+        "validTo": "2027-12-31",
+        "codes": {
+          "std": {
+            "discounts": [
+              "40"
+            ],
+            "coefficient": "2"
+          }
+        },
+        "restrictions": [
+          {
+            "id": "no-xl",
+            "target": {
+              "product": "awning_xl"
+            },
+            "mode": "hide",
+            "reason": "not-offered"
+          },
+          {
+            "id": "screens-be",
+            "target": {
+              "range": "screens"
+            },
+            "markets": [
+              "BE"
+            ],
+            "mode": "block",
+            "reason": "market",
+            "message": {
+              "en": "Screens are not sold in Belgium through this dealer.",
+              "fr": "Les screens ne sont pas vendus en Belgique par ce revendeur."
+            }
+          },
+          {
+            "id": "screens-winter",
+            "target": {
+              "range": "screens"
+            },
+            "period": {
+              "from": "2027-01-01",
+              "to": "2027-02-28"
+            },
+            "mode": "block",
+            "reason": "season",
+            "message": "Screens cannot be ordered in January and February 2027."
+          },
+          {
+            "id": "no-heater",
+            "target": {
+              "product": "awning",
+              "property": "heater"
+            },
+            "mode": "block",
+            "reason": "not-offered",
+            "message": "Heaters are not in your contract."
+          },
+          {
+            "id": "no-led",
+            "target": {
+              "property": "led"
+            },
+            "mode": "hide",
+            "by": "dealer",
+            "reason": "dealer-choice",
+            "message": "We do not quote LED strips."
+          },
+          {
+            "id": "radio-gone",
+            "target": {
+              "property": "operation",
+              "value": "radio"
+            },
+            "mode": "block",
+            "reason": "discontinued",
+            "message": "Radio motor discontinued: choose the wired motor."
+          },
+          {
+            "id": "no-wood",
+            "target": {
+              "range": "awnings",
+              "property": "color",
+              "value": "wood"
+            },
+            "mode": "hide",
+            "reason": "not-offered",
+            "message": "Wood effect is not offered."
+          },
+          {
+            "id": "anthracite-delay",
+            "target": {
+              "property": "color",
+              "value": "anthracite"
+            },
+            "mode": "warn",
+            "by": "program",
+            "reason": "delay",
+            "message": "Anthracite: six weeks of delay."
+          }
+        ]
+      },
+      "context": {
+        "date": "2026-06-15"
+      },
+      "input": {
+        "product": "zip_screen"
+      },
+      "expect": {
+        "status": "ok",
+        "messages": []
+      }
+    },
+    {
+      "id": "product-blocked-in-period",
+      "description": "On 15 January 2027 the screens are blocked by a restriction with a period.",
+      "conditions": {
+        "oqf": "0.1",
+        "supplier": "veltra",
+        "validFrom": "2026-01-01",
+        "validTo": "2027-12-31",
+        "codes": {
+          "std": {
+            "discounts": [
+              "40"
+            ],
+            "coefficient": "2"
+          }
+        },
+        "restrictions": [
+          {
+            "id": "no-xl",
+            "target": {
+              "product": "awning_xl"
+            },
+            "mode": "hide",
+            "reason": "not-offered"
+          },
+          {
+            "id": "screens-be",
+            "target": {
+              "range": "screens"
+            },
+            "markets": [
+              "BE"
+            ],
+            "mode": "block",
+            "reason": "market",
+            "message": {
+              "en": "Screens are not sold in Belgium through this dealer.",
+              "fr": "Les screens ne sont pas vendus en Belgique par ce revendeur."
+            }
+          },
+          {
+            "id": "screens-winter",
+            "target": {
+              "range": "screens"
+            },
+            "period": {
+              "from": "2027-01-01",
+              "to": "2027-02-28"
+            },
+            "mode": "block",
+            "reason": "season",
+            "message": "Screens cannot be ordered in January and February 2027."
+          },
+          {
+            "id": "no-heater",
+            "target": {
+              "product": "awning",
+              "property": "heater"
+            },
+            "mode": "block",
+            "reason": "not-offered",
+            "message": "Heaters are not in your contract."
+          },
+          {
+            "id": "no-led",
+            "target": {
+              "property": "led"
+            },
+            "mode": "hide",
+            "by": "dealer",
+            "reason": "dealer-choice",
+            "message": "We do not quote LED strips."
+          },
+          {
+            "id": "radio-gone",
+            "target": {
+              "property": "operation",
+              "value": "radio"
+            },
+            "mode": "block",
+            "reason": "discontinued",
+            "message": "Radio motor discontinued: choose the wired motor."
+          },
+          {
+            "id": "no-wood",
+            "target": {
+              "range": "awnings",
+              "property": "color",
+              "value": "wood"
+            },
+            "mode": "hide",
+            "reason": "not-offered",
+            "message": "Wood effect is not offered."
+          },
+          {
+            "id": "anthracite-delay",
+            "target": {
+              "property": "color",
+              "value": "anthracite"
+            },
+            "mode": "warn",
+            "by": "program",
+            "reason": "delay",
+            "message": "Anthracite: six weeks of delay."
+          }
+        ]
+      },
+      "context": {
+        "date": "2027-01-15"
+      },
+      "input": {
+        "product": "zip_screen",
+        "market": "FR"
+      },
+      "expect": {
+        "status": "blocked",
+        "messages": [
+          {
+            "code": "restricted",
+            "severity": "error",
+            "restriction": "screens-winter",
+            "mode": "block",
+            "reason": "season"
+          }
+        ]
+      }
+    },
+    {
+      "id": "discount-in-period",
+      "description": "An advantage of 5 % on the awnings from 1 September to 31 October 2026; on 15 October it applies after the 40 % of the conditions: 1300 x 0.6 x 0.95 = 741.00.",
+      "conditions": {
+        "oqf": "0.1",
+        "supplier": "veltra",
+        "validFrom": "2026-01-01",
+        "validTo": "2027-12-31",
+        "codes": {
+          "std": {
+            "discounts": [
+              "40"
+            ],
+            "coefficient": "2"
+          }
+        },
+        "restrictions": [
+          {
+            "id": "no-xl",
+            "target": {
+              "product": "awning_xl"
+            },
+            "mode": "hide",
+            "reason": "not-offered"
+          },
+          {
+            "id": "screens-be",
+            "target": {
+              "range": "screens"
+            },
+            "markets": [
+              "BE"
+            ],
+            "mode": "block",
+            "reason": "market",
+            "message": {
+              "en": "Screens are not sold in Belgium through this dealer.",
+              "fr": "Les screens ne sont pas vendus en Belgique par ce revendeur."
+            }
+          },
+          {
+            "id": "screens-winter",
+            "target": {
+              "range": "screens"
+            },
+            "period": {
+              "from": "2027-01-01",
+              "to": "2027-02-28"
+            },
+            "mode": "block",
+            "reason": "season",
+            "message": "Screens cannot be ordered in January and February 2027."
+          },
+          {
+            "id": "no-heater",
+            "target": {
+              "product": "awning",
+              "property": "heater"
+            },
+            "mode": "block",
+            "reason": "not-offered",
+            "message": "Heaters are not in your contract."
+          },
+          {
+            "id": "no-led",
+            "target": {
+              "property": "led"
+            },
+            "mode": "hide",
+            "by": "dealer",
+            "reason": "dealer-choice",
+            "message": "We do not quote LED strips."
+          },
+          {
+            "id": "radio-gone",
+            "target": {
+              "property": "operation",
+              "value": "radio"
+            },
+            "mode": "block",
+            "reason": "discontinued",
+            "message": "Radio motor discontinued: choose the wired motor."
+          },
+          {
+            "id": "no-wood",
+            "target": {
+              "range": "awnings",
+              "property": "color",
+              "value": "wood"
+            },
+            "mode": "hide",
+            "reason": "not-offered",
+            "message": "Wood effect is not offered."
+          },
+          {
+            "id": "anthracite-delay",
+            "target": {
+              "property": "color",
+              "value": "anthracite"
+            },
+            "mode": "warn",
+            "by": "program",
+            "reason": "delay",
+            "message": "Anthracite: six weeks of delay."
+          }
+        ]
+      },
+      "context": {
+        "date": "2026-10-15"
+      },
+      "agreements": [
+        {
+          "oqf": "0.1",
+          "agreement": {
+            "id": "autumn-2026",
+            "version": "1",
+            "validFrom": "2026-09-01",
+            "validTo": "2026-12-31"
+          },
+          "supplier": "veltra",
+          "tariff": {
+            "id": "veltra_shades"
+          },
+          "advantages": [
+            {
+              "id": "autumn-awnings",
+              "period": {
+                "from": "2026-09-01",
+                "to": "2026-10-31"
+              },
+              "target": {
+                "range": "awnings"
+              },
+              "effect": {
+                "discount": [
+                  5
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "input": {
+        "product": "awning",
+        "values": {
+          "operation": "motor",
+          "color": "white"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1300.00",
+        "purchaseTotal": "741.00",
+        "saleTotal": "1482.00",
+        "lines": [
+          {
+            "id": "base",
+            "purchase": "570.00",
+            "sale": "1140.00"
+          },
+          {
+            "id": "operation",
+            "purchase": "171.00",
+            "sale": "342.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "discount-out-of-period",
+      "description": "The same on 15 November 2026: the advantage has ended (out-of-period), only the 40 % of the conditions remains.",
+      "conditions": {
+        "oqf": "0.1",
+        "supplier": "veltra",
+        "validFrom": "2026-01-01",
+        "validTo": "2027-12-31",
+        "codes": {
+          "std": {
+            "discounts": [
+              "40"
+            ],
+            "coefficient": "2"
+          }
+        },
+        "restrictions": [
+          {
+            "id": "no-xl",
+            "target": {
+              "product": "awning_xl"
+            },
+            "mode": "hide",
+            "reason": "not-offered"
+          },
+          {
+            "id": "screens-be",
+            "target": {
+              "range": "screens"
+            },
+            "markets": [
+              "BE"
+            ],
+            "mode": "block",
+            "reason": "market",
+            "message": {
+              "en": "Screens are not sold in Belgium through this dealer.",
+              "fr": "Les screens ne sont pas vendus en Belgique par ce revendeur."
+            }
+          },
+          {
+            "id": "screens-winter",
+            "target": {
+              "range": "screens"
+            },
+            "period": {
+              "from": "2027-01-01",
+              "to": "2027-02-28"
+            },
+            "mode": "block",
+            "reason": "season",
+            "message": "Screens cannot be ordered in January and February 2027."
+          },
+          {
+            "id": "no-heater",
+            "target": {
+              "product": "awning",
+              "property": "heater"
+            },
+            "mode": "block",
+            "reason": "not-offered",
+            "message": "Heaters are not in your contract."
+          },
+          {
+            "id": "no-led",
+            "target": {
+              "property": "led"
+            },
+            "mode": "hide",
+            "by": "dealer",
+            "reason": "dealer-choice",
+            "message": "We do not quote LED strips."
+          },
+          {
+            "id": "radio-gone",
+            "target": {
+              "property": "operation",
+              "value": "radio"
+            },
+            "mode": "block",
+            "reason": "discontinued",
+            "message": "Radio motor discontinued: choose the wired motor."
+          },
+          {
+            "id": "no-wood",
+            "target": {
+              "range": "awnings",
+              "property": "color",
+              "value": "wood"
+            },
+            "mode": "hide",
+            "reason": "not-offered",
+            "message": "Wood effect is not offered."
+          },
+          {
+            "id": "anthracite-delay",
+            "target": {
+              "property": "color",
+              "value": "anthracite"
+            },
+            "mode": "warn",
+            "by": "program",
+            "reason": "delay",
+            "message": "Anthracite: six weeks of delay."
+          }
+        ]
+      },
+      "context": {
+        "date": "2026-11-15"
+      },
+      "agreements": [
+        {
+          "oqf": "0.1",
+          "agreement": {
+            "id": "autumn-2026",
+            "version": "1",
+            "validFrom": "2026-09-01",
+            "validTo": "2026-12-31"
+          },
+          "supplier": "veltra",
+          "tariff": {
+            "id": "veltra_shades"
+          },
+          "advantages": [
+            {
+              "id": "autumn-awnings",
+              "period": {
+                "from": "2026-09-01",
+                "to": "2026-10-31"
+              },
+              "target": {
+                "range": "awnings"
+              },
+              "effect": {
+                "discount": [
+                  5
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "input": {
+        "product": "awning",
+        "values": {
+          "operation": "motor",
+          "color": "white"
+        }
+      },
+      "expect": {
+        "status": "ok",
+        "unitTotal": "1300.00",
+        "purchaseTotal": "780.00",
+        "saleTotal": "1560.00",
+        "lines": [
+          {
+            "id": "base",
+            "purchase": "600.00",
+            "sale": "1200.00"
+          },
+          {
+            "id": "operation",
+            "purchase": "180.00",
+            "sale": "360.00"
+          }
+        ]
+      }
+    }
+  ]
+}

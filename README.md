@@ -78,7 +78,7 @@ node guides/tools/check-ai-brief.mjs                 # every JSON example of the
 1. **One result everywhere.** Evaluation is a pure function, in decimal arithmetic, checked by conformance cases shipped with each tariff.
 2. **Nothing silent.** No value is selected, corrected or priced at zero without the tariff saying so.
 3. **The tariff describes, the program displays.** No screen layout in the format.
-4. **Dealer conditions stay outside.** Discounts and coefficients are applied line by line, per discount code.
+4. **Dealer conditions stay outside.** Discounts and coefficients are applied line by line, per discount code. So do the supplier agreements (promotions, net prices, a franco), which act on the purchase price only.
 5. **Designed from the trade**, not from any existing proprietary format.
 6. **A published version never changes.** A correction is a new version.
 

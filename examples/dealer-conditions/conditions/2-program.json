@@ -1,0 +1,13 @@
+{
+  "oqf": "0.1",
+  "id": "buying-group",
+  "layer": "program",
+  "supplier": "veltra",
+  "codes": {
+    "*": {
+      "discounts": [
+        "3"
+      ]
+    }
+  }
+}

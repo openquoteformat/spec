@@ -14,6 +14,10 @@ width × height, installation type, slat material and colour, operation.
 | Operation | `operation` | `strap`, `crank`, `motor.wired`, `motor.radio`, `motor.solar` |
 | Order-stage | — | `operation.side`, `cable.exit`, `motor.brand` |
 
+## Built into a window
+
+A roller shutter that is made and delivered built into a window (`roller-shutter/integrated`, mounting `integrated`) is a **component of the window or of a bay block** with `"assembly": "integrated"` (spec §6), not a second article: see [Bay block in the window profile](window.md#bay-block-a-window-with-an-integrated-shutter) and the presentation rules of spec §12.4. A shutter sold alone has no `assembly`.
+
 ## Plain-language examples
 | Trade term | Plain wording |
 |---|---|

@@ -19,6 +19,16 @@ width × projection, roof type, structure colour, side elements, motorisation, l
 - **Added**: `screen` product in a side slot, dimensions inherited.
 - **Alone**: `screen` product with entered dimensions.
 
+The **Added** form is a component, and it states its `assembly` (spec §6) according to the manufacturer: `"supplied"` when the screens are delivered with the pergola in the same item and fitted on site (the usual case), `"integrated"` when the manufacturer builds them into the structure (the box in the beam, the guides in the posts) and delivers the pergola with them. When the source does not say, use no `assembly` and ask. A pergola with a side screen on each side is one component with `positions`:
+
+```json
+{ "id": "side_screen", "semantic": "screen", "accepts": ["screen_zip"], "positions": ["left", "right"],
+  "assembly": "supplied",
+  "bind": { "width": { "expr": "projection - 120", "locked": true } } }
+```
+
+The screens are part of the pergola article, shown under it with the wording of the `assembly` ("with 2 side screens, supplied"); their quantity is **per pergola** (the `quantity` of the instance, 2 screens in one place), and the price of the article is the unit total of the pergola, which includes them (spec §12.4). A screen **Alone** is its own article.
+
 ## Plain-language examples
 | Trade term | Plain wording |
 |---|---|

@@ -9,22 +9,21 @@ The OpenQuote Format (OQF) specification, version 0.1 (working draft): an open f
 ## Repository map
 
 - `spec/0.1/`: the specification, by language. `en/` holds the only normative text, in English: `part-0-foundations.md`, `oqf-0.1.md` (Part 1, core), `part-2-order.md`, and `notes/` (design notes and open issues, not normative). `fr/` holds the private French mirrors. The specification is maintained in English only; another language would be a sibling folder named by language code. `spec/0.1/README.md` = index.
-- `schemas/0.1/`: JSON Schemas (draft 2020-12) of tariff, manifest, conditions, cases, order, acknowledgement, result; `check.mjs` checks them against the reader and the fixtures.
-- `examples/`: `roller-shutter/`, `pergola/` (with `order.json`), `window/` and `entrance-door/` (visuals for the 3D renderer), `bicycle/` (English and German inline), `kitchen-cabinet/`, `bathroom-vanity/`, `office-bench/`, `fitted-wardrobe/` (furniture made of products, visuals for the 3D renderer), `car/` (a trim to choose first, option packs written in 0.1, visual for the 3D renderer), `showcase/` (a package with a `manifest.json`: one simple and one complete product per product family, English and French inline, catalogues `de` and `fr-BE`; their `README.md` maps each feature to where it is shown). `window/` also carries `translations/` (catalogues `fr-BE`, `nl-BE`) and markets FR and BE. Each has `tariff.json` and hand-computed `cases.json`.
-- `conformance/0.1/`: `valid/` (a reader must accept and evaluate) and `invalid/` (a validator must refuse, one reason each, named `rule-N-...`).
+- `schemas/0.1/`: JSON Schemas (draft 2020-12) of tariff, manifest, conditions, agreement, cases, order, acknowledgement, result; `check.mjs` checks them against the reader and the fixtures.
+- `examples/`: `roller-shutter/`, `pergola/` (with `order.json`), `window/` and `entrance-door/` (visuals for the 3D renderer), `bicycle/` (English and German inline), `supplier-agreements/` (agreements, with their scenarios), `kitchen-cabinet/`, `bathroom-vanity/`, `office-bench/`, `fitted-wardrobe/` (furniture made of products, visuals for the 3D renderer), `car/` (a trim to choose first, option packs written in 0.1, visual for the 3D renderer), `showcase/` (a package with a `manifest.json`: one simple and one complete product per product family, English and French inline, catalogues `de` and `fr-BE`; their `README.md` maps each feature to where it is shown). `window/` also carries `translations/` (catalogues `fr-BE`, `nl-BE`) and markets FR and BE. Each has `tariff.json` and hand-computed `cases.json`.
+- `conformance/0.1/`: `valid/` (a reader must accept and evaluate), `invalid/` (a validator must refuse, one reason each, named `rule-N-...`) and `invalid-agreements/` (the same for supplier agreements, rule 12; kept apart because `invalid/` holds tariffs).
 - `profiles/`: per product type profiles (`*.md`) and `vocabulary.json` (shared semantic codes, English and German wording).
 - `guides/`: guides; `ai-brief.md` has JSON examples that `guides/tools/check-ai-brief.mjs` checks.
-- Files named `*.fr.md` are private translations: they are excluded from publication. Do not link to them from English files. The French files of the specification (`spec/0.1/fr/`, Parts 0, 1, 2) and of `guides/ai-brief` mirror the English ones section by section: a change to the English text is mirrored in them.
 
 ## Commands
 
 Expected sibling layout: `../tools` (and `../agent-kit`).
 
 ```bash
-(cd ../tools/reader && node --test)                    # 388 pass: unit tests, the whole conformance suite, the examples
-(cd ../tools/viewer && node --test)                    # 22 pass
-node guides/tools/check-ai-brief.mjs                   # "127 examples checked ... 0 problem(s)"
-(cd schemas/0.1 && npm install --no-save ajv@8 && node check.mjs)   # "530 checks passed, 0 failed"
+(cd ../tools/reader && node --test)                    # 551 pass: unit tests, the whole conformance suite, the examples
+(cd ../tools/viewer && node --test)                    # 23 pass
+node guides/tools/check-ai-brief.mjs                   # "139 examples checked ... 0 problem(s)"
+(cd schemas/0.1 && npm install --no-save ajv@8 && node check.mjs)   # "669 checks passed, 0 failed"
 node ../agent-kit/selftest.mjs                         # "all checks pass" (uses the example and the vocabulary)
 ```
 

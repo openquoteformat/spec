@@ -13,7 +13,8 @@
         "date": { "$ref": "tariff.schema.json#/$defs/isoDate" },
         "reference": { "type": "string" },
         "requestedDelivery": { "$ref": "tariff.schema.json#/$defs/isoDate" },
-        "comment": { "type": "string" }
+        "comment": { "type": "string" },
+        "market": { "description": "Part 2 section 2: the market of the basket lines and rules (Part 1 section 9.9).", "anyOf": [ { "$ref": "tariff.schema.json#/$defs/countryCode" }, { "type": "null" } ] }
       },
       "required": ["id", "date"],
       "patternProperties": { "^x-": {} },
@@ -65,6 +66,38 @@
         "patternProperties": { "^x-": {} },
         "additionalProperties": false
       }
+    },
+    "basket": {
+      "description": "Part 2 section 2: the lines the tariff defines for the order as a whole (Part 1 section 9.9).",
+      "type": "object",
+      "properties": {
+        "lines": { "$ref": "result.schema.json#/$defs/basketResult/properties/lines" },
+        "itemsTotal": { "$ref": "result.schema.json#/$defs/basketResult/properties/itemsTotal" },
+        "total": { "$ref": "result.schema.json#/$defs/basketResult/properties/total" }
+      },
+      "required": ["lines", "itemsTotal", "total"],
+      "patternProperties": { "^x-": {} },
+      "additionalProperties": false
+    },
+    "agreements": {
+      "description": "Part 2 section 2: the supplier agreements the dealer's program applied (Part 1 section 13.1), with the codes typed. The supplier recalculates with its own.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "tariff.schema.json#/$defs/key" },
+          "version": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "codes": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+        },
+        "required": ["id", "version"],
+        "patternProperties": { "^x-": {} },
+        "additionalProperties": false
+      }
+    },
+    "purchaseTotal": {
+      "description": "Part 2 section 2: the purchase total the dealer's program obtained with the conditions and the agreements; informative.",
+      "$ref": "tariff.schema.json#/$defs/decimalString"
     }
   },
   "required": ["oqf", "order", "supplier", "dealer", "tariff", "items"],

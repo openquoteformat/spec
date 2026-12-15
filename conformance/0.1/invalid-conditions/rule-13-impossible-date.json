@@ -1,0 +1,26 @@
+{
+  "oqf": "0.1",
+  "supplier": "veltra",
+  "validFrom": "2026-01-01",
+  "validTo": "2026-12-31",
+  "codes": {
+    "std": {
+      "discounts": [
+        "40"
+      ],
+      "coefficient": "2"
+    }
+  },
+  "restrictions": [
+    {
+      "id": "r1",
+      "target": {
+        "product": "awning"
+      },
+      "mode": "block",
+      "period": {
+        "to": "2026-02-30"
+      }
+    }
+  ]
+}

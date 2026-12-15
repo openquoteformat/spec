@@ -110,7 +110,7 @@
     },
     {
       "id": "w2-two-sashes-shutter",
-      "description": "Two sashes 1800 x 1400, anthracite outside (+8 % of base), frosted glass (28 per m2 x 2.52 = 70.56), handle at 900. A radio roller shutter with a chamfered box (+14) in anthracite slats is a component: its box sits above the window (visual mount top). Weights: window 72.38 + shutter 15.876 = 88.256 kg.",
+      "description": "Two sashes 1800 x 1400, anthracite outside (+8 % of base), frosted glass (28 per m2 x 2.52 = 70.56), handle at 900. A radio roller shutter with a chamfered box (+14) in anthracite slats is a component: its box sits above the window (visual mount top). Weights: window 72.38 + shutter 15.876 = 88.256 kg. The shutter is an instance with assembly \"integrated\": it is part of the window article, not an article of its own, and the unit total of the window (827.64 own lines + 485.00 shutter) already includes it.",
       "input": {
         "product": "pvc_2",
         "values": {

@@ -1,0 +1,109 @@
+{
+  "oqf": "0.1",
+  "id": "veltra-dealers-2027",
+  "layer": "supplier",
+  "supplier": "veltra",
+  "validFrom": "2026-12-01",
+  "validTo": "2027-12-31",
+  "codes": {
+    "pergola": {
+      "discounts": [
+        "35"
+      ],
+      "coefficient": "1.8"
+    },
+    "accessory": {
+      "discounts": [
+        "20"
+      ],
+      "coefficient": "2"
+    },
+    "*": {
+      "discounts": [
+        "30"
+      ],
+      "coefficient": "1.7"
+    }
+  },
+  "restrictions": [
+    {
+      "id": "xl-certified",
+      "target": {
+        "product": "pergola_xl"
+      },
+      "mode": "block",
+      "reason": "certified-dealers",
+      "message": {
+        "en": "Pergola XL: certified dealers only.",
+        "fr": "Pergola XL : réservée aux revendeurs certifiés."
+      }
+    },
+    {
+      "id": "heating-certified",
+      "target": {
+        "product": "pergola",
+        "property": "heating"
+      },
+      "mode": "block",
+      "reason": "certified-dealers",
+      "message": {
+        "en": "The heater is installed by certified dealers only.",
+        "fr": "Le chauffage est posé par les revendeurs certifiés seulement."
+      }
+    },
+    {
+      "id": "screens-be",
+      "target": {
+        "range": "screens"
+      },
+      "markets": [
+        "BE"
+      ],
+      "mode": "block",
+      "reason": "market",
+      "message": {
+        "en": "Screens are not sold in Belgium.",
+        "fr": "Les screens ne sont pas vendus en Belgique."
+      }
+    },
+    {
+      "id": "anthracite-stop",
+      "target": {
+        "property": "color",
+        "value": "anthracite"
+      },
+      "mode": "block",
+      "reason": "discontinued",
+      "message": {
+        "en": "Anthracite is discontinued.",
+        "fr": "L’anthracite n’est plus fabriqué."
+      }
+    },
+    {
+      "id": "bronze-delay",
+      "target": {
+        "property": "color",
+        "value": "bronze"
+      },
+      "mode": "warn",
+      "reason": "delay",
+      "message": {
+        "en": "Bronze: eight weeks of delay.",
+        "fr": "Bronze : huit semaines de délai."
+      }
+    },
+    {
+      "id": "striped-delay",
+      "target": {
+        "property": "fabric",
+        "value": "striped"
+      },
+      "mode": "warn",
+      "reason": "delay",
+      "message": {
+        "en": "Striped fabric: six weeks of delay.",
+        "fr": "Toile rayée : six semaines de délai."
+      }
+    }
+  ]
+}

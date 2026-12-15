@@ -1,0 +1,15 @@
+{
+  "oqf": "0.1",
+  "agreement": { "id": "loyalty-2026", "version": "1",
+                 "label": { "en": "Loyalty bonus 2026", "fr": "Bonus fidélité 2026" },
+                 "validFrom": "2026-01-01", "validTo": "2026-12-31" },
+  "supplier": "demo",
+  "tariff": { "id": "demo_screens" },
+  "advantages": [
+    { "id": "loyalty-screens",
+      "label": { "en": "Loyalty: screens", "fr": "Fidélité : stores" },
+      "target": { "range": "screens" },
+      "effect": { "discount": [8] },
+      "combine": { "mode": "best", "group": "season" } }
+  ]
+}

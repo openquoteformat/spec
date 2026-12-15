@@ -1,0 +1,132 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "veltra_shades",
+    "version": "2026.1",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "veltra",
+    "name": "Veltra Shading (fictitious)"
+  },
+  "discountCodes": [
+    {
+      "id": "std"
+    }
+  ],
+  "ranges": [
+    {
+      "id": "awnings",
+      "label": "Awnings",
+      "products": [
+        "awning",
+        "awning_xl"
+      ]
+    },
+    {
+      "id": "screens",
+      "label": "Screens",
+      "products": [
+        "zip_screen"
+      ]
+    }
+  ],
+  "products": {
+    "awning": {
+      "label": "Awning",
+      "properties": [
+        {
+          "id": "operation",
+          "type": "choice",
+          "label": "Operation",
+          "default": "manual",
+          "values": [
+            {
+              "id": "manual",
+              "label": "Crank"
+            },
+            {
+              "id": "motor",
+              "label": "Wired motor",
+              "price": "300.00"
+            },
+            {
+              "id": "radio",
+              "label": "Radio motor",
+              "price": "450.00"
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "type": "choice",
+          "label": "Frame colour",
+          "default": [
+            "wood",
+            "white"
+          ],
+          "values": [
+            {
+              "id": "white",
+              "label": "White"
+            },
+            {
+              "id": "anthracite",
+              "label": "Anthracite",
+              "price": "50.00"
+            },
+            {
+              "id": "wood",
+              "label": "Wood effect",
+              "price": "120.00"
+            }
+          ]
+        },
+        {
+          "id": "heater",
+          "type": "boolean",
+          "label": "Heater",
+          "price": "400.00"
+        },
+        {
+          "id": "led",
+          "type": "boolean",
+          "label": "LED strip",
+          "price": "250.00"
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Awning",
+          "price": "1000.00"
+        }
+      ]
+    },
+    "awning_xl": {
+      "label": "Awning XL",
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Awning XL",
+          "price": "1500.00"
+        }
+      ]
+    },
+    "zip_screen": {
+      "label": "Zip screen",
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Zip screen",
+          "price": "800.00"
+        }
+      ]
+    }
+  }
+}
