@@ -1,0 +1,36 @@
+{
+  "id": "catalogue",
+  "name": "Catalogue price list",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "Helvetica, Arial, sans-serif",
+    "--oqf-size": "10pt",
+    "--oqf-small-size": "8pt",
+    "--oqf-grid-size": "9pt",
+    "--oqf-title-size": "20pt",
+    "--oqf-title-weight": "700",
+    "--oqf-title-rule": "0",
+    "--oqf-accent-color": "#0e6b5c",
+    "--oqf-title-color": "#ffffff",
+    "--oqf-text-color": "#1f2933",
+    "--oqf-footer-color": "#6b7785",
+    "--oqf-grid-rule": "0",
+    "--oqf-grid-head-bg": "#dcefe9",
+    "--oqf-margin-top": "16mm",
+    "--oqf-margin-bottom": "16mm",
+    "--oqf-margin-left": "16mm",
+    "--oqf-margin-right": "16mm"
+  },
+  "show": {
+    "cover": true,
+    "contents": true,
+    "options": true,
+    "images": true,
+    "thumbnail_price": true
+  },
+  "layout": {
+    "thumbnails": "cards"
+  }
+}

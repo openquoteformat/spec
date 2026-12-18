@@ -1,0 +1,21 @@
+{
+  "id": "product-sheet",
+  "name": "Product sheet (magazine)",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "Inter, Helvetica, sans-serif",
+    "--oqf-text-color": "#261a29",
+    "--oqf-accent-color": "#4a2f4f"
+  },
+  "paper": "A4-portrait",
+  "show": {
+    "cover": false,
+    "contents": false
+  },
+  "footer": {
+    "left": "Tessaly",
+    "right": "{pagination}"
+  }
+}

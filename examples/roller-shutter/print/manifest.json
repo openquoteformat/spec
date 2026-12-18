@@ -1,0 +1,116 @@
+{
+  "print": "0.2",
+  "id": "roller-shutter-print",
+  "name": {
+    "en": "Aldermere: print models",
+    "fr": "Aldermere : modèles d’impression"
+  },
+  "version": "1.0.0",
+  "description": {
+    "en": "Fictitious brand Aldermere: a classic price list, a modern product sheet and a catalogue for the roller-shutter example.",
+    "fr": "Marque fictive Aldermere : une liste de prix classique, une fiche produit moderne et un catalogue pour l’exemple des volets roulants."
+  },
+  "defaultLocale": "en",
+  "locales": [
+    "en",
+    "fr"
+  ],
+  "target": {
+    "tariff": "demo_shutters",
+    "versions": ">=2026.1 <2027"
+  },
+  "page": {
+    "size": "A4",
+    "orientation": "portrait",
+    "formats": [
+      "A4"
+    ]
+  },
+  "models": [
+    {
+      "id": "price-list",
+      "label": {
+        "en": "Price list (classic)",
+        "fr": "Liste de prix (classique)"
+      },
+      "pattern": "price-list",
+      "scopes": [
+        "tariff"
+      ],
+      "default": true,
+      "path": "models/price-list/",
+      "page": {
+        "size": "A4",
+        "orientation": "portrait"
+      },
+      "template": "main.liquid",
+      "rights": [
+        "price.compute",
+        "tariff.read"
+      ]
+    },
+    {
+      "id": "product-sheet",
+      "label": {
+        "en": "Product sheet (modern)",
+        "fr": "Fiche produit (moderne)"
+      },
+      "pattern": "product-sheet",
+      "scopes": [
+        "product"
+      ],
+      "path": "models/product-sheet/",
+      "page": {
+        "size": "A4",
+        "orientation": "portrait"
+      },
+      "template": "main.liquid",
+      "rights": [
+        "price.compute",
+        "tariff.read"
+      ]
+    },
+    {
+      "id": "catalogue",
+      "label": {
+        "en": "Catalogue",
+        "fr": "Catalogue"
+      },
+      "pattern": "catalogue",
+      "scopes": [
+        "tariff"
+      ],
+      "path": "models/catalogue/",
+      "page": {
+        "size": "A4",
+        "orientation": "portrait"
+      },
+      "pages": [
+        "pages/01-cover.md",
+        "pages/02-welcome.md",
+        "pages/03-range.md",
+        "pages/04-vr_alu37.md",
+        "pages/05-vr_alu46.md",
+        "pages/06-contact.md"
+      ],
+      "rights": [
+        "price.compute",
+        "tariff.read"
+      ]
+    }
+  ],
+  "rights": [
+    "tariff.read",
+    "price.compute"
+  ],
+  "libs": [
+    {
+      "id": "qrcode-generator",
+      "role": "qrcode",
+      "version": "1.4.4",
+      "license": "MIT",
+      "path": "libs/qrcode.min.js",
+      "sha256": "45b6a8e93252bab5cc9cc161bd96be7eb7b765ce98979e812ec57ddf6db5752a"
+    }
+  ]
+}

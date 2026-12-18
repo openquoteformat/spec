@@ -1,0 +1,21 @@
+{
+  "id": "price-list",
+  "name": "Price list (classic)",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "Gloock, Georgia, serif",
+    "--oqf-text-color": "#2a1d1a",
+    "--oqf-accent-color": "#7a2e2a"
+  },
+  "paper": "A4-portrait",
+  "show": {
+    "cover": true,
+    "contents": true
+  },
+  "footer": {
+    "left": "Brannock",
+    "right": "{pagination}"
+  }
+}

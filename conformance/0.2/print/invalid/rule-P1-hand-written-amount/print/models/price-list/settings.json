@@ -1,0 +1,9 @@
+{
+  "id": "price-list",
+  "name": "Price list",
+  "paper": "A4-portrait",
+  "footer": {
+    "left": "Delivery 160 € excl. VAT",
+    "right": "{pagination}"
+  }
+}

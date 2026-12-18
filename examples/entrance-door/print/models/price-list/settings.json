@@ -1,0 +1,21 @@
+{
+  "id": "price-list",
+  "name": "Price list (classic)",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "\"Crimson Pro\", Georgia, serif",
+    "--oqf-text-color": "#231f1c",
+    "--oqf-accent-color": "#2f2a26"
+  },
+  "paper": "A4-portrait",
+  "show": {
+    "cover": true,
+    "contents": true
+  },
+  "footer": {
+    "left": "Harrowdene",
+    "right": "{pagination}"
+  }
+}

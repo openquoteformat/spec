@@ -1,0 +1,248 @@
+{
+  "oqf": "0.2",
+  "tariff": {
+    "id": "demo_car",
+    "version": "2026.1"
+  },
+  "modules": [
+    "print"
+  ],
+  "files": [
+    {
+      "path": "cases.json",
+      "sha256": "0f2e77a09d692869c644005bb889db92978f071484993f0b5debad0d1086dc85"
+    },
+    {
+      "path": "media/adaptive-cruise-no.svg",
+      "sha256": "a97a82c9436dbe47114d8caff62072b272c6a4a3bd36ddaa15c291a952fbeda2"
+    },
+    {
+      "path": "media/adaptive-cruise-yes.svg",
+      "sha256": "fc52c1b79842580c95b1f06b7b4364af0de739e6119ef38161df30e1d2e45422"
+    },
+    {
+      "path": "media/engine-hybrid.svg",
+      "sha256": "5d51b6f661b2920956168248687afdd54de6f73750ad08e149349e87ce1f7db8"
+    },
+    {
+      "path": "media/engine-petrol.svg",
+      "sha256": "8c57361f365527b11258a5b48c5fe9bd462bd8521379310ee0deb15b43ec1911"
+    },
+    {
+      "path": "media/headlights-halogen.svg",
+      "sha256": "fc0cf7793a0e625b4a11af36c89817defaf89e7b72c5419c429a591ce19e6b09"
+    },
+    {
+      "path": "media/headlights-led.svg",
+      "sha256": "0590e6ea052a9b6ecd6a99ffb7f7850c847470a0f85376d5bafcc5fcd5e09c99"
+    },
+    {
+      "path": "media/heated-seats-no.svg",
+      "sha256": "c793d9f86382229e3389f75e36a4de1ba9c477956731f26b19e28490fe7bb25e"
+    },
+    {
+      "path": "media/heated-seats-yes.svg",
+      "sha256": "27d56c26e676086ba044ec4ea2f594fe8ca7dc9256d10f643ad44bdf8eb55504"
+    },
+    {
+      "path": "media/heated-wheel-no.svg",
+      "sha256": "ea305b0c246e7e4b42c711c0c9ee20449df97a69f6f534f7e90c7dc7227d52c9"
+    },
+    {
+      "path": "media/heated-wheel-yes.svg",
+      "sha256": "1520633948b36bbec0998e3872a558261471ff26c3519bfd52ec2dcb5755d50c"
+    },
+    {
+      "path": "media/navigation-no.svg",
+      "sha256": "9bfcea453b3ea1fd61d7c7a67c1684c013f34ee4f8bc4b35f7fb4a505057c9b0"
+    },
+    {
+      "path": "media/navigation-yes.svg",
+      "sha256": "820ea710beeb17284806bb93211d2c57fa9c8241bfb758a93800267a0ecf19b5"
+    },
+    {
+      "path": "media/roof-panoramic.svg",
+      "sha256": "e39c5a3f448ba35a6d71e05937d63d629299135312c6e7479105704595d027fe"
+    },
+    {
+      "path": "media/roof-standard.svg",
+      "sha256": "29f2c38d6cc09808664f952a40e5cd125342062ac32d93b6b758de8e0a6014b2"
+    },
+    {
+      "path": "media/roof-sunroof.svg",
+      "sha256": "e563134dd9aa105c27dd321431941a2749f573dbe0febeb65276b4b218db21b2"
+    },
+    {
+      "path": "media/sport-seats-no.svg",
+      "sha256": "38bfd4a01ffae0ef63c50a6adeeee741c210653a120bbf2df3c7e2f83bc54824"
+    },
+    {
+      "path": "media/sport-seats-yes.svg",
+      "sha256": "3ff85e8e618a1868db4540462cf321c5ee772df877d6d9e0c6e0d5e36a404758"
+    },
+    {
+      "path": "media/tinted-windows-no.svg",
+      "sha256": "b4af18a1d02e6c49430e45d62725d6c61704c3527d0bed703a79115690a263ce"
+    },
+    {
+      "path": "media/tinted-windows-yes.svg",
+      "sha256": "c119d0495950df426f840efd56efd1c846814ebfd19612400d0709e881e3e9f2"
+    },
+    {
+      "path": "media/trim-essential.svg",
+      "sha256": "43ccc6dd036d1b4671073b11fb25a341693a1dc5ddf998a2392d2d120fa5d6f8"
+    },
+    {
+      "path": "media/trim-medium.svg",
+      "sha256": "786ae3f67a79a2e17e2bc4154793f2a97e2aa87408f2528bb38b0f948868d547"
+    },
+    {
+      "path": "media/trim-premium.svg",
+      "sha256": "edcc8c78597d071faee19e8f299099a58ff3a4577abc06df1185d2deb828f0eb"
+    },
+    {
+      "path": "media/wheels-r16.svg",
+      "sha256": "1bde85b85f73b6c08e33ee76c00253e68a5c6cb651617cb3f5335cd4a520d37c"
+    },
+    {
+      "path": "media/wheels-r17.svg",
+      "sha256": "6e2b280ac030f95dd51b34f8ea19b058ea4218d5f357c52dd723329c414d86c4"
+    },
+    {
+      "path": "media/wheels-r18.svg",
+      "sha256": "a155a2e658216171d4b9705e605086f3d5e1cd32352347615446fff4e0de209d"
+    },
+    {
+      "path": "media/wheels-r19.svg",
+      "sha256": "2db04c106d9200dc2f794a978644d358bba92b85b277f9ebab08882a62f8147f"
+    },
+    {
+      "path": "print/fonts/BigShoulders-Bold.woff2",
+      "sha256": "3221f3703d17523d0031745cca9a4cf9b17f14beb8201d1f616589602925eaf8"
+    },
+    {
+      "path": "print/fonts/BigShoulders-OFL.txt",
+      "sha256": "fbc746aabf0eb1847dfd92e2efc4596d79fa897d60b8e64062a22f585508fb3f"
+    },
+    {
+      "path": "print/fonts/InstrumentSans-Bold.woff2",
+      "sha256": "d460fd4fd55d8337b4190b0cb98800391c68f6d3db9aacf88cf9da438d9f78ad"
+    },
+    {
+      "path": "print/fonts/InstrumentSans-OFL.txt",
+      "sha256": "bf4dc6d13a8cccd4807133c77a1ee9619a16b92cb23322258725ab6731c2f6e5"
+    },
+    {
+      "path": "print/fonts/InstrumentSans-Regular.woff2",
+      "sha256": "db2c8e7ac41e153faa538910ec8f2a6939ec76a4e1f7081ca1a63fc2a82cd2f6"
+    },
+    {
+      "path": "print/fonts/README.txt",
+      "sha256": "8bac0bb761dada6d194929c6be59a47d6603e582f61cc8231b24aa58610bc749"
+    },
+    {
+      "path": "print/images/car.svg",
+      "sha256": "9205ec115c863caa5f771381a41813f43fc6616626f42ee97ff23d87c1c295bb"
+    },
+    {
+      "path": "print/images/logo.svg",
+      "sha256": "6ca4fa727bdcc4dfdbe57b4cf0b8d74dbe69ba93479808aed0acda1b614bc719"
+    },
+    {
+      "path": "print/libs/qrcode.min.js",
+      "sha256": "45b6a8e93252bab5cc9cc161bd96be7eb7b765ce98979e812ec57ddf6db5752a"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/01-cover.md",
+      "sha256": "6eba7e6bdbcdfb4ced24ea93079b09a848a4cba4f52a9c36b212d9de6ea42ee5"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/02-welcome.md",
+      "sha256": "de479d9ef3cca4ea1e22db6145c5e90dd7c94765a9f67b5b6a8c22b8e643a617"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/03-range.md",
+      "sha256": "581363ea92f950fc1f679442ba9cb548890165243cbd43abdf787e82af79fdbb"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/04-sedan.md",
+      "sha256": "97149f9e97ba1bf7f1a62611d104ca5d2d957130193dd14b0d1ffd3fa89300e4"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/05-contact.md",
+      "sha256": "5cb18655f950c171f943cfd681cd7f37af3d4373bd230be4c4bc79d51c9ff33c"
+    },
+    {
+      "path": "print/manifest.json",
+      "sha256": "99f4627837931d06937debb4c34f5ae2188320fb050141ca414ecf8f2bc828e0"
+    },
+    {
+      "path": "print/models/catalogue/pages/01-cover.md",
+      "sha256": "327ca47868b4c469692df0c9ee7d9ccac86a9db3580f8806217f9f4a8423b37b"
+    },
+    {
+      "path": "print/models/catalogue/pages/02-welcome.md",
+      "sha256": "3cef7a60794d8aca98b94d79643cf1b52e24e4036e6fefb1cae72a028d5398ea"
+    },
+    {
+      "path": "print/models/catalogue/pages/03-range.md",
+      "sha256": "4aed88081c3adf1dc5e27bd9d584a6180011ebfed81a8f50a1eca68af4f16a92"
+    },
+    {
+      "path": "print/models/catalogue/pages/04-sedan.md",
+      "sha256": "f0fe5ac9a9388af9b99e4d6a498c1c42fc20996788e67c011d22b437764c5740"
+    },
+    {
+      "path": "print/models/catalogue/pages/05-contact.md",
+      "sha256": "57843027d552c0aa9d937c5efde00433e7c22fb2a3fb143fda98879603eb6aa5"
+    },
+    {
+      "path": "print/models/catalogue/settings.json",
+      "sha256": "4a5b7ece58ee7e4d1ec84d68c09cfc9e9844e394c2d82287e28d1221bfb04f94"
+    },
+    {
+      "path": "print/models/catalogue/style.css",
+      "sha256": "9c1f9fa5b0c9ea8a55265be48a8f6090b8a6b48de6b9d0845d6e9cb5a9899139"
+    },
+    {
+      "path": "print/models/price-list/main.liquid",
+      "sha256": "6b3c25bbd2a038931a1f43c865001556f795b3ddeb44238de8164548f4104ff6"
+    },
+    {
+      "path": "print/models/price-list/settings.json",
+      "sha256": "47d03f2570b984b10e7d92bc0d60c5b7be67fbd3240c29a4c04b9b01048ee5f7"
+    },
+    {
+      "path": "print/models/price-list/style.css",
+      "sha256": "356245e00497edc265b53c2c1cc3d14466cb1c39e75f446eaf5af53702fc3bee"
+    },
+    {
+      "path": "print/models/product-sheet/main.liquid",
+      "sha256": "e4f8e3c885818be5ea3bcaeab56030d020f9ef782d134a6b846b5c939c065827"
+    },
+    {
+      "path": "print/models/product-sheet/settings.json",
+      "sha256": "0d827b98dd14c312db37c7e95bdb9b6732bced1cb8226affd5d0ca45f7366be8"
+    },
+    {
+      "path": "print/models/product-sheet/style.css",
+      "sha256": "a3bd09b9ca75addae2e8ba1717d9d679fb7423478c9d5b2919081ed7a7d15482"
+    },
+    {
+      "path": "print/shared/layouts/flow.liquid",
+      "sha256": "a6d17da6910d93f4787deb4f6804bcffa7fcf17ca76011af02eb840f6e9fe686"
+    },
+    {
+      "path": "print/shared/theme.css",
+      "sha256": "cbe59635ff454167bdc414a101dd87fcd0764c0f1f13fe6e4191857d0ebf0594"
+    },
+    {
+      "path": "sheet.html",
+      "sha256": "f0a8380f1d3f71c1a895d79e113f2fbb8ac456eb5a5aebb96cb03f5bf097f60e"
+    },
+    {
+      "path": "tariff.json",
+      "sha256": "0981af472f04dd7b8c66e1850de48a0cee9fe94072a0ee878e4954d8c51e24c1"
+    }
+  ]
+}

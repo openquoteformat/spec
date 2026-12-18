@@ -1,0 +1,21 @@
+{
+  "id": "catalogue",
+  "name": "Catalogue (catalogue style)",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "\"Instrument Sans\", Helvetica, sans-serif",
+    "--oqf-text-color": "#16222b",
+    "--oqf-accent-color": "#1f4e6b"
+  },
+  "paper": "A4-portrait",
+  "show": {
+    "cover": true,
+    "contents": false
+  },
+  "footer": {
+    "left": "Lumenfield",
+    "right": "{pagination}"
+  }
+}

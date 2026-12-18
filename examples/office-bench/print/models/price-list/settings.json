@@ -1,0 +1,21 @@
+{
+  "id": "price-list",
+  "name": "Price list (dense list)",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "\"Barlow Semi Condensed\", Helvetica, sans-serif",
+    "--oqf-text-color": "#1b1e23",
+    "--oqf-accent-color": "#2b2f36"
+  },
+  "paper": "A4-portrait",
+  "show": {
+    "cover": true,
+    "contents": true
+  },
+  "footer": {
+    "left": "Quillon",
+    "right": "{pagination}"
+  }
+}

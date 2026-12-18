@@ -1,0 +1,9 @@
+{
+  "id": "price-list",
+  "name": "Price list",
+  "paper": "A4-portrait",
+  "footer": {
+    "left": "Prices excl. VAT, in euros",
+    "right": "{pagination}"
+  }
+}

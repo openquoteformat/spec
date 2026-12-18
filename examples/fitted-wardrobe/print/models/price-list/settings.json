@@ -1,0 +1,21 @@
+{
+  "id": "price-list",
+  "name": "Price list (classic)",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "Inter, Helvetica, sans-serif",
+    "--oqf-text-color": "#261a29",
+    "--oqf-accent-color": "#4a2f4f"
+  },
+  "paper": "A4-portrait",
+  "show": {
+    "cover": true,
+    "contents": true
+  },
+  "footer": {
+    "left": "Tessaly",
+    "right": "{pagination}"
+  }
+}

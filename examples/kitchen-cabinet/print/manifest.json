@@ -1,0 +1,117 @@
+{
+  "print": "0.2",
+  "id": "kitchen-cabinet-print",
+  "name": {
+    "en": "Brannock: print models",
+    "fr": "Brannock : modèles d’impression"
+  },
+  "version": "1.0.0",
+  "description": {
+    "en": "Fictitious brand Brannock: a classic price list, a modern product sheet and a magazine-style catalogue for the kitchen-cabinet example.",
+    "fr": "Marque fictive Brannock : une liste de prix classique, une fiche produit moderne et un catalogue de style magazine pour l’exemple du meuble de cuisine."
+  },
+  "defaultLocale": "en",
+  "locales": [
+    "en",
+    "fr"
+  ],
+  "target": {
+    "tariff": "demo_kitchen",
+    "versions": ">=2026.1 <2027"
+  },
+  "page": {
+    "size": "A4",
+    "orientation": "portrait",
+    "formats": [
+      "A4"
+    ]
+  },
+  "models": [
+    {
+      "id": "price-list",
+      "label": {
+        "en": "Price list (classic)",
+        "fr": "Liste de prix (classique)"
+      },
+      "pattern": "price-list",
+      "scopes": [
+        "tariff"
+      ],
+      "default": true,
+      "path": "models/price-list/",
+      "page": {
+        "size": "A4",
+        "orientation": "portrait"
+      },
+      "template": "main.liquid",
+      "rights": [
+        "price.compute",
+        "tariff.read"
+      ]
+    },
+    {
+      "id": "product-sheet",
+      "label": {
+        "en": "Product sheet (modern)",
+        "fr": "Fiche produit (moderne)"
+      },
+      "pattern": "product-sheet",
+      "scopes": [
+        "product"
+      ],
+      "path": "models/product-sheet/",
+      "page": {
+        "size": "A4",
+        "orientation": "portrait"
+      },
+      "template": "main.liquid",
+      "rights": [
+        "price.compute",
+        "tariff.read"
+      ]
+    },
+    {
+      "id": "catalogue",
+      "label": {
+        "en": "Catalogue (magazine)",
+        "fr": "Catalogue (magazine)"
+      },
+      "pattern": "catalogue",
+      "scopes": [
+        "tariff"
+      ],
+      "path": "models/catalogue/",
+      "page": {
+        "size": "A4",
+        "orientation": "portrait"
+      },
+      "pages": [
+        "pages/01-cover.md",
+        "pages/02-welcome.md",
+        "pages/03-range.md",
+        "pages/04-base_unit.md",
+        "pages/05-front_laminate.md",
+        "pages/06-front_lacquer.md",
+        "pages/07-contact.md"
+      ],
+      "rights": [
+        "price.compute",
+        "tariff.read"
+      ]
+    }
+  ],
+  "rights": [
+    "tariff.read",
+    "price.compute"
+  ],
+  "libs": [
+    {
+      "id": "qrcode-generator",
+      "role": "qrcode",
+      "version": "1.4.4",
+      "license": "MIT",
+      "path": "libs/qrcode.min.js",
+      "sha256": "45b6a8e93252bab5cc9cc161bd96be7eb7b765ce98979e812ec57ddf6db5752a"
+    }
+  ]
+}

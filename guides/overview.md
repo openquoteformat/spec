@@ -1,8 +1,8 @@
-# The format in brief (working draft 0.1)
+# The format in brief (working draft 0.2)
 
 > Guide, not normative.
 
-A summary of the normative text: [oqf-0.1.md](../spec/0.1/en/oqf-0.1.md).
+A summary of the normative text: [oqf-0.2.md](../spec/0.2/en/oqf-0.2.md).
 
 ## What a tariff contains
 
@@ -64,8 +64,8 @@ The same package also carries what a program needs around the price. None of it 
 
 | Item | Where | Status |
 |---|---|---|
-| Specification text | `spec/0.1/en/oqf-0.1.md` | working draft 0.1 |
-| JSON Schemas | `schemas/0.1/` | written, checked against the examples and 54 faulty documents |
+| Specification text | `spec/0.2/en/oqf-0.2.md` | working draft 0.2 |
+| JSON Schemas | `schemas/0.2/` | written, checked against the examples and 190 faulty documents |
 | Roller shutter example | [examples/roller-shutter](../examples/roller-shutter/) | 8 cases computed by hand |
 | Pergola with screens example | [examples/pergola](../examples/pergola/) | 8 cases computed by hand |
 | Bicycle example, three levels | [examples/bicycle](../examples/bicycle/) | 4 cases computed by hand |
@@ -77,6 +77,18 @@ To try it:
 node ../tools/reader/bin/oqf.js test examples/pergola/tariff.json examples/pergola/cases.json
 ```
 
+## Printing (optional, from 0.2)
+
+A package can carry a folder `print/` that says how its tariff is printed: price lists, product sheets, catalogues, as HTML and PDF. The tariff carries nothing for printing, and a printed price is never copied: every amount is asked from a reader when the document is made, and marked so that a check can ask for it again.
+
+![From the package to the checked PDF](../spec/0.2/assets/build-chain.svg)
+
+An illustrative price list of the roller-shutter example, in two styles:
+
+![A price list in the classic style](../spec/0.2/assets/render-classic.png)
+
+Read [Part 3](../spec/0.2/en/part-3-print.md) (start with §1, §2 and §7), then the [function reference](../spec/0.2/en/annex-a-functions.md). A reader that ignores `print/` stays conformant.
+
 ## What is not there yet
 
-See §16 of the [specification](../spec/0.1/en/oqf-0.1.md).
+See §16 of [Part 3](../spec/0.2/en/part-3-print.md) for print, and the [note on 0.3 (Factory)](../spec/0.2/en/notes/0.3-factory.md); for the core, §16 of the [specification](../spec/0.2/en/oqf-0.2.md).

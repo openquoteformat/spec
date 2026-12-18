@@ -1,0 +1,5 @@
+/* Brannock: the brand of this package (fictitious). Fonts: see ../fonts/README.txt */
+@font-face { font-family: "Gloock"; src: url("fonts/Gloock-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Work Sans"; src: url("fonts/WorkSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Work Sans"; src: url("fonts/WorkSans-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+:root { --b-text: Gloock, Georgia, serif; --b-display: Gloock, Georgia, serif; --b-mono: "DM Mono", monospace; --b-c1: #7a2e2a; --b-c2: #ecd9c6; --b-c3: #c9964b; --b-ink: #2a1d1a; --b-soft: #f6eee5; }

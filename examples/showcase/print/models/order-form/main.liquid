@@ -1,0 +1,27 @@
+{% layout "layouts/flow" %}
+{% block body %}
+<style>
+@page { margin: 16mm 16mm 16mm 16mm; font-family: var(--b-text); font-size: 8pt; color: #5c6168; @top-left { content: "{% if lang == "fr" %}Corvane{% else %}Corvane{% endif %}"; }     @bottom-right { content: "{% if lang == "fr" %}Page{% else %}Page{% endif %} " counter(page) " / " counter(pages); } }
+
+</style>
+<header class="tour-head"><h1>{% if lang == "fr" %}Bon de commande{% else %}Order form{% endif %}</h1><p class="lead">{% if lang == "fr" %}Remplissez le formulaire dans votre lecteur PDF : les lignes et le total sont calculés depuis les prix unitaires du tarif.{% else %}Fill the form in your PDF reader: the lines and the total are calculated from the unit prices of the tariff.{% endif %}</p></header>
+<div class="form-grid">
+<label>{% if lang == "fr" %}Client{% else %}Customer{% endif %} {% field name: "customer", type: "text", w: 70 %}</label>
+<label>{% if lang == "fr" %}Référence{% else %}Reference{% endif %} {% field name: "reference", type: "text", w: 40 %}</label>
+{% capture dopts %}{% if lang == "fr" %}Retrait|Livraison sur site|Livraison et pose{% else %}Pick-up|Delivery to site|Delivery and fitting{% endif %}{% endcapture %}
+<label>{% if lang == "fr" %}Livraison{% else %}Delivery{% endif %} {% field name: "delivery", type: "select", options: dopts, w: 60 %}</label>
+<p class="radios">{% if lang == "fr" %}Paiement{% else %}Payment{% endif %} <span>{% field name: "pay_transfer", type: "radio", group: "payment", value: "transfer", w: 5 %} {% if lang == "fr" %}Virement{% else %}Transfer{% endif %}</span> <span>{% field name: "pay_card", type: "radio", group: "payment", value: "card", w: 5 %} {% if lang == "fr" %}Carte{% else %}Card{% endif %}</span></p>
+</div>
+<table class="order"><thead><tr><th>{% if lang == "fr" %}Produit{% else %}Product{% endif %}</th><th>{% if lang == "fr" %}Dimensions{% else %}Size{% endif %}</th><th>{% if lang == "fr" %}Prix unitaire{% else %}Unit price{% endif %}</th><th>{% if lang == "fr" %}Quantité{% else %}Quantity{% endif %}</th><th>{% if lang == "fr" %}Total de la ligne{% else %}Line total{% endif %}</th></tr></thead><tbody>
+{% assign u0 = "win_basic" | amount: width: 1000, height: 1200 %}{% capture c0 %}round2(qty0 * {{ u0 }}){% endcapture %}
+<tr><td>{{ "win_basic" | product }}</td><td>1000 × 1200 mm</td><td class="num">{% price product: "win_basic", width: 1000, height: 1200 %}</td><td>{% field name: "qty0", type: "number", w: 16 %}</td><td>{% field name: "line0", type: "text", w: 32, readonly: true, calc: c0 %}</td></tr>
+{% assign u1 = "rs_basic" | amount: width: 1200, height: 1400 %}{% capture c1 %}round2(qty1 * {{ u1 }}){% endcapture %}
+<tr><td>{{ "rs_basic" | product }}</td><td>1200 × 1400 mm</td><td class="num">{% price product: "rs_basic", width: 1200, height: 1400 %}</td><td>{% field name: "qty1", type: "number", w: 16 %}</td><td>{% field name: "line1", type: "text", w: 32, readonly: true, calc: c1 %}</td></tr>
+{% assign u2 = "door_basic" | amount: width: 900, height: 2100 %}{% capture c2 %}round2(qty2 * {{ u2 }}){% endcapture %}
+<tr><td>{{ "door_basic" | product }}</td><td>900 × 2100 mm</td><td class="num">{% price product: "door_basic", width: 900, height: 2100 %}</td><td>{% field name: "qty2", type: "number", w: 16 %}</td><td>{% field name: "line2", type: "text", w: 32, readonly: true, calc: c2 %}</td></tr>
+{% assign u3 = "gt_pedestrian" | amount: width: 1000, height: 1500 %}{% capture c3 %}round2(qty3 * {{ u3 }}){% endcapture %}
+<tr><td>{{ "gt_pedestrian" | product }}</td><td>1000 × 1500 mm</td><td class="num">{% price product: "gt_pedestrian", width: 1000, height: 1500 %}</td><td>{% field name: "qty3", type: "number", w: 16 %}</td><td>{% field name: "line3", type: "text", w: 32, readonly: true, calc: c3 %}</td></tr>
+</tbody><tfoot><tr><th colspan="4">{% if lang == "fr" %}Total HT{% else %}Total excl. VAT{% endif %}</th><td>{% field name: "total", type: "text", w: 32, readonly: true, calc: "round2(line0 + line1 + line2 + line3)" %}</td></tr></tfoot></table>
+<p class="legal">{% if lang == "fr" %}Le calcul s’exécute dans le formulaire du PDF (droit pdf.script). Un lecteur sans formulaire affiche les champs vides.{% else %}The calculation runs in the PDF form (right pdf.script). A viewer without form support shows the empty fields.{% endif %}</p>
+<p class="legal">{% if lang == "fr" %}Bon pour accord, signature{% else %}Accept? Sign here{% endif %} {% field name: "agree", type: "checkbox", w: 5 %}</p>
+{% endblock %}

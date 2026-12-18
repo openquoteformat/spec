@@ -1,0 +1,21 @@
+{
+  "id": "product-sheet",
+  "name": "Product sheet (modern)",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "Outfit, Helvetica, sans-serif",
+    "--oqf-text-color": "#231f1c",
+    "--oqf-accent-color": "#2f2a26"
+  },
+  "paper": "A4-portrait",
+  "show": {
+    "cover": false,
+    "contents": false
+  },
+  "footer": {
+    "left": "Harrowdene",
+    "right": "{pagination}"
+  }
+}

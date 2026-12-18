@@ -61,7 +61,9 @@ for (const ex of ['roller-shutter', 'pergola', 'bicycle', 'window', 'entrance-do
 for (const ex of ['showcase']) {
   check(`${ex}/tariff.json`, validators.tariff, readJson(`examples/${ex}/tariff.json`), true);
   check(`${ex}/conformance/cases.json`, validators.cases, readJson(`examples/${ex}/conformance/cases.json`), true);
-  check(`${ex}/manifest.json`, validators.manifest, readJson(`examples/${ex}/manifest.json`), true);
+  // a package manifest of a later version (0.2 adds `modules`) is checked by that version's schemas, not by 0.1
+  const m = readJson(`examples/${ex}/manifest.json`);
+  if (m.oqf === '0.1') check(`${ex}/manifest.json`, validators.manifest, m, true);
 }
 
 // ---- b1. the tariffs and the case files of the conformance suite

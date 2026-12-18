@@ -1,0 +1,160 @@
+{
+  "oqf": "0.2",
+  "tariff": {
+    "id": "demo_wardrobe",
+    "version": "2026.1"
+  },
+  "modules": [
+    "print"
+  ],
+  "files": [
+    {
+      "path": "cases.json",
+      "sha256": "8beaec16e925196f48f08caa07918fa0009c62f33b99d3470257034f46e23c45"
+    },
+    {
+      "path": "print/fonts/inter-latin-400-normal.woff2",
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    {
+      "path": "print/fonts/inter-latin-600-normal.woff2",
+      "sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a"
+    },
+    {
+      "path": "print/fonts/inter-latin-700-normal.woff2",
+      "sha256": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491"
+    },
+    {
+      "path": "print/fonts/Inter-OFL.txt",
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "path": "print/fonts/README.txt",
+      "sha256": "96410cee030ddf4c00d6a040a3a2e3084edb58155cc7f9e967e9a97857f1c497"
+    },
+    {
+      "path": "print/fonts/YoungSerif-OFL.txt",
+      "sha256": "cdcb8039606b40a027a6d24586ec62d5fe29c701343d82a048c829cb28a3dd28"
+    },
+    {
+      "path": "print/fonts/YoungSerif-Regular.woff2",
+      "sha256": "0f5691956e2180b72184b205dfb665c67813f24b82ede546fe3e5ea9ae397d5f"
+    },
+    {
+      "path": "print/images/logo.svg",
+      "sha256": "e9505f882771ade21ce3c2230a8520a4513f1f4d7528f4d2cc78edd7866f1dd1"
+    },
+    {
+      "path": "print/images/wardrobe.svg",
+      "sha256": "8575fd655d9e72cf91e73ca33123f6e18b0543e4c9e1d3c946a5516c24dc9775"
+    },
+    {
+      "path": "print/libs/qrcode.min.js",
+      "sha256": "45b6a8e93252bab5cc9cc161bd96be7eb7b765ce98979e812ec57ddf6db5752a"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/01-cover.md",
+      "sha256": "16e6c35da72f86bb73408cee9581f1240321c8929861d06b1f8b2aa21d960b89"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/02-welcome.md",
+      "sha256": "0a5356a11168c07c2e85856ab48be25924b828137885e2ebb31c70d0f0827b63"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/03-range.md",
+      "sha256": "b54517144b4ccb02f2f539688dbe11158f813b26f8b4bce603d2d385c0bf31ae"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/04-wardrobe.md",
+      "sha256": "67fbb79c106209af0a7f2edd3943e65ccfeb9ad19c48485e6f890e9987784a9e"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/05-sliding_doors.md",
+      "sha256": "86bd2f3dd986e677cfa7965834e3b880d3d506a3bf06d907cc296adab9fe5c14"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/06-bay_hanging.md",
+      "sha256": "70a2d856d08bb673b655a6e005f63790e0bcaad536815c512d0419d0c5dabe70"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/07-contact.md",
+      "sha256": "89996cf13f0d635e8e9a6c32ead82d5fb4c920f6190e7627b4d5fdb0b8755aa3"
+    },
+    {
+      "path": "print/manifest.json",
+      "sha256": "55f1c3010eb3aebeeee909df89a17de4b0177031e8b607f77819d2c7cc6df0ee"
+    },
+    {
+      "path": "print/models/catalogue/pages/01-cover.md",
+      "sha256": "8f8e8c4bc1ab298d6cb17f7700c1c3d8e6af1952557979bd29e6f1f4b872c762"
+    },
+    {
+      "path": "print/models/catalogue/pages/02-welcome.md",
+      "sha256": "830ddcba1bf482dde29bc40a6cc6d409194b4464e798ea8fe2a66955dfb29fc6"
+    },
+    {
+      "path": "print/models/catalogue/pages/03-range.md",
+      "sha256": "022a3442be25fe64695b15fc46a6c098f487b456584b28edefa922643a516953"
+    },
+    {
+      "path": "print/models/catalogue/pages/04-wardrobe.md",
+      "sha256": "44c971504147dd5c4e326ebb4251660ee67aa4eed55de72e384360dc69b94d1d"
+    },
+    {
+      "path": "print/models/catalogue/pages/05-sliding_doors.md",
+      "sha256": "c4d7a1ff888cb3e888e755932166ce2f5768b5f86c2004b672ccb352c64b2669"
+    },
+    {
+      "path": "print/models/catalogue/pages/06-bay_hanging.md",
+      "sha256": "100d1f507b1e43cf807fd49bb3e510f640e15eaa475f4254440287063984fd1f"
+    },
+    {
+      "path": "print/models/catalogue/pages/07-contact.md",
+      "sha256": "03b2e0c11bf5a3b2f9fd6f35e7228d1823c59cc2e8f713187601bd654aa17b98"
+    },
+    {
+      "path": "print/models/catalogue/settings.json",
+      "sha256": "b178da2410382a86bf6cf31e54be192de310e273fb25a5484c508e000ab9a0b0"
+    },
+    {
+      "path": "print/models/catalogue/style.css",
+      "sha256": "3e73a0a674f04cab7229b02fc0203c8fed4f1706cb34b89451e4f5b59b8b8704"
+    },
+    {
+      "path": "print/models/price-list/main.liquid",
+      "sha256": "3a0ff284cbfd90e063722e553958489d63c62db39e12d1ba9be1e7cf941bcdff"
+    },
+    {
+      "path": "print/models/price-list/settings.json",
+      "sha256": "db9bcb06fe22d18fd30d5285aadfb6332e8fae2ef3fd2a8ab5edfb47133819ff"
+    },
+    {
+      "path": "print/models/price-list/style.css",
+      "sha256": "394eb5bdfd87f2a53e30f2cebe1a24722b7b77d712c3619fa37b4835746103a7"
+    },
+    {
+      "path": "print/models/product-sheet/main.liquid",
+      "sha256": "820ecefb7958036233c9c3a01e69fd93634547f9e8dd200ef05b39a8c02e4804"
+    },
+    {
+      "path": "print/models/product-sheet/settings.json",
+      "sha256": "6dc0c854d8d6815236411860db98913524e65043d4272161266b6146de5c2d67"
+    },
+    {
+      "path": "print/models/product-sheet/style.css",
+      "sha256": "8c86b98b0df3594711132168acaf9a22298f982b4b6007adfbd876681720d35a"
+    },
+    {
+      "path": "print/shared/layouts/flow.liquid",
+      "sha256": "a6d17da6910d93f4787deb4f6804bcffa7fcf17ca76011af02eb840f6e9fe686"
+    },
+    {
+      "path": "print/shared/theme.css",
+      "sha256": "07b62e98907125ddc1ba8720b0ec8bb7c324e49fd5afc3895e4bc641c8cb9cae"
+    },
+    {
+      "path": "tariff.json",
+      "sha256": "4ff9fbe483a0eafc1ae4134287790645d18f3f21adbac91e705fa58ebc3636d4"
+    }
+  ]
+}

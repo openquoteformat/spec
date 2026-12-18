@@ -1,0 +1,21 @@
+{
+  "id": "product-sheet",
+  "name": "Product sheet (modern)",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "\"Work Sans\", Helvetica, sans-serif",
+    "--oqf-text-color": "#2a1d1a",
+    "--oqf-accent-color": "#7a2e2a"
+  },
+  "paper": "A4-portrait",
+  "show": {
+    "cover": false,
+    "contents": false
+  },
+  "footer": {
+    "left": "Brannock",
+    "right": "{pagination}"
+  }
+}

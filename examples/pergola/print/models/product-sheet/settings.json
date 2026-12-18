@@ -1,0 +1,21 @@
+{
+  "id": "product-sheet",
+  "name": "Product sheet (catalogue style)",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "Inter, Helvetica, sans-serif",
+    "--oqf-text-color": "#2a1f19",
+    "--oqf-accent-color": "#b4532a"
+  },
+  "paper": "A4-portrait",
+  "show": {
+    "cover": false,
+    "contents": false
+  },
+  "footer": {
+    "left": "Solanna",
+    "right": "{pagination}"
+  }
+}

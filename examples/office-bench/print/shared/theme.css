@@ -1,0 +1,5 @@
+/* Quillon: the brand of this package (fictitious). Fonts: see ../fonts/README.txt */
+@font-face { font-family: "Barlow Semi Condensed"; src: url("fonts/barlow-semi-condensed-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("fonts/barlow-semi-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+:root { --b-text: "Barlow Semi Condensed", Helvetica, sans-serif; --b-display: "Barlow Semi Condensed", Helvetica, sans-serif; --b-mono: "DM Mono", monospace; --b-c1: #2b2f36; --b-c2: #d8dde3; --b-c3: #e4572e; --b-ink: #1b1e23; --b-soft: #eef0f3; }

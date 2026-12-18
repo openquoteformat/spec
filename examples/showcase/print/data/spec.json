@@ -1,0 +1,24 @@
+{
+  "matrix": {
+    "groups": [
+      {
+        "product": "win_basic",
+        "table": "win_basic_price",
+        "rows": "900-1500",
+        "columns": "800-1500"
+      }
+    ]
+  },
+  "cell": {
+    "table": "ral",
+    "key": "ral9005",
+    "column": "ral"
+  },
+  "text": {
+    "table": "ral",
+    "key": "ral9005",
+    "column": "surcharge",
+    "format": "pct",
+    "plus": true
+  }
+}

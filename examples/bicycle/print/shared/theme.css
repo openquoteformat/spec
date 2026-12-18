@@ -1,0 +1,5 @@
+/* Pedalwick: the brand of this package (fictitious). Fonts: see ../fonts/README.txt */
+@font-face { font-family: "Outfit"; src: url("fonts/Outfit-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Outfit"; src: url("fonts/Outfit-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Big Shoulders Display"; src: url("fonts/BigShoulders-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+:root { --b-text: Outfit, Helvetica, sans-serif; --b-display: "Big Shoulders Display", Outfit, sans-serif; --b-mono: "DM Mono", monospace; --b-c1: #14213d; --b-c2: #dbe4f2; --b-c3: #ff6b2c; --b-ink: #141a2a; --b-soft: #eef2f8; }

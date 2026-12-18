@@ -1,0 +1,16 @@
+# OpenQuote Format 0.2 : spécification (miroir français)
+
+> Brouillon de travail. La 0.2 est la 0.1 inchangée plus une **partie 3 facultative, Impression**, et le membre `modules` du manifeste de paquet. La partie 0 §6 liste les changements.
+
+Le texte anglais ([../en/](../en/)) est le seul normatif ; ce dossier en est le miroir, section par section, avec la même numérotation. En cas de différence, le texte anglais prévaut. L'index complet est [../README.md](../README.md).
+
+| Partie | Document |
+|---|---|
+| 0 : fondations, références, termes, conformité, modules facultatifs, changements depuis la 0.1 | [part-0-foundations.fr.md](part-0-foundations.fr.md) |
+| 1 : base, tarif, expressions, calcul, résultat | [oqf-0.2.fr.md](oqf-0.2.fr.md) |
+| 2 : commande et accusé de réception | [part-2-order.fr.md](part-2-order.fr.md) |
+| 3 : impression (module facultatif) | [part-3-print.fr.md](part-3-print.fr.md) |
+| A : référence des fonctions de la partie 3 (générée) | [annex-a-functions.fr.md](annex-a-functions.fr.md) |
+| 4 : usine (bons de commande fournisseur), **réservée**, annoncée pour la 0.3 | [notes/0.3-factory.fr.md](notes/0.3-factory.fr.md) |
+
+Les schémas de la partie 3 sont dans [../assets/](../assets/), en version anglaise et française (`.fr.svg`).

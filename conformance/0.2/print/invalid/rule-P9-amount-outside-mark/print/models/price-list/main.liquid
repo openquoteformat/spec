@@ -1,0 +1,7 @@
+{% layout "layouts/flow" %}
+{% block body %}
+<h1>{{ tariff.label }}</h1>
+<p>Roller shutters {% from product: "vr_alu37" %}</p>
+{% grid product: "vr_alu37" %}
+{% assign fee = "160,00" %}<p>Delivery: {{ fee }} €</p>
+{% endblock %}

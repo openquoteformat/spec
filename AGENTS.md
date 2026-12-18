@@ -14,6 +14,7 @@ The OpenQuote Format (OQF) specification, version 0.1 (working draft): an open f
 - `conformance/0.1/`: `valid/` (a reader must accept and evaluate), `invalid/` (a validator must refuse, one reason each, named `rule-N-...`) and `invalid-agreements/` (the same for supplier agreements, rule 12; kept apart because `invalid/` holds tariffs).
 - `profiles/`: per product type profiles (`*.md`) and `vocabulary.json` (shared semantic codes, English and German wording).
 - `guides/`: guides; `ai-brief.md` has JSON examples that `guides/tools/check-ai-brief.mjs` checks.
+- Files named `*.fr.md` are the French mirror of the English text. From 0.2 the French is published; the English prevails where they differ. English files link to English files only (a French file may link to the English one). The French files of the specification (`spec/0.1/fr/`, `spec/0.2/fr/`) and of `guides/` mirror the English ones section by section, with the same numbering: a change to the English text is mirrored in them, and `guides/tools/check-parity.mjs` checks it.
 
 ## Commands
 

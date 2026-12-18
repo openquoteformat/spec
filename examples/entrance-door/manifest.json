@@ -1,0 +1,148 @@
+{
+  "oqf": "0.2",
+  "tariff": {
+    "id": "demo_doors",
+    "version": "2026.1"
+  },
+  "modules": [
+    "print"
+  ],
+  "files": [
+    {
+      "path": "cases.json",
+      "sha256": "1ff8698dfcc442d0976496d6344580c7d2d8985625f9ac3a2a536b5418d66f47"
+    },
+    {
+      "path": "print/fonts/CrimsonPro-Bold.woff2",
+      "sha256": "03f94bd3f08036e88ad17eac1644c8d55a06ffc32575131f54d4e46048505d78"
+    },
+    {
+      "path": "print/fonts/CrimsonPro-Italic.woff2",
+      "sha256": "922b729d3cc2dfd356aa385e23618c0261d7c55d0f977f0dac0af2f0899e912d"
+    },
+    {
+      "path": "print/fonts/CrimsonPro-OFL.txt",
+      "sha256": "35680d14547b6748b6f362a052a46d22764ce5eccf96e18b74f567bb2ee58114"
+    },
+    {
+      "path": "print/fonts/CrimsonPro-Regular.woff2",
+      "sha256": "95b20e1ed126ee9738e3c33e360749208ca99f7f3cc5d24c9e7999c643c7a591"
+    },
+    {
+      "path": "print/fonts/Outfit-Bold.woff2",
+      "sha256": "98272cf9fda723f44cd786fe984c30c4da85f24bd978a38befa7caf6dc20e30f"
+    },
+    {
+      "path": "print/fonts/Outfit-OFL.txt",
+      "sha256": "1945b62cd76da9a3051a1660dde72afaa64ffc2666d30e7a78356d651653ba2f"
+    },
+    {
+      "path": "print/fonts/Outfit-Regular.woff2",
+      "sha256": "468106d61236d1d96464ed3c7e076dbcf185fe4b895a6628df257fc52493f92a"
+    },
+    {
+      "path": "print/fonts/README.txt",
+      "sha256": "5bcbc18c162acd9ee59c4dd5ed44a646c127672c3570d0a8ae6a00041e2f55ce"
+    },
+    {
+      "path": "print/images/door.svg",
+      "sha256": "a7e53fab2cbad8367c8835f1c39a49192bd90e25e246b4ceb62493521268849c"
+    },
+    {
+      "path": "print/images/logo.svg",
+      "sha256": "3bbf1799a235f7ba7beba42446b2f4edf401e6e51976b9eb4180ad072dba6c38"
+    },
+    {
+      "path": "print/libs/qrcode.min.js",
+      "sha256": "45b6a8e93252bab5cc9cc161bd96be7eb7b765ce98979e812ec57ddf6db5752a"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/01-cover.md",
+      "sha256": "dc65cff0236039e806c0e0e003f8c7dfe4d740570b8eb051c81e151961fcd3af"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/02-welcome.md",
+      "sha256": "65ce7304b10b1fe21007d5dc61c015daba318db6be64fa48b2592b0650a7d9cf"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/03-range.md",
+      "sha256": "00462ceb4da47f6b9902db83080ab1ad12296faa592062fe5682324cf8467b0d"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/04-door_alu.md",
+      "sha256": "f726354543edff666991294fe9b18df806d04612974b4f55e2696c2bc02072a3"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/05-contact.md",
+      "sha256": "ae41d9747e02f146fc8c5d2318357ecbb445a83fe7fa8a6ab99990f27bbed190"
+    },
+    {
+      "path": "print/manifest.json",
+      "sha256": "9c463869f1058964df377935f696cf972b168a3cd595fdd385a1e69af472bc46"
+    },
+    {
+      "path": "print/models/catalogue/pages/01-cover.md",
+      "sha256": "12bc4bd7af5f3f8db65e960d2182eedc2d57c9a8ad4b403ed8f49cb8d4c3f822"
+    },
+    {
+      "path": "print/models/catalogue/pages/02-welcome.md",
+      "sha256": "b3f4a9b3b39a4daef55b9372d7841ecf69e81c120f992d333a0620e93425fc95"
+    },
+    {
+      "path": "print/models/catalogue/pages/03-range.md",
+      "sha256": "88c35f4f02f2118663ca11d46d61ac20b0870208a71566dbdab0348b4f711fdd"
+    },
+    {
+      "path": "print/models/catalogue/pages/04-door_alu.md",
+      "sha256": "3a0a91161aad8591243457ecdd38eef86892ca243313b527f3bcb80399d0e7fb"
+    },
+    {
+      "path": "print/models/catalogue/pages/05-contact.md",
+      "sha256": "efc6f2e4d2c1283aefcb31c92d52164b12a9aca44ea17622f12c2600018ef35f"
+    },
+    {
+      "path": "print/models/catalogue/settings.json",
+      "sha256": "9dee79b88e20acc6584cedfe5db67a471277bf47a496d4127548b231c6ad9944"
+    },
+    {
+      "path": "print/models/catalogue/style.css",
+      "sha256": "037d27f024ca12ab410b8ab3b0b570c7e1db41d5cabb3bbc02d9b2d65916a0ba"
+    },
+    {
+      "path": "print/models/price-list/main.liquid",
+      "sha256": "e31413357d73940235216b7cc77ab55e2a1060e38bc384e2b3b0a020977e4bf4"
+    },
+    {
+      "path": "print/models/price-list/settings.json",
+      "sha256": "028f57f8f26205c8d8e05c8af2836504182d3f71b123cc1f6664e4f9d268cdc1"
+    },
+    {
+      "path": "print/models/price-list/style.css",
+      "sha256": "03a6d89c19aaa67385bfa49d78c7a68ef2cd346ffb5e9cf4e0e5424f27d1d6d6"
+    },
+    {
+      "path": "print/models/product-sheet/main.liquid",
+      "sha256": "950e3b677f848cf5ceda52d0669e4e205e1c8cb9adb92f1eec2f1526cf7317f6"
+    },
+    {
+      "path": "print/models/product-sheet/settings.json",
+      "sha256": "d7e6ad6a0068dc1f264d9d44ab31cf7bcc3a697b0194acd09957ecf94bf1f971"
+    },
+    {
+      "path": "print/models/product-sheet/style.css",
+      "sha256": "6aea0abeaefe3993a6b83e6a48cbcce1476e0a9030da80b5cc06c7bca802d5e3"
+    },
+    {
+      "path": "print/shared/layouts/flow.liquid",
+      "sha256": "a6d17da6910d93f4787deb4f6804bcffa7fcf17ca76011af02eb840f6e9fe686"
+    },
+    {
+      "path": "print/shared/theme.css",
+      "sha256": "4e857383ecd95cf03468a1cfc3ab90857e7e1898854b28ed888486ccbd18b896"
+    },
+    {
+      "path": "tariff.json",
+      "sha256": "6a806d373d2b4d45d3cd42ad14a000a3e91efa656d8ae8caf07616c6023f0cef"
+    }
+  ]
+}

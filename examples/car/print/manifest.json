@@ -1,0 +1,116 @@
+{
+  "print": "0.2",
+  "id": "car-print",
+  "name": {
+    "en": "Vantor: print models",
+    "fr": "Vantor : modèles d’impression"
+  },
+  "version": "1.0.0",
+  "description": {
+    "en": "Fictitious brand Vantor: a price list in a catalogue style, a magazine-style product sheet and a modern catalogue for the car example.",
+    "fr": "Marque fictive Vantor : une liste de prix de style catalogue, une fiche produit de style magazine et un catalogue moderne pour l’exemple de l’automobile."
+  },
+  "defaultLocale": "en",
+  "locales": [
+    "en",
+    "fr"
+  ],
+  "target": {
+    "tariff": "demo_car",
+    "versions": ">=2026.1 <2027"
+  },
+  "page": {
+    "size": "A4",
+    "orientation": "portrait",
+    "formats": [
+      "A4",
+      "A4-landscape"
+    ]
+  },
+  "models": [
+    {
+      "id": "price-list",
+      "label": {
+        "en": "Price list (catalogue style)",
+        "fr": "Liste de prix (style catalogue)"
+      },
+      "pattern": "price-list",
+      "scopes": [
+        "tariff"
+      ],
+      "default": true,
+      "path": "models/price-list/",
+      "page": {
+        "size": "A4",
+        "orientation": "portrait"
+      },
+      "template": "main.liquid",
+      "rights": [
+        "price.compute",
+        "tariff.read"
+      ]
+    },
+    {
+      "id": "product-sheet",
+      "label": {
+        "en": "Product sheet (magazine)",
+        "fr": "Fiche produit (magazine)"
+      },
+      "pattern": "product-sheet",
+      "scopes": [
+        "product"
+      ],
+      "path": "models/product-sheet/",
+      "page": {
+        "size": "A4",
+        "orientation": "landscape"
+      },
+      "template": "main.liquid",
+      "rights": [
+        "price.compute",
+        "tariff.read"
+      ]
+    },
+    {
+      "id": "catalogue",
+      "label": {
+        "en": "Catalogue (modern)",
+        "fr": "Catalogue (moderne)"
+      },
+      "pattern": "catalogue",
+      "scopes": [
+        "tariff"
+      ],
+      "path": "models/catalogue/",
+      "page": {
+        "size": "A4",
+        "orientation": "portrait"
+      },
+      "pages": [
+        "pages/01-cover.md",
+        "pages/02-welcome.md",
+        "pages/03-range.md",
+        "pages/04-sedan.md",
+        "pages/05-contact.md"
+      ],
+      "rights": [
+        "price.compute",
+        "tariff.read"
+      ]
+    }
+  ],
+  "rights": [
+    "tariff.read",
+    "price.compute"
+  ],
+  "libs": [
+    {
+      "id": "qrcode-generator",
+      "role": "qrcode",
+      "version": "1.4.4",
+      "license": "MIT",
+      "path": "libs/qrcode.min.js",
+      "sha256": "45b6a8e93252bab5cc9cc161bd96be7eb7b765ce98979e812ec57ddf6db5752a"
+    }
+  ]
+}

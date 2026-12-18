@@ -1,0 +1,21 @@
+{
+  "id": "price-list",
+  "name": "Price list (magazine)",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "Inter, Helvetica, sans-serif",
+    "--oqf-text-color": "#2a1f19",
+    "--oqf-accent-color": "#b4532a"
+  },
+  "paper": "A3-landscape",
+  "show": {
+    "cover": true,
+    "contents": true
+  },
+  "footer": {
+    "left": "Solanna",
+    "right": "{pagination}"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "oqf": "0.2",
+  "tariff": {
+    "id": "demo_cycles",
+    "version": "2026.1"
+  },
+  "modules": [
+    "print"
+  ],
+  "files": [
+    {
+      "path": "cases.json",
+      "sha256": "4922618b14e5dbacab3fb9af745db0e03caa774ed1979b78095b19475a84af10"
+    },
+    {
+      "path": "print/fonts/BigShoulders-Bold.woff2",
+      "sha256": "3221f3703d17523d0031745cca9a4cf9b17f14beb8201d1f616589602925eaf8"
+    },
+    {
+      "path": "print/fonts/BigShoulders-OFL.txt",
+      "sha256": "fbc746aabf0eb1847dfd92e2efc4596d79fa897d60b8e64062a22f585508fb3f"
+    },
+    {
+      "path": "print/fonts/Outfit-Bold.woff2",
+      "sha256": "98272cf9fda723f44cd786fe984c30c4da85f24bd978a38befa7caf6dc20e30f"
+    },
+    {
+      "path": "print/fonts/Outfit-OFL.txt",
+      "sha256": "1945b62cd76da9a3051a1660dde72afaa64ffc2666d30e7a78356d651653ba2f"
+    },
+    {
+      "path": "print/fonts/Outfit-Regular.woff2",
+      "sha256": "468106d61236d1d96464ed3c7e076dbcf185fe4b895a6628df257fc52493f92a"
+    },
+    {
+      "path": "print/fonts/README.txt",
+      "sha256": "a4ab17c91af6887f5214163b62f32a58629f91e98be65112155d073656b82b25"
+    },
+    {
+      "path": "print/images/bicycle.svg",
+      "sha256": "3b66c83f22992d7ebafc9fd60b37c8f75f41471d4ab0bbc525c89232441a07de"
+    },
+    {
+      "path": "print/images/logo.svg",
+      "sha256": "8914685e3a25d50b1333c249c8d40e021f8d3d4261f043b01972676485c35460"
+    },
+    {
+      "path": "print/libs/qrcode.min.js",
+      "sha256": "45b6a8e93252bab5cc9cc161bd96be7eb7b765ce98979e812ec57ddf6db5752a"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/01-cover.md",
+      "sha256": "a8ff35ec50074bd38cb1c3811f73c04b813fdc92f9d6df87bb16b2f60225234d"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/02-welcome.md",
+      "sha256": "03a85d3cec78910f8c4a5c0c3db48e44919d9013a070a55b469c364b406e306f"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/03-range.md",
+      "sha256": "e03c6a3617d8b0cb471f2f76fd88762ae26111f7c3d0cd9fdb5dd6fa016c6ca1"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/04-city_bike.md",
+      "sha256": "1697874728fc38ffa66c33a31c7e031ff88da0cccd550d482b97649efb3d939a"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/05-wheel.md",
+      "sha256": "359e0c81d69ee2cdc099e3f59d41ab1c04146120c887889688093d2af59d60fb"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/06-tyre.md",
+      "sha256": "76b14448672d1aac8674f75c8b9962eb4b4549690e0b56917a9077215fb90e83"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/07-contact.md",
+      "sha256": "dae2f2f25d091c690c903fbc8fe15e3d03edf2353e0f39ff4d371acc9e1c2e07"
+    },
+    {
+      "path": "print/manifest.json",
+      "sha256": "1754086062377960cd022b5ba3e73374cc98914a8da4c18806f93dc77c6caa5d"
+    },
+    {
+      "path": "print/models/catalogue/pages/01-cover.md",
+      "sha256": "c5f31d1649977d3600861d97370c61d29775781c77b7174bbbeac4b7000a900e"
+    },
+    {
+      "path": "print/models/catalogue/pages/02-welcome.md",
+      "sha256": "9421339c64eb755515da2a7a36fbc88a7be2178461a01c80d13a157b5f9d190c"
+    },
+    {
+      "path": "print/models/catalogue/pages/03-range.md",
+      "sha256": "bb16c6935dc22c7a9a6d7aaff2c4673519d983cb7504b807c82e971b90f334e0"
+    },
+    {
+      "path": "print/models/catalogue/pages/04-city_bike.md",
+      "sha256": "4705a464fb5c75423783c417f1c8152bc740769f0c82e0d4051942ff5aaa73c2"
+    },
+    {
+      "path": "print/models/catalogue/pages/05-wheel.md",
+      "sha256": "b5ed6d39671828a4aad5dac62f11185a9d474fd58b54535713f24d4a5f68fa4d"
+    },
+    {
+      "path": "print/models/catalogue/pages/06-tyre.md",
+      "sha256": "30fa4988c74cf8d01d84e756cd7f661c50733368dfd15c4603b10e1962721552"
+    },
+    {
+      "path": "print/models/catalogue/pages/07-contact.md",
+      "sha256": "c854902427e9945a7ce8323569a5d4d05c35f376c0013213cd0051b738638416"
+    },
+    {
+      "path": "print/models/catalogue/settings.json",
+      "sha256": "6b25d24d9e15733f4c1f5f130810dbced96ac459053c93e05e69145649eba232"
+    },
+    {
+      "path": "print/models/catalogue/style.css",
+      "sha256": "96a1b531a7291de474a65b7b5425b700d501f33df0342bb9e5191842fd7babb2"
+    },
+    {
+      "path": "print/models/price-list/main.liquid",
+      "sha256": "1e3fed8bf5b30b0f02466813f8dcf4d3e72bb091144046366ceeed47b75f1207"
+    },
+    {
+      "path": "print/models/price-list/settings.json",
+      "sha256": "3e2130083c860c28f85f260017ff158506dd8356a40a156c9beea2f8353ba86e"
+    },
+    {
+      "path": "print/models/price-list/style.css",
+      "sha256": "3eaa9ce85b8861e103c5468aceac45cd8fa935f149920260929f907224fe30e5"
+    },
+    {
+      "path": "print/models/product-sheet/main.liquid",
+      "sha256": "ae5eb5e55c4f48cad98c77b1786ba00ab291b3df773ae575e21b894bf60c0f5d"
+    },
+    {
+      "path": "print/models/product-sheet/settings.json",
+      "sha256": "0307795130d90bad0d3ebbaa0b87bd6e84fad2d9c55d50641d1c0e4fa4e03439"
+    },
+    {
+      "path": "print/models/product-sheet/style.css",
+      "sha256": "f02980f9187f71405fc6d80da0edeea421396b87c33ab5ea36b2acdc9fd2c201"
+    },
+    {
+      "path": "print/shared/layouts/flow.liquid",
+      "sha256": "a6d17da6910d93f4787deb4f6804bcffa7fcf17ca76011af02eb840f6e9fe686"
+    },
+    {
+      "path": "print/shared/theme.css",
+      "sha256": "1600686534d06e9aa3cfb15a8d24847162c8eb834a22c684151b97453a952657"
+    },
+    {
+      "path": "tariff.json",
+      "sha256": "9e0cbe853d3a290dfa85ca2ed21abfaee0d9dc64428e62379165f39efad40d91"
+    }
+  ]
+}

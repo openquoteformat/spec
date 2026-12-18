@@ -1,0 +1,8 @@
+{% layout "layouts/flow" %}
+{% block body %}
+<h1>{{ tariff.label }}</h1>
+<p>Roller shutters {% from product: "vr_alu37" %}</p>
+{% grid product: "vr_alu37" %}
+<p>{% manual "160 € excl. VAT" %} delivery, declared.</p>
+{% qrcode "https://example.org", size: 20 %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{
+  "id": "price-list",
+  "name": "Price list (classic)",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "Lora, Georgia, serif",
+    "--oqf-text-color": "#1d2622",
+    "--oqf-accent-color": "#1f4d3a"
+  },
+  "paper": "A4-portrait",
+  "show": {
+    "cover": true,
+    "contents": true
+  },
+  "footer": {
+    "left": "Aldermere",
+    "right": "{pagination}"
+  }
+}

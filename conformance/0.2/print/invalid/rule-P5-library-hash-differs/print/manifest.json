@@ -1,0 +1,53 @@
+{
+  "print": "0.2",
+  "id": "demo-shutters-print",
+  "name": {
+    "en": "Demo shutters: price list"
+  },
+  "version": "1.0.0",
+  "defaultLocale": "en",
+  "target": {
+    "tariff": "demo_shutters",
+    "versions": ">=2026.1 <2027"
+  },
+  "page": {
+    "size": "A4",
+    "orientation": "portrait",
+    "formats": [
+      "A4"
+    ]
+  },
+  "models": [
+    {
+      "id": "price-list",
+      "label": {
+        "en": "Price list"
+      },
+      "pattern": "price-list",
+      "scopes": [
+        "tariff"
+      ],
+      "default": true,
+      "path": "models/price-list/",
+      "template": "main.liquid",
+      "rights": [
+        "tariff.read",
+        "price.compute"
+      ]
+    }
+  ],
+  "rights": [
+    "tariff.read",
+    "price.compute"
+  ],
+  "libs": [
+    {
+      "id": "qrcode-generator",
+      "role": "qrcode",
+      "version": "1.4.4",
+      "license": "MIT",
+      "path": "libs/qrcode.min.js",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+    }
+  ]
+}

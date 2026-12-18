@@ -1,0 +1,152 @@
+{
+  "oqf": "0.2",
+  "tariff": {
+    "id": "demo_office",
+    "version": "2026.1"
+  },
+  "modules": [
+    "print"
+  ],
+  "files": [
+    {
+      "path": "cases.json",
+      "sha256": "54b7150507ee2bd3c0e0e0e33021ee0f19072a21818847446d29d6d30277b83a"
+    },
+    {
+      "path": "print/fonts/barlow-semi-condensed-latin-400-normal.woff2",
+      "sha256": "d03a7a5f6b74534c80699289d4f6495fdb09a7596774a4ede79129d2f8bb67b1"
+    },
+    {
+      "path": "print/fonts/barlow-semi-condensed-latin-600-normal.woff2",
+      "sha256": "f158417e9207b5362f9b71a2fe779ce5bb836ad972f38445c3163af39d2c998d"
+    },
+    {
+      "path": "print/fonts/barlow-semi-condensed-latin-700-normal.woff2",
+      "sha256": "fb958c8c20a05552ac8a85d925d96028d52565792650e941a5fe96b6997aa5cb"
+    },
+    {
+      "path": "print/fonts/BarlowSemiCondensed-OFL.txt",
+      "sha256": "56027070a748db90a33c074bf7b9b7f0df66dd38a8a0d3e3a951f79035f9c4a0"
+    },
+    {
+      "path": "print/fonts/README.txt",
+      "sha256": "03dca43c66c4e6789d7d6bfc50da8e822a98dca465460acd5e3994d7fcab6a32"
+    },
+    {
+      "path": "print/images/bench.svg",
+      "sha256": "88faeb61aace58c57aa53e5bb821fae0a6bdaa7f1739a14a4540ccbd5874dc19"
+    },
+    {
+      "path": "print/images/logo.svg",
+      "sha256": "e76f48f866c6359d8d14e67964007d486e3c08a5342780b58dbaed9fecfe08c3"
+    },
+    {
+      "path": "print/libs/qrcode.min.js",
+      "sha256": "45b6a8e93252bab5cc9cc161bd96be7eb7b765ce98979e812ec57ddf6db5752a"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/01-cover.md",
+      "sha256": "4b981a7a168359916aa58236b27588aa570c6d4b6355a89e5de882be1a91e26b"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/02-welcome.md",
+      "sha256": "13d25503a59502177da82b078a9d564bb84da62a050881da4caa6a6c113e4c75"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/03-range.md",
+      "sha256": "0c44f98312071447d32d1b42f9c8c6974550f73b8867d9bf58fd8100d3dcabdd"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/04-bench.md",
+      "sha256": "04f737a5790245914884e229f39a59064aaccb176c86137ad75e07df7fb10520"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/05-desktop.md",
+      "sha256": "265b078ee31560bcf0e8c358ff6d51df6af8dd1d15db47026bd413721965e3c3"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/06-acoustic_screen.md",
+      "sha256": "f146e716c15b9ce9d605f2d4b33326b78a97c6a79cc271ad9ea4257e997f860a"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/07-contact.md",
+      "sha256": "c82e3624ec563c960b986c9fa44c41f1552d8bbacde94475dd01df1b0f2c63e2"
+    },
+    {
+      "path": "print/manifest.json",
+      "sha256": "a516eafcf903799f2b211a8d1e580df29cf321ec280a4b16c57e613cf74fd59a"
+    },
+    {
+      "path": "print/models/catalogue/pages/01-cover.md",
+      "sha256": "d26ed45fab55e5d505a23fbcc5f74d17c1b7df8ca6545b642b5f8ab7d82fd627"
+    },
+    {
+      "path": "print/models/catalogue/pages/02-welcome.md",
+      "sha256": "758676e1bfab157adeb3e265fc69ae594756f17ff5188e7a7e63f7d4fb460dd9"
+    },
+    {
+      "path": "print/models/catalogue/pages/03-range.md",
+      "sha256": "7698ea7fafb439335c54ee698374935f329097ffd28e221cd73de8a954046cb8"
+    },
+    {
+      "path": "print/models/catalogue/pages/04-bench.md",
+      "sha256": "b07cbbf43a541c914014c3cfa89a722e7209ef87bff135e43801b1d800f2ab5d"
+    },
+    {
+      "path": "print/models/catalogue/pages/05-desktop.md",
+      "sha256": "f588067196d0296c2f5c2b7b29b8c5da5c387bfbea10224d2a9ba7e99cdda4de"
+    },
+    {
+      "path": "print/models/catalogue/pages/06-acoustic_screen.md",
+      "sha256": "d4bcac4792a24b7715185336f38524a8aa111293ddf78e189de0f2ff8723233d"
+    },
+    {
+      "path": "print/models/catalogue/pages/07-contact.md",
+      "sha256": "7a2f2bb4c9f7d6e099aa4df78485b8863bb38cf4a6928713ba61d274fb688338"
+    },
+    {
+      "path": "print/models/catalogue/settings.json",
+      "sha256": "8feec284de78172b8f8cdf4013200460574a17dd996cc30a96e34042b892c3df"
+    },
+    {
+      "path": "print/models/catalogue/style.css",
+      "sha256": "199c485ccf103efef43335009651afb903184f8c64a05bfee00fa0c8e70bc47d"
+    },
+    {
+      "path": "print/models/price-list/main.liquid",
+      "sha256": "23c8d47e4cad87ff681e239c6d1edd0705fceb9f5fc9d0ea150fe4a031b77eb1"
+    },
+    {
+      "path": "print/models/price-list/settings.json",
+      "sha256": "4a327023e8c9facec8f649c848377322a580561ea4d11c49aad9f1835395b96f"
+    },
+    {
+      "path": "print/models/price-list/style.css",
+      "sha256": "e6f63a1729d540756e873cff29debc003e069e2ef2a429834dc73b94983e3aea"
+    },
+    {
+      "path": "print/models/product-sheet/main.liquid",
+      "sha256": "927cd3a04e982d533669b33fe5e3a730dcb619b75ef84c357f6ae634e5401855"
+    },
+    {
+      "path": "print/models/product-sheet/settings.json",
+      "sha256": "ac2e5ac4df5c1196a35cd8b14d5735a7c6039ff8600eb0860e6eb7eb04c47405"
+    },
+    {
+      "path": "print/models/product-sheet/style.css",
+      "sha256": "3b3b68d5ff509708d141ee5a567fd8c72a2994602bb0fdf17030ec08c3fc3081"
+    },
+    {
+      "path": "print/shared/layouts/flow.liquid",
+      "sha256": "a6d17da6910d93f4787deb4f6804bcffa7fcf17ca76011af02eb840f6e9fe686"
+    },
+    {
+      "path": "print/shared/theme.css",
+      "sha256": "a03004c61cafb9f345327d6d0a7352732e372ca8c1f8fef6e0cbf82e462c2065"
+    },
+    {
+      "path": "tariff.json",
+      "sha256": "2c6e7591f13010d8e8736ffff9d9d46420d3598d1d0a0e9a4f16db61a841e6ce"
+    }
+  ]
+}

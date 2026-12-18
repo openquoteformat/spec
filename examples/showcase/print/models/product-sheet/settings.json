@@ -1,0 +1,21 @@
+{
+  "id": "product-sheet",
+  "name": "Product sheet (modern)",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "Inter, Helvetica, sans-serif",
+    "--oqf-text-color": "#13262b",
+    "--oqf-accent-color": "#0f4c5c"
+  },
+  "paper": "A4-portrait",
+  "show": {
+    "cover": false,
+    "contents": false
+  },
+  "footer": {
+    "left": "Corvane",
+    "right": "{pagination}"
+  }
+}

@@ -1098,4 +1098,4 @@ Also available: `oqf test my-tariff` (runs the cases, shows each difference with
 
 The work is finished when `oqf verdict` prints `VERDICT: SUCCESS` and you have listed what you left out (what you did not understand, every `x-assumption`, every limit the sources do not give).
 
-More: [the writing guide](ai-assisted-authoring.md) (sources, method, where cases come from), [converting an existing tariff](converting-existing-tariffs.md), the conversion kit for an autonomous agent (the `agent-kit` repository), [the specification](../spec/0.1/en/oqf-0.1.md).
+More: [the writing guide](ai-assisted-authoring.md) (sources, method, where cases come from), [converting an existing tariff](converting-existing-tariffs.md), the conversion kit for an autonomous agent (the `agent-kit` repository), [the specification](../spec/0.1/en/oqf-0.1.md). To give the tariff a printed price list (optional module, Part 3 of 0.2): [print your tariff](print-your-tariff.md), [write a print model](write-a-print-model.md).

@@ -1,0 +1,163 @@
+{
+  "print": "0.2",
+  "id": "showcase-print",
+  "name": {
+    "en": "Corvane: print models",
+    "fr": "Corvane : modèles d’impression"
+  },
+  "version": "1.0.0",
+  "description": {
+    "en": "Fictitious brand Corvane: a dense list of the 24 products, a product sheet and a catalogue with the French aliases, a tour that calls every function of the print module once, and an order form with calculated fields.",
+    "fr": "Marque fictive Corvane : une liste dense des 24 produits, une fiche produit et un catalogue avec les alias français, une visite qui appelle une fois chaque fonction du module d’impression, et un bon de commande à champs calculés."
+  },
+  "defaultLocale": "en",
+  "locales": [
+    "en",
+    "fr"
+  ],
+  "target": {
+    "tariff": "showcase",
+    "versions": ">=1 <2"
+  },
+  "page": {
+    "size": "A4",
+    "orientation": "portrait",
+    "formats": [
+      "A4"
+    ]
+  },
+  "models": [
+    {
+      "id": "price-list",
+      "label": {
+        "en": "Price list (dense list)",
+        "fr": "Liste de prix (liste dense)"
+      },
+      "pattern": "dense-list",
+      "scopes": [
+        "tariff"
+      ],
+      "default": true,
+      "path": "models/price-list/",
+      "page": {
+        "size": "A4",
+        "orientation": "portrait"
+      },
+      "template": "main.liquid",
+      "rights": [
+        "price.compute",
+        "tariff.read"
+      ]
+    },
+    {
+      "id": "product-sheet",
+      "label": {
+        "en": "Product sheet (modern)",
+        "fr": "Fiche produit (moderne)"
+      },
+      "pattern": "product-sheet",
+      "scopes": [
+        "product"
+      ],
+      "path": "models/product-sheet/",
+      "page": {
+        "size": "A4",
+        "orientation": "portrait"
+      },
+      "template": "main.liquid",
+      "rights": [
+        "price.compute",
+        "tariff.read"
+      ]
+    },
+    {
+      "id": "catalogue",
+      "label": {
+        "en": "Catalogue (classic)",
+        "fr": "Catalogue (classique)"
+      },
+      "pattern": "catalogue",
+      "scopes": [
+        "tariff"
+      ],
+      "path": "models/catalogue/",
+      "page": {
+        "size": "A4",
+        "orientation": "portrait"
+      },
+      "pages": [
+        "pages/01-cover.md",
+        "pages/02-welcome.md",
+        "pages/03-range.md",
+        "pages/04-win_basic.md",
+        "pages/05-win_comfort.md",
+        "pages/06-door_basic.md",
+        "pages/07-contact.md"
+      ],
+      "rights": [
+        "price.compute",
+        "tariff.read"
+      ]
+    },
+    {
+      "id": "function-tour",
+      "label": {
+        "en": "Function tour (every function once)",
+        "fr": "Visite des fonctions (chacune une fois)"
+      },
+      "pattern": "x-function-tour",
+      "scopes": [
+        "tariff"
+      ],
+      "path": "models/function-tour/",
+      "page": {
+        "size": "A4",
+        "orientation": "portrait"
+      },
+      "template": "main.liquid",
+      "rights": [
+        "price.compute",
+        "tariff.read"
+      ]
+    },
+    {
+      "id": "order-form",
+      "label": {
+        "en": "Order form (PDF form with calculation)",
+        "fr": "Bon de commande (formulaire PDF avec calcul)"
+      },
+      "pattern": "x-order-form",
+      "scopes": [
+        "selection"
+      ],
+      "path": "models/order-form/",
+      "page": {
+        "size": "A4",
+        "orientation": "portrait"
+      },
+      "template": "main.liquid",
+      "rights": [
+        "forms.fill",
+        "pdf.script",
+        "price.compute",
+        "tariff.read"
+      ]
+    }
+  ],
+  "rights": [
+    "tariff.read",
+    "price.compute",
+    "forms.fill",
+    "pdf.script"
+  ],
+  "libs": [
+    {
+      "id": "qrcode-generator",
+      "role": "qrcode",
+      "version": "1.4.4",
+      "license": "MIT",
+      "path": "libs/qrcode.min.js",
+      "sha256": "45b6a8e93252bab5cc9cc161bd96be7eb7b765ce98979e812ec57ddf6db5752a"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "oqf": "0.2",
+  "tariff": {
+    "id": "demo_shutters",
+    "version": "2026.1"
+  },
+  "modules": [
+    "print"
+  ],
+  "files": [
+    {
+      "path": "tariff.json",
+      "sha256": "107be6e05b209521737f27954a760ad65f906616cd7a773aba7f416714af6673"
+    },
+    {
+      "path": "print/models/price-list/settings.json",
+      "sha256": "ca5e086d21e2ea90f83b39079037ef35b517d959a014f5fd6dd46e5fb79a1df1"
+    },
+    {
+      "path": "print/models/price-list/main.liquid",
+      "sha256": "c5a91ed75abfc13e58be0ac6e4882de4712334dad51815e845012badea524e81"
+    },
+    {
+      "path": "print/shared/layouts/flow.liquid",
+      "sha256": "6670304b423509996ed135c82de2d8323fbd61c969252a430ae6bc847818232e"
+    },
+    {
+      "path": "print/manifest.json",
+      "sha256": "5d45972ed2fea74b36381e861a2e15f404e37e72d10924725a43f9e6b1ee952c"
+    }
+  ]
+}

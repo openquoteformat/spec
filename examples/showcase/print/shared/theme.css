@@ -1,0 +1,9 @@
+/* Corvane: the brand of this package (fictitious). Fonts: see ../fonts/README.txt */
+@font-face { font-family: "Inter"; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Lora"; src: url("fonts/Lora-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Lora"; src: url("fonts/Lora-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Lora"; src: url("fonts/Lora-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: "DM Mono"; src: url("fonts/DMMono-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+:root { --b-text: Inter, Helvetica, sans-serif; --b-display: Inter, Helvetica, sans-serif; --b-mono: "DM Mono", monospace; --b-c1: #0f4c5c; --b-c2: #cfe3e8; --b-c3: #e36414; --b-ink: #13262b; --b-soft: #eaf2f4; }

@@ -1,0 +1,21 @@
+{
+  "id": "product-sheet",
+  "name": "Product sheet (modern)",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "\"Barlow Semi Condensed\", Helvetica, sans-serif",
+    "--oqf-text-color": "#1b1e23",
+    "--oqf-accent-color": "#2b2f36"
+  },
+  "paper": "A4-portrait",
+  "show": {
+    "cover": false,
+    "contents": false
+  },
+  "footer": {
+    "left": "Quillon",
+    "right": "{pagination}"
+  }
+}

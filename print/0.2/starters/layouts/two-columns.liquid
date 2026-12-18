@@ -1,0 +1,7 @@
+{% comment %} order: left, right
+  parameters: left, right (the text of each column: Markdown is not read inside, write HTML or tags), gap (default 8mm)
+  Two columns of equal width. {% endcomment %}
+<div class="two" style="--two-gap: {{ gap | default: '8mm' }}">
+  <div class="two__col">{{ left }}</div>
+  <div class="two__col">{{ right }}</div>
+</div>

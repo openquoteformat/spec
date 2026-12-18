@@ -1,0 +1,164 @@
+{
+  "oqf": "0.2",
+  "tariff": {
+    "id": "demo_outdoor",
+    "version": "2026.1"
+  },
+  "modules": [
+    "print"
+  ],
+  "files": [
+    {
+      "path": "cases.json",
+      "sha256": "cd680ef49a52b4abfcc38afa7643badc50af786f781f563b298cd4cfb188625c"
+    },
+    {
+      "path": "order.json",
+      "sha256": "3f98ac3bb7ce9fa3119faf79a9964bdb045413aa22107b332c767ee1081beae7"
+    },
+    {
+      "path": "print/fonts/BricolageGrotesque-Bold.woff2",
+      "sha256": "ab53ef132fb29ec14bf6827c84ad59410320de2c1d66d01dd54d089cc2fd2be5"
+    },
+    {
+      "path": "print/fonts/BricolageGrotesque-OFL.txt",
+      "sha256": "0e4f4eb8534bc66a76aca13dd19c1f9731b2008866b29ccff182b764649df9b4"
+    },
+    {
+      "path": "print/fonts/BricolageGrotesque-Regular.woff2",
+      "sha256": "97d972d448ccd287f1c1eb4feff04ab234d6abc0bb6c3ea22b9afe0a5f9787ed"
+    },
+    {
+      "path": "print/fonts/inter-latin-400-normal.woff2",
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    {
+      "path": "print/fonts/inter-latin-600-normal.woff2",
+      "sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a"
+    },
+    {
+      "path": "print/fonts/inter-latin-700-normal.woff2",
+      "sha256": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491"
+    },
+    {
+      "path": "print/fonts/Inter-OFL.txt",
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "path": "print/fonts/README.txt",
+      "sha256": "e10d1d28a2f1654411f091bcdb83b258e3ccfd8f5cb64e1d54f061088b7a81b7"
+    },
+    {
+      "path": "print/images/logo.svg",
+      "sha256": "662961cf7421751662a58c5d95800d0c687913c61d9b1c61622164bbc34b6f5d"
+    },
+    {
+      "path": "print/images/pergola.svg",
+      "sha256": "e426776cf14e3d5e1db9032808270678300a0fa11adcb2d4cb8c42730f07bf4c"
+    },
+    {
+      "path": "print/libs/qrcode.min.js",
+      "sha256": "45b6a8e93252bab5cc9cc161bd96be7eb7b765ce98979e812ec57ddf6db5752a"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/01-cover.md",
+      "sha256": "53e48a01d14f7bb9d97d6d6f3b368fbe38c558a6da227b8b615ec64ac03b4406"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/02-welcome.md",
+      "sha256": "25bfb42b0fb0618be2189d3743b82f121880d9bd488463c20e589a1311f9a530"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/03-range.md",
+      "sha256": "c90e0de46891759ff7a7aa867e4080c8e17f457b5a8327e93da8f0e01c1d7dbd"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/04-bioclim_px.md",
+      "sha256": "e7c847323ec22307a2b8004f30ab8d46e9c30f3f4b0589c9dda1ad5bee22d19d"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/05-screen_zip.md",
+      "sha256": "966340c1ffad2576854bdb93024b9531b5a3dffd8f9b1a70c1e7f4d79667f7b7"
+    },
+    {
+      "path": "print/locales/fr/models/catalogue/pages/06-contact.md",
+      "sha256": "58f8e4b8deabada2f8202d256cae41fd8511d24c9dbf1cc490ec3558ee081de5"
+    },
+    {
+      "path": "print/manifest.json",
+      "sha256": "cd431193476f220e9a90cb9b2bdaba7fde685cbb8cf24a5a151035c89c82afa5"
+    },
+    {
+      "path": "print/models/catalogue/pages/01-cover.md",
+      "sha256": "189da47c7b54782bbe99db6ac673c2f0eac5806ffb1a6a4076665e48d4f77122"
+    },
+    {
+      "path": "print/models/catalogue/pages/02-welcome.md",
+      "sha256": "d8f83cc6c8607faa35db1d09fe51fa8a9a326d990c38fa2742326d8524a95740"
+    },
+    {
+      "path": "print/models/catalogue/pages/03-range.md",
+      "sha256": "bba42d949da74e907e6f0a9f83b2f80eb46af5d231955f2f2187cb3d3e0329e5"
+    },
+    {
+      "path": "print/models/catalogue/pages/04-bioclim_px.md",
+      "sha256": "6a694f68c42bec354166a53b5d63b774205c971ce88f73ea93d984e94651c722"
+    },
+    {
+      "path": "print/models/catalogue/pages/05-screen_zip.md",
+      "sha256": "ce5617576dfdd5a036dd1029f5b815ae197f06cb9a472165048bd1978575cbc6"
+    },
+    {
+      "path": "print/models/catalogue/pages/06-contact.md",
+      "sha256": "a4ed0b779ac534c23a6d632ca273cac9c82b4fd0c3480fff156c299770bfcd20"
+    },
+    {
+      "path": "print/models/catalogue/settings.json",
+      "sha256": "1a60b1b2dfb32ac94df2425d25d9b18933e8c2344e5ccb5c1da6f0837ca5c690"
+    },
+    {
+      "path": "print/models/catalogue/style.css",
+      "sha256": "2215fe69d2b292f94caaccae8479ee545424835910275cf7fac975ccfdcaa3c6"
+    },
+    {
+      "path": "print/models/price-list/main.liquid",
+      "sha256": "5a128a2af3fcb3852a3cc16470007f32d408e07dfea25f4c7a1e2d8d72d853fa"
+    },
+    {
+      "path": "print/models/price-list/settings.json",
+      "sha256": "45cae175be87a23b7bf56f4d6077f4457dfa425247e6281a3d3c1fe30b64356a"
+    },
+    {
+      "path": "print/models/price-list/style.css",
+      "sha256": "e9fd05d4c1bded6820e61234a4f0965930e3f43e1a10b534e15e2b083c9a3580"
+    },
+    {
+      "path": "print/models/product-sheet/main.liquid",
+      "sha256": "e57a1c269e53c614efe69b56a4819902fbf104b9eb49f09da4b0a5e2b4512e8d"
+    },
+    {
+      "path": "print/models/product-sheet/settings.json",
+      "sha256": "9695575381d204e6929d66f8e7dea65bb49d2e596c8858251ad51b89b1d3593e"
+    },
+    {
+      "path": "print/models/product-sheet/style.css",
+      "sha256": "f16de503a97919feb2ab91974ad601ccddaaac2ca335c918dcf6178bbc9399de"
+    },
+    {
+      "path": "print/shared/layouts/flow.liquid",
+      "sha256": "a6d17da6910d93f4787deb4f6804bcffa7fcf17ca76011af02eb840f6e9fe686"
+    },
+    {
+      "path": "print/shared/theme.css",
+      "sha256": "f237fd97c2e1e5cdc09321b696601d1fd2c32a21dc4dc069a1bf22f711320a30"
+    },
+    {
+      "path": "tariff.json",
+      "sha256": "f18f643ada42cf07a46b59a6e42207f801f1c60ea13e25b589562ced70eab3bc"
+    },
+    {
+      "path": "translations/fr.json",
+      "sha256": "7a272bc15d6be630e0d7ee0cfbbc062d5ff2b666e8ab824ae706682a3c23b371"
+    }
+  ]
+}

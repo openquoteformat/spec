@@ -1,0 +1,21 @@
+{
+  "id": "catalogue",
+  "name": "Catalogue (catalogue style)",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "Outfit, Helvetica, sans-serif",
+    "--oqf-text-color": "#141a2a",
+    "--oqf-accent-color": "#14213d"
+  },
+  "paper": "A4-portrait",
+  "show": {
+    "cover": true,
+    "contents": false
+  },
+  "footer": {
+    "left": "Pedalwick",
+    "right": "{pagination}"
+  }
+}

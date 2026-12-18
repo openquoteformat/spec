@@ -1,0 +1,21 @@
+{
+  "id": "catalogue",
+  "name": "Catalogue (classic)",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "Lora, Georgia, serif",
+    "--oqf-text-color": "#13262b",
+    "--oqf-accent-color": "#0f4c5c"
+  },
+  "paper": "A4-portrait",
+  "show": {
+    "cover": true,
+    "contents": false
+  },
+  "footer": {
+    "left": "Corvane",
+    "right": "{pagination}"
+  }
+}

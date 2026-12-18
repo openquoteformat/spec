@@ -1,0 +1,16 @@
+# Guides
+
+> English: [README.md](README.md)
+
+Non normatifs. La spécification est dans [../spec/0.1/](../spec/0.1/fr/README.fr.md).
+
+| Guide | Français | Anglais |
+|---|---|---|
+| Le format en bref | [overview.fr.md](overview.fr.md) | [overview.md](overview.md) |
+| Écrire un tarif avec un assistant IA | [ai-assisted-authoring.fr.md](ai-assisted-authoring.fr.md) | [ai-assisted-authoring.md](ai-assisted-authoring.md) |
+| Le résumé pour un modèle d'IA (court, vérifié) | [ai-brief.fr.md](ai-brief.fr.md) | [ai-brief.md](ai-brief.md) |
+| Convertir un tarif existant | [converting-existing-tariffs.fr.md](converting-existing-tariffs.fr.md) | [converting-existing-tariffs.md](converting-existing-tariffs.md) |
+| Écrire un lecteur | [implementing-a-reader.fr.md](implementing-a-reader.fr.md) | [implementing-a-reader.md](implementing-a-reader.md) |
+| Imprimer votre tarif (module d'impression facultatif, 0.2) | [print-your-tariff.fr.md](print-your-tariff.fr.md) | [print-your-tariff.md](print-your-tariff.md) |
+| Écrire un modèle d'impression | [write-a-print-model.fr.md](write-a-print-model.fr.md) | [write-a-print-model.md](write-a-print-model.md) |
+| Écrire un moteur de rendu d'impression | [implementing-a-print-renderer.fr.md](implementing-a-print-renderer.fr.md) | [implementing-a-print-renderer.md](implementing-a-print-renderer.md) |
