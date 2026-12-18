@@ -1,0 +1,24 @@
+{
+  "form": "shutter-list",
+  "slots": {
+    "customer": { "scope": "order", "type": "text", "from": { "order": "dealer.name" } },
+    "ref": { "scope": "order", "type": "text", "from": { "order": "order.reference" } },
+    "order_no": { "scope": "order", "type": "text", "from": { "order": "order.id" } },
+    "delivery": { "scope": "order", "type": "text", "from": { "order": "order.requestedDelivery" } },
+    "city": { "scope": "order", "type": "text", "from": { "order": "delivery.address.city" } },
+    "line": { "scope": "entry", "type": "text", "from": { "item": "line" }, "merge": "join" },
+    "mark": { "scope": "entry", "type": "text", "from": { "item": "mark" }, "merge": "join" },
+    "qty": { "scope": "entry", "type": "number", "from": { "item": "quantity" }, "merge": "sum" },
+    "width": { "scope": "entry", "type": "number", "from": { "value": "width" } },
+    "height": { "scope": "entry", "type": "number", "from": { "value": "height" } },
+    "box_shape": { "scope": "entry", "type": "choice", "from": { "value": "box_shape" } },
+    "box_code": { "scope": "entry", "type": "text", "from": { "table": "box_code", "key": "box_shape", "column": "code" }, "onMiss": "todo" },
+    "slat_color": { "scope": "entry", "type": "choice", "from": { "value": "slat_color" } },
+    "slat_code": { "scope": "entry", "type": "text", "from": { "table": "slat_code", "key": "slat_color", "column": "code" }, "onMiss": "todo" },
+    "motor": { "scope": "entry", "type": "choice", "from": { "value": "motor" } },
+    "motor_code": { "scope": "entry", "type": "text", "from": { "table": "motor_code", "key": "motor", "column": "code" }, "onMiss": "todo" },
+    "guide": { "scope": "entry", "type": "text", "from": { "todo": "Guide rail to specify" } },
+    "remark": { "scope": "entry", "type": "text", "from": { "todo": "Free field" }, "when": "false" },
+    "qty_total": { "scope": "total", "type": "number", "from": { "sum": "qty" } }
+  }
+}

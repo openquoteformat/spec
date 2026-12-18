@@ -1,0 +1,48 @@
+{
+  "design": "0.3",
+  "form": "door-glazing",
+  "title": { "en": "Entrance door: glazing annex", "fr": "Porte d’entrée : annexe vitrage" },
+  "style": { "fontSize": 8, "ruleWidth": 0.3 },
+  "header": [
+    [
+      { "slot": "ref", "caption": { "en": "Reference", "fr": "Référence" }, "w": 70, "h": 9 },
+      { "slot": "order_no", "caption": { "en": "Order no.", "fr": "N° de commande" }, "w": 40, "h": 9 },
+      { "text": { "en": "Harrowdene", "fr": "Harrowdene" }, "h": 9 }
+    ]
+  ],
+  "body": [
+    [
+      { "slot": "mark", "caption": { "en": "Mark of the door", "fr": "Repère de la porte" }, "w": 70, "h": 10 },
+      { "slot": "qty", "caption": { "en": "Quantity", "fr": "Quantité" }, "w": 20, "h": 10 },
+      { "slot": "width", "caption": { "en": "Door width (mm)", "fr": "Largeur porte (mm)" }, "w": 35, "h": 10 },
+      { "slot": "height", "caption": { "en": "Door height (mm)", "fr": "Hauteur porte (mm)" }, "w": 35, "h": 10 }
+    ],
+    [
+      { "slot": "model_code", "caption": { "en": "Panel model code", "fr": "Code du modèle" }, "w": 40, "h": 10 },
+      { "slot": "glass_w", "caption": { "en": "Visible glass width (mm)", "fr": "Largeur de verre visible (mm)" }, "w": 50, "h": 10 }
+    ],
+    [
+      {
+        "pick": "privacy",
+        "title": { "en": "Glass", "fr": "Verre" },
+        "w": 90,
+        "h": 12,
+        "values": [
+          { "value": "clear", "label": { "en": "Clear", "fr": "Clair" }, "image": "images/glass-clear.svg" },
+          { "value": "frosted", "label": { "en": "Frosted", "fr": "Dépoli" }, "image": "images/glass-frosted.svg" }
+        ]
+      },
+      { "ticks": [ { "slot": "t_frosted", "label": { "en": "Obscured glass", "fr": "Verre opaque" } } ], "w": 60, "h": 12 }
+    ],
+    [
+      { "slot": "glass_thick", "caption": { "en": "Glass thickness (mm)", "fr": "Épaisseur du verre (mm)" }, "w": 60, "h": 10 },
+      { "slot": "bars", "caption": { "en": "Glazing bars", "fr": "Petits-bois" }, "w": 60, "h": 10 }
+    ],
+    [ { "slot": "remark", "caption": { "en": "Remarks", "fr": "Remarques" }, "w": 190, "h": 40 } ]
+  ],
+  "legend": [ { "codes": "model_code", "title": { "en": "Panel model codes", "fr": "Codes des modèles" }, "columns": 2 } ],
+  "notes": {
+    "en": "Annex of the entrance door sheet, for a door with a glazed panel.",
+    "fr": "Annexe de la fiche porte d’entrée, pour une porte avec panneau vitré."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "factory": "0.3",
+  "id": "harrowdene-factory",
+  "name": { "en": "Harrowdene: workshop order forms", "fr": "Harrowdene : bons de commande atelier" },
+  "version": "1.0.0",
+  "description": {
+    "en": "Fictitious order forms of the entrance door example: a drawn sheet (a template with pictograms and boxes), a glazing annex that follows it, and a script that proposes the hinge pack.",
+    "fr": "Bons de commande fictifs de l’exemple des portes d’entrée : une fiche dessinée (un gabarit avec pictogrammes et cases), une annexe vitrage qui la suit et un script qui propose le jeu de paumelles."
+  },
+  "defaultLocale": "en",
+  "locales": [ "en", "fr" ],
+  "target": { "tariff": "demo_doors", "versions": ">=2026.1 <2027" },
+  "page": { "size": "A4", "orientation": "portrait", "margin": "10mm" },
+  "tables": [
+    { "id": "colour_out", "path": "tables/colour_out.json" },
+    { "id": "colour_in", "path": "tables/colour_in.json" },
+    { "id": "lock_code", "path": "tables/lock_code.json" },
+    { "id": "model_code", "path": "tables/model_code.json" }
+  ],
+  "forms": [
+    {
+      "id": "door-sheet",
+      "label": { "en": "Entrance door sheet", "fr": "Fiche porte d’entrée" },
+      "layout": "sheet",
+      "serves": { "ranges": [ "doors" ], "level": "item" },
+      "path": "forms/door-sheet/",
+      "template": "main.liquid",
+      "mapping": "mapping.json",
+      "settings": "settings.json",
+      "entries": { "mode": "per-unit" },
+      "rights": [ "forms.fill" ]
+    },
+    {
+      "id": "door-glazing",
+      "label": { "en": "Glazing annex", "fr": "Annexe vitrage" },
+      "layout": "sheet",
+      "follows": "door-sheet",
+      "when": "model in ['glazed_strip', 'glazed_half']",
+      "path": "forms/door-glazing/",
+      "design": "design.json",
+      "mapping": "mapping.json",
+      "settings": "settings.json",
+      "entries": { "mode": "per-unit" },
+      "rights": [ "forms.fill" ]
+    }
+  ],
+  "scripts": [ { "id": "door_fill", "role": "form", "form": "door-sheet", "path": "scripts/door.js", "rights": [ "plan.fill" ] } ],
+  "output": { "documents": "one" },
+  "rights": [ "forms.fill", "plan.fill" ]
+}

@@ -1,0 +1,32 @@
+{
+  "form": "window-reno",
+  "slots": {
+    "customer": { "scope": "order", "type": "text", "from": { "order": "dealer.name" } },
+    "ref": { "scope": "order", "type": "text", "from": { "order": "order.reference" } },
+    "order_no": { "scope": "order", "type": "text", "from": { "order": "order.id" } },
+    "delivery": { "scope": "order", "type": "text", "from": { "order": "order.requestedDelivery" } },
+    "city": { "scope": "order", "type": "text", "from": { "order": "delivery.address.city" } },
+    "line": { "scope": "entry", "type": "text", "from": { "item": "line" }, "merge": "join" },
+    "mark": { "scope": "entry", "type": "text", "from": { "item": "mark" }, "merge": "join" },
+    "qty": { "scope": "entry", "type": "number", "from": { "item": "quantity" }, "merge": "sum" },
+    "width": { "scope": "entry", "type": "number", "from": { "value": "width" } },
+    "height": { "scope": "entry", "type": "number", "from": { "value": "height" } },
+    "size": { "scope": "entry", "type": "text", "from": { "table": "width_class", "key": "width", "column": "size" }, "onMiss": "empty" },
+    "cover_w": { "scope": "entry", "type": "number", "from": { "expr": "width + 40" } },
+    "cover_h": { "scope": "entry", "type": "number", "from": { "expr": "height + 40" } },
+    "opening": { "scope": "entry", "type": "choice", "from": { "value": "opening" } },
+    "handle_h": { "scope": "entry", "type": "number", "from": { "value": "handle_height" } },
+    "int_code": { "scope": "entry", "type": "text", "from": { "table": "colour_code", "key": "interior", "column": "code" }, "onMiss": "todo" },
+    "ext_code": { "scope": "entry", "type": "text", "from": { "table": "colour_code", "key": "exterior", "column": "code" }, "onMiss": "todo" },
+    "ral": { "scope": "entry", "type": "text", "from": { "todo": "RAL colour to specify" }, "when": "interior != 'white' or exterior != 'white'" },
+    "glazing": { "scope": "entry", "type": "choice", "from": { "value": "glazing_type" } },
+    "glass_code": { "scope": "entry", "type": "text", "from": { "table": "glass_code", "key": [ "glazing_type", "glass" ], "column": "code" }, "onMiss": "todo" },
+    "t_frosted": { "scope": "entry", "type": "check", "from": { "check": "glass == 'frosted'" } },
+    "t_wide": { "scope": "entry", "type": "check", "from": { "check": "width >= 2000" } },
+    "t_tall": { "scope": "entry", "type": "check", "from": { "check": "height >= 1800" } },
+    "wall": { "scope": "entry", "type": "text", "from": { "todo": "Wall type to specify" } },
+    "sill": { "scope": "entry", "type": "text", "from": { "todo": "Sill depth to specify" } },
+    "remark": { "scope": "entry", "type": "text", "from": { "todo": "Free field" }, "when": "false" },
+    "qty_total": { "scope": "total", "type": "number", "from": { "sum": "qty" } }
+  }
+}

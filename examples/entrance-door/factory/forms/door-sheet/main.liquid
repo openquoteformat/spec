@@ -1,0 +1,102 @@
+<div class="ds">
+  <div class="ds-head"><span class="ds-brand">Harrowdene</span><span class="ds-title">Entrance door: order sheet</span></div>
+
+  <div class="ds-row">
+    <div class="c" style="width:70mm"><span class="cap">Customer</span>{% slot "customer", w: 68.5, h: 6 %}</div>
+    <div class="c" style="width:50mm"><span class="cap">Reference</span>{% slot "ref", w: 48.5, h: 6 %}</div>
+    <div class="c" style="width:35mm"><span class="cap">Order no.</span>{% slot "order_no", w: 33.5, h: 6 %}</div>
+    <div class="c" style="width:35mm"><span class="cap">Order date</span>{% slot "date", w: 33.5, h: 6 %}</div>
+  </div>
+
+  <div class="ds-row">
+    <div class="c" style="width:70mm"><span class="cap">1 Mark</span>{% slot "mark", w: 68.5, h: 6 %}</div>
+    <div class="c" style="width:15mm"><span class="cap">Qty</span>{% slot "qty", w: 13.5, h: 6 %}</div>
+    <div class="c" style="width:25mm"><span class="cap">2 Width (mm)</span>{% slot "width", w: 23.5, h: 6 %}</div>
+    <div class="c" style="width:25mm"><span class="cap">Height (mm)</span>{% slot "height", w: 23.5, h: 6 %}</div>
+    <div class="c" style="width:27.5mm"><span class="cap">Frame width (mm)</span>{% slot "width_fab", w: 26, h: 6 %}</div>
+    <div class="c" style="width:27.5mm"><span class="cap">Frame height (mm)</span>{% slot "height_fab", w: 26, h: 6 %}</div>
+  </div>
+
+  <div class="ds-row">
+    <div class="c tall" style="width:150mm"><span class="cap">3 Panel model</span>
+      <div class="boxes">
+        {% pick slot: "model", value: "plain", label: "Plain", image: "images/model-plain.svg", w: 4 %}
+        {% pick slot: "model", value: "grooves", label: "Grooved", image: "images/model-grooves.svg", w: 4 %}
+        {% pick slot: "model", value: "glazed_strip", label: "Glazed strip", image: "images/model-strip.svg", w: 4 %}
+        {% pick slot: "model", value: "glazed_half", label: "Half glazed", image: "images/model-half.svg", w: 4 %}
+      </div></div>
+    <div class="c tall" style="width:40mm"><span class="cap">Model code</span>{% slot "model_code", w: 38.5, h: 6 %}</div>
+  </div>
+
+  <div class="ds-row">
+    <div class="c tall" style="width:95mm"><span class="cap">4 Hinge side, seen from outside</span>
+      <div class="boxes">
+        {% pick slot: "hinge", value: "left", label: "Left", image: "images/hand-left.svg", w: 4 %}
+        {% pick slot: "hinge", value: "right", label: "Right", image: "images/hand-right.svg", w: 4 %}
+      </div></div>
+    <div class="c tall" style="width:95mm"><span class="cap">5 Opening direction</span>
+      <div class="boxes">
+        {% pick slot: "direction", value: "inward", label: "Inward", image: "images/swing-in.svg", w: 4 %}
+        {% pick slot: "direction", value: "outward", label: "Outward", image: "images/swing-out.svg", w: 4 %}
+      </div></div>
+  </div>
+
+  <div class="ds-row">
+    <div class="c" style="width:85mm"><span class="cap">6 Outside colour</span>
+      <div class="boxes">
+        {% pick slot: "exterior", value: "anthracite", label: "Anthracite", w: 4 %}
+        {% pick slot: "exterior", value: "white", label: "White", w: 4 %}
+        {% pick slot: "exterior", value: "green", label: "Green", w: 4 %}
+      </div></div>
+    <div class="c" style="width:20mm"><span class="cap">Code</span>{% slot "ext_code", w: 18.5, h: 6 %}</div>
+    <div class="c" style="width:65mm"><span class="cap">Inside colour</span>
+      <div class="boxes">
+        {% pick slot: "interior", value: "white", label: "White", w: 4 %}
+        {% pick slot: "interior", value: "anthracite", label: "Anthracite", w: 4 %}
+      </div></div>
+    <div class="c" style="width:20mm"><span class="cap">Code</span>{% slot "int_code", w: 18.5, h: 6 %}</div>
+  </div>
+
+  <div class="ds-row">
+    <div class="c" style="width:75mm"><span class="cap">7 Lock</span>
+      <div class="boxes">
+        {% pick slot: "lock", value: "manual", label: "3-point lock", w: 4 %}
+        {% pick slot: "lock", value: "motorised", label: "Motorised lock", w: 4 %}
+      </div></div>
+    <div class="c" style="width:20mm"><span class="cap">Lock code</span>{% slot "lock_code", w: 18.5, h: 6 %}</div>
+    <div class="c" style="width:30mm"><span class="cap">Hinge pack</span>{% slot "hinge_pack", w: 28.5, h: 6 %}</div>
+    <div class="c" style="width:35mm"><span class="cap">Handle model</span>{% slot "handle", w: 33.5, h: 6 %}</div>
+    <div class="c" style="width:30mm"><span class="cap">Threshold</span>{% slot "threshold", w: 28.5, h: 6 %}</div>
+  </div>
+
+  <div class="ds-row">
+    <div class="c tall" style="width:190mm"><span class="cap">8 Checks</span>
+      <div class="boxes">
+        {% tick slot: "t_glazed", label: "Glazed panel", image: "images/model-half.svg", w: 4 %}
+        {% tick slot: "t_motor", label: "Motorised lock", w: 4 %}
+        {% tick slot: "t_outward", label: "Opens outward", image: "images/swing-out.svg", w: 4 %}
+        {% tick slot: "t_wide", label: "Leaf wider than 1000 mm", w: 4 %}
+      </div></div>
+  </div>
+
+  <div class="sketch">
+    <svg viewBox="0 0 190 70" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#231f1c" stroke-width=".3" font-family="Helvetica, Arial, sans-serif" font-size="2.4">
+      <g transform="translate(0 8)">
+      <rect x="70" y="6" width="40" height="44"/><rect x="73" y="9" width="34" height="41"/>
+      <path d="M70 53 H110 M70 51.5 V54.5 M110 51.5 V54.5"/><text x="90" y="55.4" text-anchor="middle" fill="#231f1c" stroke="none">Width (2)</text>
+      <path d="M114 6 V50 M112.5 6 H115.5 M112.5 50 H115.5"/><text x="116.5" y="29" fill="#231f1c" stroke="none">Height (2)</text>
+      <circle cx="104" cy="30" r="1.1"/><path d="M73 14 H71 M73 28 H71 M73 42 H71" stroke-width=".6"/>
+      <text x="6" y="10" fill="#231f1c" stroke="none">View from outside.</text><text x="6" y="13.5" fill="#231f1c" stroke="none">Hinges are drawn on the left.</text>
+      <text x="6" y="21" fill="#231f1c" stroke="none">Dimensions: overall size</text><text x="6" y="24.5" fill="#231f1c" stroke="none">of the leaf and frame.</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="ds-row">
+    <div class="c" style="width:190mm; height: 22mm"><span class="cap">9 Remarks</span>{% slot "remark", w: 188.5, h: 17 %}</div>
+  </div>
+
+  <div class="ds-legends">{% codes "model_code" %}{% codes "colour_out" %}{% codes "colour_in" %}{% codes "lock_code" %}</div>
+  <div class="ds-notes">Dimensions in millimetres, as ordered. A yellow box is to be completed by hand before the sheet is sent.</div>
+  <div class="ds-foot">Sheet {{ sheet.n }} / {{ sheet.of }}</div>
+</div>

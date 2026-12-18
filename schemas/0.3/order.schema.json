@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openquoteformat.github.io/spec/schemas/0.3/order.schema.json",
+  "title": "OpenQuote Format 0.3 order",
+  "description": "Configured items sent by a dealer to a supplier (specification, Part 2, sections 2 and 3).",
+  "type": "object",
+  "properties": {
+    "oqf": { "enum": ["0.1", "0.2", "0.3"] },
+    "order": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "date": { "$ref": "tariff.schema.json#/$defs/isoDate" },
+        "reference": { "type": "string" },
+        "requestedDelivery": { "$ref": "tariff.schema.json#/$defs/isoDate" },
+        "comment": { "type": "string" },
+        "market": { "description": "Part 2 section 2: the market of the basket lines and rules (Part 1 section 9.9).", "anyOf": [ { "$ref": "tariff.schema.json#/$defs/countryCode" }, { "type": "null" } ] }
+      },
+      "required": ["id", "date"],
+      "patternProperties": { "^x-": {} },
+      "additionalProperties": false
+    },
+    "supplier": {
+      "type": "object",
+      "properties": { "id": { "$ref": "tariff.schema.json#/$defs/key" } },
+      "required": ["id"],
+      "patternProperties": { "^x-": {} },
+      "additionalProperties": false
+    },
+    "dealer": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "tariff.schema.json#/$defs/nonEmptyString" },
+        "name": { "$ref": "tariff.schema.json#/$defs/nonEmptyString" },
+        "account": { "type": "string" },
+        "contact": { "$ref": "#/$defs/contact" }
+      },
+      "required": ["id", "name"],
+      "patternProperties": { "^x-": {} },
+      "additionalProperties": false
+    },
+    "delivery": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "address": { "$ref": "#/$defs/address" },
+        "contact": { "$ref": "#/$defs/contact" },
+        "instructions": { "type": "string" }
+      },
+      "patternProperties": { "^x-": {} },
+      "additionalProperties": false
+    },
+    "tariff": { "$ref": "#/$defs/tariffRef" },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "line": { "type": "integer", "minimum": 1 },
+          "mark": { "type": "string" },
+          "input": { "$ref": "cases.schema.json#/$defs/input" },
+          "result": { "$ref": "result.schema.json" }
+        },
+        "required": ["line", "input", "result"],
+        "patternProperties": { "^x-": {} },
+        "additionalProperties": false
+      }
+    },
+    "basket": {
+      "description": "Part 2 section 2: the lines the tariff defines for the order as a whole (Part 1 section 9.9).",
+      "type": "object",
+      "properties": {
+        "lines": { "$ref": "result.schema.json#/$defs/basketResult/properties/lines" },
+        "itemsTotal": { "$ref": "result.schema.json#/$defs/basketResult/properties/itemsTotal" },
+        "total": { "$ref": "result.schema.json#/$defs/basketResult/properties/total" }
+      },
+      "required": ["lines", "itemsTotal", "total"],
+      "patternProperties": { "^x-": {} },
+      "additionalProperties": false
+    },
+    "agreements": {
+      "description": "Part 2 section 2: the supplier agreements the dealer's program applied (Part 1 section 13.1), with the codes typed. The supplier recalculates with its own.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "tariff.schema.json#/$defs/key" },
+          "version": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "codes": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+        },
+        "required": ["id", "version"],
+        "patternProperties": { "^x-": {} },
+        "additionalProperties": false
+      }
+    },
+    "purchaseTotal": {
+      "description": "Part 2 section 2: the purchase total the dealer's program obtained with the conditions and the agreements; informative.",
+      "$ref": "tariff.schema.json#/$defs/decimalString"
+    }
+  },
+  "required": ["oqf", "order", "supplier", "dealer", "tariff", "items"],
+  "patternProperties": { "^x-": {} },
+  "additionalProperties": false,
+  "$defs": {
+    "contact": {
+      "type": "object",
+      "properties": { "name": { "type": "string" }, "email": { "type": "string" }, "phone": { "type": "string" } },
+      "patternProperties": { "^x-": {} },
+      "additionalProperties": false
+    },
+    "address": {
+      "type": "object",
+      "properties": {
+        "lines": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "type": "string" } },
+        "postalCode": { "type": "string" },
+        "city": { "type": "string" },
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$" }
+      },
+      "required": ["lines", "city", "country"],
+      "patternProperties": { "^x-": {} },
+      "additionalProperties": false
+    },
+    "tariffRef": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "tariff.schema.json#/$defs/key" },
+        "version": { "$ref": "tariff.schema.json#/$defs/tariffVersion" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      },
+      "required": ["id", "version"],
+      "patternProperties": { "^x-": {} },
+      "additionalProperties": false
+    }
+  }
+}

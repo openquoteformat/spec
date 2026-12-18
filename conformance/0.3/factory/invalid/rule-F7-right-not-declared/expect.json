@@ -1,0 +1,5 @@
+{
+  "rule": "F7",
+  "mode": "validate",
+  "why": "The template of door-fanlight writes fields with slot, and the form does not declare the right forms.fill."
+}

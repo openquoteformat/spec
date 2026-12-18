@@ -1,0 +1,8 @@
+{
+  "type": "rows",
+  "id": "slat_code",
+  "label": { "en": "Slat colour codes" },
+  "columns": [ { "id": "slat", "type": "text" }, { "id": "code", "type": "text" }, { "id": "label", "type": "text" } ],
+  "key": [ "slat" ],
+  "rows": [ [ "white", "W", "White" ], [ "anthracite", "A", "Anthracite" ], [ "oak", "O", "Golden oak" ] ]
+}

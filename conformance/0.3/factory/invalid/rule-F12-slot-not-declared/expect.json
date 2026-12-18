@@ -1,0 +1,5 @@
+{
+  "rule": "F12",
+  "mode": "validate",
+  "why": "The design of door-sheet draws a slot, finish, that mapping.json does not declare."
+}

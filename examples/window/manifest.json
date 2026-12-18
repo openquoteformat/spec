@@ -1,16 +1,133 @@
 {
-  "oqf": "0.2",
+  "oqf": "0.3",
   "tariff": {
     "id": "demo_windows",
     "version": "2026.1"
   },
   "modules": [
-    "print"
+    "print",
+    "factory"
   ],
   "files": [
     {
       "path": "cases.json",
       "sha256": "cf909d3f607b3417a988fa3b1d9508598f2018133ce8d65aecb54b32c5550e43"
+    },
+    {
+      "path": "factory/examples/order-windows-and-shutters.json",
+      "sha256": "78196fd2a8df43094dafb8b9ad96acae61b1e8f994069b339486909692495003"
+    },
+    {
+      "path": "factory/forms/shutter-fit/design.json",
+      "sha256": "97fee10782b46f88927bcc6dead5a83155bbee8badddc8311949042c673f52a6"
+    },
+    {
+      "path": "factory/forms/shutter-fit/mapping.json",
+      "sha256": "61b6eb1970120fc924edee37501d8a063adf841dfae7a49759f53cc7456bde39"
+    },
+    {
+      "path": "factory/forms/shutter-fit/settings.json",
+      "sha256": "aef904ae34445889ab6c9c8cc3492d1faecf03df3adab85666c05ef26bfc9716"
+    },
+    {
+      "path": "factory/forms/shutter-list/design.json",
+      "sha256": "a4f7232aa3735744bdabeb95570fe8ce00e634fda11fc8af279e8d0a0e2f8322"
+    },
+    {
+      "path": "factory/forms/shutter-list/mapping.json",
+      "sha256": "17e0f008149224712cea2807ba0c4c32c4cf342444ed93d1cc576c22abf5018a"
+    },
+    {
+      "path": "factory/forms/shutter-list/settings.json",
+      "sha256": "ed35fd953daba99de8fd8e3e7c306496dbb00ce7b3da846e6f017fc1f53c8b23"
+    },
+    {
+      "path": "factory/forms/window-new/design.json",
+      "sha256": "5ff9e9fec501f4693409faa36844d8f7c588a2502f53fd3a8bd6ac9fafaca691"
+    },
+    {
+      "path": "factory/forms/window-new/mapping.json",
+      "sha256": "0a6604df0e4645b6bd0c47c8af10d4428bd1bdbbce3548e0239c836f7cc983da"
+    },
+    {
+      "path": "factory/forms/window-new/settings.json",
+      "sha256": "7d3501818bd22755009f5fbb0f5c96ff692eb9497568bb74e8a899c672a94af1"
+    },
+    {
+      "path": "factory/forms/window-reno/design.json",
+      "sha256": "c48c91f51385ecbe4d4f6aecf83530ccec61948a621856b8a434681be9b5bd09"
+    },
+    {
+      "path": "factory/forms/window-reno/mapping.json",
+      "sha256": "73956ee8925e0b3eab2f26b366074f52f13ce3840b2eb74623f0d1a3c0c089dd"
+    },
+    {
+      "path": "factory/forms/window-reno/settings.json",
+      "sha256": "5d8b95603a25ba32f3730deae20afcd19db4c009374ce6a44a9a122ea53286ba"
+    },
+    {
+      "path": "factory/images/box-chamfered.svg",
+      "sha256": "d54f46b573bddf1cf618406a852c5eda8c3f04becde741e1fa613442dca1411c"
+    },
+    {
+      "path": "factory/images/box-round.svg",
+      "sha256": "5e852d924684a28c21de5c179d8ac8656cc584ca124de8f46fa991cce5715fa7"
+    },
+    {
+      "path": "factory/images/box-square.svg",
+      "sha256": "8d31d6f2a1ee992a64ce13aa47181a22ac0ebce14cdb1f87c46a5bf5faeb88f3"
+    },
+    {
+      "path": "factory/images/opening-casement.svg",
+      "sha256": "f7fe1754885f9207ce28c6eb01d59a18cc2200a9aaeeae7f5b8db8e037c8a3d1"
+    },
+    {
+      "path": "factory/images/opening-fixed.svg",
+      "sha256": "3b1ad9b0274eacffa92059f0d29157681a71b3c729b7927127897149e307852c"
+    },
+    {
+      "path": "factory/images/opening-tilt.svg",
+      "sha256": "cab3cc1b9744f5cefaf9c1f223bb6835f22ff05a1213de096479092c526a90e0"
+    },
+    {
+      "path": "factory/manifest.json",
+      "sha256": "0fde508949099c528b9cde8ca82cd313b3b799ca3810abb1c1057516ccb54714"
+    },
+    {
+      "path": "factory/scripts/dispatch.js",
+      "sha256": "54139f53e1554d366df9218dc8f9d8aeef28abaf0b0d9d8ac3830cbdb0b555da"
+    },
+    {
+      "path": "factory/scripts/fit.js",
+      "sha256": "b7d511ffa38fa45b4e55c50cbcbe7eac1e7fa14c6a0314f1ef6e3d9e6b41150f"
+    },
+    {
+      "path": "factory/tables/box_code.json",
+      "sha256": "59c56ebdde29744eca85d4a12c2d4c43b44a47a3c3c73a18c684bf0c8679411d"
+    },
+    {
+      "path": "factory/tables/colour_code.json",
+      "sha256": "7feb6d54dc5c19ea8b7ec69afc8b0ecea779a74831d94318ad7169c229cab036"
+    },
+    {
+      "path": "factory/tables/glass_code.json",
+      "sha256": "1334a5c9ddf3d522d4df559792e47bee466990564160da33c56587a5abc80230"
+    },
+    {
+      "path": "factory/tables/motor_code.json",
+      "sha256": "69d32d11397ac69f9dfdd4bb385df02bd6319a91656566fdb981d6e5aceccc15"
+    },
+    {
+      "path": "factory/tables/opening_code.json",
+      "sha256": "b67b69e27a8e45017ffb41133f1669dc5fc713fe71cbeec07d57006fd1133748"
+    },
+    {
+      "path": "factory/tables/slat_code.json",
+      "sha256": "da46f1260dc80cefff34c0c4b779ed322f8f430e9c0a59c769a591b68e939bc5"
+    },
+    {
+      "path": "factory/tables/width_class.json",
+      "sha256": "918882940611ea48abc894795fed78e62413e550be946ff753212ea0a6435cdd"
     },
     {
       "path": "print/fonts/InstrumentSans-Bold.woff2",

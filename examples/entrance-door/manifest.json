@@ -1,16 +1,113 @@
 {
-  "oqf": "0.2",
+  "oqf": "0.3",
   "tariff": {
     "id": "demo_doors",
     "version": "2026.1"
   },
   "modules": [
-    "print"
+    "print",
+    "factory"
   ],
   "files": [
     {
       "path": "cases.json",
       "sha256": "1ff8698dfcc442d0976496d6344580c7d2d8985625f9ac3a2a536b5418d66f47"
+    },
+    {
+      "path": "factory/examples/order-doors.json",
+      "sha256": "f7d307fffe5a7acce864899930f38c454cc036d117d01f95314f3943d95adb0e"
+    },
+    {
+      "path": "factory/forms/door-glazing/design.json",
+      "sha256": "e56776606025a1991d1b122600a2a7824fe7ee40282a7e81060d14427bb8fa17"
+    },
+    {
+      "path": "factory/forms/door-glazing/mapping.json",
+      "sha256": "247a481f78f2201aa67e0e817df54b780ca1c4f5173d7f2bf916cd98c95d9f56"
+    },
+    {
+      "path": "factory/forms/door-glazing/settings.json",
+      "sha256": "9e30919228cf9f82902bcff94d133a9066e7cb86572f72597bb2a4e81b1c254d"
+    },
+    {
+      "path": "factory/forms/door-sheet/main.liquid",
+      "sha256": "7b0210269e2bdb50bdf9d4130bd999e8cf4914e8f2ba18dac8015b827f1e9e65"
+    },
+    {
+      "path": "factory/forms/door-sheet/mapping.json",
+      "sha256": "c0a6dc82d522d32bf520aaef67d1f46235d9250baf546d29945da346a472e15a"
+    },
+    {
+      "path": "factory/forms/door-sheet/settings.json",
+      "sha256": "c81c742886e849b59146e76d3cf38ae7fefdf41d8880a1087565a6dd7ad2d6c7"
+    },
+    {
+      "path": "factory/forms/door-sheet/style.css",
+      "sha256": "405a5230678bab2d758b414a31970e2c4a9489d64a7f72d163920171581334ef"
+    },
+    {
+      "path": "factory/images/glass-clear.svg",
+      "sha256": "2c9c79919de40f3db7c02e73d42270df7b9883e79800463925a279c358fa7a7e"
+    },
+    {
+      "path": "factory/images/glass-frosted.svg",
+      "sha256": "214bb1098b720c509b54dd3eb7db5ade11bfb501e000d2fd8b4ecfee6f7a3234"
+    },
+    {
+      "path": "factory/images/hand-left.svg",
+      "sha256": "59f0d5a3edf4a070b67ebb561155ff8d621e8676fd9a94ae855abfc70f679b97"
+    },
+    {
+      "path": "factory/images/hand-right.svg",
+      "sha256": "3665e3063a468af6b4040cffd92aaa56a0f80b43c5a9b818130454b1d677d581"
+    },
+    {
+      "path": "factory/images/model-grooves.svg",
+      "sha256": "25a0114e2e49a738945677d9d7a40816aaf051ce22aa292d0b5ac5ac09be88b9"
+    },
+    {
+      "path": "factory/images/model-half.svg",
+      "sha256": "f8d6db797353a021c11bd0989534ea2de69cd25a84316b28cb73f9109f3d6e43"
+    },
+    {
+      "path": "factory/images/model-plain.svg",
+      "sha256": "d8269e14bbf97225e25f971d662a07c05b8f402262497fd7011bd7b5177f3002"
+    },
+    {
+      "path": "factory/images/model-strip.svg",
+      "sha256": "9c41e748b6483d7faf913e8e1de0b64556d7303410e8611fd591eb41333d1650"
+    },
+    {
+      "path": "factory/images/swing-in.svg",
+      "sha256": "f6920b8ed69a38c3346e817511ce39a81c0a7f9857de19a5a65ac90d9cd6da3e"
+    },
+    {
+      "path": "factory/images/swing-out.svg",
+      "sha256": "e287de21a6ab963132b5a24fad0243bada81a1c5f4f1ca16f2987720431d1a9c"
+    },
+    {
+      "path": "factory/manifest.json",
+      "sha256": "b9af1593a6a028863fc59b748658c12f23edefa41b076b4f6f811d171a866c0f"
+    },
+    {
+      "path": "factory/scripts/door.js",
+      "sha256": "2ad5888e17bb2a60dcb125a92d68703605586d4fc6e4d9758a9532c4448dbc63"
+    },
+    {
+      "path": "factory/tables/colour_in.json",
+      "sha256": "b8da404b71dd500fd278a3025caa825897b7bd38b92b2026ce6c9786677a21dc"
+    },
+    {
+      "path": "factory/tables/colour_out.json",
+      "sha256": "6d30e6972b365609e913368d55ecfc9f717acbc507260cf4329293ba125524ea"
+    },
+    {
+      "path": "factory/tables/lock_code.json",
+      "sha256": "4d67c15d5197a28a136bcf40554dc43f4f427d5568aa8eaa8db89c8f251dedd7"
+    },
+    {
+      "path": "factory/tables/model_code.json",
+      "sha256": "35743255ce90cc926dd945828f6a787a826d7886f8882d037908aad034564a04"
     },
     {
       "path": "print/fonts/CrimsonPro-Bold.woff2",

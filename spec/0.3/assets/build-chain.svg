@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" width="760" height="170" role="img" aria-label="From the package to the checked PDF" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<title>From the package to the checked PDF</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<rect width="760" height="170" fill="#fff"/>
+<rect x="10" y="40" width="115" height="56" rx="6" fill="#eef3f9" stroke="#456" />
+<text x="67.5" y="66" text-anchor="middle" font-weight="bold">Package</text>
+<text x="67.5" y="82" text-anchor="middle" font-size="11" fill="#444">tariff + print/</text>
+<line x1="125" y1="68" x2="135" y2="68" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="135" y="40" width="115" height="56" rx="6" fill="#eef3f9" stroke="#456" />
+<text x="192.5" y="66" text-anchor="middle" font-weight="bold">Template</text>
+<text x="192.5" y="82" text-anchor="middle" font-size="11" fill="#444">LiquidJS, Markdown</text>
+<line x1="250" y1="68" x2="260" y2="68" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="260" y="40" width="115" height="56" rx="6" fill="#e3f3e3" stroke="#456" />
+<text x="317.5" y="66" text-anchor="middle" font-weight="bold">Reader</text>
+<text x="317.5" y="82" text-anchor="middle" font-size="11" fill="#444">asks every amount</text>
+<line x1="375" y1="68" x2="385" y2="68" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="385" y="40" width="115" height="56" rx="6" fill="#eef3f9" stroke="#456" />
+<text x="442.5" y="66" text-anchor="middle" font-weight="bold">HTML</text>
+<text x="442.5" y="82" text-anchor="middle" font-size="11" fill="#444">data-amount marks</text>
+<line x1="500" y1="68" x2="510" y2="68" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="510" y="40" width="115" height="56" rx="6" fill="#eef3f9" stroke="#456" />
+<text x="567.5" y="66" text-anchor="middle" font-weight="bold">PDF</text>
+<text x="567.5" y="82" text-anchor="middle" font-size="11" fill="#444">engine reads @page</text>
+<line x1="625" y1="68" x2="635" y2="68" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="635" y="40" width="115" height="56" rx="6" fill="#eef3f9" stroke="#456" />
+<text x="692.5" y="66" text-anchor="middle" font-weight="bold">Check</text>
+<text x="692.5" y="82" text-anchor="middle" font-size="11" fill="#444">replays every amount</text>
+<line x1="317" y1="96" x2="317" y2="130" stroke="#444" stroke-dasharray="3 3"/><line x1="317" y1="130" x2="192" y2="130" stroke="#444" stroke-dasharray="3 3"/><line x1="192" y1="130" x2="192" y2="96" stroke="#444" stroke-dasharray="3 3" marker-end="url(#a)"/>
+<text x="254.5" y="148" text-anchor="middle" font-size="12" fill="#333">prices come from the reader, never from the template</text>
+</svg>

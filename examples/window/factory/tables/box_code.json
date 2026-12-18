@@ -1,0 +1,8 @@
+{
+  "type": "rows",
+  "id": "box_code",
+  "label": { "en": "Box codes" },
+  "columns": [ { "id": "box", "type": "text" }, { "id": "code", "type": "text" }, { "id": "label", "type": "text" } ],
+  "key": [ "box" ],
+  "rows": [ [ "round", "R", "Round box" ], [ "chamfered", "C", "Chamfered box" ], [ "square", "Q", "Square box" ] ]
+}

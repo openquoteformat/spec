@@ -1,0 +1,5 @@
+{
+  "rule": "F3",
+  "mode": "validate",
+  "why": "The tariff document has a member x-factory-forms at its root."
+}

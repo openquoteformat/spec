@@ -1,0 +1,11 @@
+{% comment %} order: product, photo
+  parameters: product, photo, choice
+  A product page: its title, a photo, its price table and its options. {% endcomment %}
+<section class="pp">
+  <header class="pp__head"><h2>{{ product | product }}</h2><p class="pp__from">{% from product: product %}</p></header>
+  <div class="pp__body">
+    {%- if photo %}<figure class="pp__photo"><img src="{{ photo | img }}" alt=""></figure>{% endif %}
+    <div class="pp__table">{% if choice %}{% grid product: product, options: choice %}{% else %}{% grid product: product %}{% endif %}</div>
+  </div>
+  <div class="pp__options">{% options product: product %}</div>
+</section>

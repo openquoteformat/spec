@@ -1,0 +1,74 @@
+{
+  "design": "0.3",
+  "form": "window-new",
+  "title": { "en": "Order form: new-build windows (PVC)", "fr": "Bon de commande : fenêtres PVC neuf" },
+  "paper": { "size": "A4", "orientation": "landscape", "margin": "10mm" },
+  "style": { "fontSize": 6.5, "ruleWidth": 0.3 },
+  "header": [
+    [
+      { "slot": "customer", "caption": { "en": "Customer", "fr": "Client" }, "w": 70, "h": 9 },
+      { "slot": "ref", "caption": { "en": "Reference", "fr": "Référence" }, "w": 50, "h": 9 },
+      { "slot": "order_no", "caption": { "en": "Order no.", "fr": "N° de commande" }, "w": 36, "h": 9 },
+      { "slot": "delivery", "caption": { "en": "Delivery wanted", "fr": "Livraison souhaitée" }, "w": 28, "h": 9 },
+      { "slot": "city", "caption": { "en": "Site", "fr": "Chantier" }, "w": 30, "h": 9 },
+      { "text": { "en": "Lumenfield, workshop order", "fr": "Lumenfield, commande atelier" }, "h": 9, "w": 43 }
+    ]
+  ],
+  "rowHeight": 7,
+  "headerHeight": 35,
+  "columns": [
+    { "slot": "line", "w": 10, "n": 1, "title": { "en": "Line", "fr": "Pos." }, "vertical": true },
+    { "slot": "mark", "w": 44, "n": 2, "title": { "en": "Mark", "fr": "Repère" } },
+    { "slot": "qty", "w": 7, "n": 3, "title": { "en": "Qty", "fr": "Qté" }, "vertical": true },
+    { "slot": "width", "w": 11, "n": 4, "title": { "en": "Width", "fr": "Largeur" }, "vertical": true },
+    { "slot": "height", "w": 11, "n": 5, "title": { "en": "Height", "fr": "Hauteur" }, "vertical": true },
+    { "slot": "width_fab", "w": 11, "n": 6, "title": { "en": "Frame width", "fr": "Larg. fab." }, "vertical": true },
+    { "slot": "height_fab", "w": 11, "n": 7, "title": { "en": "Frame height", "fr": "Haut. fab." }, "vertical": true },
+    { "slot": "area", "w": 9, "n": 8, "title": { "en": "Area m²", "fr": "Surface m²" }, "vertical": true },
+    {
+      "slot": "t_tilt",
+      "w": 7,
+      "n": 9,
+      "title": { "en": "Tilt and turn", "fr": "Oscillo-battant" },
+      "vertical": true,
+      "image": "images/opening-tilt.svg"
+    },
+    { "slot": "t_cas", "w": 7, "n": 10, "title": { "en": "Casement", "fr": "Battant" }, "vertical": true, "image": "images/opening-casement.svg" },
+    { "slot": "t_fix", "w": 7, "n": 11, "title": { "en": "Fixed", "fr": "Fixe" }, "vertical": true, "image": "images/opening-fixed.svg" },
+    { "slot": "t_left", "w": 7, "n": 12, "title": { "en": "Hinge left", "fr": "Paumelles G" }, "vertical": true },
+    { "slot": "t_right", "w": 7, "n": 13, "title": { "en": "Hinge right", "fr": "Paumelles D" }, "vertical": true },
+    { "slot": "handle_h", "w": 10, "n": 14, "title": { "en": "Handle height", "fr": "Haut. poignée" }, "vertical": true },
+    { "slot": "handle_col", "w": 14, "n": 15, "title": { "en": "Handle colour", "fr": "Couleur poignée" }, "vertical": true },
+    { "slot": "int_code", "w": 8, "n": 16, "title": { "en": "Inside", "fr": "Intérieur" }, "vertical": true },
+    { "slot": "ext_code", "w": 8, "n": 17, "title": { "en": "Outside", "fr": "Extérieur" }, "vertical": true },
+    { "slot": "t_same", "w": 7, "n": 18, "title": { "en": "Same both sides", "fr": "Même teinte" }, "vertical": true },
+    { "slot": "ral", "w": 14, "n": 19, "title": { "en": "RAL", "fr": "RAL" }, "vertical": true },
+    { "slot": "t_double", "w": 7, "n": 20, "title": { "en": "Double", "fr": "Double" }, "vertical": true },
+    { "slot": "t_triple", "w": 7, "n": 21, "title": { "en": "Triple", "fr": "Triple" }, "vertical": true },
+    { "slot": "t_acoustic", "w": 7, "n": 22, "title": { "en": "Acoustic", "fr": "Acoustique" }, "vertical": true },
+    { "slot": "glass_code", "w": 9, "n": 23, "title": { "en": "Glass code", "fr": "Code vitrage" }, "vertical": true },
+    { "slot": "t_frosted", "w": 7, "n": 24, "title": { "en": "Frosted", "fr": "Dépoli" }, "vertical": true },
+    { "slot": "sill", "w": 20, "n": 25, "title": { "en": "Sill", "fr": "Appui" } }
+  ],
+  "groups": [
+    { "title": { "en": "Dimensions (mm)", "fr": "Dimensions (mm)" }, "from": "width", "to": "area" },
+    { "title": { "en": "Opening", "fr": "Ouverture" }, "from": "t_tilt", "to": "t_right" },
+    { "title": { "en": "Handle", "fr": "Poignée" }, "from": "handle_h", "to": "handle_col" },
+    { "title": { "en": "Colour", "fr": "Teinte" }, "from": "int_code", "to": "ral" },
+    { "title": { "en": "Glazing", "fr": "Vitrage" }, "from": "t_double", "to": "t_frosted" }
+  ],
+  "legend": [
+    { "codes": "colour_code", "title": { "en": "Colour codes", "fr": "Codes teinte" }, "columns": 2 },
+    { "codes": "glass_code", "title": { "en": "Glazing codes", "fr": "Codes vitrage" }, "columns": 2 }
+  ],
+  "footer": [
+    [
+      { "slot": "qty_total", "caption": { "en": "Total quantity", "fr": "Quantité totale" }, "w": 40, "h": 9 },
+      { "text": { "en": "Dealer stamp and signature", "fr": "Cachet et signature du revendeur" }, "w": 90, "h": 9 }
+    ]
+  ],
+  "notes": {
+    "en": "Dimensions in millimetres, as ordered. A yellow cell is to be completed by hand before the form is sent.\nOne line is one window, or several identical windows.",
+    "fr": "Dimensions en millimètres, telles que commandées. Une case jaune est à compléter à la main avant l’envoi.\nUne ligne est une fenêtre, ou plusieurs fenêtres identiques."
+  }
+}

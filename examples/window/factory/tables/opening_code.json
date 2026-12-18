@@ -1,0 +1,8 @@
+{
+  "type": "rows",
+  "id": "opening_code",
+  "label": { "en": "Opening codes" },
+  "columns": [ { "id": "opening", "type": "text" }, { "id": "code", "type": "text" }, { "id": "label", "type": "text" } ],
+  "key": [ "opening" ],
+  "rows": [ [ "tilt_turn", "OB", "Tilt and turn" ], [ "casement", "OF", "Casement" ], [ "fixed", "FX", "Fixed light" ] ]
+}

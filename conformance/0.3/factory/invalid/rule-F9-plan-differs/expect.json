@@ -1,0 +1,5 @@
+{
+  "rule": "F9",
+  "mode": "check",
+  "why": "The plan under test is the expected plan of the order with one value changed (the width of the first window): replayed, it is not identical."
+}

@@ -1,0 +1,5 @@
+{
+  "rule": "F4",
+  "mode": "validate",
+  "why": "Two annexes follow one another: annex-a follows annex-b and annex-b follows annex-a. They carry only the order reference, so no other rule has anything to say."
+}

@@ -1,0 +1,5 @@
+{
+  "rule": "F8",
+  "mode": "validate",
+  "why": "The dispatcher reads localStorage, which the sandbox does not give."
+}

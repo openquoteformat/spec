@@ -1,0 +1,5 @@
+{
+  "rule": "F1",
+  "mode": "validate",
+  "why": "The table lock_code.json is a file of factory/ and is not listed in files of the package manifest."
+}

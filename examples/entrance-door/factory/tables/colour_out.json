@@ -1,0 +1,8 @@
+{
+  "type": "rows",
+  "id": "colour_out",
+  "label": { "en": "Outside colour codes" },
+  "columns": [ { "id": "colour", "type": "text" }, { "id": "code", "type": "text" }, { "id": "label", "type": "text" } ],
+  "key": [ "colour" ],
+  "rows": [ [ "anthracite", "A", "Anthracite grey RAL 7016" ], [ "white", "B", "White RAL 9016" ], [ "green", "V", "Fir green RAL 6009" ] ]
+}

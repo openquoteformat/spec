@@ -1,0 +1,1184 @@
+{
+  "oqf": "0.3",
+  "order": {
+    "id": "D-2026-00417",
+    "date": "2026-11-12",
+    "reference": "Smith site"
+  },
+  "supplier": {
+    "id": "demo"
+  },
+  "dealer": {
+    "id": "GB-0042",
+    "name": "Northern Shutters"
+  },
+  "tariff": {
+    "id": "demo_factory",
+    "version": "2026.1",
+    "sha256": "55e60aa0b47e8fffc8bdad82c699160b2f68ba7b4585e94201561207ba1981b2"
+  },
+  "items": [
+    {
+      "line": 1,
+      "mark": "W01",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "win_reno",
+        "values": {
+          "width": 1000,
+          "height": 1400,
+          "colour": "white_9016",
+          "glass": "dg_4_16_4"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "win_reno",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1000,
+            "origin": "input"
+          },
+          {
+            "id": "height",
+            "visible": true,
+            "value": 1400,
+            "origin": "input"
+          },
+          {
+            "id": "colour",
+            "visible": true,
+            "value": "white_9016",
+            "origin": "input",
+            "allowed": [
+              "white_9016",
+              "anthracite_7016",
+              "special"
+            ]
+          },
+          {
+            "id": "glass",
+            "visible": true,
+            "value": "dg_4_16_4",
+            "origin": "input",
+            "allowed": [
+              "dg_4_16_4",
+              "dg_acoustic_44_2",
+              "tg_4_12_4_12_4"
+            ]
+          },
+          {
+            "id": "remark",
+            "visible": true,
+            "value": null,
+            "origin": "none"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "100.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "100.00",
+        "total": "100.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 2,
+      "mark": "W02",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "win_reno",
+        "values": {
+          "width": 1010,
+          "height": 1400,
+          "colour": "white_9016",
+          "glass": "dg_4_16_4"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "win_reno",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1010,
+            "origin": "input"
+          },
+          {
+            "id": "height",
+            "visible": true,
+            "value": 1400,
+            "origin": "input"
+          },
+          {
+            "id": "colour",
+            "visible": true,
+            "value": "white_9016",
+            "origin": "input",
+            "allowed": [
+              "white_9016",
+              "anthracite_7016",
+              "special"
+            ]
+          },
+          {
+            "id": "glass",
+            "visible": true,
+            "value": "dg_4_16_4",
+            "origin": "input",
+            "allowed": [
+              "dg_4_16_4",
+              "dg_acoustic_44_2",
+              "tg_4_12_4_12_4"
+            ]
+          },
+          {
+            "id": "remark",
+            "visible": true,
+            "value": null,
+            "origin": "none"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "100.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "100.00",
+        "total": "100.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 3,
+      "mark": "W03",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "win_reno",
+        "values": {
+          "width": 1020,
+          "height": 1400,
+          "colour": "white_9016",
+          "glass": "dg_4_16_4"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "win_reno",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1020,
+            "origin": "input"
+          },
+          {
+            "id": "height",
+            "visible": true,
+            "value": 1400,
+            "origin": "input"
+          },
+          {
+            "id": "colour",
+            "visible": true,
+            "value": "white_9016",
+            "origin": "input",
+            "allowed": [
+              "white_9016",
+              "anthracite_7016",
+              "special"
+            ]
+          },
+          {
+            "id": "glass",
+            "visible": true,
+            "value": "dg_4_16_4",
+            "origin": "input",
+            "allowed": [
+              "dg_4_16_4",
+              "dg_acoustic_44_2",
+              "tg_4_12_4_12_4"
+            ]
+          },
+          {
+            "id": "remark",
+            "visible": true,
+            "value": null,
+            "origin": "none"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "100.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "100.00",
+        "total": "100.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 4,
+      "mark": "W04",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "win_reno",
+        "values": {
+          "width": 1030,
+          "height": 1400,
+          "colour": "white_9016",
+          "glass": "dg_acoustic_44_2"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "win_reno",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1030,
+            "origin": "input"
+          },
+          {
+            "id": "height",
+            "visible": true,
+            "value": 1400,
+            "origin": "input"
+          },
+          {
+            "id": "colour",
+            "visible": true,
+            "value": "white_9016",
+            "origin": "input",
+            "allowed": [
+              "white_9016",
+              "anthracite_7016",
+              "special"
+            ]
+          },
+          {
+            "id": "glass",
+            "visible": true,
+            "value": "dg_acoustic_44_2",
+            "origin": "input",
+            "allowed": [
+              "dg_4_16_4",
+              "dg_acoustic_44_2",
+              "tg_4_12_4_12_4"
+            ]
+          },
+          {
+            "id": "remark",
+            "visible": true,
+            "value": null,
+            "origin": "none"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "100.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "100.00",
+        "total": "100.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 5,
+      "mark": "W05",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "win_reno",
+        "values": {
+          "width": 1040,
+          "height": 1400,
+          "colour": "white_9016",
+          "glass": "dg_4_16_4"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "win_reno",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1040,
+            "origin": "input"
+          },
+          {
+            "id": "height",
+            "visible": true,
+            "value": 1400,
+            "origin": "input"
+          },
+          {
+            "id": "colour",
+            "visible": true,
+            "value": "white_9016",
+            "origin": "input",
+            "allowed": [
+              "white_9016",
+              "anthracite_7016",
+              "special"
+            ]
+          },
+          {
+            "id": "glass",
+            "visible": true,
+            "value": "dg_4_16_4",
+            "origin": "input",
+            "allowed": [
+              "dg_4_16_4",
+              "dg_acoustic_44_2",
+              "tg_4_12_4_12_4"
+            ]
+          },
+          {
+            "id": "remark",
+            "visible": true,
+            "value": null,
+            "origin": "none"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "100.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "100.00",
+        "total": "100.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 6,
+      "mark": "W06",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "win_reno",
+        "values": {
+          "width": 1050,
+          "height": 1400,
+          "colour": "special",
+          "glass": "dg_4_16_4"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "win_reno",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1050,
+            "origin": "input"
+          },
+          {
+            "id": "height",
+            "visible": true,
+            "value": 1400,
+            "origin": "input"
+          },
+          {
+            "id": "colour",
+            "visible": true,
+            "value": "special",
+            "origin": "input",
+            "allowed": [
+              "white_9016",
+              "anthracite_7016",
+              "special"
+            ]
+          },
+          {
+            "id": "glass",
+            "visible": true,
+            "value": "dg_4_16_4",
+            "origin": "input",
+            "allowed": [
+              "dg_4_16_4",
+              "dg_acoustic_44_2",
+              "tg_4_12_4_12_4"
+            ]
+          },
+          {
+            "id": "remark",
+            "visible": true,
+            "value": null,
+            "origin": "none"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "100.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "100.00",
+        "total": "100.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 7,
+      "mark": "W07",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "win_reno",
+        "values": {
+          "width": 1060,
+          "height": 1400,
+          "colour": "white_9016",
+          "glass": "dg_4_16_4"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "win_reno",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1060,
+            "origin": "input"
+          },
+          {
+            "id": "height",
+            "visible": true,
+            "value": 1400,
+            "origin": "input"
+          },
+          {
+            "id": "colour",
+            "visible": true,
+            "value": "white_9016",
+            "origin": "input",
+            "allowed": [
+              "white_9016",
+              "anthracite_7016",
+              "special"
+            ]
+          },
+          {
+            "id": "glass",
+            "visible": true,
+            "value": "dg_4_16_4",
+            "origin": "input",
+            "allowed": [
+              "dg_4_16_4",
+              "dg_acoustic_44_2",
+              "tg_4_12_4_12_4"
+            ]
+          },
+          {
+            "id": "remark",
+            "visible": true,
+            "value": null,
+            "origin": "none"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "100.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "100.00",
+        "total": "100.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 8,
+      "mark": "W08",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "win_reno",
+        "values": {
+          "width": 1070,
+          "height": 1400,
+          "colour": "anthracite_7016",
+          "glass": "dg_4_16_4"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "win_reno",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1070,
+            "origin": "input"
+          },
+          {
+            "id": "height",
+            "visible": true,
+            "value": 1400,
+            "origin": "input"
+          },
+          {
+            "id": "colour",
+            "visible": true,
+            "value": "anthracite_7016",
+            "origin": "input",
+            "allowed": [
+              "white_9016",
+              "anthracite_7016",
+              "special"
+            ]
+          },
+          {
+            "id": "glass",
+            "visible": true,
+            "value": "dg_4_16_4",
+            "origin": "input",
+            "allowed": [
+              "dg_4_16_4",
+              "dg_acoustic_44_2",
+              "tg_4_12_4_12_4"
+            ]
+          },
+          {
+            "id": "remark",
+            "visible": true,
+            "value": null,
+            "origin": "none"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "100.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "100.00",
+        "total": "100.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 9,
+      "mark": "W09",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "win_reno",
+        "values": {
+          "width": 1080,
+          "height": 1400,
+          "colour": "white_9016",
+          "glass": "dg_4_16_4"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "win_reno",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1080,
+            "origin": "input"
+          },
+          {
+            "id": "height",
+            "visible": true,
+            "value": 1400,
+            "origin": "input"
+          },
+          {
+            "id": "colour",
+            "visible": true,
+            "value": "white_9016",
+            "origin": "input",
+            "allowed": [
+              "white_9016",
+              "anthracite_7016",
+              "special"
+            ]
+          },
+          {
+            "id": "glass",
+            "visible": true,
+            "value": "dg_4_16_4",
+            "origin": "input",
+            "allowed": [
+              "dg_4_16_4",
+              "dg_acoustic_44_2",
+              "tg_4_12_4_12_4"
+            ]
+          },
+          {
+            "id": "remark",
+            "visible": true,
+            "value": null,
+            "origin": "none"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "100.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "100.00",
+        "total": "100.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 10,
+      "mark": "W10",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "win_reno",
+        "values": {
+          "width": 1090,
+          "height": 1400,
+          "colour": "white_9016",
+          "glass": "dg_4_16_4"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "win_reno",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1090,
+            "origin": "input"
+          },
+          {
+            "id": "height",
+            "visible": true,
+            "value": 1400,
+            "origin": "input"
+          },
+          {
+            "id": "colour",
+            "visible": true,
+            "value": "white_9016",
+            "origin": "input",
+            "allowed": [
+              "white_9016",
+              "anthracite_7016",
+              "special"
+            ]
+          },
+          {
+            "id": "glass",
+            "visible": true,
+            "value": "dg_4_16_4",
+            "origin": "input",
+            "allowed": [
+              "dg_4_16_4",
+              "dg_acoustic_44_2",
+              "tg_4_12_4_12_4"
+            ]
+          },
+          {
+            "id": "remark",
+            "visible": true,
+            "value": null,
+            "origin": "none"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "100.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "100.00",
+        "total": "100.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 11,
+      "mark": "W11",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "win_reno",
+        "values": {
+          "width": 1100,
+          "height": 1400,
+          "colour": "white_9016",
+          "glass": "dg_4_16_4"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "win_reno",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1100,
+            "origin": "input"
+          },
+          {
+            "id": "height",
+            "visible": true,
+            "value": 1400,
+            "origin": "input"
+          },
+          {
+            "id": "colour",
+            "visible": true,
+            "value": "white_9016",
+            "origin": "input",
+            "allowed": [
+              "white_9016",
+              "anthracite_7016",
+              "special"
+            ]
+          },
+          {
+            "id": "glass",
+            "visible": true,
+            "value": "dg_4_16_4",
+            "origin": "input",
+            "allowed": [
+              "dg_4_16_4",
+              "dg_acoustic_44_2",
+              "tg_4_12_4_12_4"
+            ]
+          },
+          {
+            "id": "remark",
+            "visible": true,
+            "value": null,
+            "origin": "none"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "100.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "100.00",
+        "total": "100.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 12,
+      "mark": "W12",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "win_reno",
+        "values": {
+          "width": 1110,
+          "height": 1400,
+          "colour": "white_9016",
+          "glass": "dg_4_16_4"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "win_reno",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1110,
+            "origin": "input"
+          },
+          {
+            "id": "height",
+            "visible": true,
+            "value": 1400,
+            "origin": "input"
+          },
+          {
+            "id": "colour",
+            "visible": true,
+            "value": "white_9016",
+            "origin": "input",
+            "allowed": [
+              "white_9016",
+              "anthracite_7016",
+              "special"
+            ]
+          },
+          {
+            "id": "glass",
+            "visible": true,
+            "value": "dg_4_16_4",
+            "origin": "input",
+            "allowed": [
+              "dg_4_16_4",
+              "dg_acoustic_44_2",
+              "tg_4_12_4_12_4"
+            ]
+          },
+          {
+            "id": "remark",
+            "visible": true,
+            "value": null,
+            "origin": "none"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "100.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "100.00",
+        "total": "100.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 13,
+      "mark": "W13",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "win_reno",
+        "values": {
+          "width": 1120,
+          "height": 1400,
+          "colour": "white_9016",
+          "glass": "dg_4_16_4"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "win_reno",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1120,
+            "origin": "input"
+          },
+          {
+            "id": "height",
+            "visible": true,
+            "value": 1400,
+            "origin": "input"
+          },
+          {
+            "id": "colour",
+            "visible": true,
+            "value": "white_9016",
+            "origin": "input",
+            "allowed": [
+              "white_9016",
+              "anthracite_7016",
+              "special"
+            ]
+          },
+          {
+            "id": "glass",
+            "visible": true,
+            "value": "dg_4_16_4",
+            "origin": "input",
+            "allowed": [
+              "dg_4_16_4",
+              "dg_acoustic_44_2",
+              "tg_4_12_4_12_4"
+            ]
+          },
+          {
+            "id": "remark",
+            "visible": true,
+            "value": null,
+            "origin": "none"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "100.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "100.00",
+        "total": "100.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 14,
+      "mark": "W01b",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "win_reno",
+        "values": {
+          "width": 1000,
+          "height": 1400,
+          "colour": "white_9016",
+          "glass": "dg_4_16_4"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "win_reno",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1000,
+            "origin": "input"
+          },
+          {
+            "id": "height",
+            "visible": true,
+            "value": 1400,
+            "origin": "input"
+          },
+          {
+            "id": "colour",
+            "visible": true,
+            "value": "white_9016",
+            "origin": "input",
+            "allowed": [
+              "white_9016",
+              "anthracite_7016",
+              "special"
+            ]
+          },
+          {
+            "id": "glass",
+            "visible": true,
+            "value": "dg_4_16_4",
+            "origin": "input",
+            "allowed": [
+              "dg_4_16_4",
+              "dg_acoustic_44_2",
+              "tg_4_12_4_12_4"
+            ]
+          },
+          {
+            "id": "remark",
+            "visible": true,
+            "value": null,
+            "origin": "none"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "100.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "100.00",
+        "total": "100.00",
+        "ignored": [],
+        "rejected": []
+      }
+    }
+  ]
+}

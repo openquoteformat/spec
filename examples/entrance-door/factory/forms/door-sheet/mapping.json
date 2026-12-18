@@ -1,0 +1,33 @@
+{
+  "form": "door-sheet",
+  "slots": {
+    "customer": { "scope": "order", "type": "text", "from": { "order": "dealer.name" } },
+    "ref": { "scope": "order", "type": "text", "from": { "order": "order.reference" } },
+    "order_no": { "scope": "order", "type": "text", "from": { "order": "order.id" } },
+    "date": { "scope": "order", "type": "text", "from": { "order": "order.date" } },
+    "mark": { "scope": "entry", "type": "text", "from": { "item": "mark" } },
+    "qty": { "scope": "entry", "type": "number", "from": { "item": "quantity" } },
+    "width": { "scope": "entry", "type": "number", "from": { "value": "width" } },
+    "height": { "scope": "entry", "type": "number", "from": { "value": "height" } },
+    "width_fab": { "scope": "entry", "type": "number", "from": { "expr": "width - 8" } },
+    "height_fab": { "scope": "entry", "type": "number", "from": { "expr": "height - 8" } },
+    "model": { "scope": "entry", "type": "choice", "from": { "value": "model" } },
+    "model_code": { "scope": "entry", "type": "text", "from": { "table": "model_code", "key": "model", "column": "code" }, "onMiss": "todo" },
+    "hinge": { "scope": "entry", "type": "choice", "from": { "value": "hinge" } },
+    "direction": { "scope": "entry", "type": "choice", "from": { "value": "direction" } },
+    "exterior": { "scope": "entry", "type": "choice", "from": { "value": "exterior" } },
+    "ext_code": { "scope": "entry", "type": "text", "from": { "table": "colour_out", "key": "exterior", "column": "code" }, "onMiss": "todo" },
+    "interior": { "scope": "entry", "type": "choice", "from": { "value": "interior" } },
+    "int_code": { "scope": "entry", "type": "text", "from": { "table": "colour_in", "key": "interior", "column": "code" }, "onMiss": "todo" },
+    "lock": { "scope": "entry", "type": "choice", "from": { "value": "lock" } },
+    "lock_code": { "scope": "entry", "type": "text", "from": { "table": "lock_code", "key": "lock", "column": "code" }, "onMiss": "todo" },
+    "hinge_pack": { "scope": "entry", "type": "text", "from": { "todo": "Hinge pack to specify" } },
+    "handle": { "scope": "entry", "type": "text", "from": { "todo": "Handle model to specify" } },
+    "threshold": { "scope": "entry", "type": "text", "from": { "todo": "Threshold to specify" } },
+    "t_glazed": { "scope": "entry", "type": "check", "from": { "check": "model in ['glazed_strip', 'glazed_half']" } },
+    "t_motor": { "scope": "entry", "type": "check", "from": { "check": "lock == 'motorised'" } },
+    "t_outward": { "scope": "entry", "type": "check", "from": { "check": "direction == 'outward'" } },
+    "t_wide": { "scope": "entry", "type": "check", "from": { "check": "width > 1000" } },
+    "remark": { "scope": "entry", "type": "text", "from": { "todo": "Free field" }, "when": "false" }
+  }
+}

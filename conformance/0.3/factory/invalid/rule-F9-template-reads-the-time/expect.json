@@ -1,0 +1,5 @@
+{
+  "rule": "F9",
+  "mode": "validate",
+  "why": "The template of door-fanlight writes the date of the day."
+}

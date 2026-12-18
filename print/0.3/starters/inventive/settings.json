@@ -1,0 +1,37 @@
+{
+  "id": "inventive",
+  "name": "Inventive price list (magazine)",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "--oqf-size": "9.5pt",
+    "--oqf-small-size": "7.5pt",
+    "--oqf-grid-size": "8.6pt",
+    "--oqf-title-size": "28pt",
+    "--oqf-title-weight": "800",
+    "--oqf-title-rule": "0",
+    "--oqf-accent-color": "#d1495b",
+    "--oqf-title-color": "#1d2a3a",
+    "--oqf-text-color": "#1d2a3a",
+    "--oqf-footer-color": "#6b7785",
+    "--oqf-grid-rule": "0",
+    "--oqf-grid-head-bg": "#1d2a3a",
+    "--oqf-zone-a": "#f6d8dc",
+    "--oqf-margin-top": "14mm",
+    "--oqf-margin-bottom": "16mm",
+    "--oqf-margin-left": "14mm",
+    "--oqf-margin-right": "14mm"
+  },
+  "show": {
+    "cover": true,
+    "contents": true,
+    "options": true,
+    "images": true,
+    "thumbnail_price": false
+  },
+  "layout": {
+    "thumbnails": "cards"
+  }
+}

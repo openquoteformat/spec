@@ -14,3 +14,4 @@ Non normatifs. La spécification est dans [../spec/0.1/](../spec/0.1/fr/README.f
 | Imprimer votre tarif (module d'impression facultatif, 0.2) | [print-your-tariff.fr.md](print-your-tariff.fr.md) | [print-your-tariff.md](print-your-tariff.md) |
 | Écrire un modèle d'impression | [write-a-print-model.fr.md](write-a-print-model.fr.md) | [write-a-print-model.md](write-a-print-model.md) |
 | Écrire un moteur de rendu d'impression | [implementing-a-print-renderer.fr.md](implementing-a-print-renderer.fr.md) | [implementing-a-print-renderer.md](implementing-a-print-renderer.md) |
+| Remplir les bons de commande fournisseur (module usine facultatif, brouillon 0.3) | [order-forms.fr.md](order-forms.fr.md) | [order-forms.md](order-forms.md) |

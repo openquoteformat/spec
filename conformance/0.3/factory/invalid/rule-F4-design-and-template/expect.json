@@ -1,0 +1,5 @@
+{
+  "rule": "F4",
+  "mode": "validate",
+  "why": "The form door-fanlight has both a template and a design."
+}

@@ -1,0 +1,83 @@
+{
+  "factory": "0.3",
+  "id": "lumenfield-factory",
+  "name": { "en": "Lumenfield: workshop order forms", "fr": "Lumenfield : bons de commande atelier" },
+  "version": "1.0.0",
+  "description": {
+    "en": "Fictitious order forms of the window example: two tables of windows (new-build, renovation), a table of roller shutters and a fitting sheet that a dispatcher adds.",
+    "fr": "Bons de commande fictifs de l’exemple des fenêtres : deux tableaux de fenêtres (neuf, rénovation), un tableau de volets roulants et une fiche de pose qu’un répartiteur ajoute."
+  },
+  "defaultLocale": "en",
+  "locales": [ "en", "fr" ],
+  "target": { "tariff": "demo_windows", "versions": ">=2026.1 <2027" },
+  "page": { "size": "A4", "orientation": "portrait", "margin": "10mm" },
+  "tables": [
+    { "id": "colour_code", "path": "tables/colour_code.json" },
+    { "id": "glass_code", "path": "tables/glass_code.json" },
+    { "id": "opening_code", "path": "tables/opening_code.json" },
+    { "id": "width_class", "path": "tables/width_class.json" },
+    { "id": "box_code", "path": "tables/box_code.json" },
+    { "id": "slat_code", "path": "tables/slat_code.json" },
+    { "id": "motor_code", "path": "tables/motor_code.json" }
+  ],
+  "forms": [
+    {
+      "id": "window-new",
+      "label": { "en": "Windows, new-build order form", "fr": "Fenêtres, bon de commande neuf" },
+      "layout": "table",
+      "serves": { "products": [ "pvc_1" ] },
+      "path": "forms/window-new/",
+      "design": "design.json",
+      "mapping": "mapping.json",
+      "page": { "size": "A4", "orientation": "landscape", "margin": "10mm" },
+      "settings": "settings.json",
+      "entries": { "mode": "merge-identical", "perPage": 12, "blank": "fill" },
+      "rights": [ "forms.fill" ]
+    },
+    {
+      "id": "window-reno",
+      "label": { "en": "Windows, renovation order form", "fr": "Fenêtres, bon de commande rénovation" },
+      "layout": "table",
+      "serves": { "products": [ "pvc_2" ] },
+      "path": "forms/window-reno/",
+      "design": "design.json",
+      "mapping": "mapping.json",
+      "page": { "size": "A4", "orientation": "landscape", "margin": "10mm" },
+      "settings": "settings.json",
+      "entries": { "mode": "merge-identical", "perPage": 12, "blank": "fill" },
+      "rights": [ "forms.fill" ]
+    },
+    {
+      "id": "shutter-list",
+      "label": { "en": "Roller shutters, order form", "fr": "Volets roulants, bon de commande" },
+      "layout": "table",
+      "serves": { "products": [ "rs_box" ] },
+      "path": "forms/shutter-list/",
+      "design": "design.json",
+      "mapping": "mapping.json",
+      "page": { "size": "A4", "orientation": "landscape", "margin": "10mm" },
+      "settings": "settings.json",
+      "entries": { "mode": "merge-identical", "perPage": 12, "blank": "fill" },
+      "rights": [ "forms.fill" ]
+    },
+    {
+      "id": "shutter-fit",
+      "label": { "en": "Shutter fitting sheet", "fr": "Fiche de pose de volet" },
+      "layout": "sheet",
+      "serves": { "products": [ "rs_box" ] },
+      "path": "forms/shutter-fit/",
+      "design": "design.json",
+      "mapping": "mapping.json",
+      "settings": "settings.json",
+      "entries": { "mode": "per-unit" },
+      "rights": [ "forms.fill" ],
+      "when": "false"
+    }
+  ],
+  "scripts": [
+    { "id": "dispatcher", "role": "dispatcher", "path": "scripts/dispatch.js", "rights": [ "plan.route" ] },
+    { "id": "fit_fill", "role": "form", "form": "shutter-fit", "path": "scripts/fit.js", "rights": [ "plan.fill" ] }
+  ],
+  "output": { "documents": "one" },
+  "rights": [ "forms.fill", "plan.route", "plan.fill" ]
+}

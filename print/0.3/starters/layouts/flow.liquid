@@ -1,0 +1,22 @@
+{% comment %} The flow layout of the starters: the page, its margins and its footer, read from the theme (§4.3) and from the footer of the settings. {% endcomment %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+<style>
+{%- assign pag = '" counter(page) " / " counter(pages) "' -%}
+{%- assign fl = footer.left | replace: "{pagination}", pag -%}
+{%- assign fc = footer.center | replace: "{pagination}", pag -%}
+{%- assign fr = footer.right | replace: "{pagination}", pag -%}
+@page { size: {{ paper.css }}; margin: var(--oqf-margin-top) var(--oqf-margin-right) var(--oqf-margin-bottom) var(--oqf-margin-left);
+  @bottom-left { content: "{{ fl }}"; font-family: var(--oqf-font); font-size: var(--oqf-footer-size); color: var(--oqf-footer-color); }
+  @bottom-center { content: "{{ fc }}"; font-family: var(--oqf-font); font-size: var(--oqf-footer-size); color: var(--oqf-footer-color); }
+  @bottom-right { content: "{{ fr }}"; font-family: var(--oqf-font); font-size: var(--oqf-footer-size); color: var(--oqf-footer-color); } }
+{{ css }}
+</style>
+</head>
+<body>
+{% block body %}{% endblock %}
+</body>
+</html>

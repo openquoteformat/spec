@@ -1,0 +1,8 @@
+{
+  "rule": "F14",
+  "mode": "validate",
+  "also": [
+    "F8"
+  ],
+  "why": "The dispatcher calls fetch (with a relative path, so that no address is written). The sandbox gives no fetch either, so F8 is reported with it."
+}

@@ -1,0 +1,5 @@
+{
+  "rule": "F1",
+  "mode": "validate",
+  "why": "The hash of factory/tables/colour_code.json in the package manifest is not the hash of the file."
+}

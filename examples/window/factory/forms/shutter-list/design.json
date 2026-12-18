@@ -1,0 +1,79 @@
+{
+  "design": "0.3",
+  "form": "shutter-list",
+  "title": { "en": "Order form: roller shutters", "fr": "Bon de commande : volets roulants" },
+  "paper": { "size": "A4", "orientation": "landscape", "margin": "10mm" },
+  "style": { "fontSize": 6.5, "ruleWidth": 0.3 },
+  "header": [
+    [
+      { "slot": "customer", "caption": { "en": "Customer", "fr": "Client" }, "w": 70, "h": 9 },
+      { "slot": "ref", "caption": { "en": "Reference", "fr": "Référence" }, "w": 50, "h": 9 },
+      { "slot": "order_no", "caption": { "en": "Order no.", "fr": "N° de commande" }, "w": 36, "h": 9 },
+      { "slot": "delivery", "caption": { "en": "Delivery wanted", "fr": "Livraison souhaitée" }, "w": 28, "h": 9 },
+      { "slot": "city", "caption": { "en": "Site", "fr": "Chantier" }, "w": 30, "h": 9 },
+      { "text": { "en": "Lumenfield, workshop order", "fr": "Lumenfield, commande atelier" }, "h": 9, "w": 40 }
+    ]
+  ],
+  "rowHeight": 7,
+  "headerHeight": 35,
+  "columns": [
+    { "slot": "line", "w": 10, "n": 1, "title": { "en": "Line", "fr": "Pos." }, "vertical": true },
+    { "slot": "mark", "w": 50, "n": 2, "title": { "en": "Mark", "fr": "Repère" } },
+    { "slot": "qty", "w": 8, "n": 3, "title": { "en": "Qty", "fr": "Qté" }, "vertical": true },
+    { "slot": "width", "w": 13, "n": 4, "title": { "en": "Width", "fr": "Largeur" }, "vertical": true },
+    { "slot": "height", "w": 13, "n": 5, "title": { "en": "Height", "fr": "Hauteur" }, "vertical": true },
+    {
+      "slot": "box_shape",
+      "w": 30,
+      "n": 6,
+      "title": { "en": "Box", "fr": "Coffre" },
+      "vertical": true,
+      "values": [
+        { "value": "round", "label": { "en": "Round", "fr": "Arrondi" }, "image": "images/box-round.svg" },
+        { "value": "chamfered", "label": { "en": "Chamfered", "fr": "Pan coupé" }, "image": "images/box-chamfered.svg" },
+        { "value": "square", "label": { "en": "Square", "fr": "Carré" }, "image": "images/box-square.svg" }
+      ]
+    },
+    { "slot": "box_code", "w": 9, "n": 7, "title": { "en": "Box code", "fr": "Code coffre" }, "vertical": true },
+    {
+      "slot": "slat_color",
+      "w": 27,
+      "n": 8,
+      "title": { "en": "Slats", "fr": "Lames" },
+      "vertical": true,
+      "values": [
+        { "value": "white", "label": { "en": "White", "fr": "Blanc" } },
+        { "value": "anthracite", "label": { "en": "Anthracite", "fr": "Anthracite" } },
+        { "value": "oak", "label": { "en": "Oak", "fr": "Chêne" } }
+      ]
+    },
+    { "slot": "slat_code", "w": 9, "n": 9, "title": { "en": "Slat code", "fr": "Code lames" }, "vertical": true },
+    {
+      "slot": "motor",
+      "w": 20,
+      "n": 10,
+      "title": { "en": "Operation", "fr": "Manœuvre" },
+      "vertical": true,
+      "values": [ { "value": "strap", "label": { "en": "Strap", "fr": "Sangle" } }, { "value": "radio", "label": { "en": "Radio", "fr": "Radio" } } ]
+    },
+    { "slot": "motor_code", "w": 9, "n": 11, "title": { "en": "Op. code", "fr": "Code manœuvre" }, "vertical": true },
+    { "slot": "guide", "w": 26, "n": 12, "title": { "en": "Guide rail", "fr": "Coulisse" }, "vertical": true },
+    { "slot": "remark", "w": 40, "n": 13, "title": { "en": "Remarks", "fr": "Remarques" } }
+  ],
+  "groups": [ { "title": { "en": "Dimensions (mm)", "fr": "Dimensions (mm)" }, "from": "width", "to": "height" } ],
+  "legend": [
+    { "codes": "box_code", "title": { "en": "Box codes", "fr": "Codes coffre" }, "columns": 3 },
+    { "codes": "slat_code", "title": { "en": "Slat codes", "fr": "Codes lames" }, "columns": 3 },
+    { "codes": "motor_code", "title": { "en": "Operation codes", "fr": "Codes manœuvre" }, "columns": 2 }
+  ],
+  "footer": [
+    [
+      { "slot": "qty_total", "caption": { "en": "Total quantity", "fr": "Quantité totale" }, "w": 40, "h": 9 },
+      { "text": { "en": "Dealer stamp and signature", "fr": "Cachet et signature du revendeur" }, "w": 90, "h": 9 }
+    ]
+  ],
+  "notes": {
+    "en": "A shutter whose box is not round, ordered with a window of the same mark, has a fitting sheet.",
+    "fr": "Un volet dont le coffre n’est pas arrondi, commandé avec une fenêtre de même repère, a une fiche de pose."
+  }
+}

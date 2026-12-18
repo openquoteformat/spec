@@ -1,0 +1,8 @@
+{
+  "type": "rows",
+  "id": "motor_code",
+  "label": { "en": "Operation codes" },
+  "columns": [ { "id": "motor", "type": "text" }, { "id": "code", "type": "text" }, { "id": "label", "type": "text" } ],
+  "key": [ "motor" ],
+  "rows": [ [ "strap", "SG", "Strap" ], [ "radio", "RM", "Radio motor" ] ]
+}

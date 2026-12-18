@@ -1,0 +1,5 @@
+{
+  "rule": "F8",
+  "mode": "check",
+  "why": "The form script of door-sheet returns an operation on another form (motor-list); it is rejected and listed, and the check fails."
+}

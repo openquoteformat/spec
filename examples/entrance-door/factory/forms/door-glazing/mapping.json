@@ -1,0 +1,18 @@
+{
+  "form": "door-glazing",
+  "slots": {
+    "ref": { "scope": "order", "type": "text", "from": { "order": "order.reference" } },
+    "order_no": { "scope": "order", "type": "text", "from": { "order": "order.id" } },
+    "mark": { "scope": "entry", "type": "text", "from": { "item": "mark" } },
+    "qty": { "scope": "entry", "type": "number", "from": { "item": "quantity" } },
+    "width": { "scope": "entry", "type": "number", "from": { "value": "width" } },
+    "height": { "scope": "entry", "type": "number", "from": { "value": "height" } },
+    "model_code": { "scope": "entry", "type": "text", "from": { "table": "model_code", "key": "model", "column": "code" }, "onMiss": "todo" },
+    "glass_w": { "scope": "entry", "type": "number", "from": { "expr": "width - 400" } },
+    "privacy": { "scope": "entry", "type": "choice", "from": { "value": "privacy" } },
+    "t_frosted": { "scope": "entry", "type": "check", "from": { "check": "privacy == 'frosted'" } },
+    "glass_thick": { "scope": "entry", "type": "text", "from": { "todo": "Glass thickness to specify" } },
+    "bars": { "scope": "entry", "type": "text", "from": { "todo": "Glazing bars to specify" } },
+    "remark": { "scope": "entry", "type": "text", "from": { "todo": "Free field" }, "when": "false" }
+  }
+}

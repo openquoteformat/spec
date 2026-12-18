@@ -1,24 +1,26 @@
-// Renders Annex A of Part 3 (the function reference) from the catalogue print/0.2/functions.json.
+// Renders Annex A (the function reference of Part 3 and, from 0.3, of Part 4) from the catalogue print/<version>/functions.json.
 //
-//   node guides/tools/make-function-reference.mjs            writes spec/0.2/en/annex-a-functions.md and spec/0.2/fr/annex-a-functions.fr.md
-//   node guides/tools/make-function-reference.mjs --check    writes nothing; exits 1 when a file is not what the catalogue gives
+//   node guides/tools/make-function-reference.mjs [0.2|0.3]            writes spec/<version>/en/annex-a-functions.md and spec/<version>/fr/annex-a-functions.fr.md (default version: 0.2)
+//   node guides/tools/make-function-reference.mjs [0.2|0.3] --check    writes nothing; exits 1 when a file is not what the catalogue gives
 //
-// The output is deterministic: same catalogue, same bytes. The catalogue is validated by schemas/0.2/functions.schema.json;
+// The output is deterministic: same catalogue, same bytes. The catalogue is validated by schemas/<version>/functions.schema.json;
 // this script also refuses a function that has no example, no French alias or a text missing in one language.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const catalogue = JSON.parse(fs.readFileSync(path.join(root, 'print', '0.2', 'functions.json'), 'utf8'));
+const version = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? '0.2';
+if (!['0.2', '0.3'].includes(version)) { console.error(`unknown version "${version}" (0.2 or 0.3)`); process.exit(2); }
+const catalogue = JSON.parse(fs.readFileSync(path.join(root, 'print', version, 'functions.json'), 'utf8'));
 const checkOnly = process.argv.includes('--check');
 
 // ---- the words of the two renderings
 const W = {
   en: {
     file: 'annex-a-functions.md', part: 'part-3-print.md', other: '../fr/annex-a-functions.fr.md',
-    title: 'OpenQuote Format 0.2 — Annex A: Function reference (working draft)',
-    status: 'Status: **working draft 0.2**. This annex is normative, in English. Its French mirror is [annex-a-functions.fr.md](../fr/annex-a-functions.fr.md); where they differ, this file wins. It is generated from `print/0.2/functions.json` (licence CC0-1.0) by `guides/tools/make-function-reference.mjs`: do not edit it by hand.',
+    title: `OpenQuote Format ${version} — Annex A: Function reference (working draft)`,
+    status: `Status: **working draft ${version}**. This annex is normative, in English. Its French mirror is [annex-a-functions.fr.md](../fr/annex-a-functions.fr.md); where they differ, this file wins. It is generated from \`print/${version}/functions.json\` (licence CC0-1.0) by \`guides/tools/make-function-reference.mjs\`: do not edit it by hand.`,
     intro: 'This annex lists every tag and filter that a print renderer MUST provide to the templates of Part 3 (§5), with its parameters, the HTML it writes, the rights it needs (Part 3 §3.4) and at least one example with its expected output. The names are English; each has a French alias, and a renderer MUST accept both (Part 3 §5.1). A parameter has an English name and a French alias too.',
     contents: 'Contents', conv: 'Conventions', index: 'Index', formats: 'Number formats', sources: 'Value sources', functions: 'Functions',
     convText: [
@@ -30,14 +32,15 @@ const W = {
     ],
     cols: { name: 'Function', alias: 'French alias', kind: 'Kind', cat: 'Category', rights: 'Rights', param: 'Parameter', palias: 'French alias', type: 'Type', req: 'Required', def: 'Default', pos: 'Position', values: 'Values' },
     kind: { tag: 'tag', filter: 'filter' },
-    cat: { find: 'Finding things in the tariff', price: 'Amounts', format: 'Number and unit formats', explain: 'Explanations and worked examples', option: 'Options', table: 'Tables', image: 'Images', text: 'Small marks and notes', document: 'Document functions (QR code, PDF fields)' },
-    none: 'none', yes: 'yes', no: '', returns: 'Writes', params: 'Parameters', short: 'Short syntax', shortOrder: 'In the short syntax of Part 3 §6.3, the unnamed values are read in this order', examples: 'Examples', template: 'Template', output: 'Output', contains: 'The output contains', rightsLabel: 'Rights', classes: 'Classes', noneParams: 'This function has no parameter.', package: 'Package', dyn: 'any property of the product',
+    cat: { find: 'Finding things in the tariff', price: 'Amounts', format: 'Number and unit formats', explain: 'Explanations and worked examples', option: 'Options', table: 'Tables', image: 'Images', text: 'Small marks and notes', document: 'Document functions (QR code, PDF fields)', factory: 'Form templates (Part 4: slots, tick boxes, choices, lines, legend of codes)' },
+    none: 'none', yes: 'yes', no: '', returns: 'Writes', params: 'Parameters', short: 'Short syntax', shortOrder: 'In the short syntax of Part 3 §6.3, the unnamed values are read in this order', examples: 'Examples', template: 'Template', output: 'Output', contains: 'The output contains', rightsLabel: 'Rights', classes: 'Classes', noneParams: 'This function has no parameter.', context: 'Variables given to the template', package: 'Package', dyn: 'any property of the product',
     kindOf: 'kind', source: 'source', depends: 'depends on', list: 'one of',
+    introFactory: 'The functions of the category "Form templates" (A.5.10) are the ones that a factory renderer MUST provide to the templates of the forms of Part 4 (§8), besides the functions of Part 3 that Part 4 §8.7 allows; they read the filling plan, never the tariff or the order, and they write no amount.',
   },
   fr: {
     file: 'annex-a-functions.fr.md', part: 'part-3-print.fr.md', other: '../en/annex-a-functions.md',
-    title: 'OpenQuote Format 0.2 — Annexe A : Référence des fonctions (brouillon de travail)',
-    status: 'Statut : **brouillon de travail 0.2**. Ce fichier est le miroir français de [annex-a-functions.md](../en/annex-a-functions.md), qui est le texte normatif ; en cas de différence, le texte anglais prévaut. Il est généré à partir de `print/0.2/functions.json` (licence CC0-1.0) par `guides/tools/make-function-reference.mjs` : ne pas le modifier à la main.',
+    title: `OpenQuote Format ${version} — Annexe A : Référence des fonctions (brouillon de travail)`,
+    status: `Statut : **brouillon de travail ${version}**. Ce fichier est le miroir français de [annex-a-functions.md](../en/annex-a-functions.md), qui est le texte normatif ; en cas de différence, le texte anglais prévaut. Il est généré à partir de \`print/${version}/functions.json\` (licence CC0-1.0) par \`guides/tools/make-function-reference.mjs\` : ne pas le modifier à la main.`,
     intro: 'Cette annexe liste toutes les balises et tous les filtres qu\'un moteur de rendu d\'impression DOIT fournir aux gabarits de la partie 3 (§5), avec leurs paramètres, le HTML qu\'ils écrivent, les droits dont ils ont besoin (partie 3 §3.4) et au moins un exemple avec sa sortie attendue. Les noms sont anglais ; chacun a un alias français, et un moteur DOIT accepter les deux (partie 3 §5.1). Un paramètre a lui aussi un nom anglais et un alias français.',
     contents: 'Sommaire', conv: 'Conventions', index: 'Index', formats: 'Formats de nombre', sources: 'Sources de valeurs', functions: 'Fonctions',
     convText: [
@@ -49,9 +52,10 @@ const W = {
     ],
     cols: { name: 'Fonction', alias: 'Alias français', kind: 'Genre', cat: 'Catégorie', rights: 'Droits', param: 'Paramètre', palias: 'Alias français', type: 'Type', req: 'Obligatoire', def: 'Défaut', pos: 'Position', values: 'Valeurs' },
     kind: { tag: 'balise', filter: 'filtre' },
-    cat: { find: 'Retrouver des éléments du tarif', price: 'Montants', format: 'Formats de nombre et d\'unité', explain: 'Explications et exemples chiffrés', option: 'Options', table: 'Tableaux', image: 'Images', text: 'Petites marques et notes', document: 'Fonctions de document (QR code, champs PDF)' },
-    none: 'aucun', yes: 'oui', no: '', returns: 'Écrit', params: 'Paramètres', short: 'Syntaxe courte', shortOrder: 'Dans la syntaxe courte de la partie 3 §6.3, les valeurs sans nom se lisent dans cet ordre', examples: 'Exemples', template: 'Gabarit', output: 'Sortie', contains: 'La sortie contient', rightsLabel: 'Droits', classes: 'Classes', noneParams: 'Cette fonction n\'a aucun paramètre.', package: 'Paquet', dyn: 'toute propriété du produit',
+    cat: { find: 'Retrouver des éléments du tarif', price: 'Montants', format: 'Formats de nombre et d\'unité', explain: 'Explications et exemples chiffrés', option: 'Options', table: 'Tableaux', image: 'Images', text: 'Petites marques et notes', document: 'Fonctions de document (QR code, champs PDF)', factory: 'Gabarits de bons (partie 4 : cases, cases à cocher, choix, lignes, légende des codes)' },
+    none: 'aucun', yes: 'oui', no: '', returns: 'Écrit', params: 'Paramètres', short: 'Syntaxe courte', shortOrder: 'Dans la syntaxe courte de la partie 3 §6.3, les valeurs sans nom se lisent dans cet ordre', examples: 'Exemples', template: 'Gabarit', output: 'Sortie', contains: 'La sortie contient', rightsLabel: 'Droits', classes: 'Classes', noneParams: 'Cette fonction n\'a aucun paramètre.', context: 'Variables données au gabarit', package: 'Paquet', dyn: 'toute propriété du produit',
     kindOf: 'genre', source: 'source', depends: 'dépend de', list: 'parmi',
+    introFactory: 'Les fonctions de la catégorie « Gabarits de bons » (A.5.10) sont celles qu\'un moteur de rendu de bons DOIT fournir aux gabarits des bons de la partie 4 (§8), en plus des fonctions de la partie 3 que la partie 4 §8.7 autorise ; elles lisent le plan de remplissage, jamais le tarif ni la commande, et n\'écrivent aucun montant.',
   },
 };
 
@@ -79,7 +83,7 @@ const fence = (text, lang = '') => {
   const f = '`'.repeat(longest + 1);
   return `${f}${lang}\n${body}\n${f}`;
 };
-const order = ['find', 'price', 'format', 'explain', 'option', 'table', 'image', 'text', 'document'];
+const order = ['find', 'price', 'format', 'explain', 'option', 'table', 'image', 'text', 'document', 'factory'];
 const byCat = (c) => catalogue.functions.filter((f) => f.category === c);
 const anchor = (f) => `${f.kind}-${f.name}`;
 
@@ -88,6 +92,7 @@ const render = (lang) => {
   const o = [];
   const p = (...l) => o.push(...l);
   p(`# ${w.title}`, '', w.status, '', w.intro, '');
+  if (version !== '0.2') p(w.introFactory, '');
   p(`${w.contents}: A.1 ${w.conv} · A.2 ${w.index} · A.3 ${w.formats} · A.4 ${w.sources} · A.5 ${w.functions}`, '', '---', '');
 
   p(`## A.1 ${w.conv}`, '');
@@ -138,6 +143,7 @@ const render = (lang) => {
       for (const e of f.examples) {
         p(`${e.title[lang]} (${w.package}: ${code(e.package)})`, '');
         p(fence(e.template, 'liquid'), '');
+        if (f.category === 'factory' && e.context) p(`${w.context}:`, '', fence(JSON.stringify(e.context, null, 2), 'json'), '');
         if (e.outputContains) p(`${w.contains}:`, '', ...e.outputContains.map((x) => `- ${code(x)}`), '');
         else p(`${w.output}:`, '', fence(typeof e.output === 'string' ? e.output : e.output[lang], 'html'), '');
       }
@@ -149,7 +155,7 @@ function anchorOf(f, lang) { return `fn-${f.kind}-${f.name}`; }
 
 let stale = 0;
 for (const lang of ['en', 'fr']) {
-  const target = path.join(root, 'spec', '0.2', lang, W[lang].file);
+  const target = path.join(root, 'spec', version, lang, W[lang].file);
   const text = render(lang);
   if (checkOnly) {
     const current = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : null;

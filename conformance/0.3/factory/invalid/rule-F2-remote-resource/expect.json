@@ -1,0 +1,5 @@
+{
+  "rule": "F2",
+  "mode": "validate",
+  "why": "The template of the fanlight annex loads a picture from an https address."
+}

@@ -1,0 +1,313 @@
+{
+  "oqf": "0.3",
+  "order": {
+    "id": "D-2026-00417",
+    "date": "2026-11-12",
+    "reference": "Smith site"
+  },
+  "supplier": {
+    "id": "demo"
+  },
+  "dealer": {
+    "id": "GB-0042",
+    "name": "Northern Shutters"
+  },
+  "tariff": {
+    "id": "demo_factory",
+    "version": "2026.1",
+    "sha256": "55e60aa0b47e8fffc8bdad82c699160b2f68ba7b4585e94201561207ba1981b2"
+  },
+  "items": [
+    {
+      "line": 1,
+      "mark": "Front",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "door_entry",
+        "values": {
+          "width": 900,
+          "hand": "left",
+          "fanlight": "yes",
+          "fanlight_height": 400,
+          "lock": "multi_5",
+          "door_type": "single"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "door_entry",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 900,
+            "origin": "input"
+          },
+          {
+            "id": "hand",
+            "visible": true,
+            "value": "left",
+            "origin": "input",
+            "allowed": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "id": "fanlight",
+            "visible": true,
+            "value": "yes",
+            "origin": "input",
+            "allowed": [
+              "none",
+              "yes"
+            ]
+          },
+          {
+            "id": "fanlight_height",
+            "visible": true,
+            "value": 400,
+            "origin": "input"
+          },
+          {
+            "id": "lock",
+            "visible": true,
+            "value": "multi_5",
+            "origin": "input",
+            "allowed": [
+              "multi_5",
+              "multi_3"
+            ]
+          },
+          {
+            "id": "door_type",
+            "visible": true,
+            "value": "single",
+            "origin": "input",
+            "allowed": [
+              "single",
+              "double"
+            ]
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "300.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "300.00",
+        "total": "300.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 2,
+      "mark": "Patio",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "door_entry",
+        "values": {
+          "width": 1050,
+          "hand": "right",
+          "fanlight": "none",
+          "fanlight_height": 400,
+          "lock": "multi_3",
+          "door_type": "double"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "door_entry",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1050,
+            "origin": "input"
+          },
+          {
+            "id": "hand",
+            "visible": true,
+            "value": "right",
+            "origin": "input",
+            "allowed": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "id": "fanlight",
+            "visible": true,
+            "value": "none",
+            "origin": "input",
+            "allowed": [
+              "none",
+              "yes"
+            ]
+          },
+          {
+            "id": "fanlight_height",
+            "visible": false,
+            "value": null,
+            "origin": "hidden"
+          },
+          {
+            "id": "lock",
+            "visible": true,
+            "value": "multi_3",
+            "origin": "input",
+            "allowed": [
+              "multi_5",
+              "multi_3"
+            ]
+          },
+          {
+            "id": "door_type",
+            "visible": true,
+            "value": "double",
+            "origin": "input",
+            "allowed": [
+              "single",
+              "double"
+            ]
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "300.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "300.00",
+        "total": "300.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 3,
+      "mark": "Side",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "door_entry",
+        "values": {
+          "width": 900,
+          "hand": "left",
+          "fanlight": "yes",
+          "fanlight_height": 300,
+          "lock": "multi_3",
+          "door_type": "single"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "door_entry",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 900,
+            "origin": "input"
+          },
+          {
+            "id": "hand",
+            "visible": true,
+            "value": "left",
+            "origin": "input",
+            "allowed": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "id": "fanlight",
+            "visible": true,
+            "value": "yes",
+            "origin": "input",
+            "allowed": [
+              "none",
+              "yes"
+            ]
+          },
+          {
+            "id": "fanlight_height",
+            "visible": true,
+            "value": 300,
+            "origin": "input"
+          },
+          {
+            "id": "lock",
+            "visible": true,
+            "value": "multi_3",
+            "origin": "input",
+            "allowed": [
+              "multi_5",
+              "multi_3"
+            ]
+          },
+          {
+            "id": "door_type",
+            "visible": true,
+            "value": "single",
+            "origin": "input",
+            "allowed": [
+              "single",
+              "double"
+            ]
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "300.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "300.00",
+        "total": "300.00",
+        "ignored": [],
+        "rejected": []
+      }
+    }
+  ]
+}

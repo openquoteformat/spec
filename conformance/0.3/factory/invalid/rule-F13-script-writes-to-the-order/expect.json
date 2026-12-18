@@ -1,0 +1,8 @@
+{
+  "rule": "F13",
+  "mode": "check",
+  "also": [
+    "F8"
+  ],
+  "why": "The dispatcher, which may read the order, writes to it. The order is read only for a script, so the write fails; planning must leave the order as it is, and the failed script is also an F8."
+}

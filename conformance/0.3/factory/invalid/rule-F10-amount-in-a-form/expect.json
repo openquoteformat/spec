@@ -1,0 +1,5 @@
+{
+  "rule": "F10",
+  "mode": "validate",
+  "why": "The notes of the window form write an amount."
+}

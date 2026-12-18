@@ -1,0 +1,5 @@
+{
+  "rule": "F5",
+  "mode": "validate",
+  "why": "The form window-reno serves a product, win_unknown, that the tariff does not have."
+}

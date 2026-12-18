@@ -1,0 +1,71 @@
+{
+  "design": "0.3",
+  "form": "shutter-fit",
+  "title": { "en": "Fitting sheet: shutter box above a window", "fr": "Fiche de pose : coffre de volet sur fenêtre" },
+  "paper": { "size": "A4", "orientation": "portrait", "margin": "10mm" },
+  "style": { "fontSize": 8, "ruleWidth": 0.3 },
+  "header": [
+    [
+      { "slot": "customer", "caption": { "en": "Customer", "fr": "Client" }, "w": 70, "h": 9 },
+      { "slot": "ref", "caption": { "en": "Reference", "fr": "Référence" }, "w": 50, "h": 9 },
+      { "slot": "order_no", "caption": { "en": "Order no.", "fr": "N° de commande" }, "w": 30, "h": 9 },
+      { "text": { "en": "Lumenfield", "fr": "Lumenfield" }, "h": 9 }
+    ]
+  ],
+  "body": [
+    [
+      { "slot": "mark", "caption": { "en": "Mark", "fr": "Repère" }, "w": 70, "h": 10 },
+      { "slot": "qty", "caption": { "en": "Quantity", "fr": "Quantité" }, "w": 20, "h": 10 },
+      { "slot": "width", "caption": { "en": "Width (mm)", "fr": "Largeur (mm)" }, "w": 30, "h": 10 },
+      { "slot": "height", "caption": { "en": "Height (mm)", "fr": "Hauteur (mm)" }, "w": 30, "h": 10 }
+    ],
+    [
+      {
+        "pick": "box_shape",
+        "title": { "en": "Box shape", "fr": "Forme du coffre" },
+        "w": 120,
+        "h": 12,
+        "values": [
+          { "value": "round", "label": { "en": "Round", "fr": "Arrondi" }, "image": "images/box-round.svg" },
+          { "value": "chamfered", "label": { "en": "Chamfered", "fr": "Pan coupé" }, "image": "images/box-chamfered.svg" },
+          { "value": "square", "label": { "en": "Square", "fr": "Carré" }, "image": "images/box-square.svg" }
+        ]
+      },
+      { "slot": "box_code", "caption": { "en": "Box code", "fr": "Code coffre" }, "w": 30, "h": 12 }
+    ],
+    [
+      {
+        "pick": "slat_color",
+        "title": { "en": "Slat colour", "fr": "Couleur des lames" },
+        "w": 120,
+        "h": 9,
+        "values": [
+          { "value": "white", "label": { "en": "White", "fr": "Blanc" } },
+          { "value": "anthracite", "label": { "en": "Anthracite", "fr": "Anthracite" } },
+          { "value": "oak", "label": { "en": "Oak", "fr": "Chêne" } }
+        ]
+      },
+      {
+        "pick": "motor",
+        "title": { "en": "Operation", "fr": "Manœuvre" },
+        "w": 60,
+        "h": 9,
+        "values": [ { "value": "strap", "label": { "en": "Strap", "fr": "Sangle" } }, { "value": "radio", "label": { "en": "Radio", "fr": "Radio" } } ]
+      }
+    ],
+    [
+      { "slot": "window_ref", "caption": { "en": "Window of the same mark", "fr": "Fenêtre de même repère" }, "w": 100, "h": 10 },
+      { "slot": "window_width", "caption": { "en": "Window width (mm)", "fr": "Largeur fenêtre (mm)" }, "w": 40, "h": 10 },
+      { "ticks": [ { "slot": "t_radio", "label": { "en": "Radio motor", "fr": "Moteur radio" } } ], "h": 10 }
+    ],
+    [
+      { "slot": "clearance", "caption": { "en": "Lintel clearance (mm)", "fr": "Dégagement du linteau (mm)" }, "w": 70, "h": 10 },
+      { "slot": "remark", "caption": { "en": "Remarks", "fr": "Remarques" }, "h": 30 }
+    ]
+  ],
+  "legend": [ { "codes": "box_code", "title": { "en": "Box codes", "fr": "Codes coffre" }, "columns": 3 } ],
+  "notes": {
+    "en": "Fitting sheet for the workshop.\nThe window of the same mark is read from the order.",
+    "fr": "Fiche de pose pour l’atelier.\nLa fenêtre de même repère est lue dans la commande."
+  }
+}

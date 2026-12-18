@@ -1,0 +1,13 @@
+{
+  "type": "rows",
+  "id": "model_code",
+  "label": { "en": "Panel model codes" },
+  "columns": [ { "id": "model", "type": "text" }, { "id": "code", "type": "text" }, { "id": "label", "type": "text" } ],
+  "key": [ "model" ],
+  "rows": [
+    [ "plain", "P", "Plain panel" ],
+    [ "grooves", "R", "Grooved panel" ],
+    [ "glazed_strip", "VB", "Glazed strip" ],
+    [ "glazed_half", "VD", "Half glazed" ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "rows",
+  "id": "width_class",
+  "label": { "en": "Width classes" },
+  "columns": [ { "id": "width", "type": "number", "lookup": "ceil" }, { "id": "size", "type": "text" }, { "id": "label", "type": "text" } ],
+  "key": [ "width" ],
+  "rows": [ [ 800, "S", "Up to 800 mm" ], [ 1200, "M", "Up to 1200 mm" ], [ 1600, "L", "Up to 1600 mm" ], [ 2400, "XL", "Up to 2400 mm" ] ]
+}

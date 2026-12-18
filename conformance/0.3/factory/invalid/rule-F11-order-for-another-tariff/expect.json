@@ -1,0 +1,5 @@
+{
+  "rule": "F11",
+  "mode": "check",
+  "why": "The order carries a tariff.sha256 that is not the hash of the package: it is refused before anything is planned."
+}

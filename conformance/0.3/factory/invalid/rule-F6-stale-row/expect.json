@@ -1,0 +1,5 @@
+{
+  "rule": "F6",
+  "mode": "validate",
+  "why": "The table colour_code has a row for a colour, pink, that the tariff no longer has."
+}

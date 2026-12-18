@@ -1,0 +1,68 @@
+{
+  "oqf": "0.3",
+  "order": {
+    "id": "D-2026-00417",
+    "date": "2026-11-12",
+    "reference": "Smith site"
+  },
+  "supplier": {
+    "id": "demo"
+  },
+  "dealer": {
+    "id": "GB-0042",
+    "name": "Northern Shutters"
+  },
+  "tariff": {
+    "id": "demo_factory",
+    "version": "2026.1",
+    "sha256": "07a347e2330e56aa1f2f01af6d9cea294b3b31cb92211c2a51ada021173ce9b6"
+  },
+  "items": [
+    {
+      "line": 1,
+      "mark": "Drive gate",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "gate",
+        "values": {
+          "width": 3000
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "gate",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 3000,
+            "origin": "input"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "900.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "900.00",
+        "total": "900.00",
+        "ignored": [],
+        "rejected": []
+      }
+    }
+  ]
+}

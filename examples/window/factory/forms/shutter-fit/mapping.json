@@ -1,0 +1,21 @@
+{
+  "form": "shutter-fit",
+  "slots": {
+    "customer": { "scope": "order", "type": "text", "from": { "order": "dealer.name" } },
+    "ref": { "scope": "order", "type": "text", "from": { "order": "order.reference" } },
+    "order_no": { "scope": "order", "type": "text", "from": { "order": "order.id" } },
+    "mark": { "scope": "entry", "type": "text", "from": { "item": "mark" } },
+    "qty": { "scope": "entry", "type": "number", "from": { "item": "quantity" } },
+    "width": { "scope": "entry", "type": "number", "from": { "value": "width" } },
+    "height": { "scope": "entry", "type": "number", "from": { "value": "height" } },
+    "box_shape": { "scope": "entry", "type": "choice", "from": { "value": "box_shape" } },
+    "box_code": { "scope": "entry", "type": "text", "from": { "table": "box_code", "key": "box_shape", "column": "code" }, "onMiss": "todo" },
+    "slat_color": { "scope": "entry", "type": "choice", "from": { "value": "slat_color" } },
+    "motor": { "scope": "entry", "type": "choice", "from": { "value": "motor" } },
+    "t_radio": { "scope": "entry", "type": "check", "from": { "check": "motor == 'radio'" } },
+    "window_ref": { "scope": "entry", "type": "text", "from": { "todo": "Name the window of the same mark" } },
+    "window_width": { "scope": "entry", "type": "number", "from": { "todo": "Width of that window to specify" } },
+    "clearance": { "scope": "entry", "type": "text", "from": { "todo": "Lintel clearance to specify" } },
+    "remark": { "scope": "entry", "type": "text", "from": { "todo": "Free field" }, "when": "false" }
+  }
+}

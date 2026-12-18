@@ -1,0 +1,12 @@
+{
+  "form": "annex-a",
+  "slots": {
+    "ref": {
+      "scope": "order",
+      "type": "text",
+      "from": {
+        "order": "order.reference"
+      }
+    }
+  }
+}

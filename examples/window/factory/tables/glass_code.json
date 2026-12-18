@@ -1,0 +1,13 @@
+{
+  "type": "rows",
+  "id": "glass_code",
+  "label": { "en": "Glazing codes" },
+  "columns": [ { "id": "glazing", "type": "text" }, { "id": "finish", "type": "text" }, { "id": "code", "type": "text" }, { "id": "label", "type": "text" } ],
+  "key": [ "glazing", "finish" ],
+  "rows": [
+    [ "acoustic", "clear", "A1", "Acoustic 44.2, clear" ],
+    [ "double", "clear", "D1", "Double glazing 4/16/4" ],
+    [ "double", "frosted", "D2", "Double glazing, frosted" ],
+    [ "triple", "*", "T1", "Triple glazing" ]
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "oqf": "0.3",
+  "order": {
+    "id": "D-2026-00417",
+    "date": "2026-11-12",
+    "reference": "Smith site"
+  },
+  "supplier": {
+    "id": "demo"
+  },
+  "dealer": {
+    "id": "GB-0042",
+    "name": "Northern Shutters"
+  },
+  "tariff": {
+    "id": "demo_factory",
+    "version": "2026.1",
+    "sha256": "55e60aa0b47e8fffc8bdad82c699160b2f68ba7b4585e94201561207ba1981b2"
+  },
+  "items": [
+    {
+      "line": 1,
+      "mark": "Kitchen shutter",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "shutter_roller",
+        "values": {
+          "width": 1000
+        },
+        "components": {
+          "motor": [
+            {
+              "product": "motor_basic",
+              "values": {
+                "torque": 10,
+                "brand": "acme"
+              }
+            }
+          ]
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "shutter_roller",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1000,
+            "origin": "input"
+          }
+        ],
+        "components": [
+          {
+            "id": "motor",
+            "instances": [
+              {
+                "product": "motor_basic",
+                "stage": "order",
+                "quantity": 1,
+                "status": "ok",
+                "properties": [
+                  {
+                    "id": "torque",
+                    "visible": true,
+                    "value": 10,
+                    "origin": "input"
+                  },
+                  {
+                    "id": "brand",
+                    "visible": true,
+                    "value": "acme",
+                    "origin": "input",
+                    "allowed": [
+                      "acme",
+                      "zenith"
+                    ]
+                  }
+                ],
+                "components": [],
+                "messages": [],
+                "lines": [
+                  {
+                    "id": "base",
+                    "kind": "base",
+                    "amount": "50.00",
+                    "discountCode": "std",
+                    "visibility": "customer"
+                  }
+                ],
+                "unitTotal": "50.00",
+                "total": "50.00",
+                "ignored": [],
+                "rejected": []
+              }
+            ]
+          }
+        ],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "80.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "130.00",
+        "total": "130.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 2,
+      "mark": "Office shutter",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "shutter_roller",
+        "values": {
+          "width": 1200
+        },
+        "components": {
+          "motor": [
+            {
+              "product": "motor_basic",
+              "values": {
+                "torque": 20,
+                "brand": "zenith"
+              }
+            }
+          ]
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "shutter_roller",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1200,
+            "origin": "input"
+          }
+        ],
+        "components": [
+          {
+            "id": "motor",
+            "instances": [
+              {
+                "product": "motor_basic",
+                "stage": "order",
+                "quantity": 1,
+                "status": "ok",
+                "properties": [
+                  {
+                    "id": "torque",
+                    "visible": true,
+                    "value": 20,
+                    "origin": "input"
+                  },
+                  {
+                    "id": "brand",
+                    "visible": true,
+                    "value": "zenith",
+                    "origin": "input",
+                    "allowed": [
+                      "acme",
+                      "zenith"
+                    ]
+                  }
+                ],
+                "components": [],
+                "messages": [],
+                "lines": [
+                  {
+                    "id": "base",
+                    "kind": "base",
+                    "amount": "50.00",
+                    "discountCode": "std",
+                    "visibility": "customer"
+                  }
+                ],
+                "unitTotal": "50.00",
+                "total": "50.00",
+                "ignored": [],
+                "rejected": []
+              }
+            ]
+          }
+        ],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "80.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "130.00",
+        "total": "130.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 3,
+      "mark": "Drive gate",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "gate",
+        "values": {
+          "width": 3000
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "gate",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 3000,
+            "origin": "input"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "900.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "900.00",
+        "total": "900.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 4,
+      "mark": "Pergola",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "pergola",
+        "values": {
+          "width": 4000
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "pergola",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 4000,
+            "origin": "input"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "1000.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "1000.00",
+        "total": "1000.00",
+        "ignored": [],
+        "rejected": []
+      }
+    },
+    {
+      "line": 5,
+      "mark": "Big pergola",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "pergola",
+        "values": {
+          "width": 6000
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "product": "pergola",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 6000,
+            "origin": "input"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "1000.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "1000.00",
+        "total": "1000.00",
+        "ignored": [],
+        "rejected": []
+      }
+    }
+  ]
+}
