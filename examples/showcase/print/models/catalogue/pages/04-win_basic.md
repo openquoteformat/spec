@@ -1,5 +1,5 @@
 ---
-title: win_basic
+title: "Essential window, 1 sash"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "4"; } }</style>

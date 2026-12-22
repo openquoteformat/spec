@@ -206,7 +206,7 @@
     },
     {
       "path": "print/models/price-list/main.liquid",
-      "sha256": "6b3c25bbd2a038931a1f43c865001556f795b3ddeb44238de8164548f4104ff6"
+      "sha256": "a21297814439f2edb14cab7013d5fffa66acba911f3760efad02759b2cf84f7e"
     },
     {
       "path": "print/models/price-list/settings.json",
@@ -218,7 +218,7 @@
     },
     {
       "path": "print/models/product-sheet/main.liquid",
-      "sha256": "e4f8e3c885818be5ea3bcaeab56030d020f9ef782d134a6b846b5c939c065827"
+      "sha256": "0d2f5c41087753d2cda8bb27e6e58d46fe28b1cf21fdaa13e318809304b7117d"
     },
     {
       "path": "print/models/product-sheet/settings.json",

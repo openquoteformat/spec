@@ -1,5 +1,5 @@
 ---
-title: basin_solid
+title: "Plan vasque en Solid Surface"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "5"; } }</style>

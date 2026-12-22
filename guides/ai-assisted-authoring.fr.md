@@ -80,6 +80,9 @@ Un produit placé dans un composant peut lui-même contenir des produits ; la pr
 24. **Poids et contributions écologiques.** Quand le papier donne des poids (verre en kg/m², profilés en kg/m, un poids par modèle), écrire une mesure `weight` (`KGM`). Une contribution écologique est une ligne de type `eco` avec son `scheme` (codes dans `profiles/vocabulary.json`, indicatif), une ligne par éco-organisme ; ne jamais la laisser mêlée à un prix, ne jamais écrire un éco-organisme que le papier ne nomme pas. Une catégorie de TVA imprimée sur le papier est un `taxCategory` sur la ligne.
 25. **Le visuel vient du profil.** Pour un produit d'un profil connu, écrire `visual` avec le chemin `type` et les membres que le profil recommande, reliés aux propriétés et valeurs du tarif. Un membre que le tarif ne peut pas fournir est omis, pas deviné.
 26. **Les gammes forment un arbre.** Familles et sous-familles deviennent des gammes imbriquées ; une gamme contient des produits ou des sous-gammes, jamais les deux.
+27. **Version 0.3.** Tout document dit `"oqf": "0.3"`. Chaque fichier du paquet est listé dans `manifest.json`, sinon le paquet est refusé ; aucun lien symbolique, aucun ZIP avec deux entrées de même chemin, aucun objet JSON avec deux membres de même nom.
+28. **Argent.** `tariff.currency` est le code ISO 4217 des montants de la source ; ne convertis jamais. Les remises et coefficients du revendeur restent hors du tarif : dans un document de conditions, une remise va de 0 à 100 et un coefficient est supérieur à 0.
+29. **Versions du tarif.** Une fois publiés, `tariff.json` et ses fichiers inclus ne sont jamais modifiés : une correction est une nouvelle `tariff.version`. `print/`, `factory/`, les médias et les catalogues de traduction peuvent changer sans nouvelle version.
 
 ## 5. D'où viennent les cas de conformité
 
@@ -106,11 +109,11 @@ sources ──▶ assistant writes the package ──▶ validate ──▶ run 
 ```
 
 ```bash
-node bin/oqf.js validate path/to/package
-node bin/oqf.js test path/to/package
+node ../tools/reader/bin/oqf.js validate path/to/package
+node ../tools/reader/bin/oqf.js test path/to/package
 ```
 
-Pour fabriquer le manifeste d'un paquet : `node reference/reader/scripts/make-manifest.js`. Pour un premier essai, passer `tariff.json` seul au valideur (un document seul n'a pas besoin de manifeste).
+Pour fabriquer le manifeste d'un paquet : `node ../agent-kit/tools/make_manifest.mjs chemin/du/paquet` (dépôt `agent-kit` ; `make-manifest.js` du lecteur écrit un manifeste 0.1). Pour un premier essai, passer `tariff.json` seul au valideur (un document seul n'a pas besoin de manifeste).
 
 Un écart a trois causes possibles, et l'assistant doit dire laquelle il croit et pourquoi : le tarif est faux, le cas est faux, ou les sources divergent.
 
@@ -119,10 +122,10 @@ Le travail est terminé quand le valideur accepte le paquet, que chaque cas pass
 ## 7. Instructions à donner à l'assistant
 
 ```
-Tu convertis le tarif d'un fournisseur en un paquet OpenQuote Format 0.1.
+Tu convertis le tarif d'un fournisseur en un paquet OpenQuote Format 0.3.
 
-Lis d'abord, en entier : la spécification (spec/0.1/en/oqf-0.1.md), les schémas JSON
-(schemas/0.1/), le profil de chaque type de produit concerné (profiles/), et un exemple complet
+Lis d'abord, en entier : la spécification (spec/0.3/en/oqf-0.3.md), les schémas JSON
+(schemas/0.3/), le profil de chaque type de produit concerné (profiles/), et un exemple complet
 (examples/pergola/).
 
 Sources, par ordre d'autorité :
@@ -148,6 +151,8 @@ Règles :
    contribution écologique en ligne "eco" avec son "scheme", jamais mêlée à un prix. "visual" tiré du profil du
    type de produit. Les gammes imbriquées en arbre. Une chose vendue en « option » qui a ses propres options ou
    limites est un composant (restructurer la présentation à plat du papier).
+10. Tout document dit "oqf": "0.3". Chaque fichier du paquet est listé dans le manifeste ; aucun lien
+   symbolique, aucun membre JSON en double. "currency" est celle de la source.
 
 Travaille dans cet ordre : inventaire, squelette, propriétés et valeurs, règles, prix, sens, cas.
 Après chaque étape, lance le valideur ; après les prix, lance les cas. Pour chaque écart, dis si tu

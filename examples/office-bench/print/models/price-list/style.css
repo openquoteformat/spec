@@ -121,3 +121,5 @@ table.oqf-grid th, table.oqf-grid td { padding: .6mm 1mm; } .oqf-grid__corner { 
 
 :root { --b-text: "Barlow Semi Condensed", Helvetica, sans-serif; --b-display: "Barlow Semi Condensed", Helvetica, sans-serif; }
 .prod-body .oqf-example { display: block !important; } :root { --k-size: 9.6pt; --k-grid: 9pt; --k-opt: 9pt; } .pl-dense .prod { margin-top: 3mm; }
+/* French is longer: tighter lines keep the dense list on two pages */
+table.oqf-example__lines td, table.oqf-example__lines th { padding-top: .3pt; padding-bottom: .3pt; } table.oqf-options td, table.oqf-options th { padding-top: .8pt; padding-bottom: .8pt; }

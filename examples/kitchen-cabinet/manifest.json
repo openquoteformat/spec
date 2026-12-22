@@ -62,15 +62,15 @@
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/04-base_unit.md",
-      "sha256": "92a3c2bb007a5d44c337ccff2986cfbbce61644397c0975b96ffe651c321cfb4"
+      "sha256": "3cae3a652ff43b2fd764c22c46215713a2adae6e3fa83d4f152e80215b3b187c"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/05-front_laminate.md",
-      "sha256": "c18c07f12b15cac2df2b9f09529fca4246bb4bc34f54428f38d1e8fc5f0fc555"
+      "sha256": "a910335f9a8c6c80d1b8cf3469f69b6a444d6c1e5f900c3ff00673bbc743fc31"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/06-front_lacquer.md",
-      "sha256": "28f6839f2960ee2db07868506be88cee7e86e72a42652faebd8f24666836a6b3"
+      "sha256": "1370a6e80d7b254a52b7a3ca7f18a33a1e7ac482fb36b75bca22e2c8c31b2ecd"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/07-contact.md",
@@ -94,15 +94,15 @@
     },
     {
       "path": "print/models/catalogue/pages/04-base_unit.md",
-      "sha256": "eedcdcfdae94b8a7cefaebf92094f90b1582c4eaf37b8390585d58f50a2ed228"
+      "sha256": "6ca32596b4d936272f66a2069287b93739805febae08a38b5d4a4c28ae1fcdaa"
     },
     {
       "path": "print/models/catalogue/pages/05-front_laminate.md",
-      "sha256": "95d6e6aa55ab326466afbc2f26d3e119db160afaf66741665753542eccf0afac"
+      "sha256": "b7a457dc02a55690bccaaa8c491c17017384a2286d75b072932cab0e20397111"
     },
     {
       "path": "print/models/catalogue/pages/06-front_lacquer.md",
-      "sha256": "0cb1ccc4c72ceb6ea5ce102b5bac417b57109e95f67dfcd9cfba78bbddbbe92f"
+      "sha256": "ee945666b9ca9b9303d9ed963f48df85d2a454691bfe82f47806337fabba684d"
     },
     {
       "path": "print/models/catalogue/pages/07-contact.md",
@@ -150,7 +150,11 @@
     },
     {
       "path": "tariff.json",
-      "sha256": "c81c12b74f76597d6770e1aa55bd32384cf64459a815437cab36b9b4355a22e4"
+      "sha256": "4817adbae91fdd3f2679f0b077213a7db64c9e4170d7eac4d6b065bc44f7a15a"
+    },
+    {
+      "path": "translations/fr.json",
+      "sha256": "6f5ffd8938f8f928509493b0a5f3bd65c9dd9fb86e0ba01a6b846dd96b1790ca"
     }
   ]
 }

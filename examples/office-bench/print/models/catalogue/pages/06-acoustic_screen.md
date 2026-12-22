@@ -1,5 +1,5 @@
 ---
-title: acoustic_screen
+title: "Acoustic screen"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "6"; } }</style>

@@ -7,7 +7,7 @@
 Un format ouvert pour décrire des **produits configurables et leurs prix** : ce qu'on peut choisir, ce qui est réalisable, ce que ça coûte.
 Le fournisseur publie son tarif une fois ; chaque programme (outil de devis, configurateur, boutique en ligne, visionneuse 3D) le lit, calcule **le même prix au centime**, l'affiche à sa façon et transmet la commande sans ressaisie.
 
-Le format a été conçu pour les **produits sur mesure** : fenêtres, portes, volets, stores, pergolas, portails, portes de garage, où aucun format commun n'existe. Ces produits ont plusieurs dimensions, des options qui dépendent les unes des autres ou qui s'excluent, et un prix calculé à partir de tout cela. Rien dans le format ne leur est propre : il peut donc décrire d'autres produits configurables.
+Le format a été conçu pour les **produits sur mesure** : fenêtres, portes, volets, stores, pergolas, portails, portes de garage. Ces produits ont plusieurs dimensions, des options qui dépendent les unes des autres ou qui s'excluent, et un prix calculé à partir de tout cela. Rien dans le format ne leur est propre : il peut donc décrire d'autres produits configurables. D'autres formats échangent des produits et leurs prix, et certains savent chiffrer un produit configuré : le [comparatif](https://openquoteformat.org/fr/guides/comparison/) dit lequel convient à quel besoin.
 
 ## Ce que contient un tarif
 
@@ -22,15 +22,17 @@ Le format a été conçu pour les **produits sur mesure** : fenêtres, portes, v
 | Règle | Interdit, avertit ou informe, avec un message ; une table de combinaisons dit quelles options s'excluent |
 | Ligne de prix | Un montant avec son code remise |
 
-## Les trois dépôts
+## Les dépôts du projet
 
 | Dépôt | Contenu |
 |---|---|
 | **spec** (celui-ci) | La spécification, les schémas JSON, les exemples, la suite de conformité, les profils, les guides |
 | [tools](https://github.com/openquoteformat/tools) | Le lecteur de référence et la commande `oqf` (valider, calculer, tester, commande, verdict, banc de prix), et le visualiseur local `oqf-view`. JavaScript, sans dépendance |
 | [agent-kit](https://github.com/openquoteformat/agent-kit) | Un kit qui permet à un agent d'IA de convertir le tarif d'un fournisseur (PDF, tableurs) en paquet OQF et d'en prouver le résultat |
+| [render-3d](https://github.com/openquoteformat/render-3d) | Aperçus 3D de fenêtres, portes, volets, stores, pergolas et portails à partir d'un article configuré |
+| [openquoteformat.github.io](https://github.com/openquoteformat/openquoteformat.github.io) | Le site [openquoteformat.org](https://openquoteformat.org/fr/) |
 
-Les récupérer côte à côte (`spec/`, `tools/`, `agent-kit/`) : les outils et le kit lisent la suite de conformité, les exemples et le vocabulaire de ce dépôt.
+Récupérer `spec`, `tools` et `agent-kit` côte à côte : les outils et le kit lisent la suite de conformité, les exemples et le vocabulaire de ce dépôt.
 
 ## Contenu de ce dépôt
 

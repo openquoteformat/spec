@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 // Checks every JSON example of the AI brief (guides/ai-brief.md, and any translation of it beside it) with the reference reader.
+// The brief describes version 0.3: every example that carries `oqf` must say "0.3", and the manifest is made by the tool the
+// brief names (agent-kit/tools/make_manifest.mjs, a sibling repository).
 //
 // Usage:  node guides/tools/check-ai-brief.mjs [--show]
 //   --show  prints the real messages of the reader for the examples that are meant to fail
@@ -105,6 +107,13 @@ const fail = (file, b, why) => {
 };
 const summary = [];
 
+// the version written anywhere in the brief, checked blocks or not
+for (const file of files) {
+  readFileSync(file, 'utf8').split('\n').forEach((text, i) => {
+    for (const m of text.matchAll(/"oqf"\s*:\s*"([^"]*)"/g)) if (m[1] !== '0.3') fail(file, { line: i + 1, kind: 'version' }, `"oqf": "${m[1]}" (the brief writes 0.3)`);
+  });
+}
+
 for (const file of files) {
   const blocks = blocksOf(file);
   let skeleton = null;
@@ -195,7 +204,7 @@ for (const file of files) {
     }
     if (b.kind === 'manifest') {
       const sk0 = JSON.parse(blocks.find((x) => x.kind === 'skeleton').text);
-      const ok = data.oqf === '0.1' && data.tariff?.id === sk0.tariff.id && data.tariff?.version === sk0.tariff.version
+      const ok = data.oqf === '0.3' && data.tariff?.id === sk0.tariff.id && data.tariff?.version === sk0.tariff.version
         && Array.isArray(data.files) && data.files.every((f) => typeof f.path === 'string' && /^[0-9a-f]{64}$/.test(f.sha256));
       if (!ok) fail(file, b, 'the manifest does not match the skeleton (id, version) or a file has no 64-digit sha256');
       continue;
@@ -206,7 +215,7 @@ for (const file of files) {
     const t = loadTariff(clone(ctx));
     try {
       if (b.kind === 'case') {
-        const res = runCases(t, { oqf: '0.1', cases: [data] });
+        const res = runCases(t, { oqf: '0.3', cases: [data] });
         if (show && b.error) console.log(`${file.split('/').pop()}:${b.line}\n  ${JSON.stringify(res.results[0].differences)}`);
         if (b.error) {
           if (res.failed === 0) fail(file, b, 'the case was expected to fail but passes');
@@ -239,7 +248,7 @@ for (const file of files) {
   const pkg = join(dir, 'my-tariff');
   mkdirSync(join(pkg, 'conformance'), { recursive: true });
   writeFileSync(join(pkg, 'tariff.json'), JSON.stringify(sk, null, 2));
-  writeFileSync(join(pkg, 'conformance', 'cases.json'), JSON.stringify({ oqf: '0.1', cases: [firstCase] }, null, 2));
+  writeFileSync(join(pkg, 'conformance', 'cases.json'), JSON.stringify({ oqf: '0.3', cases: [firstCase] }, null, 2));
   writeFileSync(join(dir, 'input.json'), JSON.stringify(firstCase.input));
   writeFileSync(join(dir, 'prices.csv'), bench.text);
   const run = (cmd, args) => {
@@ -247,7 +256,7 @@ for (const file of files) {
     return { code: r.status, out: (r.stdout ?? '') + (r.stderr ?? '') };
   };
   const steps = [
-    ['scripts/make-manifest.js', [pkg, sk.tariff.id, sk.tariff.version], null],
+    ['../../agent-kit/tools/make_manifest.mjs', [pkg], /oqf 0\.3/],
     ['bin/oqf.js', ['validate', pkg], /^valid/m],
     ['bin/oqf.js', ['eval', pkg, join(dir, 'input.json')], /"unitTotal": "155.00"/],
     ['bin/oqf.js', ['test', pkg], /1 passed, 0 failed/],

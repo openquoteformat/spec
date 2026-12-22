@@ -1,0 +1,10 @@
+{
+  "oqf": "0.1",
+  "language": "fr",
+  "messages": {
+    "tables.panels.rows.white.name": "Mélaminé blanc",
+    "tables.panels.rows.oak.name": "Mélaminé chêne naturel",
+    "tables.panels.rows.mirror.name": "Miroir argent",
+    "tables.panels.rows.black_glass.name": "Verre laqué noir"
+  }
+}

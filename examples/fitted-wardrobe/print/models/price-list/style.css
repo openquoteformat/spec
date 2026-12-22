@@ -140,3 +140,6 @@ table.oqf-grid { margin-top: 1mm; }
 .cat-card img { border: .6pt solid #c9c2b3; padding: 1.5mm; }
 
 :root { --b-text: Inter, Helvetica, sans-serif; --b-display: "Young Serif", Georgia, serif; }
+
+/* the worked example of the wardrobe is long: tighter lines keep the French page whole */
+table.oqf-example__lines td, table.oqf-example__lines th { padding-top: .4pt; padding-bottom: .4pt; }

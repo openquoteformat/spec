@@ -4,6 +4,7 @@
     "id": "demo_kitchen", "version": "2026.1",
     "label": { "en": "Demo kitchens 2026 (fictitious supplier, fictitious prices)", "fr": "Démo cuisines 2026 (fournisseur fictif, prix fictifs)" },
     "currency": "EUR", "defaultLanguage": "en", "languages": ["en", "fr"],
+    "translations": { "fr": "translations/fr.json" },
     "defaultDiscountCode": "cabinet"
   },
   "supplier": { "id": "demo", "name": "Demo Kitchens (fictitious)" },

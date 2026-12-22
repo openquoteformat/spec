@@ -80,6 +80,9 @@ A product placed in a component may itself contain products; there is no limit t
 24. **Weights and eco-contributions.** When the paper gives weights (glass in kg/m², profiles in kg/m, a weight per model), write a `weight` measure (`KGM`). An eco-contribution is a line of kind `eco` with its `scheme` (codes in `profiles/vocabulary.json`, informative), one line per scheme; never leave it mixed into a price, never write a scheme the paper does not name. A VAT category printed on the paper is a `taxCategory` on the line.
 25. **Visual from the profile.** For a product of a known profile, write `visual` with the `type` path and the members the profile recommends, mapped to the tariff's own properties and values. A member the tariff cannot supply is left out, not guessed.
 26. **Ranges are a tree.** Families and sub-families become nested ranges; a range holds products or sub-ranges, never both.
+27. **Version 0.3.** Every document says `"oqf": "0.3"`. Every file of the package is listed in `manifest.json`, or the package is refused; no symbolic link, no ZIP with two entries of the same path, no JSON object with two members of the same name.
+28. **Money.** `tariff.currency` is the ISO 4217 code of the amounts of the source; never convert. Dealer discounts and coefficients stay outside the tariff: in a conditions document a discount is from 0 to 100 and a coefficient is greater than 0.
+29. **Versions of the tariff.** Once published, `tariff.json` and its included files are never modified: a correction is a new `tariff.version`. `print/`, `factory/`, media and translation catalogues may change without one.
 
 ## 5. Where conformance cases come from
 
@@ -110,7 +113,7 @@ node ../tools/reader/bin/oqf.js validate path/to/package
 node ../tools/reader/bin/oqf.js test path/to/package
 ```
 
-To make the manifest of a package: `node ../tools/reader/scripts/make-manifest.js`. For a first trial, give `tariff.json` alone to the validator (a single document needs no manifest).
+To make the manifest of a package: `node ../agent-kit/tools/make_manifest.mjs path/to/package` (the `agent-kit` repository; `make-manifest.js` of the reader writes a 0.1 manifest). For a first trial, give `tariff.json` alone to the validator (a single document needs no manifest).
 
 A difference has three possible causes, and the assistant must say which one it believes and why: the tariff is wrong, the case is wrong, or the sources disagree.
 
@@ -119,10 +122,10 @@ The work is finished when the validator accepts the package, every case passes, 
 ## 7. Instructions to give the assistant
 
 ```
-You are converting a supplier's tariff into an OpenQuote Format 0.1 package.
+You are converting a supplier's tariff into an OpenQuote Format 0.3 package.
 
-Read first, completely: the specification (spec/0.1/en/oqf-0.1.md), the JSON Schemas
-(schemas/0.1/), the profile of each product type involved (profiles/), and one complete example
+Read first, completely: the specification (spec/0.3/en/oqf-0.3.md), the JSON Schemas
+(schemas/0.3/), the profile of each product type involved (profiles/), and one complete example
 (examples/pergola/).
 
 Sources, in order of authority:
@@ -146,6 +149,8 @@ Rules:
    eco-contribution as an "eco" line with its "scheme", never mixed into a price. "visual" from the profile of
    the product type. Ranges nested as a tree. A thing sold as an "option" that has its own options or limits
    is a component (restructure the paper's flat layout).
+10. Every document says "oqf": "0.3". Every file of the package is listed in the manifest; no symbolic link, no JSON
+   member twice. "currency" is that of the source.
 
 Work in this order: inventory, skeleton, properties and values, rules, prices, meaning, cases.
 After each step run the validator; after prices run the cases. For each difference, state whether you

@@ -1,5 +1,5 @@
 ---
-title: city_bike
+title: "Vélo de ville"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "4"; } }</style>

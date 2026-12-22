@@ -62,7 +62,7 @@
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/04-city_bike.md",
-      "sha256": "1697874728fc38ffa66c33a31c7e031ff88da0cccd550d482b97649efb3d939a"
+      "sha256": "c9760b1ae27d91d43b65f3dbec857f70e70febbece38248b5a1d3e9fb77688b0"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/05-wheel.md",
@@ -94,7 +94,7 @@
     },
     {
       "path": "print/models/catalogue/pages/04-city_bike.md",
-      "sha256": "4705a464fb5c75423783c417f1c8152bc740769f0c82e0d4051942ff5aaa73c2"
+      "sha256": "66e6124ed83cd8743535ab9cfbbfd5d93a1995cbb67c5ae10865c2e21e539801"
     },
     {
       "path": "print/models/catalogue/pages/05-wheel.md",

@@ -9,7 +9,7 @@ Not normative. The specification is in [../spec/0.1/](../spec/0.1/).
 | Converting an existing tariff | [converting-existing-tariffs.md](converting-existing-tariffs.md) |
 | The format in brief | [overview.md](overview.md) |
 | Implementing a reader | [implementing-a-reader.md](implementing-a-reader.md) |
-| Print your tariff (optional print module, 0.2) | [print-your-tariff.md](print-your-tariff.md) |
+| Print your tariff (optional print module, 0.3) | [print-your-tariff.md](print-your-tariff.md) |
 | Write a print model | [write-a-print-model.md](write-a-print-model.md) |
 | Implementing a print renderer | [implementing-a-print-renderer.md](implementing-a-print-renderer.md) |
 | Fill the supplier order forms (optional factory module, 0.3 working draft) | [order-forms.md](order-forms.md) |

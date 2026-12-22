@@ -1,5 +1,5 @@
 ---
-title: base_unit
+title: "Meuble bas"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "4"; } }</style>

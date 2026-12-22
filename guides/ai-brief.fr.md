@@ -1,8 +1,8 @@
 # OpenQuote Format en une lecture : le résumé pour un modèle d'IA
 
-> Guide, non normatif. English: [ai-brief.md](ai-brief.md). Le texte normatif est [la spécification](../spec/0.1/en/oqf-0.1.md) ; en cas de différence entre ce résumé et la spécification, la spécification l'emporte.
+> Guide, non normatif. English: [ai-brief.md](ai-brief.md). Le texte normatif est [la spécification](../spec/0.3/en/oqf-0.3.md) ; en cas de différence entre ce résumé et la spécification, la spécification l'emporte.
 
-Ce document est donné à un modèle qui doit **écrire un tarif juste du premier coup**. Il est court exprès. Chaque exemple JSON qu'il contient est vérifié par le lecteur de référence (`node guides/tools/check-ai-brief.mjs`) : on peut les copier.
+Ce document est donné à un modèle qui doit **écrire un tarif juste du premier coup**. Il décrit la version 0.3 : tout document écrit dit `"oqf": "0.3"`. Il est court exprès. Chaque exemple JSON qu'il contient est vérifié par le lecteur de référence (`node guides/tools/check-ai-brief.mjs`) : on peut les copier.
 
 Cinq règles avant tout :
 
@@ -35,12 +35,13 @@ my-tariff/
   conformance/*.json     les cas de conformité
   translations/*.json    facultatif : catalogues de traduction, déclarés par tariff.translations (3.22)
   media/**               facultatif : images et documents
+  print/**, factory/**   modules facultatifs : impression (Partie 3), bons de commande fournisseur (Partie 4)
 ```
 
 <!-- check: manifest -->
 ```json
 {
-  "oqf": "0.1",
+  "oqf": "0.3",
   "tariff": { "id": "demo_shutters", "version": "1" },
   "files": [
     { "path": "conformance/cases.json", "sha256": "0000000000000000000000000000000000000000000000000000000000000000" }
@@ -48,7 +49,14 @@ my-tariff/
 }
 ```
 
-Ne calcule jamais les empreintes toi-même : `node reference/reader/scripts/make-manifest.js my-tariff demo_shutters 1` écrit `manifest.json`. L'`id` et la `version` doivent être ceux de `tariff.json`. Ce qui calcule dans une version publiée (`tariff.json` et ses fichiers inclus) n'est jamais modifié : le corriger est une nouvelle version. Pour un premier essai, `oqf validate tariff.json` accepte un document seul, sans manifeste.
+Ne calcule jamais les empreintes toi-même : `node ../agent-kit/tools/make_manifest.mjs my-tariff` (dépôt `agent-kit`) écrit `manifest.json`, avec l'`id` et la `version` de `tariff.json`. (`make-manifest.js` du lecteur écrit un manifeste 0.1.) Ce qui calcule dans une version publiée (`tariff.json` et ses fichiers inclus) n'est jamais modifié : le corriger est une nouvelle version. `print/`, `factory/`, les médias et les catalogues de traduction peuvent changer sans nouvelle version. Pour un premier essai, `oqf validate tariff.json` accepte un document seul, sans manifeste.
+
+Un paquet est refusé quand :
+
+- un fichier n'est pas listé dans `manifest.json` (les fichiers ajoutés par le système, comme les noms qui commencent par `.`, sont ignorés) : n'y garde ni note ni sauvegarde ;
+- il contient un lien symbolique, ou un ZIP a deux entrées de même chemin ;
+- un chemin n'est pas relatif avec des `/`, ou contient `..` ;
+- un objet JSON a deux membres de même nom.
 
 ## 2. Le squelette minimal complet
 
@@ -57,7 +65,7 @@ Ce tarif est valide. Chaque exemple de la section 3 s'y ajoute (ils lisent `widt
 <!-- check: skeleton -->
 ```json
 {
-  "oqf": "0.1",
+  "oqf": "0.3",
   "tariff": {
     "id": "demo_shutters", "version": "1", "label": "Demo shutters",
     "currency": "EUR", "defaultLanguage": "en", "defaultDiscountCode": "std"
@@ -98,9 +106,9 @@ Ce tarif est valide. Chaque exemple de la section 3 s'y ajoute (ils lisent `widt
 }
 ```
 
-Lecture : les membres obligatoires sont `oqf`, `tariff` (`id`, `version`, `currency`, `defaultLanguage`), `supplier` (`id`, `name`) et `products`. **Toute ligne finit avec un code de remise** : ici celui de `defaultDiscountCode`. Les défauts (1200 x 1500) tombent sur la cellule de la grille pour largeur 1500, hauteur 1500 : 155.00.
+Lecture : les membres obligatoires sont `oqf`, `tariff` (`id`, `version`, `currency`, `defaultLanguage`), `supplier` (`id`, `name`) et `products`. `currency` est le code ISO 4217 des montants de la source : prends-le dans la source, ne convertis jamais ; un résultat le porte. **Toute ligne finit avec un code de remise** : ici celui de `defaultDiscountCode`. Les défauts (1200 x 1500) tombent sur la cellule de la grille pour largeur 1500, hauteur 1500 : 155.00.
 
-Le cas qui le prouve (le fichier de conformité est `{ "oqf": "0.1", "cases": [ ... ] }`) :
+Le cas qui le prouve (le fichier de conformité est `{ "oqf": "0.3", "cases": [ ... ] }`) :
 
 <!-- check: case -->
 ```json
@@ -615,7 +623,7 @@ Refusés : `fr_BE` (blanc souligné), `FR-be` et `Fr` (mauvaise casse), `BEL` et
 ```
 
 ```json
-{ "oqf": "0.1", "language": "nl-BE", "review": "machine",
+{ "oqf": "0.3", "language": "nl-BE", "review": "machine",
   "messages": { "products.shutter.label": "Rolluik", "products.shutter.rules.wide.message": "Breedte {width} mm" } }
 ```
 
@@ -686,7 +694,7 @@ Des frais dus **une fois par commande**, des frais par paliers selon le nombre d
 }
 ```
 
-Des paliers selon un nombre sont une `grid` avec un axe `floor` dont la première valeur est 0 (la cellule de « aucune ») : ci-dessus, 220.00 pour 1 pièce, 110.00 pour 2, rien à partir de 3. Les pièces s'écrivent `sum_of(items, if e then quantity else 0)`, les éléments `count_of(items, e)`. Calcule avec `oqf basket <tariff> <basket.json>` et teste avec un cas dont l'`input` est `{ "items": [ { "product": "shutter", "values": { } } ] }` et dont l'`expect` a `status`, `itemsTotal`, `total`, `lines`, `messages`, `items`. Les montants sont des montants catalogue, avant les conditions du revendeur : un seuil sur un montant d'achat net est hors de la version 0.1.
+Des paliers selon un nombre sont une `grid` avec un axe `floor` dont la première valeur est 0 (la cellule de « aucune ») : ci-dessus, 220.00 pour 1 pièce, 110.00 pour 2, rien à partir de 3. Les pièces s'écrivent `sum_of(items, if e then quantity else 0)`, les éléments `count_of(items, e)`. Calcule avec `oqf basket <tariff> <basket.json>` et teste avec un cas dont l'`input` est `{ "items": [ { "product": "shutter", "values": { } } ] }` et dont l'`expect` a `status`, `itemsTotal`, `total`, `lines`, `messages`, `items`. Les montants sont des montants catalogue, avant les conditions du revendeur : un seuil sur un montant d'achat net est hors de la version 0.3.
 
 <!-- check: tariff error="unknown name 'width'" -->
 ```json
@@ -702,7 +710,7 @@ Une promotion sur une gamme, une remise sur une couleur, un prix net négocié p
 <!-- check: agreement -->
 ```json
 {
-  "oqf": "0.1",
+  "oqf": "0.3",
   "agreement": { "id": "spring-2026", "version": "1", "validFrom": "2026-03-01", "validTo": "2026-05-31" },
   "supplier": "demo",
   "tariff": { "id": "demo_shutters" },
@@ -723,7 +731,7 @@ Le lecteur reçoit l'accord, la date à laquelle la commande est lancée chez le
 ```json
 {
   "input": { "product": "shutter" },
-  "conditions": { "oqf": "0.1", "supplier": "demo", "codes": { "*": { "discounts": ["10"], "coefficient": "2" } } },
+  "conditions": { "oqf": "0.3", "supplier": "demo", "codes": { "*": { "discounts": ["10"], "coefficient": "2" } } },
   "agreements": ["spring-2026"],
   "context": { "date": "2026-04-10" },
   "expect": { "lines": { "base": ["125.55", "251.10"] }, "purchaseTotal": "125.55", "saleTotal": "251.10" }
@@ -735,7 +743,7 @@ Ne mélangez pas les effets, et ne nommez que ce que le tarif contient :
 <!-- check: agreement error="exactly one of" -->
 ```json
 {
-  "oqf": "0.1",
+  "oqf": "0.3",
   "agreement": { "id": "wrong", "version": "1" },
   "supplier": "demo", "tariff": { "id": "demo_shutters" },
   "advantages": [ { "id": "a", "target": { "range": "roller" }, "effect": { "discount": [5], "waive": true } } ]
@@ -745,14 +753,14 @@ Ne mélangez pas les effets, et ne nommez que ce que le tarif contient :
 <!-- check: agreement error="unknown product 'shutters'" -->
 ```json
 {
-  "oqf": "0.1",
+  "oqf": "0.3",
   "agreement": { "id": "wrong", "version": "1" },
   "supplier": "demo", "tariff": { "id": "demo_shutters" },
   "advantages": [ { "id": "a", "target": { "product": "shutters" }, "effect": { "discount": [5] } } ]
 }
 ```
 
-Un code tapé par le revendeur s'écrit dans l'accord sous forme d'empreinte, jamais en clair : `"activation": { "mode": "code", "codeSha256": "<64 chiffres hexadécimaux>" }`, le SHA-256 du texte `<identifiant de l'accord>:<CODE>` en majuscules (`printf '%s' 'spring-2026:SPRING26' | shasum -a 256`). Un prix net (`"netPrice"`) est un montant ou `{ "grid": "<table de l'accord>", "at": ["width", "height"] }` et se marque de préférence `"combine": { "mode": "exclusive" }`. Une ligne nette (`net: true`) n'accepte qu'un avantage qui la nomme (`target.line`). Vérifiez avec `oqf agreement <accord.json> <tarif.json>` et appliquez avec `oqf price <tarif.json> <entrée.json> --conditions <fichier> --agreement <fichier> --date AAAA-MM-JJ`.
+Un code tapé par le revendeur s'écrit dans l'accord sous forme d'empreinte, jamais en clair : `"activation": { "mode": "code", "codeSha256": "<64 chiffres hexadécimaux>" }`, le SHA-256 du texte `<identifiant de l'accord>:<CODE>` en majuscules (`printf '%s' 'spring-2026:SPRING26' | shasum -a 256`). Un prix net (`"netPrice"`) est un montant ou `{ "grid": "<table de l'accord>", "at": ["width", "height"] }` et se marque de préférence `"combine": { "mode": "exclusive" }`. La remise d'un accord est supérieure à 0 et au plus 100 ; sa `currency`, facultative, est celle du tarif. Dans les conditions du revendeur, chaque remise va de 0 à 100 et un `coefficient` est supérieur à 0. Une ligne nette (`net: true`) n'accepte qu'un avantage qui la nomme (`target.line`). Vérifiez avec `oqf agreement <accord.json> <tarif.json>` et appliquez avec `oqf price <tarif.json> <entrée.json> --conditions <fichier> --agreement <fichier> --date AAAA-MM-JJ`.
 
 ## 4. Les expressions en une page
 
@@ -873,7 +881,7 @@ Les messages ci-dessous sont les vrais messages d'`oqf validate`, en anglais (le
 <!-- check: full error="no discount code" -->
 ```json
 {
-  "oqf": "0.1",
+  "oqf": "0.3",
   "tariff": { "id": "t", "version": "1", "currency": "EUR", "defaultLanguage": "en" },
   "supplier": { "id": "s", "name": "S" },
   "discountCodes": [ { "id": "std", "label": "Standard" } ],
@@ -1051,16 +1059,16 @@ Le cas ci-dessous tourne sur le squelette plus cette propriété :
 
 Travaille à partir des sources dans cet ordre : inventaire (produits, options), squelette, propriétés et valeurs, règles, prix, sens (libellés, codes sémantiques), cas. **Après chaque étape, valide ; après les prix, passe les cas.**
 
-À préparer une fois, depuis la racine du dépôt (Node 22 ou plus, rien à installer ; sans l'alias, écris la commande complète `node reference/reader/bin/oqf.js`) :
+À préparer une fois, depuis la racine du dépôt (Node 22 ou plus, rien à installer ; sans l'alias, écris la commande complète `node ../tools/reader/bin/oqf.js`) :
 
 ```bash
-alias oqf='node reference/reader/bin/oqf.js'
+alias oqf='node ../tools/reader/bin/oqf.js'
 ```
 
 1. **Écris** le paquet (`my-tariff/tariff.json`, `my-tariff/conformance/cases.json`), puis le manifeste :
 
 ```bash
-node reference/reader/scripts/make-manifest.js my-tariff demo_shutters 1
+node ../agent-kit/tools/make_manifest.mjs my-tariff
 ```
 
 2. **Valide** (un paquet passe aussi ses cas). Se termine par `valid (n warning(s))` ou `INVALID`, code de sortie 0 ou 1. Corrige chaque erreur, lis chaque avertissement.
@@ -1098,4 +1106,4 @@ Disponibles aussi : `oqf test my-tariff` (passe les cas, montre chaque écart av
 
 Le travail est fini quand `oqf verdict` affiche `VERDICT: SUCCESS` et que tu as listé ce que tu as laissé de côté (ce que tu n'as pas compris, chaque `x-assumption`, chaque limite que les sources ne donnent pas).
 
-Pour aller plus loin : [le guide d'écriture](ai-assisted-authoring.fr.md) (sources, méthode, origine des cas), [convertir un tarif existant](converting-existing-tariffs.fr.md), le kit de conversion pour un agent autonome (le dépôt `agent-kit`), [la spécification](../spec/0.1/fr/oqf-0.1.fr.md). Pour donner au tarif une liste de prix imprimée (module facultatif, Partie 3 de la 0.2) : [imprimer votre tarif](print-your-tariff.fr.md), [écrire un modèle d'impression](write-a-print-model.fr.md).
+Pour aller plus loin : [le guide d'écriture](ai-assisted-authoring.fr.md) (sources, méthode, origine des cas), [convertir un tarif existant](converting-existing-tariffs.fr.md), le kit de conversion pour un agent autonome (le dépôt `agent-kit`), [la spécification](../spec/0.3/fr/oqf-0.3.fr.md). Pour donner au tarif une liste de prix imprimée (module facultatif, Partie 3) : [imprimer votre tarif](print-your-tariff.fr.md), [écrire un modèle d'impression](write-a-print-model.fr.md). Pour lui donner des bons de commande fournisseur (module facultatif, Partie 4) : [les bons de commande](order-forms.fr.md).

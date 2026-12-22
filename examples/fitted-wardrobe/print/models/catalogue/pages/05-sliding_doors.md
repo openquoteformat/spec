@@ -1,5 +1,5 @@
 ---
-title: sliding_doors
+title: "Sliding doors"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "5"; } }</style>

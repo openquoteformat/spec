@@ -156,7 +156,7 @@ A package with no `print/` can still be printed: a renderer MAY offer its own pr
 
 | Member | Required | Meaning |
 |---|---|---|
-| `print` | yes | the version of this part: `"0.3"` |
+| `print` | yes | the version of this part: `"0.3"` (`"0.2"` is still accepted, for a module written for 0.2) |
 | `id`, `name`, `version` | yes | identity of the module; `name` is a text by language (Part 1 §2.3); `version` is its own and independent of `tariff.version` |
 | `description` | no | a text by language |
 | `defaultLocale`, `locales` | `defaultLocale` yes | the languages of the texts of the module (language tags, Part 1 §2.7); a text missing in a language falls back to `defaultLocale` |
@@ -510,7 +510,7 @@ A name given to `layout` or to `render` is looked up, in this order, in: the fol
 
 | Variable | Content |
 |---|---|
-| `tariff` | the tariff, as an object **with no price**: `id`, `version`, `label`, `supplier`, `ranges` (each `id`, `label`, `products`), `products` (each `id`, `code`, `label`, `technical_label`, `price_kind` among `grid`, `branches`, `formula`, `has_grid`, `tables`, `width` and `height` as `{ min, max }`, `options`, `own_options`, `color`, `base`, `range`), `common` (properties whose values and prices are the same in at least three products: `id`, `label`, `product`, `count`) |
+| `tariff` | the tariff, as an object **with no price**: `id`, `version`, `label`, `supplier`, `ranges` (the ranges that hold products, at every level of the tariff, in its order: each `id`, `label`, `products`), `products` (each `id`, `code`, `label`, `technical_label`, `price_kind` among `grid`, `branches`, `formula`, `has_grid`, `tables`, `width` and `height` as `{ min, max }`, `options`, `own_options`, `color`, `base`, `range`), `common` (properties whose values and prices are the same in at least three products: `id`, `label`, `product`, `count`) |
 | `lang`, `market`, `tax` | the language of the document, the market, `excl` or `incl` (VAT shown) |
 | `paper` | the paper token of the document (§8.1), and its parts `paper.size`, `paper.orientation`, `paper.css` |
 | `model`, `scope`, `range`, `product`, `market`, `tax` | the model, the scope and what is chosen (`market`, `tax`: the market and `excl` or `incl`); `selection` for the scope `selection`. A command-line renderer takes them from options such as `--scope`, `--product`, `--range`, `--market`, `--tax` and `--selection` (informative) |
@@ -599,9 +599,9 @@ The name of a block that is not a tag but a **page layout** (§6.4) is a call to
 
 | Written | Translated to |
 |---|---|
-| `{price vr_alu37.base}` | `{% price product: "vr_alu37" %}` |
-| `{price vr_alu37.base w1200 h1500}` | `{% price product: "vr_alu37", width: 1200, height: 1500 %}` |
-| `{price vr_alu37.base min}` | `{% from product: "vr_alu37", text: "" %}`: the smallest base price, with no text before it |
+| `{price vr_alu37.base}` | `{% price product: "vr_alu37", price: "base" %}`: the base price |
+| `{price vr_alu37.base w1200 h1500}` | `{% price product: "vr_alu37", width: 1200, height: 1500, price: "base" %}` |
+| `{price vr_alu37.base min}` | `{% from product: "vr_alu37", text: "" %}`: the smallest price of an article, with no text before it |
 | `{price vr_alu37.base grey}` | the product with the value `grey` of the property that has it |
 | `{price vr_alu37.operation.radio w1200 h1500}` | `{% option "vr_alu37.operation.radio", display: "price", width: 1200, height: 1500 %}` |
 | `{price vr_alu37.operation.radio w1200 h1500 \| + whole}` | the same, with the settings after `\|`: `+` writes the sign, `unit` the unit, `whole` no cents, `bare` the number without the symbol |
@@ -656,7 +656,7 @@ A document in `fr-BE` reads the third file; in `fr-CA` the second (`fr-CA`, then
 
 ### 7.1 The rule
 
-A **price tag** is a tag or a filter of Annex A that writes an amount of the tariff. `price`, `from`, `option`, `options`, `swatch`, `grid`, `matrix`, `example`, `amount`, `minimum` and `surcharge` **ask a reader of Part 1** (an evaluation of the tariff, Part 1 §11) and write what the reader answers. A renderer MUST obtain every such amount from a reader and MUST NOT compute an amount itself, with one exception: the choice of the smallest of amounts the reader has already given ("from", `minimum`). `cell` and `price_text` do not ask the reader: they read a data file (§5.5), and the amounts they write are declared (§7.5). `explain` writes sentences from the price form of the tariff and asks for no amount (§7.6).
+A **price tag** is a tag or a filter of Annex A that writes an amount of the tariff. `price`, `from`, `option`, `options`, `swatch`, `grid`, `matrix`, `example`, `amount`, `minimum` and `surcharge` **ask a reader of Part 1** (an evaluation of the tariff, Part 1 §11) and write what the reader answers. A renderer MUST obtain every such amount from a reader and MUST NOT compute an amount itself, with two exceptions: the choice of the smallest of amounts the reader has already given ("from", `minimum`), and the sum of price lines the reader has given (the base price, §7.3.1), with the difference that a surcharge is (§7.2). `cell` and `price_text` do not ask the reader: they read a data file (§5.5), and the amounts they write are declared (§7.5). `explain` writes sentences from the price form of the tariff and asks for no amount (§7.6).
 
 A tag that writes an amount marks it (§7.2). A document MUST NOT contain an amount that neither a tag marked nor a `manual` declared (rule P9).
 
@@ -669,8 +669,13 @@ Every amount written by a tag is an element with the class `oqf-price` and these
 | `data-amount` | the exact amount, a decimal string as the reader writes it (`"199.00"`), never formatted |
 | `data-product` | the id of the product that was evaluated |
 | `data-input` | a JSON object: the values given to the evaluation (the dimensions and the choices that the tag gave, not the defaults of the tariff). In a grid cell, the table carries the fixed choices (`data-input`) and the cell carries `data-x` and `data-y`; in a matrix cell, `data-input` holds all the values |
-| `data-line` | the id of the price line whose amount this is (`base`, `operation`, …); absent means the unit total (Part 1 §12). `from`, `minimum` and the cells of `grid` mark the **unit total** and carry no `data-line`; the cells of `matrix` carry `data-line="base"` |
+| `data-line` | the id of the price line whose amount this is (`base`, `operation`, …); absent means the unit total (Part 1 §12). `from` and `minimum` mark the **unit total** and carry no `data-line`; the cells of `matrix` carry `data-line="base"`; the cells of `grid` and a `price` of the base price are the **base price** (§7.3.1) and carry no `data-line` |
 | `data-versus` | on a surcharge that is the difference of two unit totals: the comparison input; the check evaluates both and subtracts |
+| `data-versus-line` | with `data-versus`: the id of the line that the comparison input has for the same property; its amount is added back, so that the surcharge counts from the base price |
+| `data-part` | `base` on a `price` of the base price alone |
+| `data-includes` | on a base price or a grid: the choices that the author gave and that the amounts hold |
+| `data-with` | on a grid cell: the choices added because the default choices cannot make the article |
+| `data-price` | `total` on a grid whose cells are unit totals |
 | `data-component` | on the line of a component: the id of the component; the check replays the unit total of that instance |
 | `data-oqf` | the name of the tag that wrote it |
 | `data-x` | grid cell: value on the first axis |
@@ -707,7 +712,7 @@ A renderer MUST write enough to **ask again**: the check (§13.1) evaluates `dat
 | Tag | Prints |
 |---|---|
 | `price` | the price of a product for dimensions and choices |
-| `from` | "from" and the smallest base price of a product |
+| `from` | "from" and the smallest price of an article of a product |
 | `option` | an option: its label and its surcharge |
 | `options` | the table of the values of a property, with their surcharges |
 | `grid` | the base price grid of a product, or a slice of it |
@@ -724,7 +729,14 @@ The parameters of each tag, and the HTML it writes, are in Annex A. A grid cell 
 {% options product: "vr_alu37", property: "operation", width: 1200, height: 1500 %}
 ```
 
-When the price of a product depends on a mandatory choice that has no default, `from` and `minimum` do not guess: the renderer lists the values of that choice (to a bounded depth; the reference implementation goes down 4 levels), asks the reader for each, and keeps the smallest unit total. The element it writes carries the input of the retained choice in `data-input` (for example `{"width":800,"height":1000,"trim":"essential"}`), so that the check can replay it.
+#### 7.3.1 Base price, options and supplements
+
+A document MUST NOT let a price hold an option without saying so, nor call "included" a value that is paid or that does not apply.
+
+- **Base price.** The base price of an evaluation is the sum of its lines of kind `base`, plus the lines of the choices that the author of the template gave. A choice made by default is not in it, and neither is a component or a tax line.
+- **Grids.** A cell of `grid` prints the base price, and the document says beside the grid what comes on top of it. When the default choices cannot make the article at these dimensions (a default not allowed there, a mandatory choice without value), the renderer asks the reader again with choices that can, and prints the base price of that article. A cell is left empty **only** when no choice makes the article at these dimensions. An author who wants the unit total asks for it (`price: "total"`), and the document says what it holds.
+- **Supplements.** A supplement is counted from the base price, not from the configuration by default: a free value is "included" even when the default value is a paid one. A value that does not apply in the configuration shown is never "included": its price is written with its condition, or the document says that it depends on the dimensions or on another choice. A value limited to some sizes or choices, or fitted by default for some, carries a mention. When no single supplement can be given (a formula of a product with dimensions that the tag does not give, or of a configuration that the tag does not state; a choice that moves the base price from one smallest price to another), the value is written "article from" and the smallest price of an article that has it, never a sentence in the place of a price. A value without a price of its own that is both the cheapest and unchanged in the reference article stays "included".
+- **Smallest price.** `from` and `minimum` print the smallest unit total of an article that can be made, over the dimensions of the tables, the values of the choices, the components and the other numbers, down to the limits that the tariff sets on them (a choice allowed only from 1350 mm is priced at 1350 mm, not at the default width). The element carries the input of that article in `data-input` (for example `{"width":800,"height":1000,"trim":"essential"}`), so that the check can replay it. A renderer that cannot find it safely in a reasonable time MUST raise an error (§5.6) and MUST NOT print a price that may not be the smallest.
 
 ### 7.4 Declared amounts
 
@@ -1003,7 +1015,7 @@ The check proves that a document says what the tariff says. A print renderer MUS
 
 ### 13.1 What is checked
 
-1. **Replay.** Every element with `data-amount` is evaluated again by a reader of Part 1 from `data-product` and `data-input` (§7.2), and its amount is compared to the cent. A grid cell is evaluated with the fixed choices of its table and its `data-x` and `data-y` on the two axes named by `data-axis-x` and `data-axis-y`; a matrix cell with all its `data-input`. Zero difference is required.
+1. **Replay.** Every element with `data-amount` is evaluated again by a reader of Part 1 from `data-product` and `data-input` (§7.2), and its amount is compared to the cent. A grid cell is evaluated with the fixed choices of its table, its `data-x` and `data-y` on the two axes named by `data-axis-x` and `data-axis-y`, and its `data-with`; its amount is compared to the base price (§7.3.1), or to the unit total when the grid has `data-price="total"`. An empty cell is a mismatch when a choice makes the article there. A matrix cell is evaluated with all its `data-input`. A value written "included" is evaluated too: it must add nothing. Zero difference is required.
 2. **Text of the PDF.** Each marked amount, as it is printed, is found in the text of the PDF, as many times as it is printed. A grid cut by the engine fails here.
 3. **No amount outside a mark** (rule P9): no text of the output looks like an amount (a number followed by a currency symbol or code) outside a marked element, a `manual`, or the explanatory zones of §7.5 (`oqf-explain`, `oqf-option__form`).
 4. **Links.** Every internal link points to an id of the document; the external ones are listed.

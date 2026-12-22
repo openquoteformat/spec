@@ -1,5 +1,5 @@
 ---
-title: vanity_unit
+title: "Vanity unit"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "4"; } }</style>

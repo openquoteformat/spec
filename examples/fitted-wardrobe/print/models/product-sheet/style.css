@@ -155,3 +155,6 @@ table.oqf-grid th, table.oqf-grid td { border: 0; border-bottom: .5pt solid rgba
 
 :root { --b-text: Inter, Helvetica, sans-serif; --b-display: "Young Serif", Georgia, serif; }
 :root { --k-sheet-h: 255mm; } .sheet { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; } .sheet::before { grid-area: 2 / 1 / 4 / 3; } .sheet-visual { grid-area: 2 / 1 / 3 / 3; } .sheet-intro { grid-area: 3 / 1 / 4 / 3; } .sheet-left { grid-area: 4 / 1; } .sheet-right { grid-area: 4 / 2; } .sheet-foot { grid-area: 5 / 1 / 6 / 3; } .sheet-visual img { max-height: 60mm; width: auto; margin: 0 auto; }
+/* the wardrobe sheet has many options and a long worked example: a lower picture keeps each product on one page */
+.sheet-visual img { max-height: 26mm; object-fit: contain; }
+table.oqf-example__lines td, table.oqf-example__lines th { padding-top: .4pt; padding-bottom: .4pt; }

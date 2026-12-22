@@ -1,5 +1,5 @@
 ---
-title: front_lacquer
+title: "Lacquered front"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "6"; } }</style>

@@ -1,5 +1,5 @@
 ---
-title: door_alu
+title: "Porte d'entrée en aluminium"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "4"; } }</style>

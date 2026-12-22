@@ -25,7 +25,8 @@
 <section class="oqf-product" id="p-{{ p.id }}">
 <header class="oqf-product__title"><span class="oqf-product__range">{{ g.label }}</span><h2>{{ p.label }}</h2></header>
 {%- if p.has_grid %}{% grid product: p.id %}{% elsif p.base %}<p>{% from product: p.id %}</p>{% endif %}
-{%- if show.options != false and p.own_options.size > 0 %}{% options product: p.id, include: p.own_options %}{% endif %}
+{%- if show.options != false and p.color %}{% swatch p.color, product: p.id %}{% endif %}
+{%- if show.options != false and p.options.size > 0 %}{% options product: p.id, include: p.options %}{% endif %}
 </section>
 {%- endfor %}
 </section>

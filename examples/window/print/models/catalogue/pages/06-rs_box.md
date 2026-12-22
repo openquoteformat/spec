@@ -1,5 +1,5 @@
 ---
-title: rs_box
+title: "Roller shutter above the window"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "6"; } }</style>

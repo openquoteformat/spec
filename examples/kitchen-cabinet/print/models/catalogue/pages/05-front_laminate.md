@@ -1,5 +1,5 @@
 ---
-title: front_laminate
+title: "Laminate front"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "5"; } }</style>

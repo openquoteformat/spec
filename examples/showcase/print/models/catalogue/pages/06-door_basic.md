@@ -1,5 +1,5 @@
 ---
-title: door_basic
+title: "Essential entrance door"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "6"; } }</style>

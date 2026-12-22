@@ -124,7 +124,7 @@ ul.notes { margin: 0 0 5mm; padding-left: 5mm; } ul.notes li { margin: 0 0 2mm; 
 .blk > h3, table.oqf-options caption { color: var(--b-c1); border-bottom: 2pt solid var(--b-c3); padding-bottom: 1mm; }
 .sheet { min-height: 232mm; } .sheet-head { background: var(--b-c1); color: #fff; margin: -4mm -20mm 7mm -22mm; padding: 6mm 20mm 6mm 22mm; } .sheet-head .logo { height: 10mm; }
 .sheet-hero { grid-template-columns: minmax(0, 1fr); } .sheet-visual { background: var(--b-soft); padding: 8mm 22mm; margin: 0 -22mm; } .sheet-visual img { max-height: 70mm; margin: 0 auto; width: auto; }
-.sheet-price { left: auto; right: 22mm; bottom: 8mm; background: var(--b-c3); color: var(--b-ink); } .sheet-price .oqf-price, .sheet-price .oqf-from { color: var(--b-ink); }
+.sheet-price { left: auto; right: 22mm; bottom: 8mm; background: var(--b-c3); color: #fff; } .sheet-price .oqf-price, .sheet-price .oqf-from { color: #fff; }
 .sheet-intro { margin-top: 5mm; } .sheet-intro h1 { font-size: 22pt; color: var(--b-c1); } .sheet-intro .facts { columns: 2; column-gap: 8mm; }
 .cat-top { background: var(--b-c1); color: #fff; margin: -4mm -16mm 8mm; padding: 5mm 16mm; }
 .cat-cover { padding: 0; background: #fff; color: var(--b-ink); display: flex; }

@@ -70,11 +70,11 @@
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/04-vr_alu37.md",
-      "sha256": "fbaba8ae05ae0468d137aa312c702be056eac1965d4cea80a000c520ca14f42c"
+      "sha256": "6308a777a0356e2ed5d3af1a70a50a0a6b0de253e504542f2e9799e6f3fcd142"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/05-vr_alu46.md",
-      "sha256": "8437e22e68f0f061ec267ba13f7277774997b95e12317a9d4e2905d137d11a2a"
+      "sha256": "4d0dbcc07d6bef1b0446391fe2bcb236cd13d076cc5c3faacd84333bb3db9dff"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/06-contact.md",
@@ -98,11 +98,11 @@
     },
     {
       "path": "print/models/catalogue/pages/04-vr_alu37.md",
-      "sha256": "4014118e810f78de9150c57cf8df1d7ad3ecc4509b42df7dffc49c0722aeadc9"
+      "sha256": "f8148b5c524e22d1989d6678883f37d03384a6ab40052368b98533e4117f7042"
     },
     {
       "path": "print/models/catalogue/pages/05-vr_alu46.md",
-      "sha256": "84a6668625aa508dd30c85b58906afbe91463b57c87c95b160d096d4b1582728"
+      "sha256": "7d5db78594adf478a47f376f2d74a4ec762e3063619d1f2f6c2be9f63fceb736"
     },
     {
       "path": "print/models/catalogue/pages/06-contact.md",
@@ -118,7 +118,7 @@
     },
     {
       "path": "print/models/price-list/main.liquid",
-      "sha256": "39811b7a3ad91d306017f3c4b90f5e101505fe81c6b3cdc04037355b65721622"
+      "sha256": "2a020b28f05c523dd0968dbbf3051308fd6bce70b41833064791e1ee5c7fa0be"
     },
     {
       "path": "print/models/price-list/settings.json",

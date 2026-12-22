@@ -331,7 +331,7 @@ A **product** is anything that can be configured and priced. A **block** is a re
 {
   "label": { "en": { "simple": "Roller shutter for an existing window", "technical": "Renovation roller shutter alu 37" } },
   "description": { "default": "Renovation roller shutter.", "simple": "A shutter that fits on your existing window." },
-  "profile": "roller_shutter",
+  "profile": "roller-shutter",
   "use": ["vr_common"],
   "constants": { "max_width": 3100, "colors": ["white", "grey"] },
   "measures": { "weight": { "unit": "KGM", "value": "area * 4.5" } },

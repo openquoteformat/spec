@@ -1,6 +1,6 @@
 # Write a print model
 
-> Guide, not normative. The rules are in [Part 3, Print](../spec/0.2/en/part-3-print.md); every tag and filter is in the [function reference](../spec/0.2/en/annex-a-functions.md).
+> Guide, not normative. The rules are in [Part 3, Print](../spec/0.3/en/part-3-print.md); every tag and filter is in the [function reference](../spec/0.3/en/annex-a-functions.md).
 
 A **print model** is one way of printing a tariff: a price list, a product sheet, a catalogue. This guide builds one from nothing, with the fictitious roller-shutter example (`spec/examples/roller-shutter`).
 

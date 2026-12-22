@@ -156,7 +156,7 @@ Un paquet sans `print/` peut quand même s'imprimer : un moteur PEUT proposer sa
 
 | Membre | Obligatoire | Sens |
 |---|---|---|
-| `print` | oui | la version de cette partie : `"0.3"` |
+| `print` | oui | la version de cette partie : `"0.3"` (`"0.2"` reste accepté, pour un module écrit pour la 0.2) |
 | `id`, `name`, `version` | oui | identité du module ; `name` est un texte par langue (partie 1 §2.3) ; `version` lui est propre et indépendante de `tariff.version` |
 | `description` | non | un texte par langue |
 | `defaultLocale`, `locales` | `defaultLocale` oui | les langues des textes du module (balises de langue, partie 1 §2.7) ; un texte absent dans une langue retombe sur `defaultLocale` |
@@ -509,7 +509,7 @@ Un nom donné à `layout` ou à `render` est cherché, dans cet ordre, dans : le
 
 | Variable | Contenu |
 |---|---|
-| `tariff` | le tarif, comme objet **sans prix** : `id`, `version`, `label`, `supplier`, `ranges` (chacune `id`, `label`, `products`), `products` (chacun `id`, `code`, `label`, `technical_label`, `price_kind` parmi `grid`, `branches`, `formula`, `has_grid`, `tables`, `width` et `height` sous la forme `{ min, max }`, `options`, `own_options`, `color`, `base`, `range`), `common` (propriétés dont les valeurs et les prix sont les mêmes dans au moins trois produits : `id`, `label`, `product`, `count`) |
+| `tariff` | le tarif, comme objet **sans prix** : `id`, `version`, `label`, `supplier`, `ranges` (les gammes qui portent des produits, à tous les niveaux du tarif, dans son ordre : chacune `id`, `label`, `products`), `products` (chacun `id`, `code`, `label`, `technical_label`, `price_kind` parmi `grid`, `branches`, `formula`, `has_grid`, `tables`, `width` et `height` sous la forme `{ min, max }`, `options`, `own_options`, `color`, `base`, `range`), `common` (propriétés dont les valeurs et les prix sont les mêmes dans au moins trois produits : `id`, `label`, `product`, `count`) |
 | `lang`, `market`, `tax` | la langue du document, le marché, `excl` ou `incl` (TVA affichée) |
 | `paper` | le jeton de papier du document (§8.1), et ses parties `paper.size`, `paper.orientation`, `paper.css` |
 | `model`, `scope`, `range`, `product`, `market`, `tax` | le modèle, la portée et ce qui est choisi (`market`, `tax` : le marché et `excl` ou `incl`) ; `selection` pour la portée `selection`. Un moteur en ligne de commande les reçoit par des options comme `--scope`, `--product`, `--range`, `--market`, `--tax` et `--selection` (informatif) |
@@ -598,9 +598,9 @@ Le nom d'un bloc qui n'est pas une balise mais une **mise en page de page** (§6
 
 | Écrit | Traduit en |
 |---|---|
-| `{price vr_alu37.base}` | `{% price product: "vr_alu37" %}` |
-| `{price vr_alu37.base w1200 h1500}` | `{% price product: "vr_alu37", width: 1200, height: 1500 %}` |
-| `{price vr_alu37.base min}` | `{% from product: "vr_alu37", text: "" %}` : le plus petit prix de base, sans texte devant |
+| `{price vr_alu37.base}` | `{% price product: "vr_alu37", price: "base" %}` : le prix de base |
+| `{price vr_alu37.base w1200 h1500}` | `{% price product: "vr_alu37", width: 1200, height: 1500, price: "base" %}` |
+| `{price vr_alu37.base min}` | `{% from product: "vr_alu37", text: "" %}` : le plus petit prix d’un article, sans texte devant |
 | `{price vr_alu37.base grey}` | le produit avec la valeur `grey` de la propriété qui l'a |
 | `{price vr_alu37.operation.radio w1200 h1500}` | `{% option "vr_alu37.operation.radio", display: "price", width: 1200, height: 1500 %}` |
 | `{price vr_alu37.operation.radio w1200 h1500 \| + whole}` | la même, avec les réglages après `\|` : `+` écrit le signe, `unit` l'unité, `whole` sans centimes, `bare` le nombre sans le symbole |
@@ -655,7 +655,7 @@ Un document en `fr-BE` lit le troisième fichier ; en `fr-CA` le deuxième (`fr-
 
 ### 7.1 La règle
 
-Une **balise de prix** est une balise ou un filtre de l'Annexe A qui écrit un montant du tarif. `price`, `from`, `option`, `options`, `swatch`, `grid`, `matrix`, `example`, `amount`, `minimum` et `surcharge` **interrogent un lecteur de la partie 1** (une évaluation du tarif, partie 1 §11) et écrivent ce que le lecteur répond. Un moteur DOIT obtenir chaque tel montant d'un lecteur et NE DOIT PAS calculer un montant lui-même, à une exception près : le choix du plus petit de montants que le lecteur a déjà donnés (« à partir de », `minimum`). `cell` et `price_text` n'interrogent pas le lecteur : ils lisent un fichier de données (§5.5), et les montants qu'ils écrivent sont déclarés (§7.5). `explain` écrit des phrases à partir de la forme de prix du tarif et ne demande aucun montant (§7.6).
+Une **balise de prix** est une balise ou un filtre de l'Annexe A qui écrit un montant du tarif. `price`, `from`, `option`, `options`, `swatch`, `grid`, `matrix`, `example`, `amount`, `minimum` et `surcharge` **interrogent un lecteur de la partie 1** (une évaluation du tarif, partie 1 §11) et écrivent ce que le lecteur répond. Un moteur DOIT obtenir chaque tel montant d'un lecteur et NE DOIT PAS calculer un montant lui-même, à deux exceptions près : le choix du plus petit de montants que le lecteur a déjà donnés (« à partir de », `minimum`), et la somme de lignes de prix que le lecteur a données (le prix de base, §7.3.1), avec la différence qu’est un supplément (§7.2). `cell` et `price_text` n'interrogent pas le lecteur : ils lisent un fichier de données (§5.5), et les montants qu'ils écrivent sont déclarés (§7.5). `explain` écrit des phrases à partir de la forme de prix du tarif et ne demande aucun montant (§7.6).
 
 Une balise qui écrit un montant le marque (§7.2). Un document NE DOIT PAS contenir de montant que ni une balise n'a marqué ni un `manual` n'a déclaré (règle P9).
 
@@ -668,8 +668,13 @@ Tout montant écrit par une balise est un élément de classe `oqf-price` portan
 | `data-amount` | le montant exact, une chaîne décimale telle que le lecteur l'écrit (`"199.00"`), jamais mise en forme |
 | `data-product` | l'identifiant du produit évalué |
 | `data-input` | un objet JSON : les valeurs données à l'évaluation (les dimensions et les choix que la balise a donnés, non les défauts du tarif). Dans une cellule de grille, le tableau porte les choix fixes (`data-input`) et la cellule porte `data-x` et `data-y` ; dans une cellule de matrice, `data-input` contient toutes les valeurs |
-| `data-line` | l'identifiant de la ligne de prix dont c'est le montant (`base`, `operation`, …) ; absent = le total unitaire (partie 1 §12). `from`, `minimum` et les cases de `grid` marquent le **total unitaire** et ne portent pas de `data-line` ; les cases de `matrix` portent `data-line="base"` |
-| `data-versus` | sur un supplément qui est la différence de deux totaux unitaires : l'entrée de comparaison ; le contrôle évalue les deux et soustrait |
+| `data-line` | l’identifiant de la ligne de prix dont c’est le montant (`base`, `operation`, …) ; absent = le total unitaire (partie 1 §12). `from` et `minimum` marquent le **total unitaire** et ne portent pas de `data-line` ; les cases de `matrix` portent `data-line="base"` ; les cases de `grid` et un `price` du prix de base sont le **prix de base** (§7.3.1) et ne portent pas de `data-line` |
+| `data-versus` | sur un supplément qui est la différence de deux totaux unitaires : l’entrée de comparaison ; le contrôle évalue les deux et soustrait |
+| `data-versus-line` | avec `data-versus` : l’identifiant de la ligne que l’entrée de comparaison a pour la même propriété ; son montant est rajouté, pour que le supplément compte à partir du prix de base |
+| `data-part` | `base` sur un `price` du prix de base seul |
+| `data-includes` | sur un prix de base ou une grille : les choix donnés par l’auteur que les montants comprennent |
+| `data-with` | sur une case de grille : les choix ajoutés parce que les choix par défaut ne permettent pas de faire l’article |
+| `data-price` | `total` sur une grille dont les cases sont des totaux unitaires |
 | `data-component` | sur la ligne d'un composant : l'identifiant du composant ; le contrôle rejoue le total unitaire de cette instance |
 | `data-oqf` | le nom de la balise qui l'a écrit |
 | `data-x` | case de grille : valeur sur le premier axe |
@@ -706,7 +711,7 @@ Un moteur DOIT écrire de quoi **redemander** : le contrôle (§13.1) évalue `d
 | Balise | Imprime |
 |---|---|
 | `price` | le prix d'un produit pour des dimensions et des choix |
-| `from` | « à partir de » et le plus petit prix de base d'un produit |
+| `from` | « à partir de » et le plus petit prix d’un article d’un produit |
 | `option` | une option : son libellé et sa plus-value |
 | `options` | le tableau des valeurs d'une propriété, avec leurs plus-values |
 | `grid` | la grille de prix de base d'un produit, ou une tranche |
@@ -723,7 +728,14 @@ Les paramètres de chaque balise, et le HTML qu'elle écrit, sont dans l'Annexe 
 {% options product: "vr_alu37", property: "operation", width: 1200, height: 1500 %}
 ```
 
-Quand le prix d'un produit dépend d'un choix obligatoire sans défaut, `from` et `minimum` ne devinent pas : le moteur énumère les valeurs de ce choix (jusqu'à une profondeur bornée ; la mise en œuvre de référence descend de 4 niveaux), demande chacune au lecteur, et retient le plus petit total unitaire. L'élément qu'il écrit porte dans `data-input` l'entrée du choix retenu (par exemple `{"width":800,"height":1000,"trim":"essential"}`), pour que le contrôle puisse la rejouer.
+#### 7.3.1 Prix de base, options et suppléments
+
+Un document NE DOIT PAS laisser un prix comprendre une option sans le dire, ni appeler « inclus » une valeur payante ou qui ne s’applique pas.
+
+- **Prix de base.** Le prix de base d’une évaluation est la somme de ses lignes de genre `base`, plus les lignes des choix que l’auteur du gabarit a donnés. Un choix fait par défaut n’y est pas, ni un composant, ni une ligne de taxe.
+- **Grilles.** Une case de `grid` imprime le prix de base, et le document dit à côté de la grille ce qui s’y ajoute. Quand les choix par défaut ne permettent pas de faire l’article à ces dimensions (un défaut qui n’y est pas permis, un choix obligatoire sans valeur), le moteur redemande au lecteur avec des choix qui le permettent, et imprime le prix de base de cet article. Une case n’est vide **que** si aucun choix ne permet de faire l’article à ces dimensions. L’auteur qui veut le total unitaire le demande (`price: "total"`), et le document dit ce qu’il comprend.
+- **Suppléments.** Un supplément se compte à partir du prix de base, pas de la configuration par défaut : une valeur gratuite est « incluse » même quand la valeur par défaut est payante. Une valeur qui ne s’applique pas dans la configuration affichée n’est jamais « incluse » : son prix est écrit avec sa condition, ou le document dit qu’il dépend des dimensions ou d’un autre choix. Une valeur limitée à certaines dimensions ou certains choix, ou montée d’office pour certains, porte une mention. Quand aucun supplément unique ne peut être donné (une formule d’un produit à dimensions que la balise ne donne pas, ou d’une configuration qu’elle ne précise pas ; un choix qui fait passer le prix de base d’un plus petit prix à un autre), la valeur est écrite « article à partir de » suivi du plus petit prix d’un article qui l’a, jamais une phrase à la place d’un prix. Une valeur sans prix propre qui est à la fois la moins chère et sans effet sur l’article de référence reste « incluse ».
+- **Plus petit prix.** `from` et `minimum` impriment le plus petit total unitaire d’un article fabricable, sur les dimensions des tableaux, les valeurs des choix, les composants et les autres nombres, jusqu’aux limites que le tarif leur fixe (un choix permis seulement à partir de 1350 mm se chiffre à 1350 mm, pas à la largeur par défaut). L’élément porte dans `data-input` la saisie de cet article (par exemple `{"width":800,"height":1000,"trim":"essential"}`), pour que le contrôle puisse la rejouer. Un moteur qui ne peut pas le trouver de façon sûre dans un temps raisonnable DOIT lever une erreur (§5.6) et NE DOIT PAS imprimer un prix qui n’est peut-être pas le plus petit.
 
 ### 7.4 Montants déclarés
 
@@ -1001,7 +1013,7 @@ Le contrôle prouve qu'un document dit ce que dit le tarif. Un moteur d'impressi
 
 ### 13.1 Ce qui est contrôlé
 
-1. **Rejeu.** Chaque élément portant `data-amount` est évalué de nouveau par un lecteur de la partie 1 à partir de `data-product` et `data-input` (§7.2), et son montant est comparé au centime. Une cellule de grille est évaluée avec les choix fixes de son tableau et ses `data-x` et `data-y` sur les deux axes nommés par `data-axis-x` et `data-axis-y` ; une cellule de matrice avec tout son `data-input`. Un écart nul est exigé.
+1. **Rejeu.** Chaque élément portant `data-amount` est évalué de nouveau par un lecteur de la partie 1 à partir de `data-product` et `data-input` (§7.2), et son montant est comparé au centime. Une cellule de grille est évaluée avec les choix fixes de son tableau, ses `data-x` et `data-y` sur les deux axes nommés par `data-axis-x` et `data-axis-y`, et son `data-with` ; son montant est comparé au prix de base (§7.3.1), ou au total unitaire quand la grille a `data-price="total"`. Une case vide est un écart quand un choix permet de faire l'article. Une cellule de matrice est évaluée avec tout son `data-input`. Une valeur écrite « inclus » est évaluée aussi : elle ne doit rien ajouter. Un écart nul est exigé.
 2. **Texte du PDF.** Chaque montant marqué, tel qu'il est imprimé, se retrouve dans le texte du PDF, autant de fois qu'il est imprimé. Une grille coupée par le moteur échoue ici.
 3. **Aucun montant hors marque** (règle P9) : aucun texte de la sortie ne ressemble à un montant (un nombre suivi d'un symbole ou d'un code de monnaie) hors d'un élément marqué, d'un `manual` ou des zones explicatives du §7.5 (`oqf-explain`, `oqf-option__form`).
 4. **Liens.** Chaque lien interne pointe vers un identifiant du document ; les externes sont listés.

@@ -1,5 +1,5 @@
 ---
-title: bay_hanging
+title: "Hanging bay"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "6"; } }</style>

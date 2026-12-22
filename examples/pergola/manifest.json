@@ -74,11 +74,11 @@
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/04-bioclim_px.md",
-      "sha256": "e7c847323ec22307a2b8004f30ab8d46e9c30f3f4b0589c9dda1ad5bee22d19d"
+      "sha256": "332839ca46d9c280a4c0a5be11ff2e220d6ee1048ecd5fb56303b4a7466e3523"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/05-screen_zip.md",
-      "sha256": "966340c1ffad2576854bdb93024b9531b5a3dffd8f9b1a70c1e7f4d79667f7b7"
+      "sha256": "3bfe53744f54a66a9fada26b9183b1ecb61269133114f94c7e2234fca5756228"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/06-contact.md",
@@ -102,11 +102,11 @@
     },
     {
       "path": "print/models/catalogue/pages/04-bioclim_px.md",
-      "sha256": "6a694f68c42bec354166a53b5d63b774205c971ce88f73ea93d984e94651c722"
+      "sha256": "1bba3172be86a019283ca3cd39336d3794c91682f4809ec43081a342c10b5ada"
     },
     {
       "path": "print/models/catalogue/pages/05-screen_zip.md",
-      "sha256": "ce5617576dfdd5a036dd1029f5b815ae197f06cb9a472165048bd1978575cbc6"
+      "sha256": "a75b7f042050a6a95bac7248f7a0b4391101e851b4fb040407f07b82832e09f6"
     },
     {
       "path": "print/models/catalogue/pages/06-contact.md",
@@ -134,7 +134,7 @@
     },
     {
       "path": "print/models/product-sheet/main.liquid",
-      "sha256": "e57a1c269e53c614efe69b56a4819902fbf104b9eb49f09da4b0a5e2b4512e8d"
+      "sha256": "e3960825ae43540eccdc9ebe7585a50928569bab8fd06cfcd1360a1715b35223"
     },
     {
       "path": "print/models/product-sheet/settings.json",
@@ -142,7 +142,7 @@
     },
     {
       "path": "print/models/product-sheet/style.css",
-      "sha256": "f16de503a97919feb2ab91974ad601ccddaaac2ca335c918dcf6178bbc9399de"
+      "sha256": "1a1f2db96ea5511a3ab36ae9dfcec38508bac965699d8a6738974ebf8a1c016b"
     },
     {
       "path": "print/shared/layouts/flow.liquid",

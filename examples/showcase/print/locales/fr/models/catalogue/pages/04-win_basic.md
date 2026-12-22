@@ -1,5 +1,5 @@
 ---
-title: win_basic
+title: "Fenêtre Essentiel, 1 vantail"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "4"; } }</style>

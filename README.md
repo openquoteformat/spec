@@ -5,7 +5,7 @@
 An open format to describe **configurable products and their prices**: what can be chosen, what can be made, what it costs.
 A supplier publishes a tariff once; every program (quoting tool, configurator, web shop, 3D viewer) reads it, computes **the same price to the cent**, shows it its own way, and sends the order without re-keying.
 
-The format was designed for **made-to-measure products**: windows, doors, shutters, blinds, awnings, pergolas, gates, garage doors, where no common format exists. These products have several dimensions, options that depend on or exclude one another, and a price computed from all of them. Nothing in the format is specific to them, so it can describe other configurable products.
+The format was designed for **made-to-measure products**: windows, doors, shutters, blinds, awnings, pergolas, gates, garage doors. These products have several dimensions, options that depend on or exclude one another, and a price computed from all of them. Nothing in the format is specific to them, so it can describe other configurable products. Other formats exchange products and their prices, and some can price a configured product: the [comparison](https://openquoteformat.org/guides/comparison/) says which one suits which need.
 
 ## What a tariff contains
 
@@ -20,15 +20,17 @@ The format was designed for **made-to-measure products**: windows, doors, shutte
 | Rule | Forbids, warns or informs, with a message; a table of combinations says which options exclude one another |
 | Price line | An amount with its discount code |
 
-## The three repositories
+## The repositories of the project
 
 | Repository | Content |
 |---|---|
 | **spec** (this one) | The specification, JSON Schemas, examples, conformance suite, profiles, guides |
 | [tools](https://github.com/openquoteformat/tools) | The reference reader and CLI `oqf` (validate, evaluate, test, order, verdict, price bench), and the local viewer `oqf-view`. JavaScript, no dependency |
 | [agent-kit](https://github.com/openquoteformat/agent-kit) | A kit that lets an AI agent convert a supplier's tariff (PDFs, spreadsheets) into an OQF package and prove the result |
+| [render-3d](https://github.com/openquoteformat/render-3d) | 3D previews of windows, doors, shutters, screens, pergolas and gates from a configured item |
+| [openquoteformat.github.io](https://github.com/openquoteformat/openquoteformat.github.io) | The website [openquoteformat.org](https://openquoteformat.org) |
 
-Check them out side by side (`spec/`, `tools/`, `agent-kit/`): the tools and the kit read the conformance suite, the examples and the vocabulary of this repository.
+Check out `spec`, `tools` and `agent-kit` side by side: the tools and the kit read the conformance suite, the examples and the vocabulary of this repository.
 
 ## Layout of this repository
 

@@ -1,8 +1,8 @@
 # OpenQuote Format in one read: the brief for an AI model
 
-> Guide, not normative. The normative text is [the specification](../spec/0.1/en/oqf-0.1.md); where this brief and the specification differ, the specification wins.
+> Guide, not normative. The normative text is [the specification](../spec/0.3/en/oqf-0.3.md); where this brief and the specification differ, the specification wins.
 
-This document is given to a model that must **write a tariff that is right the first time**. It is short on purpose. Every JSON example in it is checked by the reference reader (`node guides/tools/check-ai-brief.mjs`), so you can copy them.
+This document is given to a model that must **write a tariff that is right the first time**. It describes version 0.3: every document you write says `"oqf": "0.3"`. It is short on purpose. Every JSON example in it is checked by the reference reader (`node guides/tools/check-ai-brief.mjs`), so you can copy them.
 
 Five rules before anything else:
 
@@ -35,12 +35,13 @@ my-tariff/
   conformance/*.json     the conformance cases
   translations/*.json    optional: translation catalogues, declared by tariff.translations (3.22)
   media/**               optional: images and documents
+  print/**, factory/**   optional modules: printing (Part 3), supplier order forms (Part 4)
 ```
 
 <!-- check: manifest -->
 ```json
 {
-  "oqf": "0.1",
+  "oqf": "0.3",
   "tariff": { "id": "demo_shutters", "version": "1" },
   "files": [
     { "path": "conformance/cases.json", "sha256": "0000000000000000000000000000000000000000000000000000000000000000" }
@@ -48,7 +49,14 @@ my-tariff/
 }
 ```
 
-Never compute the hashes yourself: `node ../tools/reader/scripts/make-manifest.js my-tariff demo_shutters 1` writes `manifest.json`. The `id` and `version` must be those of `tariff.json`. What computes in a published version (`tariff.json` and its included files) is never modified: a correction of it is a new version. For a first trial, `oqf validate tariff.json` accepts a single document without manifest.
+Never compute the hashes yourself: `node ../agent-kit/tools/make_manifest.mjs my-tariff` (the `agent-kit` repository) writes `manifest.json`, with the `id` and `version` of `tariff.json`. (`make-manifest.js` of the reader writes a 0.1 manifest.) What computes in a published version (`tariff.json` and its included files) is never modified: a correction of it is a new version. `print/`, `factory/`, media and translation catalogues may change without a new version. For a first trial, `oqf validate tariff.json` accepts a single document without manifest.
+
+A package is refused when:
+
+- a file is not listed in `manifest.json` (files that the system adds, such as names starting with `.`, are ignored): keep no note or backup there;
+- it holds a symbolic link, or a ZIP has two entries with the same path;
+- a path is not relative with `/`, or has `..`;
+- a JSON object has two members with the same name.
 
 ## 2. The minimal complete skeleton
 
@@ -57,7 +65,7 @@ This tariff is valid. Every example of section 3 is added to it (they read `widt
 <!-- check: skeleton -->
 ```json
 {
-  "oqf": "0.1",
+  "oqf": "0.3",
   "tariff": {
     "id": "demo_shutters", "version": "1", "label": "Demo shutters",
     "currency": "EUR", "defaultLanguage": "en", "defaultDiscountCode": "std"
@@ -98,9 +106,9 @@ This tariff is valid. Every example of section 3 is added to it (they read `widt
 }
 ```
 
-Reading it: required members are `oqf`, `tariff` (`id`, `version`, `currency`, `defaultLanguage`), `supplier` (`id`, `name`) and `products`. **Every line ends up with a discount code**: here from `defaultDiscountCode`. The defaults (1200 x 1500) fall on the grid cell for width 1500, height 1500: 155.00.
+Reading it: required members are `oqf`, `tariff` (`id`, `version`, `currency`, `defaultLanguage`), `supplier` (`id`, `name`) and `products`. `currency` is the ISO 4217 code of the amounts of the source: take it from the source, never convert; a result carries it. **Every line ends up with a discount code**: here from `defaultDiscountCode`. The defaults (1200 x 1500) fall on the grid cell for width 1500, height 1500: 155.00.
 
-The case that proves it (the conformance file is `{ "oqf": "0.1", "cases": [ ... ] }`):
+The case that proves it (the conformance file is `{ "oqf": "0.3", "cases": [ ... ] }`):
 
 <!-- check: case -->
 ```json
@@ -615,7 +623,7 @@ Refused: `fr_BE` (underscore), `FR-be` and `Fr` (wrong case), `BEL` and `056` (a
 ```
 
 ```json
-{ "oqf": "0.1", "language": "nl-BE", "review": "machine",
+{ "oqf": "0.3", "language": "nl-BE", "review": "machine",
   "messages": { "products.shutter.label": "Rolluik", "products.shutter.rules.wide.message": "Breedte {width} mm" } }
 ```
 
@@ -686,7 +694,7 @@ A fee due **once per order**, a fee in tiers by the number of pieces of the orde
 }
 ```
 
-Tiers by a number are a `grid` with a `floor` axis whose first value is 0 (the cell of "none"): above, 220.00 for 1 piece, 110.00 for 2, nothing from 3. Pieces are `sum_of(items, if e then quantity else 0)`, items are `count_of(items, e)`. Evaluate with `oqf basket <tariff> <basket.json>` and test with a case whose `input` is `{ "items": [ { "product": "shutter", "values": { } } ] }` and whose `expect` has `status`, `itemsTotal`, `total`, `lines`, `messages`, `items`. Amounts are list amounts, before the dealer conditions: a threshold on a net purchase amount is outside 0.1.
+Tiers by a number are a `grid` with a `floor` axis whose first value is 0 (the cell of "none"): above, 220.00 for 1 piece, 110.00 for 2, nothing from 3. Pieces are `sum_of(items, if e then quantity else 0)`, items are `count_of(items, e)`. Evaluate with `oqf basket <tariff> <basket.json>` and test with a case whose `input` is `{ "items": [ { "product": "shutter", "values": { } } ] }` and whose `expect` has `status`, `itemsTotal`, `total`, `lines`, `messages`, `items`. Amounts are list amounts, before the dealer conditions: a threshold on a net purchase amount is outside 0.3.
 
 <!-- check: tariff error="unknown name 'width'" -->
 ```json
@@ -702,7 +710,7 @@ A promotion on a range, a discount on one colour, a negotiated net price for one
 <!-- check: agreement -->
 ```json
 {
-  "oqf": "0.1",
+  "oqf": "0.3",
   "agreement": { "id": "spring-2026", "version": "1", "validFrom": "2026-03-01", "validTo": "2026-05-31" },
   "supplier": "demo",
   "tariff": { "id": "demo_shutters" },
@@ -723,7 +731,7 @@ The reader is given the agreement, the date on which the order is launched at th
 ```json
 {
   "input": { "product": "shutter" },
-  "conditions": { "oqf": "0.1", "supplier": "demo", "codes": { "*": { "discounts": ["10"], "coefficient": "2" } } },
+  "conditions": { "oqf": "0.3", "supplier": "demo", "codes": { "*": { "discounts": ["10"], "coefficient": "2" } } },
   "agreements": ["spring-2026"],
   "context": { "date": "2026-04-10" },
   "expect": { "lines": { "base": ["125.55", "251.10"] }, "purchaseTotal": "125.55", "saleTotal": "251.10" }
@@ -735,7 +743,7 @@ Do not mix effects, and name only what the tariff has:
 <!-- check: agreement error="exactly one of" -->
 ```json
 {
-  "oqf": "0.1",
+  "oqf": "0.3",
   "agreement": { "id": "wrong", "version": "1" },
   "supplier": "demo", "tariff": { "id": "demo_shutters" },
   "advantages": [ { "id": "a", "target": { "range": "roller" }, "effect": { "discount": [5], "waive": true } } ]
@@ -745,14 +753,14 @@ Do not mix effects, and name only what the tariff has:
 <!-- check: agreement error="unknown product 'shutters'" -->
 ```json
 {
-  "oqf": "0.1",
+  "oqf": "0.3",
   "agreement": { "id": "wrong", "version": "1" },
   "supplier": "demo", "tariff": { "id": "demo_shutters" },
   "advantages": [ { "id": "a", "target": { "product": "shutters" }, "effect": { "discount": [5] } } ]
 }
 ```
 
-A code typed by the dealer is written in the agreement as a fingerprint, never in clear: `"activation": { "mode": "code", "codeSha256": "<64 hex digits>" }`, the SHA-256 of the text `<agreement id>:<CODE>` in upper case (`printf '%s' 'spring-2026:SPRING26' | shasum -a 256`). A net price (`"netPrice"`) is an amount or `{ "grid": "<table of the agreement>", "at": ["width", "height"] }` and is best marked `"combine": { "mode": "exclusive" }`. A net line (`net: true`) only accepts an advantage that names it (`target.line`). Check with `oqf agreement <agreement.json> <tariff.json>` and apply with `oqf price <tariff.json> <input.json> --conditions <file> --agreement <file> --date YYYY-MM-DD`.
+A code typed by the dealer is written in the agreement as a fingerprint, never in clear: `"activation": { "mode": "code", "codeSha256": "<64 hex digits>" }`, the SHA-256 of the text `<agreement id>:<CODE>` in upper case (`printf '%s' 'spring-2026:SPRING26' | shasum -a 256`). A net price (`"netPrice"`) is an amount or `{ "grid": "<table of the agreement>", "at": ["width", "height"] }` and is best marked `"combine": { "mode": "exclusive" }`. A discount of an agreement is above 0 and at most 100; its optional `currency` is the tariff's. In dealer conditions, each discount is from 0 to 100 and a `coefficient` is greater than 0. A net line (`net: true`) only accepts an advantage that names it (`target.line`). Check with `oqf agreement <agreement.json> <tariff.json>` and apply with `oqf price <tariff.json> <input.json> --conditions <file> --agreement <file> --date YYYY-MM-DD`.
 
 ## 4. Expressions in one page
 
@@ -873,7 +881,7 @@ Messages below are the real ones of `oqf validate` (the path before each message
 <!-- check: full error="no discount code" -->
 ```json
 {
-  "oqf": "0.1",
+  "oqf": "0.3",
   "tariff": { "id": "t", "version": "1", "currency": "EUR", "defaultLanguage": "en" },
   "supplier": { "id": "s", "name": "S" },
   "discountCodes": [ { "id": "std", "label": "Standard" } ],
@@ -1060,7 +1068,7 @@ alias oqf='node ../tools/reader/bin/oqf.js'
 1. **Write** the package (`my-tariff/tariff.json`, `my-tariff/conformance/cases.json`), then the manifest:
 
 ```bash
-node ../tools/reader/scripts/make-manifest.js my-tariff demo_shutters 1
+node ../agent-kit/tools/make_manifest.mjs my-tariff
 ```
 
 2. **Validate** (a package also runs its cases). Ends with `valid (n warning(s))` or `INVALID`, exit code 0 or 1. Fix every error, read every warning.
@@ -1098,4 +1106,4 @@ Also available: `oqf test my-tariff` (runs the cases, shows each difference with
 
 The work is finished when `oqf verdict` prints `VERDICT: SUCCESS` and you have listed what you left out (what you did not understand, every `x-assumption`, every limit the sources do not give).
 
-More: [the writing guide](ai-assisted-authoring.md) (sources, method, where cases come from), [converting an existing tariff](converting-existing-tariffs.md), the conversion kit for an autonomous agent (the `agent-kit` repository), [the specification](../spec/0.1/en/oqf-0.1.md). To give the tariff a printed price list (optional module, Part 3 of 0.2): [print your tariff](print-your-tariff.md), [write a print model](write-a-print-model.md).
+More: [the writing guide](ai-assisted-authoring.md) (sources, method, where cases come from), [converting an existing tariff](converting-existing-tariffs.md), the conversion kit for an autonomous agent (the `agent-kit` repository), [the specification](../spec/0.3/en/oqf-0.3.md). To give the tariff a printed price list (optional module, Part 3): [print your tariff](print-your-tariff.md), [write a print model](write-a-print-model.md). To give it supplier order forms (optional module, Part 4): [order forms](order-forms.md).

@@ -62,15 +62,15 @@
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/04-vanity_unit.md",
-      "sha256": "6907b14a6794d01f4a22215e9515715d7ca9f6ef3d4d9a847e77ffc0db0a9499"
+      "sha256": "e70e1299e34a49def60f5996ee996b172fc1f592416a47734a9b89b4bb2bb135"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/05-basin_solid.md",
-      "sha256": "2a895696b45501f65742d19a04dc5ab8a577ae8281e31abaed3f8fc9de481517"
+      "sha256": "d75e08586f5e13993006f0988f6d376275863f158fd90994e7d5c33107f8af2b"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/06-mirror_cabinet.md",
-      "sha256": "4d19d3bb3bcd257126387eff53d8509c65c6cf8e72af559f71139cba00aba247"
+      "sha256": "001d942c106edd6b0c7627e6765bcb0a5e2bcf4dd16a571e934e6a2fb1482270"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/07-contact.md",
@@ -94,15 +94,15 @@
     },
     {
       "path": "print/models/catalogue/pages/04-vanity_unit.md",
-      "sha256": "bc8773a3c090b890569f769ddd40f5905e539c7a40dea08c2fe40b437551ebf1"
+      "sha256": "cd7873e64415e52475545b2be49edf894a750cec9f3f5e37eef57e1236178e63"
     },
     {
       "path": "print/models/catalogue/pages/05-basin_solid.md",
-      "sha256": "972dfaad81567e7dd14ea8b7e9c880563a9247af0e982c48d95b24aa6f67bdc4"
+      "sha256": "753b6f5da61e240c2cd2d584a4c4c0c26a5c812b40bf3c69b758f7d4863c89b7"
     },
     {
       "path": "print/models/catalogue/pages/06-mirror_cabinet.md",
-      "sha256": "d06f1b4ff469863eff85eda3c0e7421e56b7c64eafcd03fc3f47c7325423d371"
+      "sha256": "e38f273c5c7427536dc79d9fa5eb9d20a0eae9e1ea096e5b95f939968531f0ac"
     },
     {
       "path": "print/models/catalogue/pages/07-contact.md",

@@ -175,15 +175,15 @@
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/04-pvc_1.md",
-      "sha256": "554b35a65185cd71b1a7589fde951a5382e8bfdb92f4b5431d40978eb07efbab"
+      "sha256": "6b5686fa7a399a962103ab81d7b9369a41e076ec0afd127e8af9726faf180517"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/05-pvc_2.md",
-      "sha256": "8b4ea465737d651145887a4b4a69824287fac697390926005f060906f169f2b9"
+      "sha256": "9f16370c5748ec8a7d0a48d0aebf1802e7de78fb2664de161041490ebe8c82fc"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/06-rs_box.md",
-      "sha256": "a8102872bcaab18d28d8df7c82f1fcbeca3e7e1a0f591707743126b04e98394a"
+      "sha256": "73941e38c79c06e3212e501f9a34acd0803aa6de1c0e85ed673a6add8350ed36"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/07-contact.md",
@@ -191,7 +191,7 @@
     },
     {
       "path": "print/manifest.json",
-      "sha256": "aa4e6ec766ef8dca6757993f7c44590991cdb4efad53b867bd357510a6914873"
+      "sha256": "a122e836403ce6459f3eb72099d84198b5785d56c71677450a0395ed9313488a"
     },
     {
       "path": "print/models/catalogue/pages/01-cover.md",
@@ -207,15 +207,15 @@
     },
     {
       "path": "print/models/catalogue/pages/04-pvc_1.md",
-      "sha256": "cd86e32316d43d1b8edde62401e5b1fe94198645cf96d403e07bcb51dfc19da6"
+      "sha256": "9e3e4d606c603e427535dd19dcb84ced28a8a1a1bacda22a4d3d6dad2e3da1f5"
     },
     {
       "path": "print/models/catalogue/pages/05-pvc_2.md",
-      "sha256": "46b492a1ddf8296a003ce5a87c3b902c0be4ce225a6ff86a14974dd35ec37923"
+      "sha256": "92eb2cff45130635fa40b422c6ea84a00c0a967e749a0b829c59931407c53b4d"
     },
     {
       "path": "print/models/catalogue/pages/06-rs_box.md",
-      "sha256": "3e0d118c67c8a57b63a418ef9047b13004e6434a77307122317e6d21ff038110"
+      "sha256": "97f94ca656b30370c5b8518694b01f62d573b13962299837434a4a9a9c249f0d"
     },
     {
       "path": "print/models/catalogue/pages/07-contact.md",

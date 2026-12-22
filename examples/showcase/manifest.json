@@ -82,7 +82,7 @@
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/01-cover.md",
-      "sha256": "2a1a0c89fbc249df2d6b615967eaf246191e6c6d2fa6db5d0769ac15f886d63b"
+      "sha256": "9d27462f06dcb52e694ec294749a948e59f622f9e271e00872d773df078c26d9"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/02-welcome.md",
@@ -94,15 +94,15 @@
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/04-win_basic.md",
-      "sha256": "df30faa3629dde8716910373e14fa6e42a6aec98ab8862ba4612c094c3bee89a"
+      "sha256": "f93a009394ac6566ea0856f6e380413aa397039e9dbad3fc1f9bb1532fa3866b"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/05-win_comfort.md",
-      "sha256": "4705abff43f81b427c9cde25d4465d71673b14cd4c2f5b8059adf42e2f5f66dc"
+      "sha256": "0885d0433d9ac19d28791a064ad1c692dd6158dead0bb71578ee35398ae47567"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/06-door_basic.md",
-      "sha256": "83881f0e6a782ddd4f6d7f995f06ccebf70fed9c2e19a605eeef510560a81883"
+      "sha256": "339c57dc23a5c6a83a58b4ff05a377e0892623bdc0b1dd27dcbffcfa5838a8a9"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/07-contact.md",
@@ -114,7 +114,7 @@
     },
     {
       "path": "print/models/catalogue/pages/01-cover.md",
-      "sha256": "1ff9d66f812de969410103a8e66e05d78c7a1b5383fd2a724b855b6e2ae5b5c7"
+      "sha256": "c463a6edf30fe49a4893cb6ba8ba4e1e28ca33c96bdacbceed46b48b226143bf"
     },
     {
       "path": "print/models/catalogue/pages/02-welcome.md",
@@ -126,15 +126,15 @@
     },
     {
       "path": "print/models/catalogue/pages/04-win_basic.md",
-      "sha256": "18052a81251e1e4dcb9e186ac548515b0c080aa605b26f4d2e571332f8c079dd"
+      "sha256": "4d642f3c23d1630cfd0ec999f7ca12a917da0a7cf6f973f67d513ff80c5e9935"
     },
     {
       "path": "print/models/catalogue/pages/05-win_comfort.md",
-      "sha256": "1becb8969fe5d6951cbfc2dab8a179d0248e4d54fa93777e9e6b270038378a3c"
+      "sha256": "c93c78dfea3d0189638d7fb6ebe0bb4cfcca9fe64933891e69297f3d4780278b"
     },
     {
       "path": "print/models/catalogue/pages/06-door_basic.md",
-      "sha256": "bb35fabed0aacdbc95f4504027ebd88f9193c9feb48008e8faea2163e19c2b95"
+      "sha256": "2d29d09cb2f7cada53e5ed6589140528f733e6d3908b7fbea7c971a9cbc12396"
     },
     {
       "path": "print/models/catalogue/pages/07-contact.md",
@@ -150,7 +150,7 @@
     },
     {
       "path": "print/models/function-tour/main.liquid",
-      "sha256": "c77b18743f6bf6ecba3ff173c48cdf5ec64a47942805d7e6a4d72569a875e386"
+      "sha256": "ddaffa9fe8ace9353c66b0fd86b87127210f1db46ab9b65e214f99ec80a1fd37"
     },
     {
       "path": "print/models/function-tour/settings.json",

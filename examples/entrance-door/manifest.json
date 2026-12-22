@@ -167,7 +167,7 @@
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/04-door_alu.md",
-      "sha256": "f726354543edff666991294fe9b18df806d04612974b4f55e2696c2bc02072a3"
+      "sha256": "244651976c819620f73567933efde6cb27d8fc508f3996e830a590a1d28d126a"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/05-contact.md",
@@ -175,7 +175,7 @@
     },
     {
       "path": "print/manifest.json",
-      "sha256": "9c463869f1058964df377935f696cf972b168a3cd595fdd385a1e69af472bc46"
+      "sha256": "5b9872102a6a65acfd4972df24789d898c45d953d0afe16d13c376c5226cf541"
     },
     {
       "path": "print/models/catalogue/pages/01-cover.md",
@@ -191,7 +191,7 @@
     },
     {
       "path": "print/models/catalogue/pages/04-door_alu.md",
-      "sha256": "3a0a91161aad8591243457ecdd38eef86892ca243313b527f3bcb80399d0e7fb"
+      "sha256": "3ff397e04aaa14d16c44b97be3a3c0b57627a33e76fd85429cb9ff8f31fbd098"
     },
     {
       "path": "print/models/catalogue/pages/05-contact.md",

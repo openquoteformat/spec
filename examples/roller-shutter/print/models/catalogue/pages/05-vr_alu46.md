@@ -1,8 +1,8 @@
 ---
-title: vr_alu46
+title: "Roller shutter for an existing window, 46 mm slats"
 paper: A4 portrait
 ---
-<style>@page { @bottom-right { content: "5"; } }</style>
+<style>@page { @bottom-right { content: "5"; } } .cat-split img { max-height: 42mm; }</style>
 <div class="cat-top"><span>Aldermere</span><span>Roller shutters</span></div>
 
 <div class="cat-split"><div>
@@ -26,6 +26,8 @@ From {price vr_alu46.base min}
 
 [options vr_alu46 property=operation width=1200 height=1500]
 
+[legend]
+
 </div><div>
 
 [swatch slat_color product=vr_alu46 width=1200 height=1500 columns=1]
@@ -33,8 +35,6 @@ From {price vr_alu46.base min}
 [example vr_alu46 width=2000 height=2000 operation=wired slat_color=grey]
 
 </div></div>
-
-[legend]
 
 ::: note Delivery and fitting
 Delivery and fitting are quoted separately. Pictures are illustrations: colours on screen and on paper may differ.

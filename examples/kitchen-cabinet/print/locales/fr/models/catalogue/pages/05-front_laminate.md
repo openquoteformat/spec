@@ -1,5 +1,5 @@
 ---
-title: front_laminate
+title: "Façade stratifiée"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "5"; } }</style>

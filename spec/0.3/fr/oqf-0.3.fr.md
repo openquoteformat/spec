@@ -331,7 +331,7 @@ Un **produit** est tout ce qui peut être configuré et chiffré. Un **bloc** es
 {
   "label": { "fr": { "simple": "Volet roulant rénovation", "technical": "VR rénovation alu 37" } },
   "description": { "default": "Volet roulant de rénovation.", "simple": "Un volet qui se pose sur votre fenêtre existante." },
-  "profile": "roller_shutter",
+  "profile": "roller-shutter",
   "use": ["vr_common"],
   "constants": { "max_width": 3100, "colors": ["white", "grey"] },
   "measures": { "weight": { "unit": "KGM", "value": "area * 4.5" } },

@@ -1,5 +1,5 @@
 ---
-title: basin_solid
+title: "Solid-surface basin top"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "5"; } }</style>

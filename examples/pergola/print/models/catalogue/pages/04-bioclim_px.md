@@ -1,5 +1,5 @@
 ---
-title: bioclim_px
+title: "Pergola whose roof slats turn"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "4"; } }</style>

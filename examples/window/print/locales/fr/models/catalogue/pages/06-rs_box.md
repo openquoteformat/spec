@@ -1,5 +1,5 @@
 ---
-title: rs_box
+title: "Volet roulant au-dessus de la fenêtre"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "6"; } }</style>

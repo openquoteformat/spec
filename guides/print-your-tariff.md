@@ -1,6 +1,6 @@
 # Print your tariff
 
-> Guide, not normative. The rules are in [Part 3, Print](../spec/0.2/en/part-3-print.md) and in the [function reference](../spec/0.2/en/annex-a-functions.md).
+> Guide, not normative. The rules are in [Part 3, Print](../spec/0.3/en/part-3-print.md) and in the [function reference](../spec/0.3/en/annex-a-functions.md).
 
 For a supplier, a dealer or a software publisher who has an OpenQuote Format tariff and wants a **price list, a product sheet or a catalogue as a PDF**, in one or several languages, with prices that cannot drift from the tariff.
 

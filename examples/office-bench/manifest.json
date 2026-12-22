@@ -66,7 +66,7 @@
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/06-acoustic_screen.md",
-      "sha256": "f146e716c15b9ce9d605f2d4b33326b78a97c6a79cc271ad9ea4257e997f860a"
+      "sha256": "903abc59a3f869dff0aa6845a51a51d7a1b7be4531da56b8ce3f80cac8af5813"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/07-contact.md",
@@ -98,7 +98,7 @@
     },
     {
       "path": "print/models/catalogue/pages/06-acoustic_screen.md",
-      "sha256": "d4bcac4792a24b7715185336f38524a8aa111293ddf78e189de0f2ff8723233d"
+      "sha256": "08f15091e3f6ceb241b77e5208a414017cb42666896fcef7734346da873a690c"
     },
     {
       "path": "print/models/catalogue/pages/07-contact.md",
@@ -122,7 +122,7 @@
     },
     {
       "path": "print/models/price-list/style.css",
-      "sha256": "e6f63a1729d540756e873cff29debc003e069e2ef2a429834dc73b94983e3aea"
+      "sha256": "e4ba2f6ef20f26f4f0948627c90d67fa528104099cdd060e5f5eaa5568707570"
     },
     {
       "path": "print/models/product-sheet/main.liquid",

@@ -1,5 +1,5 @@
 ---
-title: win_comfort
+title: "A window with two opening parts"
 paper: A4 portrait
 ---
 <style>@page { @bottom-right { content: "5"; } }</style>

@@ -70,11 +70,11 @@
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/05-sliding_doors.md",
-      "sha256": "86bd2f3dd986e677cfa7965834e3b880d3d506a3bf06d907cc296adab9fe5c14"
+      "sha256": "5c9087cecafdde0e59a811862151d9c8140a11c22a7e528df09e839f327b67c6"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/06-bay_hanging.md",
-      "sha256": "70a2d856d08bb673b655a6e005f63790e0bcaad536815c512d0419d0c5dabe70"
+      "sha256": "ca5f1e00398a781522b64d43f9b46e7fc38cc73ff4ae8d7befedd2462a84522b"
     },
     {
       "path": "print/locales/fr/models/catalogue/pages/07-contact.md",
@@ -102,11 +102,11 @@
     },
     {
       "path": "print/models/catalogue/pages/05-sliding_doors.md",
-      "sha256": "c4d7a1ff888cb3e888e755932166ce2f5768b5f86c2004b672ccb352c64b2669"
+      "sha256": "961aac359314e55410b7f354201b7125491f63e6b8877102f189750d4da8e69f"
     },
     {
       "path": "print/models/catalogue/pages/06-bay_hanging.md",
-      "sha256": "100d1f507b1e43cf807fd49bb3e510f640e15eaa475f4254440287063984fd1f"
+      "sha256": "636437eccd40df45ff12d2a5006147a94fde265daf8e4327cb6fd28a437fb4f0"
     },
     {
       "path": "print/models/catalogue/pages/07-contact.md",
@@ -130,7 +130,7 @@
     },
     {
       "path": "print/models/price-list/style.css",
-      "sha256": "394eb5bdfd87f2a53e30f2cebe1a24722b7b77d712c3619fa37b4835746103a7"
+      "sha256": "7621d36b478b5a8db574b4b037387e9498ed8890ecd10b5b952d3739b4de447e"
     },
     {
       "path": "print/models/product-sheet/main.liquid",
@@ -142,7 +142,7 @@
     },
     {
       "path": "print/models/product-sheet/style.css",
-      "sha256": "8c86b98b0df3594711132168acaf9a22298f982b4b6007adfbd876681720d35a"
+      "sha256": "480bacce77f022cb67fdc1e6ecc8ea4a6cc8d9d74354ca8947c30bdcd5d44d14"
     },
     {
       "path": "print/shared/layouts/flow.liquid",
@@ -154,7 +154,11 @@
     },
     {
       "path": "tariff.json",
-      "sha256": "4ff9fbe483a0eafc1ae4134287790645d18f3f21adbac91e705fa58ebc3636d4"
+      "sha256": "cb83245a9e7c159ec63d41a0eedb38db49d670bbf9a3df2720279f779c332a0d"
+    },
+    {
+      "path": "translations/fr.json",
+      "sha256": "ece3593a4b09161b1dd390354a8e458b4b5d4f0cbaf2720ada7f2938b5a1526d"
     }
   ]
 }
