@@ -1,0 +1,106 @@
+{
+  "oqf": "0.3",
+  "order": {
+    "id": "D-2026-00417",
+    "date": "2026-11-12",
+    "reference": "Smith site"
+  },
+  "supplier": {
+    "id": "demo"
+  },
+  "dealer": {
+    "id": "GB-0042",
+    "name": "Northern Shutters"
+  },
+  "tariff": {
+    "id": "demo_factory",
+    "version": "2026.1",
+    "sha256": "10720e72f8f351895ff765a41a395e2de552ba3d57c99cef1d82b2874488fa00"
+  },
+  "items": [
+    {
+      "line": 1,
+      "mark": "Salon",
+      "input": {
+        "stage": "order",
+        "quantity": 1,
+        "product": "win_reno",
+        "values": {
+          "width": 1200,
+          "height": 1400,
+          "colour": "white_9016",
+          "glass": "dg_4_16_4"
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_factory",
+          "version": "2026.1"
+        },
+        "currency": "EUR",
+        "product": "win_reno",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "width",
+            "visible": true,
+            "value": 1200,
+            "origin": "input"
+          },
+          {
+            "id": "height",
+            "visible": true,
+            "value": 1400,
+            "origin": "input"
+          },
+          {
+            "id": "colour",
+            "visible": true,
+            "value": "white_9016",
+            "origin": "input",
+            "allowed": [
+              "white_9016",
+              "anthracite_7016",
+              "special"
+            ]
+          },
+          {
+            "id": "glass",
+            "visible": true,
+            "value": "dg_4_16_4",
+            "origin": "input",
+            "allowed": [
+              "dg_4_16_4",
+              "dg_acoustic_44_2",
+              "tg_4_12_4_12_4"
+            ]
+          },
+          {
+            "id": "remark",
+            "visible": true,
+            "value": null,
+            "origin": "none"
+          }
+        ],
+        "components": [],
+        "messages": [],
+        "lines": [
+          {
+            "id": "base",
+            "kind": "base",
+            "amount": "100.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          }
+        ],
+        "unitTotal": "100.00",
+        "total": "100.00",
+        "ignored": [],
+        "rejected": []
+      }
+    }
+  ]
+}

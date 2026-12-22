@@ -1,0 +1,5 @@
+{
+  "action": "check-order",
+  "description": "taxCategory is compared on the lines of an item (Part 2 section 4).",
+  "names": "taxCategory"
+}

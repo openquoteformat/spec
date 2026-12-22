@@ -1,0 +1,13 @@
+{
+  "product": "door",
+  "stage": "order",
+  "values": {},
+  "components": {
+    "screen": [
+      {
+        "product": "screen_zip",
+        "values": {}
+      }
+    ]
+  }
+}

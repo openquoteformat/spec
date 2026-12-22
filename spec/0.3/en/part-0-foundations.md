@@ -4,7 +4,7 @@ Status: **working draft 0.3**. This file is normative, in English.
 
 This part gives what the other parts rely on: the documents they refer to, the meaning of the words they use, and what it means to conform.
 
-Contents: 1 Parts · 2 Normative references · 3 Terms and definitions · 4 Conformance · 5 Versions · 6 Changes from 0.2 · 7 Earlier changes (0.1 to 0.2)
+Contents: 1 Parts · 2 Normative references · 3 Terms and definitions · 4 Conformance · 5 Versions · 6 Changes from 0.2 · 7 Earlier changes (0.1 to 0.2) · 8 Security
 
 ---
 
@@ -29,6 +29,7 @@ Profiles (`profiles/`) and guides (`guides/`) are not normative.
 |---|---|
 | RFC 2119, *Key words for use in RFCs to Indicate Requirement Levels* | MUST, MUST NOT, SHOULD, MAY |
 | RFC 8259, *The JavaScript Object Notation (JSON) Data Interchange Format* | every document |
+| RFC 7493, *The I-JSON Message Format* | no duplicate member names in an object (§8) |
 | RFC 3629, *UTF-8, a transformation format of ISO 10646* | encoding of every document |
 | JSON Schema, draft 2020-12 | the schemas in `schemas/0.3/` |
 | The Unicode Standard | code points, order of texts, simple case mapping |
@@ -216,13 +217,13 @@ The specification version is written `major.minor` in the member `oqf` of every 
 - A change of **major** version may break.
 - Before `1.0`, every version may break. `0.2` was made to be a superset of `0.1` (§7), and `0.3` is a superset of `0.2`: every `0.2` document is valid in `0.3` once its member `oqf` is changed (§6), but this is not promised for later versions.
 
-A reader states the versions it accepts and MUST refuse a document whose version it does not accept.
+A reader states the versions it accepts and MUST refuse a document whose version it does not accept. A reader of 0.3 accepts `0.1`, `0.2` and `0.3` for every document it reads (tariff, package manifest, dealer conditions, supplier agreement, translation catalogue, order) and refuses any other, `0.4` included. The documents read together need not be of the same version.
 
 ---
 
 ## 6. Changes from 0.2
 
-0.3 is 0.2 plus one optional module, Part 4 (Factory). Nothing in Parts 1, 2 and 3 changes except what is listed here (and the new rows of §1 to §4 of this part); a program that implements 0.2 and ignores `factory/` implements 0.3. The complete list, with the new members and documents, is in [changes-0.2-0.3.md](changes-0.2-0.3.md).
+0.3 is 0.2 plus one optional module, Part 4 (Factory), and the corrections listed below. Nothing in Parts 1, 2 and 3 changes except what is listed here (and the new rows of §1 to §4 of this part). A program of 0.2 refuses a document marked `"oqf": "0.3"`. The complete list, with the new members and documents, is in [changes-0.2-0.3.md](changes-0.2-0.3.md).
 
 - **Added**: Part 4 (Factory): the module `factory`, its folder `factory/`, the filling plan, the factory planner and the factory renderer, and rules F1 to F14.
 - **Added**: the classes of §4.1 (factory module, factory plan) and of §4.2 (factory planner, factory renderer).
@@ -230,7 +231,11 @@ A reader states the versions it accepts and MUST refuse a document whose version
 - **Reserved**: in the manifest of the factory module, the names that Part 4 keeps without defining them: `group`, `send`, `writers` and the script role `item`.
 - **Changed**: paths and identifiers: the specification is in `spec/0.3/`, Part 1 is `oqf-0.3.md`, the schemas are in `schemas/0.3/`, and the conformance suites of the modules are in `conformance/0.3/`.
 - **Changed**: the version strings. The schemas of 0.3 accept `"oqf": "0.1"`, `"oqf": "0.2"` and `"oqf": "0.3"`.
-- **Unchanged**: the tariff document, expressions, evaluation, results, dealer conditions, supplier agreements, conformance cases, the order and the acknowledgement, and the print module (Part 3 and Annex A, apart from the factory category of Annex A that Part 4 adds).
+- **Corrected** (Part 1): the security rules of a package (§8 of this part, Part 1 §1.1): a file that is not listed refuses a package of 0.3 and symbolic links are refused; the bounds of a discount and of a coefficient of dealer conditions (Part 1 §13); the check of `modules` for 0.3 (Part 1 §1.1); the schema of a priced result (`priced-result.schema.json`); the member `currency` of a result and of an agreement.
+- **Corrected** (Part 2): what the `result` of an order is and how a dealer with restrictions writes it; no member of the dealer's prices in a result; no component or instance in excess; `taxCategory` compared; the members `tariff.contentSha256` and `tariff.currency`; the basket of an acknowledgement.
+- **Corrected** (Part 3): a script is allowed in a page, and the renderer cuts the network and reads no file outside the folder of the document while it renders, a blocked request failing the check and breaking rule P2 (§2.3); a print model keeps `tariff.version` when what computes is the same (§2.2); a tariff that is not in `EUR` is refused (§7.7, rule P7); rule P7 also covers `target.sha256`, the hash of `tariff.json`; a page with no script has no `window.oqfReady` to set (§10).
+- **Corrected** (Part 4, since its first draft): the network cut while a form is rendered (§2.3), and the other corrections of [changes-0.2-0.3.md](changes-0.2-0.3.md) §7.
+- **Unchanged**: the expressions, the evaluation and its amounts, supplier agreements (but for `currency`), and conformance cases. No price changes.
 
 ---
 
@@ -248,3 +253,17 @@ A reader states the versions it accepts and MUST refuse a document whose version
 - **Independent versions**: the version of a package manifest and the version of its tariff are independent. A manifest of 0.2 (with `modules`) MAY accompany a tariff whose `oqf` is `"0.1"`, and a reader of 0.2 reads a tariff of 0.1 (the schemas of 0.2 accept both).
 - **Changed**: the version strings. The schemas of 0.2 accept `"oqf": "0.1"` and `"oqf": "0.2"`.
 - **Unchanged**: the tariff document, expressions, evaluation, results, dealer conditions, supplier agreements, conformance cases, the order and the acknowledgement.
+
+---
+
+## 8. Security
+
+A package is **untrusted data**: whoever opens it did not write it, and it may have been modified on the way. A program that reads a package, a conditions document, an agreement, an order or an acknowledgement applies the following rules.
+
+1. **No network.** Nothing in a package makes a program connect to anything. A document made from a package loads nothing from outside it (Part 3, Part 4).
+2. **Scripts.** A script of a package runs either in a sandbox that gives it only what its module declares (Part 4 §7), or in a renderer that has no network and reads no file outside the folder of the document (Part 3). A program that cannot do so refuses to run it.
+3. **Paths.** A path written in a package (in `include`, `files`, `media`, a module or an archive) is relative, uses `/`, has no `..` segment, no `\` and no drive letter, and does not start with `/`. A package has no symbolic link. A reader MUST reject a package that breaks one of these rules.
+4. **Archive.** A ZIP archive has no two entries with the same path. A reader states its limits and SHOULD accept at least 10 000 files, 200 MB once decompressed, and a depth of 100 levels (nested folders, nested JSON values, nested expressions).
+5. **JSON.** An object has no two members with the same name (RFC 7493): a reader MUST refuse such a document rather than keep one of the values, since two programs could keep different ones.
+6. **Limits.** Going over a limit is a clear error that names it, never a crash, a hang or a partial result.
+7. **Orders.** An order holds personal data: names, contacts, a delivery address, a site reference and free text, which may name an end customer. It is sent to the supplier it names and to nobody else; a program does not add it to a document or a service that the user did not ask for. An order carries none of the dealer's purchase or sale prices per item (Part 2 §2).

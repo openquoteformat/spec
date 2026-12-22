@@ -38,6 +38,11 @@
       },
       "additionalProperties": false
     },
+    "currency": {
+      "description": "Section 13.1: the ISO 4217 code of the amounts of the agreement; the currency of the tariff.",
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
     "supplier": {
       "$ref": "tariff.schema.json#/$defs/key"
     },

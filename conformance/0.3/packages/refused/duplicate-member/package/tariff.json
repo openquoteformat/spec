@@ -1,0 +1,21 @@
+{
+  "oqf": "0.3",
+  "tariff": {
+    "id": "demo_exchange",
+    "version": "2027.1",
+    "label": "Demo exchange",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "supplier": { "id": "demo", "name": "Demo Supplier (fictitious)" },
+  "discountCodes": [{ "id": "std", "label": "Standard" }],
+  "ranges": [{ "id": "doors", "label": "Doors", "products": ["door"] }],
+  "products": {
+    "door": {
+      "label": "Door",
+      "properties": [],
+      "lines": [{ "id": "base", "label": "Door", "price": "300.00", "price": "3.00", "taxCategory": "standard" }]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "action": "check-order",
+  "description": "The purchaseTotal of the order itself stays allowed (Part 2 section 2)."
+}

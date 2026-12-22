@@ -1,0 +1,25 @@
+{
+  "oqf": "0.3",
+  "tariff": {
+    "id": "demo_exchange",
+    "version": "2027.1"
+  },
+  "files": [
+    {
+      "path": "print/note.txt",
+      "sha256": "73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac"
+    },
+    {
+      "path": "tariff.json",
+      "sha256": "e84c93c6dc6dbd95b8fe1b6dcfbfc24beb7e5a4dd76f1f78e306171523900682"
+    },
+    {
+      "path": "tariff/screens.json",
+      "sha256": "f3231ea5b3200b3c93c77895b0997ed97fb4e3e1950d9af24c09e91efe1f4376"
+    },
+    {
+      "path": "translations/fr-BE.json",
+      "sha256": "c297b558dc6667e3b1841a1cacd30a930bf77f80e8c4b0fba6e2c2c89995beb2"
+    }
+  ]
+}

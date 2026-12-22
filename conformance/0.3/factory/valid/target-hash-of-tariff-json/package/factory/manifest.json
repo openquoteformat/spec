@@ -1,0 +1,188 @@
+{
+  "factory": "0.3",
+  "id": "conformance-factory",
+  "name": {
+    "en": "Conformance package of the factory module (fictitious)",
+    "fr": "Paquet de conformité du module usine (fictif)"
+  },
+  "version": "1.0.0",
+  "defaultLocale": "en",
+  "locales": [
+    "en",
+    "fr"
+  ],
+  "target": {
+    "tariff": "demo_factory",
+    "versions": ">=2026.1 <2027",
+    "sha256": "3f98d5bd65b33dd4af002ca99f7b925fedf0fd857ff729370eda0ba83300ba61"
+  },
+  "page": {
+    "size": "A4",
+    "orientation": "portrait",
+    "margin": "10mm"
+  },
+  "tables": [
+    {
+      "id": "colour_code",
+      "path": "tables/colour_code.json"
+    },
+    {
+      "id": "glass_code",
+      "path": "tables/glass_code.json"
+    },
+    {
+      "id": "lock_code",
+      "path": "tables/lock_code.json"
+    },
+    {
+      "id": "pack_code",
+      "path": "tables/pack_code.json"
+    },
+    {
+      "id": "width_class",
+      "path": "tables/width_class.json"
+    }
+  ],
+  "forms": [
+    {
+      "id": "window-reno",
+      "label": {
+        "en": "Windows, renovation order form"
+      },
+      "layout": "table",
+      "serves": {
+        "products": [
+          "win_reno"
+        ]
+      },
+      "path": "forms/window-reno/",
+      "design": "design.json",
+      "mapping": "mapping.json",
+      "page": {
+        "size": "A4",
+        "orientation": "landscape"
+      },
+      "entries": {
+        "mode": "merge-identical",
+        "perPage": 12,
+        "blank": "fill"
+      },
+      "rights": [
+        "forms.fill"
+      ]
+    },
+    {
+      "id": "door-sheet",
+      "label": {
+        "en": "Entrance door sheet"
+      },
+      "layout": "sheet",
+      "serves": {
+        "ranges": [
+          "doors"
+        ],
+        "level": "item"
+      },
+      "path": "forms/door-sheet/",
+      "design": "design.json",
+      "mapping": "mapping.json",
+      "entries": {
+        "mode": "per-unit"
+      },
+      "rights": [
+        "forms.fill"
+      ]
+    },
+    {
+      "id": "door-fanlight",
+      "label": {
+        "en": "Fanlight annex"
+      },
+      "layout": "sheet",
+      "follows": "door-sheet",
+      "when": "fanlight != 'none'",
+      "path": "forms/door-fanlight/",
+      "template": "main.liquid",
+      "mapping": "mapping.json",
+      "entries": {
+        "mode": "per-unit"
+      },
+      "rights": [
+        "forms.fill"
+      ]
+    },
+    {
+      "id": "motor-list",
+      "label": {
+        "en": "Motors"
+      },
+      "layout": "table",
+      "serves": {
+        "products": [
+          "motor_basic"
+        ],
+        "level": "instance"
+      },
+      "path": "forms/motor-list/",
+      "design": "design.json",
+      "mapping": "mapping.json",
+      "entries": {
+        "mode": "per-unit",
+        "perPage": 4,
+        "blank": "none"
+      },
+      "rights": [
+        "forms.fill"
+      ]
+    },
+    {
+      "id": "pergola-sheet",
+      "label": {
+        "en": "Large pergolas"
+      },
+      "layout": "sheet",
+      "serves": {
+        "products": [
+          "pergola"
+        ]
+      },
+      "when": "width > 5000",
+      "path": "forms/pergola-sheet/",
+      "design": "design.json",
+      "mapping": "mapping.json",
+      "entries": {
+        "mode": "per-unit"
+      },
+      "rights": [
+        "forms.fill"
+      ]
+    }
+  ],
+  "output": {
+    "documents": "one"
+  },
+  "rights": [
+    "forms.fill",
+    "plan.route",
+    "plan.fill"
+  ],
+  "scripts": [
+    {
+      "id": "dispatcher",
+      "role": "dispatcher",
+      "path": "scripts/dispatch.js",
+      "rights": [
+        "plan.route"
+      ]
+    },
+    {
+      "id": "door_fill",
+      "role": "form",
+      "form": "door-sheet",
+      "path": "scripts/door.js",
+      "rights": [
+        "plan.fill"
+      ]
+    }
+  ]
+}

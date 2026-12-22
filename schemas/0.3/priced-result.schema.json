@@ -1,0 +1,345 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openquoteformat.github.io/spec/schemas/0.3/priced-result.schema.json",
+  "title": "OpenQuote Format 0.3 - priced result",
+  "description": "Sections 13, 13.1, 13.3 and 13.4: a result obtained with dealer conditions, their restrictions and supplier agreements. It has the members of result.schema.json and those that these add. A basket is #/$defs/basketResult.",
+  "type": "object",
+  "properties": {
+    "oqf": {"$ref": "result.schema.json#/properties/oqf"},
+    "tariff": {"$ref": "result.schema.json#/properties/tariff"},
+    "currency": {"$ref": "result.schema.json#/properties/currency"},
+    "product": {"$ref": "result.schema.json#/properties/product"},
+    "stage": {"$ref": "result.schema.json#/properties/stage"},
+    "quantity": {"$ref": "result.schema.json#/properties/quantity"},
+    "status": {"$ref": "result.schema.json#/properties/status"},
+    "properties": {"type": "array", "items": {"$ref": "#/$defs/property"}},
+    "components": {"type": "array", "items": {"$ref": "#/$defs/component"}},
+    "messages": {"type": "array", "items": {"$ref": "#/$defs/message"}},
+    "lines": {"type": "array", "items": {"$ref": "#/$defs/line"}},
+    "unitTotal": {"$ref": "result.schema.json#/properties/unitTotal"},
+    "total": {"$ref": "result.schema.json#/properties/total"},
+    "eco": {"$ref": "result.schema.json#/properties/eco"},
+    "steps": {"$ref": "result.schema.json#/properties/steps"},
+    "measures": {"$ref": "result.schema.json#/properties/measures"},
+    "performances": {"$ref": "result.schema.json#/properties/performances"},
+    "certifications": {"$ref": "result.schema.json#/properties/certifications"},
+    "orderCode": {"$ref": "result.schema.json#/properties/orderCode"},
+    "visual": {"$ref": "result.schema.json#/properties/visual"},
+    "ignored": {"$ref": "result.schema.json#/properties/ignored"},
+    "rejected": {"$ref": "result.schema.json#/properties/rejected"},
+    "market": {"$ref": "result.schema.json#/properties/market"},
+    "hidden": {"$ref": "result.schema.json#/properties/hidden"},
+    "purchaseUnitTotal": {"anyOf": [{"$ref": "tariff.schema.json#/$defs/decimalString"}, {"type": "null"}]},
+    "purchaseTotal": {"anyOf": [{"$ref": "tariff.schema.json#/$defs/decimalString"}, {"type": "null"}]},
+    "saleUnitTotal": {"anyOf": [{"$ref": "tariff.schema.json#/$defs/decimalString"}, {"type": "null"}]},
+    "saleTotal": {"anyOf": [{"$ref": "tariff.schema.json#/$defs/decimalString"}, {"type": "null"}]},
+    "purchaseByLayer": {"type": "array", "items": {"$ref": "#/$defs/purchaseByLayer"}, "minItems": 1},
+    "agreements": {"type": "array", "items": {"$ref": "#/$defs/agreement"}}
+  },
+  "required": [
+    "oqf",
+    "tariff",
+    "product",
+    "stage",
+    "quantity",
+    "status",
+    "properties",
+    "components",
+    "messages",
+    "lines",
+    "unitTotal",
+    "total",
+    "ignored",
+    "rejected"
+  ],
+  "patternProperties": {"^x-": {}},
+  "additionalProperties": false,
+  "dependentRequired": {
+    "purchaseUnitTotal": ["purchaseTotal", "saleUnitTotal", "saleTotal"],
+    "purchaseTotal": ["purchaseUnitTotal", "saleUnitTotal", "saleTotal"],
+    "saleUnitTotal": ["purchaseUnitTotal", "purchaseTotal", "saleTotal"],
+    "saleTotal": ["purchaseUnitTotal", "purchaseTotal", "saleUnitTotal"]
+  },
+  "$defs": {
+    "instance": {
+      "type": "object",
+      "properties": {
+        "product": {"$ref": "result.schema.json#/$defs/instance/properties/product"},
+        "stage": {"$ref": "result.schema.json#/$defs/instance/properties/stage"},
+        "quantity": {"$ref": "result.schema.json#/$defs/instance/properties/quantity"},
+        "status": {"$ref": "result.schema.json#/$defs/instance/properties/status"},
+        "properties": {"type": "array", "items": {"$ref": "#/$defs/property"}},
+        "components": {"type": "array", "items": {"$ref": "#/$defs/component"}},
+        "messages": {"type": "array", "items": {"$ref": "#/$defs/message"}},
+        "lines": {"type": "array", "items": {"$ref": "#/$defs/line"}},
+        "unitTotal": {"$ref": "result.schema.json#/$defs/instance/properties/unitTotal"},
+        "total": {"$ref": "result.schema.json#/$defs/instance/properties/total"},
+        "eco": {"$ref": "result.schema.json#/$defs/instance/properties/eco"},
+        "steps": {"$ref": "result.schema.json#/$defs/instance/properties/steps"},
+        "measures": {"$ref": "result.schema.json#/$defs/instance/properties/measures"},
+        "performances": {"$ref": "result.schema.json#/$defs/instance/properties/performances"},
+        "certifications": {"$ref": "result.schema.json#/$defs/instance/properties/certifications"},
+        "orderCode": {"$ref": "result.schema.json#/$defs/instance/properties/orderCode"},
+        "visual": {"$ref": "result.schema.json#/$defs/instance/properties/visual"},
+        "ignored": {"$ref": "result.schema.json#/$defs/instance/properties/ignored"},
+        "rejected": {"$ref": "result.schema.json#/$defs/instance/properties/rejected"},
+        "hidden": {"$ref": "result.schema.json#/$defs/instance/properties/hidden"},
+        "purchaseUnitTotal": {"anyOf": [{"$ref": "tariff.schema.json#/$defs/decimalString"}, {"type": "null"}]},
+        "purchaseTotal": {"anyOf": [{"$ref": "tariff.schema.json#/$defs/decimalString"}, {"type": "null"}]},
+        "saleUnitTotal": {"anyOf": [{"$ref": "tariff.schema.json#/$defs/decimalString"}, {"type": "null"}]},
+        "saleTotal": {"anyOf": [{"$ref": "tariff.schema.json#/$defs/decimalString"}, {"type": "null"}]},
+        "purchaseByLayer": {"type": "array", "items": {"$ref": "#/$defs/purchaseByLayer"}, "minItems": 1}
+      },
+      "required": ["product", "stage", "quantity", "status", "properties", "components", "messages", "lines", "unitTotal", "total", "ignored", "rejected"],
+      "patternProperties": {"^x-": {}},
+      "additionalProperties": false,
+      "dependentRequired": {
+        "purchaseUnitTotal": ["purchaseTotal", "saleUnitTotal", "saleTotal"],
+        "purchaseTotal": ["purchaseUnitTotal", "saleUnitTotal", "saleTotal"],
+        "saleUnitTotal": ["purchaseUnitTotal", "purchaseTotal", "saleTotal"],
+        "saleTotal": ["purchaseUnitTotal", "purchaseTotal", "saleUnitTotal"]
+      }
+    },
+    "basketResult": {
+      "type": "object",
+      "properties": {
+        "oqf": {"$ref": "result.schema.json#/$defs/basketResult/properties/oqf"},
+        "tariff": {"$ref": "result.schema.json#/$defs/basketResult/properties/tariff"},
+        "currency": {"$ref": "result.schema.json#/$defs/basketResult/properties/currency"},
+        "market": {"$ref": "result.schema.json#/$defs/basketResult/properties/market"},
+        "status": {"$ref": "result.schema.json#/$defs/basketResult/properties/status"},
+        "items": {"type": "array", "items": {"$ref": "#"}},
+        "messages": {"type": "array", "items": {"$ref": "#/$defs/message"}},
+        "lines": {"type": "array", "items": {"$ref": "#/$defs/basketLine"}},
+        "itemsTotal": {"$ref": "result.schema.json#/$defs/basketResult/properties/itemsTotal"},
+        "total": {"$ref": "result.schema.json#/$defs/basketResult/properties/total"},
+        "purchaseTotal": {"anyOf": [{"$ref": "tariff.schema.json#/$defs/decimalString"}, {"type": "null"}]},
+        "saleTotal": {"anyOf": [{"$ref": "tariff.schema.json#/$defs/decimalString"}, {"type": "null"}]},
+        "purchaseByLayer": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "layer": {"enum": ["supplier", "program", "dealer"]},
+              "id": {"$ref": "tariff.schema.json#/$defs/key"},
+              "purchaseTotal": {"anyOf": [{"$ref": "tariff.schema.json#/$defs/decimalString"}, {"type": "null"}]}
+            },
+            "required": ["layer", "purchaseTotal"],
+            "patternProperties": {"^x-": {}},
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "agreements": {"type": "array", "items": {"$ref": "#/$defs/agreement"}}
+      },
+      "required": ["oqf", "tariff", "status", "items", "messages", "lines", "itemsTotal", "total"],
+      "patternProperties": {"^x-": {}},
+      "additionalProperties": false,
+      "dependentRequired": {"purchaseTotal": ["saleTotal"], "saleTotal": ["purchaseTotal"]}
+    },
+    "component": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref": "result.schema.json#/properties/components/items/properties/id"},
+        "instances": {"type": "array", "items": {"$ref": "#/$defs/instance"}},
+        "of": {"$ref": "result.schema.json#/properties/components/items/properties/of"},
+        "position": {"$ref": "result.schema.json#/properties/components/items/properties/position"},
+        "assembly": {"$ref": "result.schema.json#/properties/components/items/properties/assembly"}
+      },
+      "required": ["id", "instances"],
+      "patternProperties": {"^x-": {}},
+      "additionalProperties": false
+    },
+    "property": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref": "result.schema.json#/properties/properties/items/properties/id"},
+        "visible": {"$ref": "result.schema.json#/properties/properties/items/properties/visible"},
+        "value": {"$ref": "result.schema.json#/properties/properties/items/properties/value"},
+        "origin": {"$ref": "result.schema.json#/properties/properties/items/properties/origin"},
+        "allowed": {"$ref": "result.schema.json#/properties/properties/items/properties/allowed"},
+        "restrictions": {"type": "array", "items": {"$ref": "#/$defs/restriction"}, "minItems": 1}
+      },
+      "required": ["id", "visible", "value", "origin"],
+      "patternProperties": {"^x-": {}},
+      "additionalProperties": false
+    },
+    "message": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "rule",
+            "required",
+            "out-of-range",
+            "binding-rejected",
+            "component-count",
+            "price-unavailable",
+            "price-on-request",
+            "unstable",
+            "not-sold-in-market",
+            "market-warning",
+            "restricted"
+          ]
+        },
+        "rule": {"$ref": "result.schema.json#/properties/messages/items/properties/rule"},
+        "severity": {"$ref": "result.schema.json#/properties/messages/items/properties/severity"},
+        "on": {"$ref": "result.schema.json#/properties/messages/items/properties/on"},
+        "instances": {"$ref": "result.schema.json#/properties/messages/items/properties/instances"},
+        "text": {"$ref": "result.schema.json#/properties/messages/items/properties/text"},
+        "showOnQuote": {"$ref": "result.schema.json#/properties/messages/items/properties/showOnQuote"},
+        "restriction": {"$ref": "tariff.schema.json#/$defs/key"},
+        "mode": {"enum": ["hide", "block", "warn"]},
+        "by": {"enum": ["supplier", "program", "dealer"]},
+        "reason": {"$ref": "tariff.schema.json#/$defs/key"}
+      },
+      "required": ["code", "severity"],
+      "patternProperties": {"^x-": {}},
+      "additionalProperties": false,
+      "if": {"type": "object", "properties": {"code": {"const": "rule"}}, "required": ["code"]},
+      "then": {"type": "object", "properties": {"rule": true, "text": true}, "required": ["rule", "text"]},
+      "else": {"type": "object", "properties": {"rule": false, "showOnQuote": false}}
+    },
+    "restriction": {
+      "type": "object",
+      "properties": {
+        "value": {"type": "string"},
+        "restriction": {"$ref": "tariff.schema.json#/$defs/key"},
+        "mode": {"enum": ["hide", "block", "warn"]},
+        "by": {"enum": ["supplier", "program", "dealer"]},
+        "reason": {"$ref": "tariff.schema.json#/$defs/key"},
+        "text": {"type": "string"}
+      },
+      "required": ["restriction", "mode", "by"],
+      "patternProperties": {"^x-": {}},
+      "additionalProperties": false
+    },
+    "line": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref": "result.schema.json#/properties/lines/items/properties/id"},
+        "kind": {"$ref": "result.schema.json#/properties/lines/items/properties/kind"},
+        "label": {"$ref": "result.schema.json#/properties/lines/items/properties/label"},
+        "amount": {"$ref": "result.schema.json#/properties/lines/items/properties/amount"},
+        "discountCode": {"$ref": "result.schema.json#/properties/lines/items/properties/discountCode"},
+        "visibility": {"$ref": "result.schema.json#/properties/lines/items/properties/visibility"},
+        "net": {"$ref": "result.schema.json#/properties/lines/items/properties/net"},
+        "scheme": {"$ref": "result.schema.json#/properties/lines/items/properties/scheme"},
+        "taxCategory": {"$ref": "result.schema.json#/properties/lines/items/properties/taxCategory"},
+        "purchase": {"$ref": "tariff.schema.json#/$defs/decimalString"},
+        "sale": {"$ref": "tariff.schema.json#/$defs/decimalString"},
+        "layers": {"type": "array", "items": {"$ref": "#/$defs/layer"}, "minItems": 1},
+        "benefits": {"type": "array", "items": {"$ref": "#/$defs/benefit"}, "minItems": 1}
+      },
+      "required": ["id", "kind", "amount", "discountCode", "visibility"],
+      "patternProperties": {"^x-": {}},
+      "additionalProperties": false
+    },
+    "basketLine": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref": "result.schema.json#/$defs/basketResult/properties/lines/items/properties/id"},
+        "kind": {"$ref": "result.schema.json#/$defs/basketResult/properties/lines/items/properties/kind"},
+        "label": {"$ref": "result.schema.json#/$defs/basketResult/properties/lines/items/properties/label"},
+        "amount": {"$ref": "result.schema.json#/$defs/basketResult/properties/lines/items/properties/amount"},
+        "discountCode": {"$ref": "result.schema.json#/$defs/basketResult/properties/lines/items/properties/discountCode"},
+        "visibility": {"$ref": "result.schema.json#/$defs/basketResult/properties/lines/items/properties/visibility"},
+        "net": {"$ref": "result.schema.json#/$defs/basketResult/properties/lines/items/properties/net"},
+        "taxCategory": {"$ref": "result.schema.json#/$defs/basketResult/properties/lines/items/properties/taxCategory"},
+        "purchase": {"$ref": "tariff.schema.json#/$defs/decimalString"},
+        "sale": {"$ref": "tariff.schema.json#/$defs/decimalString"},
+        "layers": {"type": "array", "items": {"$ref": "#/$defs/layer"}, "minItems": 1},
+        "benefits": {"type": "array", "items": {"$ref": "#/$defs/benefit"}, "minItems": 1}
+      },
+      "required": ["id", "kind", "amount", "discountCode", "visibility"],
+      "patternProperties": {"^x-": {}},
+      "additionalProperties": false
+    },
+    "layer": {
+      "type": "object",
+      "properties": {
+        "layer": {"enum": ["supplier", "program", "dealer"]},
+        "id": {"$ref": "tariff.schema.json#/$defs/key"},
+        "code": {"type": "string", "minLength": 1},
+        "discounts": {"type": "array", "items": {"$ref": "tariff.schema.json#/$defs/decimalString"}},
+        "coefficient": {"$ref": "tariff.schema.json#/$defs/decimalString"},
+        "purchase": {"$ref": "tariff.schema.json#/$defs/decimalString"}
+      },
+      "required": ["layer", "discounts", "purchase"],
+      "patternProperties": {"^x-": {}},
+      "additionalProperties": false
+    },
+    "purchaseByLayer": {
+      "type": "object",
+      "properties": {
+        "layer": {"enum": ["supplier", "program", "dealer"]},
+        "id": {"$ref": "tariff.schema.json#/$defs/key"},
+        "purchaseUnitTotal": {"anyOf": [{"$ref": "tariff.schema.json#/$defs/decimalString"}, {"type": "null"}]},
+        "purchaseTotal": {"anyOf": [{"$ref": "tariff.schema.json#/$defs/decimalString"}, {"type": "null"}]}
+      },
+      "required": ["layer", "purchaseUnitTotal", "purchaseTotal"],
+      "patternProperties": {"^x-": {}},
+      "additionalProperties": false
+    },
+    "benefit": {
+      "type": "object",
+      "properties": {
+        "agreement": {"$ref": "tariff.schema.json#/$defs/key"},
+        "advantage": {"$ref": "tariff.schema.json#/$defs/key"},
+        "label": {"type": "string"},
+        "effect": {"enum": ["discount", "netPrice", "waive", "amountOff", "message"]},
+        "value": {"type": ["string", "number", "boolean", "array"]},
+        "visibility": {"enum": ["dealer", "customer"]},
+        "status": {"enum": ["applied", "refused"]},
+        "reason": {"type": "string", "minLength": 1},
+        "by": {"$ref": "#/$defs/advantageRef"},
+        "purchaseBefore": {"$ref": "tariff.schema.json#/$defs/decimalString"},
+        "purchaseAfter": {"$ref": "tariff.schema.json#/$defs/decimalString"}
+      },
+      "required": ["agreement", "advantage", "effect", "value", "visibility", "status"],
+      "patternProperties": {"^x-": {}},
+      "additionalProperties": false
+    },
+    "advantageRef": {
+      "type": "object",
+      "properties": {"agreement": {"$ref": "tariff.schema.json#/$defs/key"}, "advantage": {"$ref": "tariff.schema.json#/$defs/key"}},
+      "required": ["agreement", "advantage"],
+      "patternProperties": {"^x-": {}},
+      "additionalProperties": false
+    },
+    "agreement": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref": "tariff.schema.json#/$defs/key"},
+        "version": {"type": "string", "minLength": 1, "maxLength": 32},
+        "appliedOn": {"$ref": "tariff.schema.json#/$defs/isoDate"},
+        "status": {"enum": ["active", "inactive"]},
+        "reason": {"type": "string", "minLength": 1},
+        "applied": {"type": "array", "items": {"$ref": "tariff.schema.json#/$defs/key"}},
+        "refused": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {"advantage": {"$ref": "tariff.schema.json#/$defs/key"}, "reason": {"type": "string", "minLength": 1}},
+            "required": ["advantage", "reason"],
+            "patternProperties": {"^x-": {}},
+            "additionalProperties": false
+          }
+        },
+        "inactive": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {"advantage": {"$ref": "tariff.schema.json#/$defs/key"}, "reason": {"type": "string", "minLength": 1}},
+            "required": ["advantage", "reason"],
+            "patternProperties": {"^x-": {}},
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["id", "version", "status", "applied", "refused", "inactive"],
+      "patternProperties": {"^x-": {}},
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "action": "load",
+  "description": "In 0.3 a file that is not listed refuses the package (Part 1 section 1.1).",
+  "names": "media/extra.txt"
+}

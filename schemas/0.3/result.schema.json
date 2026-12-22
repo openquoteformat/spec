@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://openquoteformat.github.io/spec/schemas/0.3/result.schema.json",
   "title": "OpenQuote Format 0.3 - result (configured item)",
-  "description": "Section 12. A result is a configured item; component instances are complete results without oqf and tariff.",
+  "description": "Section 12. The result of a tariff alone (the one an order carries): a result with dealer conditions, restrictions or agreements is described by priced-result.schema.json. A result is a configured item; component instances are complete results without oqf and tariff.",
   "type": "object",
   "properties": {
     "oqf": {
@@ -26,6 +26,11 @@
         "^x-": {}
       },
       "additionalProperties": false
+    },
+    "currency": {
+      "description": "Section 12: the ISO 4217 code of the amounts; written for a tariff of 0.3.",
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
     },
     "product": {
       "$ref": "tariff.schema.json#/$defs/identifier"
@@ -74,48 +79,6 @@
             "items": {
               "$ref": "tariff.schema.json#/$defs/valueId"
             }
-          },
-          "restrictions": {
-            "type": "array",
-            "description": "Section 13.3: the property itself (no `value`) or its values greyed out (`block`) or flagged (`warn`) by the restrictions of the dealer conditions.",
-            "items": {
-              "type": "object",
-              "properties": {
-                "value": {
-                  "type": "string"
-                },
-                "restriction": {
-                  "$ref": "tariff.schema.json#/$defs/key"
-                },
-                "mode": {
-                  "enum": [
-                    "hide",
-                    "block",
-                    "warn"
-                  ]
-                },
-                "by": {
-                  "enum": [
-                    "supplier",
-                    "program",
-                    "dealer"
-                  ]
-                },
-                "reason": {
-                  "$ref": "tariff.schema.json#/$defs/key"
-                },
-                "text": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "restriction",
-                "mode",
-                "by"
-              ],
-              "additionalProperties": false
-            },
-            "minItems": 1
           }
         },
         "required": [
@@ -183,8 +146,7 @@
               "price-on-request",
               "unstable",
               "not-sold-in-market",
-              "market-warning",
-              "restricted"
+              "market-warning"
             ]
           },
           "rule": {
@@ -220,26 +182,6 @@
           },
           "showOnQuote": {
             "type": "boolean"
-          },
-          "restriction": {
-            "$ref": "tariff.schema.json#/$defs/key"
-          },
-          "mode": {
-            "enum": [
-              "hide",
-              "block",
-              "warn"
-            ]
-          },
-          "by": {
-            "enum": [
-              "supplier",
-              "program",
-              "dealer"
-            ]
-          },
-          "reason": {
-            "$ref": "tariff.schema.json#/$defs/key"
           }
         },
         "required": [
@@ -658,48 +600,6 @@
                 "items": {
                   "$ref": "tariff.schema.json#/$defs/valueId"
                 }
-              },
-              "restrictions": {
-                "type": "array",
-                "description": "Section 13.3: the property itself (no `value`) or its values greyed out (`block`) or flagged (`warn`) by the restrictions of the dealer conditions.",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "value": {
-                      "type": "string"
-                    },
-                    "restriction": {
-                      "$ref": "tariff.schema.json#/$defs/key"
-                    },
-                    "mode": {
-                      "enum": [
-                        "hide",
-                        "block",
-                        "warn"
-                      ]
-                    },
-                    "by": {
-                      "enum": [
-                        "supplier",
-                        "program",
-                        "dealer"
-                      ]
-                    },
-                    "reason": {
-                      "$ref": "tariff.schema.json#/$defs/key"
-                    },
-                    "text": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "restriction",
-                    "mode",
-                    "by"
-                  ],
-                  "additionalProperties": false
-                },
-                "minItems": 1
               }
             },
             "required": [
@@ -767,8 +667,7 @@
                   "price-on-request",
                   "unstable",
                   "not-sold-in-market",
-                  "market-warning",
-                  "restricted"
+                  "market-warning"
                 ]
               },
               "rule": {
@@ -804,26 +703,6 @@
               },
               "showOnQuote": {
                 "type": "boolean"
-              },
-              "restriction": {
-                "$ref": "tariff.schema.json#/$defs/key"
-              },
-              "mode": {
-                "enum": [
-                  "hide",
-                  "block",
-                  "warn"
-                ]
-              },
-              "by": {
-                "enum": [
-                  "supplier",
-                  "program",
-                  "dealer"
-                ]
-              },
-              "reason": {
-                "$ref": "tariff.schema.json#/$defs/key"
               }
             },
             "required": [
@@ -1211,7 +1090,12 @@
           },
           "additionalProperties": false
         },
-        "market": {
+        "currency": {
+            "description": "Section 12: the ISO 4217 code of the amounts; written for a tariff of 0.3.",
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "market": {
           "$ref": "tariff.schema.json#/$defs/countryCode"
         },
         "status": {
@@ -1243,8 +1127,7 @@
                   "price-on-request",
                   "unstable",
                   "not-sold-in-market",
-                  "market-warning",
-                  "restricted"
+                  "market-warning"
                 ]
               },
               "rule": {
@@ -1280,26 +1163,6 @@
               },
               "showOnQuote": {
                 "type": "boolean"
-              },
-              "restriction": {
-                "$ref": "tariff.schema.json#/$defs/key"
-              },
-              "mode": {
-                "enum": [
-                  "hide",
-                  "block",
-                  "warn"
-                ]
-              },
-              "by": {
-                "enum": [
-                  "supplier",
-                  "program",
-                  "dealer"
-                ]
-              },
-              "reason": {
-                "$ref": "tariff.schema.json#/$defs/key"
               }
             },
             "required": [

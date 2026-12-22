@@ -4,6 +4,7 @@
     "id": "demo_office", "version": "2026.1",
     "label": { "en": "Demo office furniture 2026 (fictitious supplier, fictitious prices)", "fr": "Démo mobilier de bureau 2026 (fournisseur fictif, prix fictifs)" },
     "currency": "EUR", "defaultLanguage": "en", "languages": ["en", "fr"],
+    "translations": { "fr": "translations/fr.json" },
     "defaultDiscountCode": "desk"
   },
   "supplier": { "id": "demo", "name": "Demo Office (fictitious)" },

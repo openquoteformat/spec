@@ -1,0 +1,22 @@
+{
+  "oqf": "0.3",
+  "supplier": "demo",
+  "codes": {
+    "*": {
+      "discounts": [
+        "30"
+      ],
+      "coefficient": "2"
+    }
+  },
+  "restrictions": [
+    {
+      "id": "no-grey",
+      "target": {
+        "property": "color",
+        "value": "grey"
+      },
+      "mode": "block"
+    }
+  ]
+}

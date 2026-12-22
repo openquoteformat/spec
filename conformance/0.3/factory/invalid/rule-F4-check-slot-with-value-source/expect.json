@@ -1,0 +1,5 @@
+{
+  "rule": "F4",
+  "mode": "validate",
+  "why": "The slot has_fanlight of door-sheet is of type check and has a value source: a check slot has a check source and no other."
+}

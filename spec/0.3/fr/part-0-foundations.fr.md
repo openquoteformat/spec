@@ -4,7 +4,7 @@ Statut : **brouillon de travail 0.3**. Ce fichier est la **traduction française
 
 Cette partie donne ce sur quoi les autres s'appuient : les documents auxquels elles renvoient, le sens des mots qu'elles emploient, et ce que veut dire « être conforme ».
 
-Sommaire : 1 Parties · 2 Références normatives · 3 Termes et définitions · 4 Conformité · 5 Versions · 6 Changements depuis la 0.2 · 7 Changements antérieurs (0.1 vers 0.2)
+Sommaire : 1 Parties · 2 Références normatives · 3 Termes et définitions · 4 Conformité · 5 Versions · 6 Changements depuis la 0.2 · 7 Changements antérieurs (0.1 vers 0.2) · 8 Sécurité
 
 ---
 
@@ -29,6 +29,7 @@ Les profils (`profiles/`) et les guides (`guides/`) ne sont pas normatifs.
 |---|---|
 | RFC 2119, *Key words for use in RFCs to Indicate Requirement Levels* | DOIT, NE DOIT PAS, DEVRAIT, PEUT |
 | RFC 8259, *The JavaScript Object Notation (JSON) Data Interchange Format* | tous les documents |
+| RFC 7493, *The I-JSON Message Format* | pas deux membres du même nom dans un objet (§8) |
 | RFC 3629, *UTF-8, a transformation format of ISO 10646* | l'encodage de tous les documents |
 | JSON Schema, draft 2020-12 | les schémas de `schemas/0.3/` |
 | Le standard Unicode | points de code, ordre des textes, correspondance simple de casse |
@@ -216,13 +217,13 @@ La version de la spécification s'écrit `majeure.mineure` dans le membre `oqf` 
 - Un changement de version **majeure** peut casser la compatibilité.
 - Avant `1.0`, toute version peut casser la compatibilité. La `0.2` a été faite pour être un sur-ensemble de la `0.1` (§7), et la `0.3` est un sur-ensemble de la `0.2` : tout document `0.2` est valide en `0.3` une fois son membre `oqf` changé (§6), mais cela n'est pas promis pour les versions suivantes.
 
-Un lecteur indique les versions qu'il accepte et DOIT refuser un document dont il n'accepte pas la version.
+Un lecteur indique les versions qu'il accepte et DOIT refuser un document dont il n'accepte pas la version. Un lecteur de la 0.3 accepte `0.1`, `0.2` et `0.3` pour chaque document qu'il lit (tarif, manifeste de paquet, conditions du revendeur, accord particulier, catalogue de traduction, commande) et refuse toute autre version, `0.4` comprise. Les documents lus ensemble n'ont pas à être de la même version.
 
 ---
 
 ## 6. Changements depuis la 0.2
 
-La 0.3 est la 0.2 plus un module facultatif, la partie 4 (usine). Rien dans les parties 1, 2 et 3 ne change, sauf ce qui est listé ici (et les nouvelles lignes des §1 à §4 de cette partie) ; un programme qui met en œuvre la 0.2 et ignore `factory/` met en œuvre la 0.3. La liste complète, avec les nouveaux membres et documents, est dans [changes-0.2-0.3.fr.md](changes-0.2-0.3.fr.md).
+La 0.3 est la 0.2 plus un module facultatif, la partie 4 (usine), et les corrections ci-dessous. Rien dans les parties 1, 2 et 3 ne change, sauf ce qui est listé ici (et les nouvelles lignes des §1 à §4 de cette partie). Un programme de la 0.2 refuse un document marqué `"oqf": "0.3"`. La liste complète, avec les nouveaux membres et documents, est dans [changes-0.2-0.3.fr.md](changes-0.2-0.3.fr.md).
 
 - **Ajouté** : la partie 4 (usine) : le module `factory`, son dossier `factory/`, le plan de remplissage, le planificateur d'usine et le moteur de rendu d'usine, et les règles F1 à F14.
 - **Ajouté** : les classes du §4.1 (module d'usine, plan de remplissage) et du §4.2 (planificateur d'usine, moteur de rendu d'usine).
@@ -230,7 +231,11 @@ La 0.3 est la 0.2 plus un module facultatif, la partie 4 (usine). Rien dans les 
 - **Réservé** : dans le manifeste du module d'usine, les noms que la partie 4 garde sans les définir : `group`, `send`, `writers` et le rôle de script `item`.
 - **Changé** : chemins et identifiants : la spécification est dans `spec/0.3/`, la partie 1 est `oqf-0.3.fr.md`, les schémas sont dans `schemas/0.3/`, et les suites de conformité des modules sont dans `conformance/0.3/`.
 - **Changé** : les chaînes de version. Les schémas de la 0.3 acceptent `"oqf": "0.1"`, `"oqf": "0.2"` et `"oqf": "0.3"`.
-- **Inchangé** : le document de tarif, les expressions, le calcul, les résultats, les conditions du revendeur, les accords particuliers, les cas de conformité, la commande et l'accusé de réception, et le module d'impression (partie 3 et annexe A, hors la catégorie d'usine de l'annexe A que la partie 4 ajoute).
+- **Corrigé** (partie 1) : les règles de sécurité d'un paquet (§8 de cette partie, partie 1 §1.1) : un fichier non listé fait refuser un paquet de la 0.3 et les liens symboliques sont refusés ; les bornes d'une remise et d'un coefficient des conditions du revendeur (partie 1 §13) ; le contrôle de `modules` pour la 0.3 (partie 1 §1.1) ; le schéma d'un résultat chiffré (`priced-result.schema.json`) ; le membre `currency` d'un résultat et d'un accord.
+- **Corrigé** (partie 2) : ce qu'est le `result` d'une commande et comment un revendeur qui a des restrictions l'écrit ; aucun membre des prix du revendeur dans un résultat ; aucun composant ni exemplaire en trop ; `taxCategory` comparé ; les membres `tariff.contentSha256` et `tariff.currency` ; le panier d'un accusé de réception.
+- **Corrigé** (partie 3) : un script est permis dans une page, et le moteur de rendu coupe le réseau et ne lit aucun fichier hors du dossier du document pendant qu'il rend, une demande bloquée faisant échouer le contrôle et enfreignant la règle P2 (§2.3) ; un modèle d'impression garde `tariff.version` quand ce qui calcule est le même (§2.2) ; un tarif qui n'est pas en `EUR` est refusé (§7.7, règle P7) ; la règle P7 couvre aussi `target.sha256`, l'empreinte de `tariff.json` ; une page sans script n'a pas de `window.oqfReady` à poser (§10).
+- **Corrigé** (partie 4, depuis son premier brouillon) : la coupure du réseau pendant qu'un bon est rendu (§2.3), et les autres corrections de [changes-0.2-0.3.fr.md](changes-0.2-0.3.fr.md) §7.
+- **Inchangé** : les expressions, le calcul et ses montants, les accords particuliers (sauf `currency`) et les cas de conformité. Aucun prix ne change.
 
 ---
 
@@ -248,3 +253,17 @@ La 0.2 est la 0.1 plus un module facultatif. Rien dans les parties 0, 1 et 2 ne 
 - **Versions indépendantes** : la version du manifeste d'un paquet et celle de son tarif sont indépendantes. Un manifeste de la 0.2 (avec `modules`) PEUT accompagner un tarif dont `oqf` vaut `"0.1"`, et un lecteur de la 0.2 lit un tarif de la 0.1 (les schémas de la 0.2 acceptent les deux).
 - **Changé** : les chaînes de version. Les schémas de la 0.2 acceptent `"oqf": "0.1"` et `"oqf": "0.2"`.
 - **Inchangé** : le document de tarif, les expressions, le calcul, les résultats, les conditions du revendeur, les accords particuliers, les cas de conformité, la commande et l'accusé de réception.
+
+---
+
+## 8. Sécurité
+
+Un paquet est une **donnée non sûre** : celui qui l'ouvre ne l'a pas écrit, et il a pu être modifié en route. Un programme qui lit un paquet, un document de conditions, un accord, une commande ou un accusé de réception applique les règles suivantes.
+
+1. **Pas de réseau.** Rien dans un paquet ne fait qu'un programme se connecte à quoi que ce soit. Un document fait à partir d'un paquet ne charge rien hors de lui (partie 3, partie 4).
+2. **Scripts.** Un script d'un paquet s'exécute soit dans un bac à sable qui ne lui donne que ce que son module déclare (partie 4 §7), soit dans un moteur de rendu qui n'a pas de réseau et ne lit aucun fichier hors du dossier du document (partie 3). Un programme qui ne peut pas le faire refuse de l'exécuter.
+3. **Chemins.** Un chemin écrit dans un paquet (dans `include`, `files`, `media`, un module ou une archive) est relatif, utilise `/`, n'a aucun segment `..`, aucun `\` ni lettre de lecteur, et ne commence pas par `/`. Un paquet n'a pas de lien symbolique. Un lecteur DOIT rejeter un paquet qui enfreint l'une de ces règles.
+4. **Archive.** Une archive ZIP n'a pas deux entrées de même chemin. Un lecteur annonce ses limites et DEVRAIT accepter au moins 10 000 fichiers, 200 Mo une fois décompressés et une profondeur de 100 niveaux (dossiers imbriqués, valeurs JSON imbriquées, expressions imbriquées).
+5. **JSON.** Un objet n'a pas deux membres du même nom (RFC 7493) : un lecteur DOIT refuser un tel document plutôt que de garder l'une des valeurs, car deux programmes pourraient en garder des différentes.
+6. **Limites.** Un dépassement de limite est une erreur claire qui la nomme, jamais un arrêt brutal, un blocage ou un résultat partiel.
+7. **Commandes.** Une commande contient des données personnelles : noms, contacts, une adresse de livraison, une référence de chantier et du texte libre, qui peuvent nommer un client final. Elle est envoyée au fournisseur qu'elle nomme et à personne d'autre ; un programme ne l'ajoute pas à un document ou à un service que l'utilisateur n'a pas demandé. Une commande ne porte aucun des prix d'achat ou de vente du revendeur par article (partie 2 §2).

@@ -1,0 +1,13 @@
+{
+  "oqf": "0.3",
+  "tariff": {
+    "id": "demo_exchange",
+    "version": "2027.1"
+  },
+  "files": [
+    {
+      "path": "tariff.json",
+      "sha256": "3c9a94c1e19b9ec93b86627fae80961fced484dc471961e4f3033313ba77db15"
+    }
+  ]
+}

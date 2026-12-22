@@ -1,0 +1,23 @@
+{
+  "oqf": "0.3",
+  "supplier": "demo",
+  "codes": {
+    "*": {
+      "discounts": [
+        "30"
+      ],
+      "coefficient": "2"
+    }
+  },
+  "restrictions": [
+    {
+      "id": "no-crank",
+      "target": {
+        "product": "screen_zip",
+        "property": "drive",
+        "value": "crank"
+      },
+      "mode": "block"
+    }
+  ]
+}

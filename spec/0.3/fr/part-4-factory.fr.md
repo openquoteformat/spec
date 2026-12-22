@@ -33,7 +33,7 @@ Elle ne définit pas de moteur de PDF (partie 3 §8.6), ni la façon dont un pro
 2. **Le lecteur ignore `factory/`.** Un paquet sans `factory/`, ou avec un `factory/` qu'un lecteur ne connaît pas, se chiffre exactement de la même façon. Un module NE DOIT PAS changer le résultat d'une évaluation (partie 0 §4.5).
 3. **Le plan est la source unique.** Le chemin est *commande et paquet → plan → HTML → PDF*. Tout ce qui est écrit sur un bon est d'abord dans le plan ; un gabarit dessine le plan, ne calcule rien et ne teste rien sur la commande.
 4. **Aider, pas décider.** Rien ne bloque. Une valeur que le plan ne sait pas donner est laissée vide et **signalée** ; chaque champ reste modifiable à la main. Le bon ne dit pas si une commande est valide : cela reste au tarif et à la partie 2 §4. Rien n'est envoyé : cette partie n'a aucun droit réseau (§3.6).
-5. **Déterminisme.** La même commande, le même paquet et la même demande donnent le même plan, octet pour octet (§6.6).
+5. **Déterminisme.** Un même programme, avec la même commande, le même paquet et la même demande, donne le même plan, octet pour octet ; deux programmes donnent des plans **équivalents**, identiques dans leur forme comparable (§6.6).
 6. **Aucun montant.** Un bon ne porte ni prix ni total de prix, et aucun droit de calculer un prix n'existe dans ce module (règle F10).
 7. **Deux étages, dont un portable.** Le **planificateur** (commande vers plan) est une logique pure du type JavaScript, sans bibliothèque PDF ni DOM, pour qu'il s'exécute dans un navigateur comme sur un serveur ; le **moteur de rendu** (plan vers HTML, puis vers PDF à champs) est la chaîne de la partie 3 (§10).
 
@@ -135,7 +135,7 @@ factory/
     mapping.json             les zones et leurs sources (§4)
     design.json              la description du bon (§9), OU
     main.liquid              le gabarit du bon (§8)
-    settings.json            facultatif : les réglages de la partie 3 §4.1 (theme, css, paper, footer, logo, show, layout)
+    settings.json            facultatif : les réglages de la partie 3 §4.1 (theme, css, footer, logo, show, layout)
     style.css                facultatif
     preview.png              facultatif
   tables/*.json              tables de correspondance (§5)
@@ -147,15 +147,17 @@ factory/
   locales/<tag>/             variantes par langue, avec les mêmes chemins (partie 3 §6.6)
 ```
 
+Le membre `paper` de la partie 3 §4.1 ne s'applique pas à un bon et est ignoré : le papier d'un bon est donné par le §3.5.
+
 Comme pour `print/` (partie 3 §2.1), un lecteur trouve un bon par son `path` dans le manifeste, jamais en parcourant les dossiers.
 
 ### 2.2 Fichiers et empreintes
 
-Les fichiers de `factory/` sont des fichiers du paquet comme les autres : chacun est listé dans `files` du manifeste du paquet (partie 1 §1.1) avec son SHA-256, et un lecteur DOIT rejeter le paquet si une empreinte ne correspond pas. Un fichier de `factory/` absent de cette liste rend le paquet invalide, et un `factory/` que `modules` ne liste pas aussi (règle F1). Conséquence voulue : un changement d'un bon, d'une table ou d'un script est une nouvelle version du paquet.
+Les fichiers de `factory/` sont des fichiers du paquet comme les autres : chacun est listé dans `files` du manifeste du paquet (partie 1 §1.1) avec son SHA-256, et un lecteur DOIT rejeter le paquet si une empreinte ne correspond pas. Un fichier de `factory/` absent de cette liste rend le paquet invalide, et un `factory/` que `modules` ne liste pas aussi (règle F1). Conséquence voulue : un changement d'un bon, d'une table ou d'un script est une nouvelle version du paquet. Ce n'est pas une nouvelle `tariff.version`, et une commande qui porte `tariff.contentSha256` passe toujours (partie 2 §2).
 
 ### 2.3 Chemins, ressources et réseau
 
-Chaque chemin du manifeste, des bons et des scripts est relatif à `factory/`, NE DOIT PAS commencer par `/` et NE DOIT PAS contenir `..`. Rien n'est chargé hors du paquet : aucune adresse `http:`, `https:`, `ftp:`, `file:` ou sans protocole (`//`) dans une ressource, une bibliothèque, un style, une police ou un script (règle F2). Un script n'a aucun moyen d'atteindre le réseau (§7.4).
+Chaque chemin du manifeste, des bons et des scripts est relatif à `factory/`, NE DOIT PAS commencer par `/` et NE DOIT PAS contenir `..`. Rien n'est chargé hors du paquet : aucune adresse `http:`, `https:`, `ftp:`, `file:` ou sans protocole (`//`) dans une ressource, une bibliothèque, un style, une police ou un script (règle F2). Un script de `factory/scripts/` n'a aucun moyen d'atteindre le réseau (§7.4). Un **script de page** (un élément `script` ou un attribut d'événement dans le HTML écrit depuis un gabarit) est permis, et le moteur de rendu coupe le réseau pendant le rendu, comme le dit la partie 3 §2.3 : une demande qu'il bloque est listée dans `resources.remote` du rapport et fait échouer le contrôle (règle F2).
 
 ### 2.4 Liens avec `print/`
 
@@ -179,7 +181,7 @@ Un nom donné à `layout` ou à `render` dans un bon est cherché, comme en part
 | `id`, `name`, `version` | oui | identité du module (comme partie 3 §3.1) ; `id` ne contient pas deux `_` de suite |
 | `description` | non | un texte par langue |
 | `defaultLocale`, `locales` | `defaultLocale` oui | les langues des textes des bons |
-| `target` | oui | `{ "tariff": id, "versions"?: intervalle, "sha256"?: empreinte }` comme partie 3 §3.1 ; `tariff` DOIT être le `tariff.id` du paquet (règle F4) |
+| `target` | oui | `{ "tariff": id, "versions"?: intervalle, "sha256"?: empreinte }` comme partie 3 §3.1 ; `tariff` DOIT être le `tariff.id` du paquet ; `sha256` est le SHA-256 des octets de `tariff.json` (jamais de `manifest.json`), pour lier le module à une version exacte (règle F4) |
 | `page` | non | le papier par défaut des bons (§3.5) : `size`, `orientation`, `margin` ; il n'y a ni `formats` ni `named`, le papier d'un bon est fixe |
 | `uses` | non | `{ "print": [chemins] }`, fichiers de `print/` que les gabarits PEUVENT lire (§2.4) |
 | `tables` | si un bon emploie une table | une liste **explicite** de `{ "id", "path" }` (§5) |
@@ -218,7 +220,7 @@ Un bon est choisi par la commande, non par l'utilisateur. Le mot `group` est ré
 
 **Unités.** Un bon n'est pas choisi pour les articles de la commande mais pour des **unités** : un article commandé (`items[]`, partie 2 §2) et, récursivement, chaque instance de chacun de ses composants (`result.components[].instances[]`, partie 1 §12). Une unité a un **chemin** : `1` est l'article de la ligne 1, `1/left_screen/0` est la première instance du composant `left_screen` de cet article. C'est ce qui permet qu'un moteur ou un verre soit servi par son propre bon. `level` restreint : `item` pour les unités racines seulement, `instance` pour les instances seulement, `any`.
 
-**La portée d'expression d'une unité.** `when`, `expr` et `check` (§4.2) sont des expressions de la partie 1 §8 lues dans la portée de l'**unité** : les propriétés de l'unité par leur identifiant (la valeur de `result.properties`, `null` si la propriété n'est pas visible), `quantity`, `market`, `parent.x`, `c.x` (la première instance du composant `c`), et `item.product`, `item.range`, `item.mark`, `item.line`, `item.quantity` (`item` est un mot réservé de la partie 1 §2.1). Il n'y a ni valeurs calculées, ni constantes, ni tables du tarif : un bon lit ce que la commande contient déjà, de sorte qu'**aucune évaluation et aucun prix** n'est nécessaire. Un nom qui ne se résout dans aucun produit servi par le bon est une erreur de validation (règle F5).
+**La portée d'expression d'une unité.** `when`, `expr` et `check` (§4.2) sont des expressions de la partie 1 §8 lues dans la portée de l'**unité** : les propriétés de l'unité par leur identifiant (la valeur de `result.properties`, `null` si la propriété n'est pas visible), `quantity`, `market`, `parent.x`, `c.x` (la première instance du composant `c`), et `item.product`, `item.range`, `item.mark`, `item.line`, `item.quantity` (`item` est un mot réservé de la partie 1 §2.1). Il n'y a ni valeurs calculées, ni constantes, ni tables du tarif : un bon lit ce que la commande contient déjà, de sorte qu'**aucune évaluation et aucun prix** n'est nécessaire. Un nom qui ne se résout dans aucun produit servi par le bon est une erreur de validation (règle F5). `item.range` est l'identifiant de la première gamme, dans l'ordre du document, qui liste le produit dans ses `products` (`null` si aucune). Une instance a la `line` et le `mark` de son article commandé ; son `product`, sa `quantity`, son `market` et son `orderCode` sont ceux de son propre résultat.
 
 **Sélection.** Pour chaque bon, dans l'ordre du manifeste, le planificateur garde les unités qui correspondent à `serves` (produit ou gamme) et à `level`, puis celles pour lesquelles `when` est vrai. Le produit passe d'abord : le choix entre neuf et rénovation est presque toujours un choix de produit, donc un bon par famille de produits n'a besoin d'aucune condition. `when` ne sert qu'à raffiner à l'intérieur d'un produit servi (une option, un type de vitrage).
 
@@ -248,17 +250,17 @@ Un bon est choisi par la commande, non par l'utilisateur. Le mot `group` est ré
 
 | Membre | Sens |
 |---|---|
-| `mode` | `per-unit` : une entrée par unité, avec la quantité de l'unité ; `per-piece` : une entrée par pièce (une unité de quantité 3 donne trois entrées de quantité 1) ; `merge-identical` : les unités qui ne diffèrent par aucune zone d'identité sont **fusionnées en une entrée** dont la quantité est la somme. Défaut `per-unit` |
+| `mode` | `per-unit` : une entrée par unité, avec la quantité de l'unité ; `per-piece` : une entrée par pièce (une unité de quantité 3 donne trois entrées de quantité 1 ; ses zones sont évaluées avec `quantity` et `item.quantity` égales à 1) ; `merge-identical` : les unités qui ne diffèrent par aucune zone d'identité sont **fusionnées en une entrée** dont la quantité est la somme. Défaut `per-unit` |
 | `perPage` | `table` seulement, obligatoire : le nombre de lignes d'une page ; au-delà, les pages suivantes (§6.4). Interdit pour une `sheet` |
 | `blank` | `table` seulement : `fill` (défaut) complète la dernière page de lignes vides à remplir à la main ; `none` |
 
-**Identité.** Chaque zone d'un bon a un `merge` dans `mapping.json` (§4.1) : `identity` (le défaut : deux unités ne fusionnent que si les valeurs sont égales), `join` (les valeurs sont jointes avec `, `, pour le repère), `sum` (les quantités s'additionnent), `first` et `ignore` (hors de l'identité : la première est gardée). Deux unités fusionnent si **toutes leurs cellules `identity` sont égales**, en valeur **et** en état : une cellule à compléter (`todo`) n'est jamais égale à une cellule remplie. L'identité est celle des cellules **imprimées sur le bon** : deux articles qui ne diffèrent que par une propriété qui n'apparaît pas sur le bon sont indiscernables pour l'atelier et fusionnent. L'ordre des entrées est l'ordre de `line` de la commande, puis le rang de l'instance ; une entrée fusionnée prend la place de sa première unité. Les cellules d'une entrée fusionnée gardent l'origine de la cellule de cette première unité ; pour une origine de genre `item`, `units` liste toutes les unités de l'entrée et `merge` nomme la règle (§6.3).
+**Identité.** Chaque zone d'un bon a un `merge` dans `mapping.json` (§4.1) : `identity` (le défaut : deux unités ne fusionnent que si les valeurs sont égales), `join` (les valeurs sont jointes avec `, `, pour le repère), `sum` (les quantités s'additionnent), `first` et `ignore` (hors de l'identité : la première est gardée). Deux unités fusionnent si **toutes leurs cellules `identity` sont égales** (les cellules des zones `identity` qui ne sont pas `unused`). Deux cellules sont égales quand elles ont le même `state` et, pour `filled` et `empty`, la même `value` ; une cellule à compléter (`todo`) n'est donc jamais égale à une cellule remplie. Deux cellules `todo` ne sont égales que si elles **attendent la même chose** : même `reason` et même `origin` (comparées en JSON), l'`unit` que nomme l'origine mise à part ; pour une origine de genre `script`, `op` est aussi mis à part, mais le texte demandé par le script (le `hint` de son opération `todo`) s'ajoute. Deux fenêtres dont le vitrage est inconnu de la table, l'une `dg_a` et l'autre `dg_b`, restent sur deux lignes. L'identité est celle des cellules **imprimées sur le bon** : deux articles qui ne diffèrent que par une propriété qui n'apparaît pas sur le bon sont indiscernables pour l'atelier et fusionnent. L'ordre des entrées est l'ordre de `line` de la commande, puis le rang de l'instance ; une entrée fusionnée prend la place de sa première unité. Les cellules d'une entrée fusionnée gardent l'origine de la cellule de cette première unité (pour `join` et `sum`, qui ne combinent que les cellules `filled`, de la première unité dont la cellule est `filled`) ; pour une origine de genre `item`, `units` liste toutes les unités de l'entrée et, pour `join`, `sum` et `first`, `merge` nomme la règle (§6.3).
 
 Le nombre de lignes est écrit une seule fois, dans `perPage` : un gabarit ou une description ne l'écrit jamais (règle F12).
 
 ### 3.5 Papier
 
-`page` a les membres de la partie 3 §3.3 (`size`, `orientation`, `margin`) et le papier d'un bon est **fixe** : un bon de fournisseur n'est pas imprimé dans un autre format au choix de l'utilisateur. Le papier d'un bon est le premier trouvé parmi : son `page`, le `paper` de sa description (§9.2), le `page` du module, A4 portrait. Le gabarit l'écrit dans son CSS (`@page { size: A4 landscape }`), jamais dans les paramètres du moteur de PDF (partie 3 §8.2). Le plan porte le jeton de papier de chaque bon (partie 3 §8.1) et le contrôle le compare au PDF (§11.1).
+`page` a les membres de la partie 3 §3.3 (`size`, `orientation`, `margin`) et le papier d'un bon est **fixe** : un bon de fournisseur n'est pas imprimé dans un autre format au choix de l'utilisateur. Chacun des trois membres est pris, **membre par membre**, dans le premier de ceux-ci qui le donne : le `page` du bon, le `paper` de sa description (§9.2), le `page` du module ; puis A4, `portrait` et une marge de 10 mm. Un bon dont le `page` dit seulement `{ "orientation": "landscape" }`, dans un module dont le `page` dit `A3`, est imprimé en A3 paysage. Le gabarit l'écrit dans son CSS (`@page { size: A4 landscape }`), jamais dans les paramètres du moteur de PDF (partie 3 §8.2). Le plan porte le jeton de papier de chaque bon (partie 3 §8.1) et le contrôle le compare au PDF (§11.1).
 
 ### 3.6 Droits
 
@@ -273,13 +275,13 @@ Le nombre de lignes est écrit une seule fois, dans `perPage` : un gabarit ou un
 | `forms.fill` | écrire des champs de formulaire dans le PDF (`slot`, `tick`, `pick`, `field`) |
 | `pdf.script` | les calculs dans le PDF (`calc` de `field`, partie 3 §11.3) ; indisponible en PDF/A (partie 3 §11.4) |
 
-Il n'y a **ni droit réseau, ni droit d'écrire un fichier, ni droit de calculer un prix** : rien n'est envoyé, parce qu'aucun droit ne permet d'envoyer. Un moteur de rendu DOIT refuser un gabarit qui appelle une fonction dont les droits ne sont pas tous déclarés par son bon (règle F7).
+Il n'y a **ni droit réseau, ni droit d'écrire un fichier, ni droit de calculer un prix** : rien n'est envoyé, parce qu'aucun droit ne permet d'envoyer ; et le moteur de rendu coupe le réseau pendant le rendu (§2.3). Un moteur de rendu DOIT refuser un gabarit qui appelle une fonction dont les droits ne sont pas tous déclarés par son bon (règle F7).
 
 ---
 
 ## 4. Les zones : `mapping.json`
 
-Le fichier `mapping` d'un bon déclare ses **zones** et la **source** de chacune. C'est la partie déclarative, qu'un éditeur de bons peut écrire sans code. Il est validé par `schemas/0.3/factory-mapping.schema.json`. L'ordre des zones n'a aucun sens.
+Le fichier `mapping` d'un bon déclare ses **zones** et la **source** de chacune. C'est la partie déclarative, qu'un éditeur de bons peut écrire sans code. Il est validé par `schemas/0.3/factory-mapping.schema.json`. L'ordre des zones ne change rien sur un bon ; c'est seulement l'ordre dans lequel les cellules à compléter sont listées dans `todo[]` (§6.2).
 
 <!-- check: mapping name="window-reno" -->
 ```json
@@ -319,7 +321,7 @@ Une zone de portée `order` ne lit que les sources `order`, `const` ou `todo` (e
 
 | Source | Valeur | État obtenu |
 |---|---|---|
-| `{ "order": "<chemin>" }` | un membre de la commande : `dealer.name`, `order.reference`, `delivery.address.city` | `filled`, ou `empty` si absent |
+| `{ "order": "<chemin>" }` | un membre de la commande, parmi les chemins listés ci-dessous | `filled`, ou `empty` si absent |
 | `{ "item": "mark" \| "quantity" \| "line" \| "product" \| "orderCode" }` | un champ de l'article de l'unité | idem |
 | `{ "value": "<propriété>", "as"?: "id" \| "label" }` | la valeur choisie (`as: id`, le défaut) ou son libellé dans la langue de la demande | `filled`, ou `empty` si la propriété n'est pas visible ou n'a pas de valeur |
 | `{ "table": id, "key": nom ou liste de noms, "column"?: nom }` | une colonne d'une table (§5) | `filled` ; sans ligne : selon `onMiss` |
@@ -329,7 +331,17 @@ Une zone de portée `order` ne lit que les sources `order`, `const` ou `todo` (e
 | `{ "todo": "<consigne>" }` | rien : un champ « à préciser » | `todo` (`empty` si `when` est faux) |
 | `{ "sum" \| "count": "<zone>", "over"?: "form" \| "sheet" }` | un total sur les entrées ; `scope` DOIT être `total` | `filled` |
 
-Une valeur numérique est écrite dans le plan comme une chaîne décimale sous sa forme la plus courte (`"1200"`, `"0.5"`), sans exposant, sans séparateur de milliers et avec `.` comme séparateur ; une somme est exacte (partie 1 §2.2). Une zone de type `check` a une source `check` ou une source `value` comparée par le bon, et une zone de type `choice` a une source `value`.
+Une valeur numérique est écrite dans le plan comme une chaîne décimale sous sa forme la plus courte (`"1200"`, `"0.5"`), sans exposant, sans séparateur de milliers et avec `.` comme séparateur ; une somme est exacte (partie 1 §2.2). Une zone de type `check` a une source `check` et aucune autre, et une zone de type `choice` a une source `value` ; un validateur refuse toute autre source (règle F4).
+
+Le `path` d'une source `order` appartient à une **liste fermée**, pour qu'aucun montant de la commande ne puisse atteindre un bon (règle F10) :
+
+- `order.id`, `order.date`, `order.reference`, `order.requestedDelivery`, `order.comment`, `order.market` ;
+- `supplier.id`, `tariff.id`, `tariff.version` ;
+- `dealer.id`, `dealer.name`, `dealer.account`, `dealer.contact.name`, `dealer.contact.email`, `dealer.contact.phone` ;
+- `delivery.name`, `delivery.address.lines`, `delivery.address.postalCode`, `delivery.address.city`, `delivery.address.country`, `delivery.contact.name`, `delivery.contact.email`, `delivery.contact.phone`, `delivery.instructions` ;
+- un membre d'extension `order.x-…`, `dealer.x-…` ou `delivery.x-…` (un seul nom de lettres, chiffres, `_` et `-` après le point), quand la commande le porte.
+
+Le schéma et `validate` refusent tout autre chemin (règle F10). Une liste de textes (`delivery.address.lines`) est écrite jointe avec `, ` ; un membre qui est un objet ne donne pas de valeur.
 
 Une autre zone du même bon, une fiche de porte :
 
@@ -404,7 +416,7 @@ Une table de `factory/tables/` est une table `rows` de la partie 1 §7.2 avec tr
 ### 5.2 Emploi, absence et complétude
 
 - Une source `{ "table", "key", "column" }` lit les propriétés nommées dans `key` **de l'unité**, dans l'ordre des colonnes de clé de la table, et donne la colonne `column` (défaut `code`) de la première ligne qui convient.
-- **Pas de ligne** : `onMiss`. `todo` (défaut) laisse la zone vide et signalée (`reason: table-miss`, dans `todo` du plan) ; `empty` la laisse vide sans signal ; `raw` écrit l'identifiant de la valeur ; `error` est une erreur visible qui fait échouer le contrôle (§11.1).
+- **Pas de ligne** : `onMiss`. `todo` (défaut) laisse la zone vide et signalée (`reason: table-miss`, dans `todo` du plan) ; `empty` la laisse vide sans signal ; `raw` écrit l'identifiant de la valeur (avec une clé composite, les identifiants des valeurs de clé joints par `/`, un `null` comme texte vide), avec une origine `choice` qui nomme la première propriété de `key` et l'identifiant de sa valeur ; quand il n'y a pas de valeur à écrire, c'est-à-dire quand la valeur de cette première propriété est `null`, la cellule est `empty` avec `reason: no-value`, comme pour une source `value` sans valeur ; `error` est une erreur visible qui fait échouer le contrôle (§11.1).
 - **Complétude statique** (règle F6). Le tarif est dans le paquet, donc un validateur peut lire les valeurs possibles de chaque propriété qu'un bon sert. Pour chaque zone à table, il liste les valeurs sans ligne (`uncovered`) et les lignes qui visent une valeur qui n'existe plus (`stale`). Une ligne `stale` est une **violation** : une valeur renommée dans le tarif casse la table. Les valeurs `uncovered` sont seulement signalées : à l'usage la cellule sera `todo`, et les auteurs les voient.
 
 ### 5.3 Ce que le script garde
@@ -451,6 +463,19 @@ plan
 
 `unserved` donne `no-form` quand aucun bon ne sert le produit, et `not-selected` quand un bon le sert et que son `when` est faux. `summary.cells` compte les cellules de `common`, de `entries` et de `totals`. `scripts` vaut `[]` quand le module n'en a pas ; `ops` est le nombre d'opérations que le script a renvoyées et `failed` est présent quand le script a échoué (§7.4).
 
+**Ce qui remplit chaque membre.** Deux planificateurs ne s'accordent que s'ils remplissent ces membres de la même façon, puisque tous sont comparés sauf ceux du §6.6.
+
+- `order.id` est `order.id` du document de commande. `package.tariff.id` et `version` sont ceux du tarif ; `package.tariff.sha256` est le SHA-256, en hexadécimal minuscule, des octets du `manifest.json` du paquet (l'empreinte de la partie 2 §2, pas celle de `target.sha256`, §3.1). Un planificateur qui lit un paquet depuis ses fichiers DOIT l'écrire. `package.factory.id` et `version` sont ceux de `factory/manifest.json`.
+- `request` porte `locale` (par défaut `defaultLocale` du module) et `documents` (par défaut `output.documents`, sinon `one`), et `generatedOn` seulement quand il a été donné.
+- **Ordre des unités**, employé partout ci-dessous : par `line` de la commande ; chaque article est suivi de ses instances, en profondeur d'abord, dans l'ordre de `result.components[]` et de leurs `instances[]`.
+- `forms[]` contient les bons qui ont au moins une unité. Chaque bon qui n'est pas une annexe vient dans l'ordre du manifeste, suivi aussitôt de ses annexes, dans l'ordre du manifeste, chacune suivie des siennes. Une annexe dont le bon suivi n'est pas dans le plan n'est pas dans le plan. `units[]` est dans l'ordre des unités, sans répétition.
+- `slots` liste toutes les zones du mapping, les `unused` comprises. `common` a une cellule pour chaque zone de portée `order`, et chaque entrée une cellule pour chaque zone de portée `entry`. `totals` a les cellules des totaux que porte la page (§6.4) ; le membre est absent quand il n'y en a pas. `blank` est toujours présent, 0 pour un `sheet`.
+- `documents[]` : avec `documents: one`, un seul document dont l'`id` est `all` et dont les `forms` sont les identifiants de `forms[]`, dans le même ordre (aucun document quand il n'y a aucun bon) ; avec `per-form`, un document par entrée de `forms[]`, dans le même ordre, dont l'`id` est l'identifiant du bon.
+- `unserved[]` est dans l'ordre des unités. La `reason` est `not-selected` quand un bon qui n'est pas une annexe sert l'unité (`serves` et `level`) et que son `when` est faux pour elle, `no-form` dans tous les autres cas.
+- `todo[]` a une entrée pour chaque cellule dont le `state` est `todo` : bon par bon dans l'ordre de `forms[]` ; dans un bon, d'abord les cellules de `common`, puis page par page et entrée par entrée ; parmi les cellules de `common` ou d'une entrée, dans l'ordre des zones de `mapping.json`. Une cellule de `common` est listée une fois et n'a pas d'`unit` ; l'`unit` d'une cellule d'entrée est la première de ses `units`. `form`, `slot` et `reason` sont ceux de la cellule.
+- `scripts[]` a une entrée pour chaque script que le planificateur a exécuté ou n'a pas pu exécuter : le répartiteur d'abord, puis les scripts de bon des bons qui ont des unités, dans l'ordre de `forms` dans le manifeste (pas celui du plan). `ops` vaut 0 quand le script a échoué. `rejected[]` est dans l'ordre des opérations, `op` étant le rang de l'opération à partir de 0, comme dans une origine `script`. Quand plusieurs raisons s'appliquent à une opération, la première de celles-ci est donnée : un nom qui n'est pas une opération (`wrong-type`), `no-right`, `outside-form`, une opération mal formée (`wrong-type`), `unknown-target`, une valeur du mauvais type (`wrong-type`).
+- `summary` : `forms`, `sheets` (les pages de tous les bons) et `entries` comptent ceux de `forms[]` ; `todo` et `unserved` sont les longueurs des deux listes.
+
 ### 6.3 Cellules et origines
 
 Une **cellule** est :
@@ -482,7 +507,17 @@ Les **origines** forment une liste fermée. `origin.kind` est l'un de :
 | `script` | `script` (l'identifiant), `op` (le rang de l'opération), `why` | posé par un script |
 | `none` | aucun | `empty` et `todo` sans source |
 
-Une case cochée est une cellule d'une zone de type `check` dont `value` vaut `true` ou `false`, avec l'origine `choice` et le test dans `test`. Un groupe de choix est une cellule d'une zone de type `choice` dont `value` est la valeur retenue : le gabarit dessine N cases et coche celle qui est égale (`pick`, §8.4).
+Une case est une cellule d'une zone de type `check` dont `value` vaut `true` ou `false` : `true` seulement quand l'expression de sa source `check` donne `true`. Son origine est `choice` ou `calc`, selon cette règle. On prend les noms que l'expression lit et on garde ceux qui sont des **propriétés de l'unité elle-même** (un identifiant de `result.properties` de l'unité ; `quantity`, `market`, `item.…`, `parent.…` et les noms de composants n'en sont pas). S'il reste exactement **une** propriété, lue autant de fois que ce soit, et que sa valeur n'est pas `null`, l'origine est `choice` : `unit`, `property`, `valueId` (sa valeur) et `test` (l'expression). Sinon (aucune propriété, plusieurs, ou une valeur `null`) l'origine est `calc` : `expr`, `inputs`, `unit`. Une source `expr` donne toujours `calc`.
+
+Le `reason` et l'`origin` d'une cellule qui n'est pas `filled` sont : un `when` qui n'est pas vrai, `no-value` avec `none` (un `when` qui ne peut pas être évalué : `expr-null` avec `none` et `error: expr-error`) ; une source `order`, `item` ou `value` sans valeur, `no-value` avec `none` ; une expression qui donne `null` ou ne peut pas être évaluée, `expr-null` avec `calc` (et `error: expr-error` dans le second cas) ; une table sans ligne, ou avec une ligne dont la colonne est vide, `table-miss` avec `table` ; une source `todo`, `source-todo` avec `none` ; une opération `todo` d'un script, `script-flag` avec `script`. Un groupe de choix est une cellule d'une zone de type `choice` dont `value` est la valeur retenue : le gabarit dessine N cases et coche celle qui est égale (`pick`, §8.4).
+
+**Valeurs et membres.** `value` et tous les membres d'`origin` sont comparés ; ils s'écrivent donc ainsi :
+
+- un texte par langue (`const`, `todo`, le libellé de `as: label`) se résout comme un libellé de la partie 1 §2.3 dans `request.locale`, la `defaultLocale` du module tenant lieu de langue par défaut pour un texte du module ;
+- `sum` additionne les cellules `filled` de la zone qui sont des nombres, et `count` compte les cellules `filled`, une case seulement quand elle vaut `true` ; un total ne prend pas de `when` ;
+- dans une entrée fusionnée, quand un `join` ou un `sum` n'a aucune cellule `filled`, ou qu'un `sum` rencontre une valeur qui n'est pas un nombre, la cellule est celle de la première unité, sans `merge` ;
+- dans une origine `table`, `key` donne chaque nom de la clé avec la valeur de la propriété telle qu'elle est dans `result.properties` (un nombre reste un nombre), `null` quand il n'y en a pas ;
+- l'`expr` d'une origine `calc` et le `test` d'une origine `choice` sont l'expression telle que le mapping l'écrit ; `valueId` est la valeur en texte (un nombre en chaîne décimale).
 
 ### 6.4 Pagination et ordre
 
@@ -498,6 +533,18 @@ Une case cochée est une cellule d'une zone de type `check` dont `value` vaut `t
 ### 6.6 Forme canonique et empreinte
 
 Un plan est écrit en JSON canonique (RFC 8785). Son `sha256` est le SHA-256, en hexadécimal minuscule, de sa forme canonique en UTF-8 ; le plan ne porte pas sa propre empreinte, le rapport la porte (§11.2). Le `sha256` de la commande est celui de la forme canonique du document de commande de la même façon.
+
+**Forme comparable.** L'empreinte identifie un fichier : elle prouve que deux fichiers sont les mêmes, non que deux programmes sont d'accord. Deux plans sont **équivalents** quand leurs formes comparables ont le même JSON canonique. La **forme comparable** d'un plan est le plan sans ces membres, qui sont des textes destinés à une personne ou des détails de diagnostic, et seulement ceux-là, à ces places :
+
+- `selected` de chaque entrée de `forms[]` ;
+- `label` de chaque zone de `forms[].slots` ;
+- `hint` de toute cellule (`common`, `sheets[].entries[].cells`, `sheets[].totals`) et de chaque entrée de `todo[]` ;
+- `inputs` et `row` de l'`origin` de toute cellule ;
+- `log` de chaque entrée de `scripts[]`.
+
+Tout le reste est comparé, dont, pour chaque cellule, `state`, `value`, `reason`, `error` et `origin`. Un membre du même nom ailleurs (une propriété `hint` dans la `key` d'une origine de table) est comparé.
+
+Un même programme donne, pour les mêmes entrées, le même plan octet pour octet. Deux planificateurs conformes donnent des plans équivalents.
 
 ### 6.7 Un exemple
 
@@ -646,7 +693,7 @@ input = {
   role:     "dispatcher" | "form",
   form?:    the id of the form                   (role form)
   request:  { locale, generatedOn?, documents },
-  order:    the whole order, Part 2 §2           (read only; needs order.read)
+  order:    the order without amounts (below)    (read only; needs order.read)
   units:    [ { path, product, range, line, mark, quantity, parent?: path,
                 values:  { <property>: value | null },     // result.properties[].value, null if not visible
                 visible: { <property>: boolean } } ],
@@ -660,7 +707,7 @@ api = {
 }
 ```
 
-La commande ne porte aucun prix que le script n'ait pas reçu avec elle, et le script n'est pas un moyen d'en calculer (règle F10).
+La **commande sans montant** est le document de commande (partie 2 §2) sans ces membres : `basket`, `purchaseTotal` et `agreements` à sa racine ; et `lines`, `unitTotal`, `total`, `eco` et `steps` dans le `result` de chaque article et, récursivement, de chaque instance de chaque composant. Tout autre membre est donné tel quel. Un script ne reçoit donc aucun prix, et il n'est pas un moyen d'en calculer un (règle F10).
 
 ### 7.3 Sortie : des opérations, pas un plan
 
@@ -720,7 +767,7 @@ Un script qui échoue (une exception, une borne dépassée, un global interdit) 
 
 Le planificateur est du calcul pur, sans DOM ni PDF : il s'exécute tel quel dans un navigateur, dans Node et dans un interpréteur embarqué, et son entrée et sa sortie sont du JSON. L'ordre des étapes fait partie du contrat :
 
-1. **Vérifier** la commande contre le paquet : mêmes `tariff.id`, `version` et, s'il est donné, `sha256` (règle F11) ; appliquer les contrôles de la partie 2 §4 (le lecteur de niveau 1 est toujours disponible, car le tarif est dans le paquet). Une commande que la partie 2 §4 refuse est refusée ici aussi, non corrigée.
+1. **Vérifier** la commande contre le paquet : mêmes `tariff.id` et `version`, et les empreintes comme le dit la règle F11 ; appliquer les contrôles de la partie 2 §4 (le lecteur de niveau 1 est toujours disponible, car le tarif est dans le paquet). Une commande que la partie 2 §4 refuse est refusée ici aussi, non corrigée.
 2. **Construire les unités** (les articles et, récursivement, les instances).
 3. **Sélectionner** : pour chaque bon dans l'ordre du manifeste, les unités qui correspondent à `serves` et `level`, puis `when` ; puis les annexes (`follows`).
 4. **Répartiteur** (`plan.route`), s'il y en a un.
@@ -750,7 +797,7 @@ Les variables de la partie 3 §5.5 s'appliquent, avec ces différences. Un bon n
 | `sheet` | la page courante : `sheet.n`, `sheet.of`, `sheet.blank`, `sheet.entries` |
 | `entry` | l'entrée courante (pour `layout: sheet` ; dans `rows`, l'entrée de la ligne, nulle pour une ligne vide) |
 | `common`, `totals` | les cellules d'en-tête et de totaux de la page courante |
-| `plan`, `order` | le plan entier, la commande donnée au moteur de rendu (droit `order.read`) |
+| `plan`, `order` | le plan entier, et la commande sans montant (§7.2) (droit `order.read`) |
 | `tariff` | l'objet `tariff` de la partie 3 §5.5, qui ne porte aucun montant (droit `tariff.read`) |
 
 Une variable des deux dernières lignes n'existe **que** pour un bon qui déclare le droit (§3.6) : sans lui, le nom est indéfini dans le gabarit et se lit comme vide. Les droits sont ceux du bon, non ceux d'un autre bon du même document.
@@ -973,9 +1020,9 @@ Un planificateur et un moteur de rendu offrent le contrôle ; un document qui y 
 
 ### 11.1 Ce qui est vérifié
 
-1. **Commande.** Elle correspond à son schéma et au `tariff.id`, à la `version` et au `sha256` du paquet (règle F11), et passe la partie 2 §4.
-2. **Rejeu du plan.** Le plan est **recalculé** à partir de `(commande, paquet, demande)` et DOIT être identique, octet pour octet (l'empreinte, règle F9). Chaque script est exécuté deux fois et les deux sorties DOIVENT être égales.
-3. **Rejeu des origines.** Chaque cellule `filled` est reconstruite depuis son `origin` : le `valueId` est celui de `result.properties` de l'unité, la ligne de la table existe pour cette clé, l'expression rejouée sur ses `inputs` donne la valeur, et les opérations d'un script sont dans ses droits. Le rejeu d'une zone fusionnée recalcule la cellule de chaque unité sur `entry.units` et applique de nouveau le `merge` de la zone.
+1. **Commande.** Elle correspond à son schéma et au `tariff.id`, à la `version` et aux empreintes du paquet (règle F11), et passe la partie 2 §4.
+2. **Rejeu du plan.** Le plan est **recalculé** à partir de `(commande, paquet, demande)` ; sa forme comparable (§6.6) DOIT être égale à celle du plan contrôlé (règle F9). Le contrôle ne compare pas `planHash`. Chaque script est exécuté deux fois et les deux sorties DOIVENT être égales.
+3. **Rejeu des origines.** Chaque cellule `filled` est reconstruite depuis son `origin` : le `valueId` est celui de `result.properties` de l'unité, la ligne de la table existe pour cette clé, l'expression d'une origine `calc`, évaluée de nouveau dans la portée de l'unité (§3.3), donne la valeur (`inputs` est là pour une personne et n'est pas comparé), et les opérations d'un script sont dans ses droits. Le rejeu d'une zone fusionnée recalcule la cellule de chaque unité sur `entry.units` et applique de nouveau le `merge` de la zone.
 4. **Couverture et conservation.** Chaque unité est servie par au moins un bon ou listée dans `unserved` ; la somme des `qty` d'un bon qui a une zone `qty` égale la somme des quantités de ses unités (aucune pièce perdue ni doublée par une fusion) ; chaque `follows` a un bon suivi.
 5. **Signaux.** Le décompte des `todo`, des `unserved` et des cellules `empty` à cause d'un `expr-null`. Ce sont des **signaux** : ils ne font pas échouer le contrôle.
 6. **Pages.** Le nombre de pages du PDF est le nombre de `sheets`, et la taille de chaque page est le `paper` de son bon.
@@ -999,12 +1046,14 @@ Un planificateur et un moteur de rendu offrent le contrôle ; un document qui y 
   "pages": { "count": 3, "sizes": ["297x210", "210x297", "210x297"], "mismatch": [] },
   "pdf": { "checked": true, "absent": [], "unmatched": [], "fields_expected": 98, "missing": [], "different": [], "orphans": [], "free_fields": 0 },
   "hashes": { "checked": 31, "bad": [] },
-  "resources": { "remote": [] },
+  "resources": { "remote": [], "rendered": true },
   "errors": [],
   "validation": { "violations": [], "warnings": [], "uncovered": [], "stale": [] },
   "violations": []
 }
 ```
+
+`resources.rendered` vaut `true` quand le HTML de chaque document a été chargé, réseau coupé ; quand il vaut `false`, le réseau n'a pas été contrôlé par un rendu (les règles statiques du §12 s'appliquent toujours), et un programme DOIT le dire à côté du verdict.
 
 `fields_expected` compte les champs des cellules du plan et ceux des lignes vides. `pdf.checked` vaut `true` quand un PDF a été lu ; `pdf.absent` liste les documents du plan qui n'ont pas de PDF, et `pdf.unmatched` les PDF qui sont le PDF d'aucun document. `coverage.lost` liste les unités qu'aucun bon ne sert et que `unserved` ne liste pas (et une annexe dont le bon suivi n'est pas dans le plan). `validation` est le rapport des règles statiques F1 à F14 sur le paquet (le même que `oqf factory validate` : `violations`, `warnings`, et les lignes `uncovered` et `stale` des tables). `violations` rassemble les défauts qui portent un numéro de règle (et les PDF absents ou sans document, sans règle), chacun avec sa place dans le rapport, pour qu'un programme puisse les lister sans parcourir le rapport.
 
@@ -1021,21 +1070,21 @@ Un paquet qui porte `factory/` est conforme à cette partie quand les documents 
 | # | Règle |
 |---|---|
 | F1 | Tout fichier de `factory/` est listé dans `files` du manifeste du paquet, avec son empreinte ; `modules` contient `factory`, et aussi `print` quand `uses.print` n'est pas vide ; chaque chemin de `uses.print` est un fichier de `print/` (§2.2, §2.4) |
-| F2 | Aucune ressource, bibliothèque, style, police ou script n'est adressé hors du paquet : pas d'adresse `http:`, `https:`, `ftp:`, `file:` ni sans protocole ; un chemin ne contient pas `..` et ne commence pas par `/` (§2.3) |
+| F2 | Aucune ressource, bibliothèque, style, police ou script n'est adressé hors du paquet : pas d'adresse `http:`, `https:`, `ftp:`, `file:` ni sans protocole ; un chemin ne contient pas `..` et ne commence pas par `/` ; le moteur de rendu coupe le réseau pendant le rendu, et une demande qu'il bloque enfreint cette règle (§2.3, partie 3 §2.3) |
 | F3 | Le document du tarif ne porte rien pour l'atelier : aucun membre `factory`, aucun membre dont le nom commence par `x-factory` à la racine (§1.2) |
-| F4 | Le manifeste est valide : identifiants de bons uniques, `layout` connu, exactement un de `template` et `design`, `entries.mode` connu, `perPage` présent si et seulement si `layout` est `table`, `serves` présent si et seulement s'il n'y a pas de `follows`, `follows` vise un bon existant et sans boucle, au plus un `dispatcher` et au plus un script `form` par bon, `target.tariff` est le `tariff.id` du paquet, et la version du tarif est dans `target.versions` (§3) |
+| F4 | Le manifeste est valide : identifiants de bons uniques, `layout` connu, exactement un de `template` et `design`, `entries.mode` connu, `perPage` présent si et seulement si `layout` est `table`, `serves` présent si et seulement s'il n'y a pas de `follows`, `follows` vise un bon existant et sans boucle, au plus un `dispatcher` et au plus un script `form` par bon, `target.tariff` est le `tariff.id` du paquet, la version du tarif est dans `target.versions`, `target.sha256`, s'il est donné, est le SHA-256 de `tariff.json`, et une zone de type `check` a une source `check` (§3, §4.2) |
 | F5 | Chaque identifiant de `serves.products` et `serves.ranges` existe dans le tarif ; chaque nom d'une expression (`when`, `expr`, `check`, `key` d'une table) se résout dans au moins un produit servi, sinon il vaut `null` à l'usage (comme partie 1 §8.4) ; chaque produit du tarif est servi par au moins un bon **ou** listé dans `x-unserved` du manifeste (un avertissement, non une violation) (§3.3) |
 | F6 | Chaque table citée existe ; ses colonnes de clé existent ; chaque `column` demandée existe ; chaque cellule de clé qui n'est pas `*` est l'identifiant d'une valeur d'une propriété servie (une ligne `stale` est une violation) ; les valeurs sans ligne sont seulement signalées (`uncovered`) (§5.2) |
 | F7 | Chaque fonction d'un gabarit et chaque opération d'un script ont leur droit dans les `rights` de leur bon ou de leur script, et ceux-ci sont dans les `rights` du module ; `plan.route` n'est donné qu'au répartiteur ; un script de bon n'a que `plan.fill`, sur son propre bon (§3.6) |
 | F8 | Un script n'emploie aucun global interdit (§7.4 ; analyse statique dans la mesure du possible, exécution contrôlée sinon) ; toute opération rejetée et tout script en échec comptent comme une erreur (§7.3, §7.4) |
-| F9 | Le plan est une fonction pure de `(commande, paquet, demande)` : aucun script ni aucun moteur de rendu ne lit l'heure, un nombre au hasard, la machine ni le réseau ; le rejeu donne un plan identique (§6.6, §7.4) |
-| F10 | Aucun gabarit, `mapping.json`, table, description ou script ne contient de montant (un nombre suivi d'un symbole ou d'un code monétaire, comme P1) ni n'en écrit en sortie (comme P9) ; aucune fonction de prix (§8.7) |
-| F11 | La commande donnée au module est pour le tarif du paquet : mêmes `tariff.id` et `tariff.version`, et même `tariff.sha256` quand il est présent ; sinon elle est refusée, non corrigée (partie 2 §4) |
+| F9 | Le plan est une fonction pure de `(commande, paquet, demande)` : aucun script ni aucun moteur de rendu ne lit l'heure, un nombre au hasard, la machine ni le réseau ; le rejeu donne un plan équivalent, et un même programme les mêmes octets (§6.6, §7.4) |
+| F10 | Aucun gabarit, `mapping.json`, table, description ou script ne contient de montant (un nombre suivi d'un symbole ou d'un code monétaire, comme P1) ni n'en écrit en sortie (comme P9) ; aucune fonction de prix (§8.7) ; une source `order` ne lit que les chemins du §4.2 ; la commande donnée à un script ou à un gabarit ne porte aucun montant (§7.2) |
+| F11 | La commande donnée au module est pour le tarif du paquet : mêmes `tariff.id` et `tariff.version`, et les empreintes de la partie 2 §4 : quand la commande porte `tariff.contentSha256` (partie 2 §2), c'est lui qui décide, et un `tariff.sha256` différent n'est qu'une information ; sinon `tariff.sha256`, quand il est présent, est le SHA-256 de `manifest.json`. Faute de quoi la commande est refusée, non corrigée |
 | F12 | La règle de lignes est écrite une fois : un gabarit n'écrit pas de nombre de lignes par page et emploie `rows` ; une description a `columns` si et seulement si le bon est un `table`, et `body` si et seulement si c'est une `sheet` ; une zone citée par un gabarit ou une description (`slot`, `tick`, `pick`) est déclarée dans `mapping.json` du bon, avec un type qui convient, et une zone déclarée est employée ou porte `"unused": true` (sinon un avertissement) (§3.4, §9.2) |
 | F13 | Aucun module ne change un résultat d'évaluation (partie 0 §4.5) : `factory/` n'est jamais lu pour calculer un prix, et le plan ne modifie pas la commande |
-| F14 | Rien n'est envoyé : aucun fichier de `factory/` ne déclare un droit, une fonction ou un script qui atteigne le réseau ; la sortie est un fichier qu'une personne garde, imprime ou transmet elle-même (§3.6, §7.4) |
+| F14 | Rien n'est envoyé : aucun fichier de `factory/` ne déclare un droit, une fonction ou un script qui atteigne le réseau, et aucune demande ne quitte la machine pendant le rendu ; la sortie est un fichier qu'une personne garde, imprime ou transmet elle-même (§2.3, §3.6, §7.4) |
 
-Les règles qu'un schéma peut vérifier (F2 pour `libs` et les chemins, F3, F4 en partie, F12 pour la description) ont leurs documents faux dans la liste de `schemas/0.3/check.mjs`. Les cas de conformité du module sont dans `conformance/0.3/factory/` : `valid/` pour les paquets conformes et `invalid/` pour les paquets qui enfreignent chacun une règle (`rule-F1-…`, et ainsi de suite), comme pour `conformance/0.2/print/` (la suite d'impression est celle de 0.2, inchangée en 0.3). Des paquets d'exemple complets, chacun avec un dossier `factory/`, sont `examples/window/` et `examples/entrance-door/`.
+Les règles qu'un schéma peut vérifier (F2 pour `libs` et les chemins, F3, F4 en partie, F12 pour la description) ont leurs documents faux dans la liste de `schemas/0.3/check.mjs`. Les cas de conformité du module sont dans `conformance/0.3/factory/` : `valid/` pour les paquets conformes et `invalid/` pour les paquets qui enfreignent chacun une règle (`rule-F1-…`, et ainsi de suite), comme pour la suite d'impression (`conformance/0.2/print/`, complétée par `conformance/0.3/print/`). Des paquets d'exemple complets, chacun avec un dossier `factory/`, sont `examples/window/` et `examples/entrance-door/`.
 
 ---
 

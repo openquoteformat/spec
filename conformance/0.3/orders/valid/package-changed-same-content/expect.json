@@ -1,0 +1,5 @@
+{
+  "action": "check-order",
+  "description": "contentSha256 decides: a different sha256 is only an information (Part 2 section 4).",
+  "notes": true
+}

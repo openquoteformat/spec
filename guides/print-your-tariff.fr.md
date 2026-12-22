@@ -43,7 +43,7 @@ Ouvrez `main.html` dans un navigateur pour voir la version écran ; `oqf print p
 
 ## 4. Lire le verdict
 
-`report.json` et la sortie de `check` suivent la partie 3 §13.2. Le contrôle réussit quand ces listes sont vides : `replay.mismatches` (un montant que le lecteur ne donne plus), `pdf.missing` (un montant absent du PDF, par exemple une grille coupée par le moteur), `unmarked` (un nombre suivi d'un symbole monétaire hors d'une marque), `links.broken`, `hashes.bad` (un fichier de `print/` qui n'est pas celui du manifeste du paquet) et `errors` (une erreur visible dans la page).
+`report.json` et la sortie de `check` suivent la partie 3 §13.2. Le contrôle réussit quand ces listes sont vides : `replay.mismatches` (un montant que le lecteur ne donne plus), `pdf.missing` (un montant absent du PDF, par exemple une grille coupée par le moteur), `unmarked` (un nombre suivi d'un symbole monétaire hors d'une marque), `links.broken`, `resources.remote` (une adresse hors du paquet, ou une demande bloquée parce que le réseau est coupé pendant le rendu du document, partie 3 §2.3), `hashes.bad` (un fichier de `print/` qui n'est pas celui du manifeste du paquet) et `errors` (une erreur visible dans la page).
 
 | Le contrôle dit | En général |
 |---|---|
@@ -51,6 +51,7 @@ Ouvrez `main.html` dans un navigateur pour voir la version écran ; `oqf print p
 | `missing` | un tableau est plus large que le papier : paysage, page A3 nommée, ou style `dense` (partie 3 §8.5) |
 | `unmarked` | un montant a été tapé dans un gabarit : utiliser `{% price %}` ou le déclarer avec `{% manual %}` (partie 3 §7.4) |
 | `hashes.bad` | un fichier de `print/` a changé : inscrire son nouveau `sha256` dans le manifeste du paquet (règle P3) |
+| `resources.remote` | un style, une image ou un script demande quelque chose hors du dossier du document : mettre le fichier dans `print/` |
 
 ## 5. Tout imprimer d'un coup
 
@@ -65,7 +66,7 @@ Le résultat est la [galerie](https://openquoteformat.org/fr/print/gallery/) de 
 ## 6. Imprimer votre propre tarif
 
 1. Copiez le dossier `print/` de l'exemple le plus proche dans votre paquet, avec le modèle que vous préférez. Choisissez un style dans la [galerie](https://openquoteformat.org/fr/print/gallery/).
-2. Dans `print/manifest.json`, mettez dans `target.tariff` l'identifiant de votre tarif et dans `target.versions` les versions qu'il accepte (règle P7).
+2. Dans `print/manifest.json`, mettez dans `target.tariff` l'identifiant de votre tarif et dans `target.versions` les versions qu'il accepte (règle P7). Le tarif doit être en `EUR` : l'impression d'une autre monnaie est refusée.
 3. Remplacez les produits nommés dans les gabarits (`vr_alu37`, …) par les vôtres : la [référence des fonctions](https://openquoteformat.org/fr/functions/) dit ce que prend chaque balise.
 4. Mettez votre logo et vos polices dans `print/images/` et `print/fonts/` ; ce sont des fichiers du paquet, jamais des adresses (règle P2).
 5. Listez chaque fichier de `print/` avec son `sha256` dans `files` du manifeste du paquet, et ajoutez `"modules": ["print"]` (partie 1 §1.1).

@@ -1,0 +1,5 @@
+{
+  "rule": "F11",
+  "mode": "check",
+  "why": "tariff.sha256 is the hash of the package but tariff.contentSha256 is not that of its content: contentSha256 decides, and the order is refused."
+}

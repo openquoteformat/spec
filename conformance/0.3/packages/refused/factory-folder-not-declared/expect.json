@@ -1,0 +1,5 @@
+{
+  "action": "load",
+  "description": "A package of 0.3 with a folder factory/ lists \"factory\" in modules (Part 1 section 1.1).",
+  "names": "factory"
+}

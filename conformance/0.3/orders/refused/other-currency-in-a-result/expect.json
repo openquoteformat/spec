@@ -1,0 +1,5 @@
+{
+  "action": "check-order",
+  "description": "The currency of a result is that of the tariff (Part 1 section 12).",
+  "names": "currency"
+}

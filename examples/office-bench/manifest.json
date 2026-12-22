@@ -146,7 +146,11 @@
     },
     {
       "path": "tariff.json",
-      "sha256": "2c6e7591f13010d8e8736ffff9d9d46420d3598d1d0a0e9a4f16db61a841e6ce"
+      "sha256": "ea0360a0d23fe37a336f5a1df2f3a5087ea6170f0d4efccdef3260c54ba4fb70"
+    },
+    {
+      "path": "translations/fr.json",
+      "sha256": "47b7913412ce07afafbf4d4b4e523164f6d41c4f6b1070e4464090b1ec901443"
     }
   ]
 }

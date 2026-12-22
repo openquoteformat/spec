@@ -47,11 +47,11 @@
           "discounts": {
             "type": "array",
             "items": {
-              "$ref": "tariff.schema.json#/$defs/decimalOrNumber"
+              "$ref": "#/$defs/discount"
             }
           },
           "coefficient": {
-            "$ref": "tariff.schema.json#/$defs/decimalOrNumber",
+            "$ref": "#/$defs/coefficient",
             "description": "Absent: the coefficient of an earlier layer (section 13.4), 1 when no layer gives one."
           }
         },
@@ -82,6 +82,20 @@
   },
   "additionalProperties": false,
   "$defs": {
+    "discount": {
+      "description": "Section 13: a percentage from 0 to 100, both included.",
+      "anyOf": [
+        { "type": "number", "minimum": 0, "maximum": 100 },
+        { "type": "string", "pattern": "^(100(\\.0+)?|([1-9]?[0-9])(\\.[0-9]+)?)$" }
+      ]
+    },
+    "coefficient": {
+      "description": "Section 13: a factor strictly greater than 0.",
+      "anyOf": [
+        { "type": "number", "exclusiveMinimum": 0 },
+        { "type": "string", "pattern": "^([1-9][0-9]*(\\.[0-9]+)?|0\\.[0-9]*[1-9][0-9]*)$" }
+      ]
+    },
     "restriction": {
       "type": "object",
       "properties": {

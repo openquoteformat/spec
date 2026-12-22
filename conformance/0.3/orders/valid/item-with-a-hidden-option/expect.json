@@ -1,0 +1,4 @@
+{
+  "action": "order-item",
+  "description": "A hidden option leaves the property without a value: null is written in input.values, so that the tariff alone gives the same amounts (Part 2 section 3)."
+}

@@ -1,0 +1,4 @@
+{
+  "action": "order-item",
+  "description": "A restriction that changes a default: the value is written in input.values (Part 2 section 3)."
+}

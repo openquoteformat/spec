@@ -84,7 +84,7 @@ A form **serves** products or ranges. The order chooses the form, not the user.
 
 - `layout: table` is a table of lines. `perPage` says how many lines a page has, and `blank: fill` completes the last page with blank lines to fill in by hand. 13 distinct lines with `perPage: 12` give two pages.
 - `layout: sheet` is one sheet for each entry.
-- `merge-identical` merges units that show the same on the form into one line, with the quantities added. A cell to complete never equals a filled cell, so those units stay apart.
+- `merge-identical` merges units that show the same on the form into one line, with the quantities added. A cell to complete never equals a filled cell, and two cells to complete merge only when they wait for the same thing, so those units stay apart.
 - The `merge` member of a slot says how its values combine when units merge: `identity` (the default: the values must be equal, or the units stay apart), `join` (the values are joined with a comma, for the mark), `sum` (the quantities add up), `first` (the first value is kept) and `ignore` (the slot is not compared, the first value is kept). See Part 4 §3.4 and §4.1.
 - An **annex** carries `follows` instead of `serves`: it is a form for the units of another form for which `when` is true. See `door-glazing` in the example `entrance-door`.
 
@@ -104,7 +104,7 @@ A form **serves** products or ranges. The order chooses the form, not the user.
   } }
 ```
 
-`scope` is `order` (a header, the same on every page), `entry` (one cell for each line or sheet) or `total`. The sources are `order`, `item`, `value`, `table`, `expr`, `check`, `const`, `todo`, `sum` and `count` (Part 4 §4.2). A `todo` source is a field to complete by hand: declare it in the mapping, and it is in the plan and in the list.
+`scope` is `order` (a header, the same on every page), `entry` (one cell for each line or sheet) or `total`. The sources are `order`, `item`, `value`, `table`, `expr`, `check`, `const`, `todo`, `sum` and `count` (Part 4 §4.2). A `todo` source is a field to complete by hand: declare it in the mapping, and it is in the plan and in the list. An `order` source reads only the paths that Part 4 §4.2 lists (none is an amount), and a slot of type `check` has a `check` source.
 
 ### 5.3 A table of codes
 
@@ -172,7 +172,7 @@ export default function dispatch(input) {
 }
 ```
 
-A script has no clock, no random number, no network and no file. The same input gives the same output. A script that fails leaves the declared plan as it was and makes the check fail. An operation outside the rights of the script is rejected and listed.
+A script has no clock, no random number, no network and no file. The same input gives the same output. A script that fails leaves the declared plan as it was and makes the check fail. An operation outside the rights of the script is rejected and listed. The order it reads carries no amount (Part 4 §7.2).
 
 ## 6. The names of the PDF fields
 

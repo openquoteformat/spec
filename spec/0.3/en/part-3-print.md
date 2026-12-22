@@ -115,7 +115,7 @@ The files of `print/` are files of the package like the others: each is listed i
 
 The version of the package manifest and the version of the tariff are independent: a package manifest of 0.3 (with `modules`) MAY accompany a tariff whose `oqf` is `"0.1"`, and a reader of 0.3 reads that tariff. `print` in the print manifest is the version of Part 3 only.
 
-Consequence, wanted: **a change in a template, a style or an image of `print/` is a new version of the package**, because its hash changes and so does its manifest. The tariff does not change: the new package keeps `tariff.version` if `tariff.json` is byte for byte the same, and a program that publishes packages SHOULD give such a change a new package version in its own channel (a version of the print module, the member `version` of §3.1).
+Consequence, wanted: **a change in a template, a style or an image of `print/` is a new version of the package**, because its hash changes and so does its manifest. The tariff does not change: the new package keeps `tariff.version` when what computes is the same (`tariff.json` and the files of its `include`, Part 1 §1.1), an order that carries `tariff.contentSha256` still passes (Part 2 §2), and a program that publishes packages SHOULD give such a change a new package version in its own channel (a version of the print module, the member `version` of §3.1).
 
 ```json
 {
@@ -139,6 +139,8 @@ The manifest of the package lists `print` in `modules` (Part 1 §1.1).
 ### 2.3 Paths, resources and the network
 
 Every path of `print/manifest.json`, of the settings and of the templates is relative to `print/`, MUST NOT start with `/` and MUST NOT contain `..` (as Part 1 §1.1 says for the package). A document built from `print/` MUST NOT load a resource from outside the package: no `http:`, `https:`, `ftp:`, `file:` or protocol-relative (`//`) address in `src`, in `<link rel="stylesheet">`, in `url()` or `@import` of a style, in a font, in a script, and no `fetch` or `XMLHttpRequest` of such an address (rule P2). `data:` addresses of images and fonts are allowed. A hyperlink (`<a href="https://example.org">`) is not a resource and MAY point outside; it is not followed by the renderer.
+
+**Scripts and the network.** A page MAY carry a script (a `script` element, an event attribute `on…`, a library of `libs`), as in 0.2. The addresses written in the files do not say what a script will ask for, so the renderer MUST cut the network while it renders, to make the PDF and to check it: no name is resolved and no connection is opened, to another machine or to this one (`localhost`), by any means (a request, a WebSocket, WebRTC). It MUST also refuse to read a file outside the **folder of the document** (the folder of the HTML file that it renders, with its subfolders). Only these pass: `data:`, `blob:`, `about:`, and the files of the folder of the document. A blocked request is a visible error: the renderer lists its address in `resources.remote` of the report (§13.2) and the check fails (rule P2). A renderer whose engine cannot cut the network (a conversion server that runs elsewhere, for instance) MUST refuse a document that contains a script of the page, a `script` element or an event attribute `on…`, and SHOULD add to the document a content security policy that forbids scripts and connections.
 
 ### 2.4 Without `print/`
 
@@ -777,7 +779,7 @@ The format filters of Annex A write numbers with the separators of the language 
 | `fr` and its variants | a narrow no-break space (U+202F) | `,` |
 | every other language | `,` | `.` |
 
-The symbol of the currency follows the number after a no-break space (U+00A0): `1,027.76 €` in English, `1 027,76 €` in French. `euros`, `per_m2`, `per_lm`, `mm`, `m`, `percent` write the units `€`, `€/m²`, `€/lm` (`€/ml` in French), `mm`, `m`, `%`. `settings.format` overrides the thousands separator and the space before the symbol. A tariff whose currency is not EUR is not printable in 0.3 (§16).
+The symbol of the currency follows the number after a no-break space (U+00A0): `1,027.76 €` in English, `1 027,76 €` in French. `euros`, `per_m2`, `per_lm`, `mm`, `m`, `percent` write the units `€`, `€/m²`, `€/lm` (`€/ml` in French), `mm`, `m`, `%`. `settings.format` overrides the thousands separator and the space before the symbol. A tariff whose currency (`tariff.currency`) is not `EUR` is not printable in 0.3 (§16): a validator reports rule P7, and a print renderer MUST refuse to build a document of it, with or without `print/`.
 
 ---
 
@@ -847,7 +849,7 @@ p                    { orphans: 3; widows: 3; }
 
 ### 8.6 PDF engines
 
-A renderer makes the PDF with an engine that implements CSS Paged Media: a headless Chromium, directly or through a conversion server, or any other. The engine MUST read the size and the margins from the CSS (`preferCSSPageSize`, or an engine that does it by nature), wait for the end of the rendering (§10.1), print the backgrounds, and print the **print** media (`emulatedMediaType=print`). It MUST NOT reduce the content silently to fit another paper. The result is the same HTML on every engine that follows these rules; the specification does not name one.
+A renderer makes the PDF with an engine that implements CSS Paged Media: a headless Chromium, directly or through a conversion server, or any other. The engine MUST read the size and the margins from the CSS (`preferCSSPageSize`, or an engine that does it by nature), wait for the end of the rendering (§10.1), print the backgrounds, and print the **print** media (`emulatedMediaType=print`). It renders with the network cut (§2.3). It MUST NOT reduce the content silently to fit another paper. The result is the same HTML on every engine that follows these rules; the specification does not name one.
 
 **Capabilities of three tested engines (informative).** A reference implementation prints one document that uses every capability with each engine, and checks the PDF capability by capability. The free engines tested are a headless Chrome or Chromium (the default), Gotenberg (a conversion server over Chromium) and Paged.js (a library that paginates in the page, then printed through Chrome).
 
@@ -910,7 +912,7 @@ Nothing is guessed from a page of another document. When nothing matches, the re
 
 ### 10.1 `window.oqfReady`
 
-A page that builds its pages by script MUST set `window.oqfReady = true` when **all the pages are built and the images are loaded**. An engine waits for this value (`window.oqfReady === true`) before it prints. A page built statically sets it at once.
+A page that builds its pages by script MUST set `window.oqfReady = true` when **all the pages are built and the images are loaded**. An engine waits for this value (`window.oqfReady === true`) before it prints. A page built statically that carries a script sets it at once; a page with no script has nothing to set, and an engine does not wait for the value.
 
 ```html
 <script>
@@ -1007,7 +1009,7 @@ The check proves that a document says what the tariff says. A print renderer MUS
 4. **Links.** Every internal link points to an id of the document; the external ones are listed.
 5. **Pages.** The number of pages and the size of every page agree with the paper and the named pages (`pdfinfo` or an equal tool): a page whose size is none of the papers of the document (its `@page` rules, or the `papers` the caller gives) is listed in `pages.mismatch`.
 6. **Raw ids.** No raw identifier of the tariff is printed where a label should be (a value id, a property id): each one found is listed in `raw_ids`.
-7. **Hashes and resources.** The files of `print/` are those of the package manifest (§2.2), the libraries have their hashes (§12), and the document loads nothing from outside (§2.3): every `src`, `href` of a resource, `url()` and `@import` that is not local is listed in `resources.remote`.
+7. **Hashes and resources.** The files of `print/` are those of the package manifest (§2.2), the libraries have their hashes (§12), and the document loads nothing from outside (§2.3): every `src`, `href` of a resource, `url()` and `@import` that is not local, and every request blocked while the document was rendered (§2.3), is listed in `resources.remote`.
 8. **Errors and images.** The count of visible errors (§5.6) is zero; the images that are missing are counted and reported.
 
 ### 13.2 The report
@@ -1093,16 +1095,16 @@ A package that carries `print/` conforms to this part when the documents of `pri
 | # | Rule |
 |---|---|
 | P1 | No template, Markdown page, settings file or style contains a hand-written amount (a number with a currency symbol or code) outside a declared `manual` (§7.4). An amount written in documentation code (`<pre>`, `<code>`, a `{% raw %}` block, a fenced Markdown block or inline code) is not a hand-written amount |
-| P2 | No resource, library or style is addressed from outside the package: no `http:`, `https:`, `ftp:`, `file:` or protocol-relative address in `libs`, `src`, `url()`, `@import` (§2.3, §12) |
+| P2 | No resource, library or style is addressed from outside the package: no `http:`, `https:`, `ftp:`, `file:` or protocol-relative address in `libs`, `src`, `url()`, `@import`; and no request is blocked while the document is rendered with the network cut (§2.3, §12) |
 | P3 | Every file of `print/` is listed in `files` of the package manifest, with its hash (§2.2) |
 | P4 | The tariff document carries no information for printing: no member `print`, no member whose name begins with `x-print` (§1.2) |
 | P5 | The hash of every library of `libs` equals the one listed for the file in the package manifest (§12) |
 | P6 | The manifest and the settings are valid: unique model ids, at most one `default`, one of `template` or `pages` per model, the default paper in `formats`, every token of `named` and `formats` a paper token, no loop in `extends`, a `paper` outside `formats` refused (§3, §4) |
-| P7 | `target.tariff` is the `tariff.id` of the package, and its `tariff.version` is in `target.versions` (§3.1) |
+| P7 | `target.tariff` is the `tariff.id` of the package, its `tariff.version` is in `target.versions`, `target.sha256`, when given, is the SHA-256 of `tariff.json`, and `tariff.currency` is `EUR` (§3.1, §7.7) |
 | P8 | Every function that a template of a model calls has its rights declared in the `rights` of that model, and these are in the `rights` of the module (§3.4, Annex A). Checked by static analysis; a call built dynamically is not covered |
 | P9 | The output has no amount outside a marked element, a `manual`, documentation code (as in P1) or an explanatory zone (`oqf-explain`, `oqf-option__form`) (§7.1, §7.5, §13.1) |
 
-The rules that a schema can check (P2 for `libs`, P4, P6 in part) have their wrong documents in the list of `schemas/0.3/check.mjs`. The others have fixtures in `conformance/0.2/print/` (this suite is unchanged in 0.3): `valid/` holds conforming packages, and `invalid/` holds one package per rule (`rule-P1-…`, `rule-P3-…`, `rule-P5-…`, two for P7, `rule-P8-…`, `rule-P9-…`). Rule P8 is checked by static analysis of the templates: a call built dynamically (a tag name computed at run time) is not covered.
+The rules that a schema can check (P2 for `libs`, P4, P6 in part) have their wrong documents in the list of `schemas/0.3/check.mjs`. The others have fixtures in `conformance/0.2/print/`, which 0.3 keeps, completed by `conformance/0.3/print/` for what 0.3 adds to P2 and P7. In the suite of 0.2, `valid/` holds conforming packages, and `invalid/` holds one package per rule (`rule-P1-…`, `rule-P3-…`, `rule-P5-…`, two for P7, `rule-P8-…`, `rule-P9-…`). Rule P8 is checked by static analysis of the templates: a call built dynamically (a tag name computed at run time) is not covered.
 
 ```json
 { "oqf": "0.3", "tariff": { "id": "demo_shutters", "version": "2026.1" },

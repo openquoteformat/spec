@@ -1,0 +1,5 @@
+{
+  "action": "check-order",
+  "description": "Without contentSha256, sha256 is compared (Part 2 section 4).",
+  "names": "tariff.sha256"
+}

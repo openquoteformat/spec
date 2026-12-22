@@ -1,0 +1,9 @@
+{
+  "oqf": "0.1",
+  "language": "fr",
+  "messages": {
+    "tables.tops.rows.white.name": "Mélaminé blanc",
+    "tables.tops.rows.oak.name": "Mélaminé chêne",
+    "tables.tops.rows.walnut.name": "Placage noyer"
+  }
+}

@@ -2,13 +2,13 @@
 
 Statut : **brouillon de travail 0.3**. Ce fichier est informatif ; la partie 0 §6 est la liste normative. C'est le miroir français de [changes-0.2-0.3.md](../en/changes-0.2-0.3.md), qui fait foi.
 
-Sommaire : 1 Résumé · 2 Ajouté · 3 Changé · 4 Réservé · 5 Inchangé · 6 Pour les développeurs
+Sommaire : 1 Résumé · 2 Ajouté · 3 Changé · 4 Réservé · 5 Inchangé · 6 Pour les développeurs · 7 Corrections du brouillon (depuis v0.3.0-draft)
 
 ---
 
 ## 1. Résumé
 
-La 0.3 est la 0.2 plus un module facultatif, la **partie 4 (usine)** : les bons de commande fournisseur dont un atelier a besoin à côté de la commande du revendeur, remplis à partir d'une commande et d'un paquet. Un programme qui met en œuvre la 0.2 et ignore `factory/` met en œuvre la 0.3. Aucun tarif, aucun résultat et aucun prix ne change.
+La 0.3 est la 0.2 plus un module facultatif, la **partie 4 (usine)** : les bons de commande fournisseur dont un atelier a besoin à côté de la commande du revendeur, remplis à partir d'une commande et d'un paquet. Le brouillon a été corrigé depuis (§7). Aucun prix ne change.
 
 ## 2. Ajouté
 
@@ -30,10 +30,26 @@ La 0.3 est la 0.2 plus un module facultatif, la **partie 4 (usine)** : les bons 
 
 ## 5. Inchangé
 
-Le document de tarif, les expressions, le calcul, le résultat, les conditions du revendeur, les accords particuliers, les cas de conformité, la commande et l'accusé de réception (parties 1 et 2), et le module d'impression (partie 3). Un module ne change jamais le résultat d'un calcul (partie 0 §4.5, règle 1), et un bon ne porte aucun prix.
+Le document de tarif, les expressions, le calcul et ses montants, et les cas de conformité (partie 1). Ce que les corrections du §7 touchent dans les autres documents y est listé. Un module ne change jamais le résultat d'un calcul (partie 0 §4.5, règle 1), et un bon ne porte aucun prix.
 
 ## 6. Pour les développeurs
 
-- Un lecteur de niveau 1 ou 2 qui ignore `factory/` reste conforme.
-- Un moteur de rendu d'impression de la 0.2 lit un paquet de la 0.3 comme il lisait un paquet de la 0.2 ; il ignore `factory/`.
-- Les textes qui citent le numéro de version (le membre `oqf` des exemples, les chemins) sont passés de la 0.2 à la 0.3 sans autre changement dans les parties 1, 2 et 3.
+- Un programme de la 0.2 refuse un document marqué `"oqf": "0.3"`. Il ne lit un paquet de la 0.3 que si les documents qu'il lit (le manifeste, le tarif) sont encore marqués `0.2` ou `0.1` ; il ignore alors `factory/`.
+- Un lecteur de la 0.3 lit `0.1`, `0.2` et `0.3`, et refuse `0.4`.
+- Un lecteur de niveau 1 qui ignore `factory/` reste conforme.
+
+## 7. Corrections du brouillon (depuis v0.3.0-draft)
+
+- **Versions** (partie 0 §5) : un lecteur accepte `0.1`, `0.2` et `0.3` pour tout document, manifeste compris, et refuse toute autre.
+- **Commande** (partie 2 §2, §3) : le `result` d'un article commandé est celui du tarif seul ; il ne porte aucun membre ajouté par les conditions du revendeur, les restrictions ou les accords, et le contrôle le refuse. Un revendeur qui a des restrictions écrit dans `input.values` les valeurs qu'elles ont changées avant l'envoi.
+- **Contrôle d'une commande** (partie 2 §4) : exactement les mêmes composants et exemplaires ; `taxCategory` comparé sur les lignes d'un article.
+- **Commandes en attente chez le fournisseur** (partie 2 §2, §4 ; partie 1 §1.1) : le nouveau membre `tariff.contentSha256`, l'empreinte de `tariff.json` et de ses fichiers inclus, décide quand il est présent. Une `tariff.version` publiée fige ce qui calcule ; les bons, les modèles d'impression, les images et les traductions peuvent changer.
+- **Accusé de réception** (partie 2 §5) : `accepted` veut dire que rien ne change, panier compris ; le membre facultatif `basket` donne le panier appliqué.
+- **Schémas** (partie 1 §12, §13) : `result.schema.json` est le résultat du tarif seul, sans `restrictions` ni message `restricted` ; `priced-result.schema.json` décrit un résultat avec conditions, restrictions et accords.
+- **Conditions du revendeur** (partie 1 §13) : une remise est entre 0 et 100, un coefficient est supérieur à 0.
+- **Devise** (partie 1 §12, §13.1 ; partie 2 §2) : le membre facultatif `currency` d'un résultat, du `tariff` d'une commande et d'un accord.
+- **Paquet** (partie 1 §1.1) : en 0.3 un fichier non listé fait refuser le paquet ; en 0.1 et 0.2 il n'est jamais lu ; les liens symboliques sont refusés ; `modules` est contrôlé en 0.3 comme en 0.2.
+- **Sécurité** (partie 0 §8) : un nouveau chapitre.
+- **Impression et réseau** (partie 3 §2.3 ; partie 4 §2.3) : un script est permis dans une page, et le moteur de rendu coupe le réseau et les fichiers hors du dossier du document pendant le rendu ; une demande bloquée fait échouer le contrôle.
+- **Monnaie d'une impression** (partie 3 §7.7) : un tarif qui n'est pas en `EUR` est refusé (règle P7).
+- **Fabrique** (partie 4) : `target.sha256` est l'empreinte de `tariff.json` ; deux cellules à compléter ne fusionnent que si elles attendent la même chose ; deux programmes donnent des plans égaux dans leur forme comparable, non octet pour octet ; une source `order` lit une liste fermée de chemins ; les scripts et les gabarits reçoivent la commande sans montant ; une zone `check` a une source `check` ; le papier d'un bon est pris membre par membre.

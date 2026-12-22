@@ -1,0 +1,4 @@
+{
+  "action": "load",
+  "description": "Files that an operating system adds are not listed and do not refuse the package (Part 1 section 1.1)."
+}

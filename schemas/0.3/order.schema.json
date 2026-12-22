@@ -127,7 +127,9 @@
       "properties": {
         "id": { "$ref": "tariff.schema.json#/$defs/key" },
         "version": { "$ref": "tariff.schema.json#/$defs/tariffVersion" },
-        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "contentSha256": { "description": "Part 2 section 2: the hash of what computes (tariff.json and its included files).", "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "currency": { "description": "Part 2 section 2: ISO 4217; the currency of the tariff.", "type": "string", "pattern": "^[A-Z]{3}$" }
       },
       "required": ["id", "version"],
       "patternProperties": { "^x-": {} },

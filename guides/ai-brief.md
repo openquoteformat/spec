@@ -48,7 +48,7 @@ my-tariff/
 }
 ```
 
-Never compute the hashes yourself: `node ../tools/reader/scripts/make-manifest.js my-tariff demo_shutters 1` writes `manifest.json`. The `id` and `version` must be those of `tariff.json`. A published version is never modified: a correction is a new version. For a first trial, `oqf validate tariff.json` accepts a single document without manifest.
+Never compute the hashes yourself: `node ../tools/reader/scripts/make-manifest.js my-tariff demo_shutters 1` writes `manifest.json`. The `id` and `version` must be those of `tariff.json`. What computes in a published version (`tariff.json` and its included files) is never modified: a correction of it is a new version. For a first trial, `oqf validate tariff.json` accepts a single document without manifest.
 
 ## 2. The minimal complete skeleton
 

@@ -1,0 +1,12 @@
+{
+  "oqf": "0.3",
+  "supplier": "demo",
+  "codes": {
+    "*": {
+      "discounts": [
+        150
+      ],
+      "coefficient": "2"
+    }
+  }
+}

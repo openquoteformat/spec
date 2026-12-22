@@ -56,6 +56,8 @@ node ../tools/reader/bin/oqf.js bench examples/pergola/tariff.json examples/perg
 node ../tools/viewer/bin/oqf-view.js examples/pergola/tariff.json     # then open the address it prints
 ```
 
+The example order carries no hash (`tariff.sha256` is optional, and for a package it is that of `manifest.json`), so it is accepted against the folder `examples/pergola` as against its `tariff.json`.
+
 ## Checks
 
 ```bash

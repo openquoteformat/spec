@@ -51,13 +51,13 @@ Start with the cheapest functions (`product`, `label`, `euros`, `mm`, `percent`)
 `conformance/0.2/print/` holds complete packages (Part 3 §15):
 
 - `valid/…`: a validator must accept them (no violation of P1 to P9), and a renderer must build and check them.
-- `invalid/rule-P*-…`: one package per rule, each refused for the single reason in its folder name: a hand-written amount (P1), a file of `print/` missing from the manifest (P3), a library whose hash differs (P5), a target that does not match the tariff (P7), a function called without its right (P8), an amount printed outside a mark (P9).
+- `invalid/rule-P*-…`: one package per rule, each refused for the single reason in its folder name: a hand-written amount (P1), a file of `print/` missing from the manifest (P3), a library whose hash differs (P5), a target that does not match the tariff (P7), a function called without its right (P8), an amount printed outside a mark (P9). `conformance/0.3/print/` adds what 0.3 refuses, a tariff that is not in `EUR` (P7).
 
 A validator reports each violation with its rule number. P8 needs a static look at the templates: list the functions each model calls and compare with the rights it declares (the catalogue gives the rights of each function).
 
 ## 5. The PDF step
 
-Any engine that implements CSS Paged Media will do. It must read the size and margins from the CSS, print backgrounds, use the **print** media, and **wait** until `window.oqfReady === true` (Part 3 §10.1). Do not let it shrink the content to fit another paper. The reference implementation drives headless Chrome over the DevTools protocol (`Page.printToPDF` with `preferCSSPageSize`), and has been tested with Gotenberg and Paged.js; the [engines table](https://openquoteformat.org/print/#engines) lists what each does and does not do. Two points matter:
+Any engine that implements CSS Paged Media will do. It must read the size and margins from the CSS, print backgrounds, use the **print** media, and **wait** until `window.oqfReady === true` when the page carries a script (Part 3 §10.1). Cut the network while you render, and refuse files outside the folder of the document; if your engine cannot, refuse a document that contains a script (Part 3 §2.3). Do not let it shrink the content to fit another paper. The reference implementation drives headless Chrome over the DevTools protocol (`Page.printToPDF` with `preferCSSPageSize`), and has been tested with Gotenberg and Paged.js; the [engines table](https://openquoteformat.org/print/#engines) lists what each does and does not do. Two points matter:
 
 - A **table of contents with page numbers** cannot use `target-counter()` in Chrome: make two passes. Print once, read the page of each link target from the PDF destinations, write the numbers in the HTML, print again.
 - A **grid wider than the paper** is cut without a warning by every engine. This is why the check counts the amounts in the PDF.
@@ -68,7 +68,7 @@ The check proves that the document says what the tariff says (Part 3 §13). It d
 
 1. **Replay**: for every element with `data-amount`, call your reader again from `data-product` and `data-input`, and compare to the cent. Zero difference.
 2. **Text of the PDF**: extract the text (`pdftotext`) and find each printed amount, as many times as it is printed.
-3. No amount outside a mark; 4. links; 5. pages and sizes; 6. no raw identifiers; 7. hashes of `print/` and no network address; 8. no visible error.
+3. No amount outside a mark; 4. links; 5. pages and sizes; 6. no raw identifiers; 7. hashes of `print/`, no network address and no blocked request; 8. no visible error.
 
 Write the report as JSON (Part 3 §13.2) and signal failure with a non-zero exit code. A document that fails the check must not be presented as a result of the module.
 

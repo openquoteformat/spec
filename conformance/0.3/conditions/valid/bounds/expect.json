@@ -1,0 +1,4 @@
+{
+  "action": "conditions",
+  "description": "Discounts of 0 and 100 and a coefficient below 1 are inside the bounds (Part 1 section 13)."
+}

@@ -1,0 +1,5 @@
+{
+  "action": "load",
+  "description": "An object has no two members with the same name (Part 0 section 8): the price of the line is written twice.",
+  "names": "price"
+}

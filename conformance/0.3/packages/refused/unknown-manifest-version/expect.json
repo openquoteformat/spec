@@ -1,0 +1,5 @@
+{
+  "action": "load",
+  "description": "A manifest of an unknown version is refused (Part 0 section 5).",
+  "names": "9.9"
+}

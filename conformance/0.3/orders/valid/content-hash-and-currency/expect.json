@@ -1,0 +1,4 @@
+{
+  "action": "check-order",
+  "description": "An order with both hashes and the currency (Part 2 sections 2 and 4)."
+}

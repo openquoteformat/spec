@@ -38,6 +38,7 @@
           "id": "demo_factory",
           "version": "2026.1"
         },
+        "currency": "EUR",
         "product": "win_reno",
         "stage": "order",
         "quantity": 1,

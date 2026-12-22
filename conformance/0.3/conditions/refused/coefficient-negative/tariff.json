@@ -1,0 +1,126 @@
+{
+  "oqf": "0.3",
+  "tariff": {
+    "id": "demo_exchange",
+    "version": "2027.1",
+    "label": "Demo exchange",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "languages": [
+      "en"
+    ],
+    "defaultDiscountCode": "std"
+  },
+  "supplier": {
+    "id": "demo",
+    "name": "Demo Supplier (fictitious)"
+  },
+  "discountCodes": [
+    {
+      "id": "std",
+      "label": "Standard"
+    }
+  ],
+  "ranges": [
+    {
+      "id": "doors",
+      "label": "Doors",
+      "products": [
+        "door"
+      ]
+    }
+  ],
+  "products": {
+    "door": {
+      "label": "Door",
+      "properties": [
+        {
+          "id": "color",
+          "type": "choice",
+          "label": "Colour",
+          "default": {
+            "first": true
+          },
+          "values": [
+            {
+              "id": "white",
+              "label": "White"
+            },
+            {
+              "id": "grey",
+              "label": "Grey",
+              "price": "20.00"
+            }
+          ]
+        },
+        {
+          "id": "sensor",
+          "type": "choice",
+          "label": "Sensor",
+          "default": "basic",
+          "values": [
+            {
+              "id": "none",
+              "label": "None"
+            },
+            {
+              "id": "basic",
+              "label": "Basic",
+              "price": "15.00"
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "id": "screen",
+          "label": "Screen",
+          "accepts": [
+            "screen_zip"
+          ],
+          "min": 0,
+          "max": 3
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "label": "Door",
+          "price": "300.00",
+          "taxCategory": "standard"
+        }
+      ]
+    },
+    "screen_zip": {
+      "label": "Screen",
+      "properties": [
+        {
+          "id": "drive",
+          "type": "choice",
+          "label": "Drive",
+          "default": {
+            "first": true
+          },
+          "values": [
+            {
+              "id": "crank",
+              "label": "Crank"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "price": "90.00"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "label": "Screen",
+          "price": "110.00"
+        }
+      ]
+    }
+  }
+}

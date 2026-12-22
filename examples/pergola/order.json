@@ -38,8 +38,7 @@
   },
   "tariff": {
     "id": "demo_outdoor",
-    "version": "2026.1",
-    "sha256": "f18f643ada42cf07a46b59a6e42207f801f1c60ea13e25b589562ced70eab3bc"
+    "version": "2026.1"
   },
   "items": [
     {

@@ -1,0 +1,5 @@
+{
+  "action": "check-order",
+  "description": "The currency of an order is that of the tariff (Part 2 section 2).",
+  "names": "tariff.currency"
+}

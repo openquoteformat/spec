@@ -1,0 +1,35 @@
+{
+  "products": {
+    "screen_zip": {
+      "label": "Screen",
+      "properties": [
+        {
+          "id": "drive",
+          "type": "choice",
+          "label": "Drive",
+          "default": {
+            "first": true
+          },
+          "values": [
+            {
+              "id": "crank",
+              "label": "Crank"
+            },
+            {
+              "id": "motor",
+              "label": "Motor",
+              "price": "90.00"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "label": "Screen",
+          "price": "110.00"
+        }
+      ]
+    }
+  }
+}

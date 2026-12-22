@@ -1,0 +1,5 @@
+{
+  "action": "check-order",
+  "description": "The components of an instance are exactly those of the calculation too (Part 2 section 4).",
+  "names": "phantom"
+}

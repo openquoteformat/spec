@@ -2,13 +2,13 @@
 
 Status: **working draft 0.3**. This file is informative; Part 0 §6 is the normative list. Its French mirror is [changes-0.2-0.3.fr.md](../fr/changes-0.2-0.3.fr.md).
 
-Contents: 1 Summary · 2 Added · 3 Changed · 4 Reserved · 5 Unchanged · 6 For implementers
+Contents: 1 Summary · 2 Added · 3 Changed · 4 Reserved · 5 Unchanged · 6 For implementers · 7 Corrections to the draft (since v0.3.0-draft)
 
 ---
 
 ## 1. Summary
 
-0.3 is 0.2 plus one optional module, **Part 4 (Factory)**: the supplier order forms that a workshop needs beside the dealer's order, filled from an order and a package. A program that implements 0.2 and ignores `factory/` implements 0.3. No tariff, no result and no price changes.
+0.3 is 0.2 plus one optional module, **Part 4 (Factory)**: the supplier order forms that a workshop needs beside the dealer's order, filled from an order and a package. The draft has since been corrected (§7). No price changes.
 
 ## 2. Added
 
@@ -30,10 +30,26 @@ Contents: 1 Summary · 2 Added · 3 Changed · 4 Reserved · 5 Unchanged · 6 Fo
 
 ## 5. Unchanged
 
-The tariff document, the expressions, the evaluation, the result, the dealer conditions, the supplier agreements, the conformance cases, the order and the acknowledgement (Parts 1 and 2), and the print module (Part 3). A module never changes the result of an evaluation (Part 0 §4.5, rule 1), and a form carries no price.
+The tariff document, the expressions, the evaluation and its amounts, and the conformance cases (Part 1). What the corrections of §7 touch in the other documents is listed there. A module never changes the result of an evaluation (Part 0 §4.5, rule 1), and a form carries no price.
 
 ## 6. For implementers
 
-- A reader of level 1 or 2 that ignores `factory/` stays conforming.
-- A print renderer of 0.2 reads a package of 0.3 as it read one of 0.2; it ignores `factory/`.
-- Text that mentions the number of the version (the member `oqf` of the examples, the paths) was moved from 0.2 to 0.3 without any other change in Parts 1, 2 and 3.
+- A program of 0.2 refuses a document marked `"oqf": "0.3"`. It reads a package of 0.3 only if the documents it reads (the manifest, the tariff) are still marked `0.2` or `0.1`; it then ignores `factory/`.
+- A reader of 0.3 reads `0.1`, `0.2` and `0.3`, and refuses `0.4`.
+- A reader of level 1 that ignores `factory/` stays conforming.
+
+## 7. Corrections to the draft (since v0.3.0-draft)
+
+- **Versions** (Part 0 §5): a reader accepts `0.1`, `0.2` and `0.3` for every document, the manifest included, and refuses any other.
+- **Order** (Part 2 §2, §3): the `result` of an ordered item is that of the tariff alone; it carries no member added by dealer conditions, restrictions or agreements, and the check refuses it. A dealer with restrictions writes the values they changed into `input.values` before sending.
+- **Check of an order** (Part 2 §4): exactly the same components and instances; `taxCategory` compared on item lines.
+- **Orders waiting at the supplier** (Part 2 §2, §4; Part 1 §1.1): the new member `tariff.contentSha256`, the hash of `tariff.json` and its included files, decides when present. A published `tariff.version` fixes what computes; forms, print models, pictures and translations may change.
+- **Acknowledgement** (Part 2 §5): `accepted` means that nothing changes, the basket included; the optional member `basket` gives the basket applied.
+- **Schemas** (Part 1 §12, §13): `result.schema.json` is the result of the tariff alone, without `restrictions` or the message `restricted`; `priced-result.schema.json` describes a result with conditions, restrictions and agreements.
+- **Dealer conditions** (Part 1 §13): a discount is from 0 to 100, a coefficient is greater than 0.
+- **Currency** (Part 1 §12, §13.1; Part 2 §2): the optional member `currency` of a result, of the `tariff` of an order and of an agreement.
+- **Package** (Part 1 §1.1): in 0.3 a file that is not listed refuses the package; in 0.1 and 0.2 it is never read; symbolic links are refused; `modules` is checked in 0.3 as in 0.2.
+- **Security** (Part 0 §8): a new chapter.
+- **Printing and the network** (Part 3 §2.3; Part 4 §2.3): a script is allowed in a page, and the renderer cuts the network and the files outside the document folder while it renders; a blocked request fails the check.
+- **Currency of a print** (Part 3 §7.7): a tariff that is not in `EUR` is refused (rule P7).
+- **Factory** (Part 4): `target.sha256` is the hash of `tariff.json`; two cells to complete merge only if they wait for the same thing; two programs give plans equal in their comparable form, not byte for byte; an `order` source reads a closed list of paths; scripts and templates get the order without amounts; a `check` slot has a `check` source; the paper of a form is taken member by member.

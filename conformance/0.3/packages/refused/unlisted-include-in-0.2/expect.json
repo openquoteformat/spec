@@ -1,0 +1,5 @@
+{
+  "action": "load",
+  "description": "A file that is not listed is never read: an include of 0.2 that is not listed refuses the package (Part 1 section 1.1).",
+  "names": "tariff/screens.json"
+}

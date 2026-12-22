@@ -1,0 +1,155 @@
+{
+  "oqf": "0.2",
+  "order": {
+    "id": "D-1",
+    "date": "2027-03-15"
+  },
+  "supplier": {
+    "id": "demo"
+  },
+  "dealer": {
+    "id": "D-42",
+    "name": "Demo Dealer (fictitious)"
+  },
+  "tariff": {
+    "id": "demo_exchange",
+    "version": "2027.1",
+    "sha256": "1d7b40c9424b6a1755f7c91edd5c3930ea5e2b097851e90f9108bfa858afdc98"
+  },
+  "items": [
+    {
+      "line": 1,
+      "input": {
+        "product": "door",
+        "stage": "order",
+        "values": {
+          "color": "grey"
+        },
+        "components": {
+          "screen": [
+            {
+              "product": "screen_zip",
+              "values": {
+                "drive": "motor"
+              }
+            }
+          ]
+        }
+      },
+      "result": {
+        "oqf": "0.3",
+        "tariff": {
+          "id": "demo_exchange",
+          "version": "2027.1"
+        },
+        "product": "door",
+        "stage": "order",
+        "quantity": 1,
+        "status": "ok",
+        "properties": [
+          {
+            "id": "color",
+            "visible": true,
+            "value": "grey",
+            "origin": "input",
+            "allowed": [
+              "white",
+              "grey"
+            ]
+          },
+          {
+            "id": "sensor",
+            "visible": true,
+            "value": "basic",
+            "origin": "default",
+            "allowed": [
+              "none",
+              "basic"
+            ]
+          }
+        ],
+        "components": [
+          {
+            "id": "screen",
+            "instances": [
+              {
+                "product": "screen_zip",
+                "stage": "order",
+                "quantity": 1,
+                "status": "ok",
+                "properties": [
+                  {
+                    "id": "drive",
+                    "visible": true,
+                    "value": "motor",
+                    "origin": "input",
+                    "allowed": [
+                      "crank",
+                      "motor"
+                    ]
+                  }
+                ],
+                "components": [],
+                "messages": [],
+                "lines": [
+                  {
+                    "id": "drive",
+                    "kind": "option",
+                    "label": "Drive: Motor",
+                    "amount": "90.00",
+                    "discountCode": "std",
+                    "visibility": "customer"
+                  },
+                  {
+                    "id": "base",
+                    "kind": "fee",
+                    "label": "Screen",
+                    "amount": "110.00",
+                    "discountCode": "std",
+                    "visibility": "customer"
+                  }
+                ],
+                "unitTotal": "200.00",
+                "total": "200.00",
+                "ignored": [],
+                "rejected": []
+              }
+            ]
+          }
+        ],
+        "messages": [],
+        "lines": [
+          {
+            "id": "color",
+            "kind": "option",
+            "label": "Colour: Grey",
+            "amount": "20.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          },
+          {
+            "id": "sensor",
+            "kind": "option",
+            "label": "Sensor: Basic",
+            "amount": "15.00",
+            "discountCode": "std",
+            "visibility": "customer"
+          },
+          {
+            "id": "base",
+            "kind": "fee",
+            "label": "Door",
+            "amount": "300.00",
+            "discountCode": "std",
+            "visibility": "customer",
+            "taxCategory": "standard"
+          }
+        ],
+        "unitTotal": "535.00",
+        "total": "535.00",
+        "ignored": [],
+        "rejected": []
+      }
+    }
+  ]
+}

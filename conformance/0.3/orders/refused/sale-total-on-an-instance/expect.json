@@ -1,0 +1,5 @@
+{
+  "action": "check-order",
+  "description": "No member added by dealer conditions, at any level (Part 2 section 2).",
+  "names": "saleTotal"
+}

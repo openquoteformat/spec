@@ -37,7 +37,8 @@
   },
   "tariff": {
     "id": "demo_doors",
-    "version": "2026.1"
+    "version": "2026.1",
+    "contentSha256": "d748477e77db865e7698f259adc7f578aae105f496289c82d10d54320a9bf861"
   },
   "items": [
     {

@@ -1,0 +1,5 @@
+{
+  "action": "check-order",
+  "description": "A component that the calculation does not have refuses the order (Part 2 section 4).",
+  "names": "phantom"
+}

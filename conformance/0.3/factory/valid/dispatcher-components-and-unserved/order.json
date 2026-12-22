@@ -46,6 +46,7 @@
           "id": "demo_factory",
           "version": "2026.1"
         },
+        "currency": "EUR",
         "product": "shutter_roller",
         "stage": "order",
         "quantity": 1,
@@ -148,6 +149,7 @@
           "id": "demo_factory",
           "version": "2026.1"
         },
+        "currency": "EUR",
         "product": "shutter_roller",
         "stage": "order",
         "quantity": 1,
@@ -239,6 +241,7 @@
           "id": "demo_factory",
           "version": "2026.1"
         },
+        "currency": "EUR",
         "product": "gate",
         "stage": "order",
         "quantity": 1,
@@ -285,6 +288,7 @@
           "id": "demo_factory",
           "version": "2026.1"
         },
+        "currency": "EUR",
         "product": "pergola",
         "stage": "order",
         "quantity": 1,
@@ -331,6 +335,7 @@
           "id": "demo_factory",
           "version": "2026.1"
         },
+        "currency": "EUR",
         "product": "pergola",
         "stage": "order",
         "quantity": 1,

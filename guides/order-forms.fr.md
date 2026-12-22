@@ -85,7 +85,7 @@ Un bon **sert** des produits ou des gammes. C'est la commande qui choisit le bon
 
 - `layout: table` est un tableau de lignes. `perPage` dit combien de lignes a une page, et `blank: fill` complète la dernière page avec des lignes vides à remplir à la main. 13 lignes distinctes avec `perPage: 12` donnent deux pages.
 - `layout: sheet` est une fiche par entrée.
-- `merge-identical` fusionne en une ligne les unités qui s'écrivent pareil sur le bon, en additionnant les quantités. Une cellule à compléter n'est jamais égale à une cellule remplie : ces unités restent séparées.
+- `merge-identical` fusionne en une ligne les unités qui s'écrivent pareil sur le bon, en additionnant les quantités. Une cellule à compléter n'est jamais égale à une cellule remplie, et deux cellules à compléter ne fusionnent que si elles attendent la même chose : ces unités restent séparées.
 - Le membre `merge` d'une zone dit comment ses valeurs se combinent quand des unités fusionnent : `identity` (le défaut : les valeurs doivent être égales, sinon les unités restent séparées), `join` (les valeurs sont jointes par une virgule, pour le repère), `sum` (les quantités s'additionnent), `first` (la première valeur est gardée) et `ignore` (la zone n'est pas comparée, la première valeur est gardée). Voir la partie 4 §3.4 et §4.1.
 - Une **annexe** porte `follows` au lieu de `serves` : c'est un bon pour les unités d'un autre bon pour lesquelles `when` est vrai. Voir `door-glazing` dans l'exemple `entrance-door`.
 
@@ -105,7 +105,7 @@ Un bon **sert** des produits ou des gammes. C'est la commande qui choisit le bon
   } }
 ```
 
-`scope` vaut `order` (un en-tête, le même sur chaque page), `entry` (une cellule par ligne ou par fiche) ou `total`. Les sources sont `order`, `item`, `value`, `table`, `expr`, `check`, `const`, `todo`, `sum` et `count` (partie 4 §4.2). Une source `todo` est un champ à compléter à la main : déclarez-la dans le mapping, et elle figure dans le plan et dans la liste.
+`scope` vaut `order` (un en-tête, le même sur chaque page), `entry` (une cellule par ligne ou par fiche) ou `total`. Les sources sont `order`, `item`, `value`, `table`, `expr`, `check`, `const`, `todo`, `sum` et `count` (partie 4 §4.2). Une source `todo` est un champ à compléter à la main : déclarez-la dans le mapping, et elle figure dans le plan et dans la liste. Une source `order` ne lit que les chemins que liste la partie 4 §4.2 (aucun n'est un montant), et une zone de type `check` a une source `check`.
 
 ### 5.3 Une table de codes
 
@@ -173,7 +173,7 @@ export default function dispatch(input) {
 }
 ```
 
-Un script n'a ni horloge, ni nombre aléatoire, ni réseau, ni fichier. La même entrée donne la même sortie. Un script qui échoue laisse le plan déclaré tel quel et fait échouer le contrôle. Une opération hors des droits du script est rejetée et listée.
+Un script n'a ni horloge, ni nombre aléatoire, ni réseau, ni fichier. La même entrée donne la même sortie. Un script qui échoue laisse le plan déclaré tel quel et fait échouer le contrôle. Une opération hors des droits du script est rejetée et listée. La commande qu'il lit ne porte aucun montant (partie 4 §7.2).
 
 ## 6. Les noms des champs du PDF
 

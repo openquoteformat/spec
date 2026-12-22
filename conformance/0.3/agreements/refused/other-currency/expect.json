@@ -1,0 +1,5 @@
+{
+  "action": "agreement",
+  "description": "The currency of an agreement is that of the tariff (Part 1 sections 13.1 and 15 rule 12).",
+  "names": "currency"
+}

@@ -1,0 +1,4 @@
+{
+  "action": "check-order",
+  "description": "An order marked 0.2 with sha256 only and no currency (Part 0 section 5)."
+}

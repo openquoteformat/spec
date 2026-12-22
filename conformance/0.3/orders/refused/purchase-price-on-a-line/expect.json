@@ -1,0 +1,5 @@
+{
+  "action": "check-order",
+  "description": "A result of an order carries no purchase price (Part 2 section 2).",
+  "names": "purchase"
+}

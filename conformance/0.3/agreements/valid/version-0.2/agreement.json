@@ -1,0 +1,22 @@
+{
+  "oqf": "0.2",
+  "agreement": {
+    "id": "spring",
+    "version": "1"
+  },
+  "supplier": "demo",
+  "tariff": {
+    "id": "demo_exchange"
+  },
+  "advantages": [
+    {
+      "id": "off",
+      "target": {
+        "all": true
+      },
+      "effect": {
+        "amountOff": "10.00"
+      }
+    }
+  ]
+}

@@ -22,7 +22,7 @@ try {
 }
 
 const ID = 'https://openquoteformat.github.io/spec/schemas/0.3/';
-const names = ['tariff', 'result', 'cases', 'conditions', 'agreement', 'manifest', 'order', 'acknowledgement', 'translation', 'print-manifest', 'print-settings', 'functions', 'factory-manifest', 'factory-mapping', 'factory-table', 'factory-design', 'factory-plan', 'factory-script-output'];
+const names = ['tariff', 'result', 'priced-result', 'cases', 'conditions', 'agreement', 'manifest', 'order', 'acknowledgement', 'translation', 'print-manifest', 'print-settings', 'functions', 'factory-manifest', 'factory-mapping', 'factory-table', 'factory-design', 'factory-plan', 'factory-script-output'];
 const ajv = new Ajv2020({ strict: true, allowUnionTypes: true, allErrors: false });
 const schemas = {};
 for (const n of names) {
@@ -543,6 +543,18 @@ console.log('c4. factory module');
   wrong('mapping, table without key', vp, alter(MP, (m) => { delete m.slots.glass.from.key; }));
   wrong('mapping, no slots', vp, alter(MP, (m) => { m.slots = {}; }));
   wrong('mapping, unknown member of a slot', vp, alter(MP, (m) => { m.slots.mark.price = '1'; }));
+  // Part 4 section 4.2: the order paths are a closed list (no amount reaches a form)
+  for (const path of ['purchaseTotal', 'basket.total', 'items.result.total', 'agreements', 'order', 'tariff.sha256', 'dealer.margin', 'order.x-a.b', 'tariff.x-note']) {
+    wrong(`mapping, order source ${path} (rule F10)`, vp, alter(MP, (m) => { m.slots.customer.from = { order: path }; }));
+  }
+  for (const path of ['order.id', 'dealer.contact.email', 'delivery.address.lines', 'order.x-site-code', 'delivery.x-floor', 'tariff.version']) {
+    check(`mapping, order source ${path}`, vp, alter(MP, (m) => { m.slots.customer.from = { order: path }; }), true);
+  }
+  // a slot of type check has a check source and no other
+  wrong('mapping, check slot with a value source', vp, alter(MP, (m) => { m.slots.mark = { scope: 'entry', type: 'check', from: { value: 'width' } }; }));
+  wrong('mapping, check slot with a todo source', vp, alter(MP, (m) => { m.slots.mark = { scope: 'entry', type: 'check', from: { todo: 'to tick' } }; }));
+  wrong('mapping, check slot with a table source', vp, alter(MP, (m) => { m.slots.mark = { scope: 'entry', type: 'check', from: { table: 'glass_code', key: 'glass' } }; }));
+  check('mapping, check slot with a check source', vp, alter(MP, (m) => { m.slots.mark = { scope: 'entry', type: 'check', from: { check: "colour == 'special'" } }; }), true);
 
   // factory-table
   wrong('table, key as a text (the Part 1 form)', vt, alter(T, (t) => { t.key = 'glass'; }));
@@ -909,7 +921,7 @@ console.log('e3. the reference reader and the dealer conditions');
   if (validators.conditions(conditions) && validateConditions(conditions, tariff).valid) { okCount++; console.log('  ok   schema and reader both accept the conditions of dealer-restrictions'); }
   else fail('schema and reader disagree on the conditions of dealer-restrictions');
   // the results with restrictions (members `restrictions` of a property, `restriction` of a message) match the result schema
-  for (const c of cases) check(`result of dealer-restrictions/${c.id}`, validators.result, evaluate(tariff, c.input, { conditions: c.conditions, date: c.context?.date }), true);
+  for (const c of cases) check(`result of dealer-restrictions/${c.id}`, validators['priced-result'], evaluate(tariff, c.input, { conditions: c.conditions, date: c.context?.date }), true);
   // the layers of conditions (section 13.4): every document of the cases of conditions-layers is accepted by the schema and the reader
   {
     const ldir = 'conformance/0.1/valid/conditions-layers';
@@ -930,6 +942,94 @@ console.log('e3. the reference reader and the dealer conditions');
     if (validators.conditions(d)) readerOnly++; else schemaRefused++;
   }
   console.log(`  (every wrong conditions document is refused by the reader: ${schemaRefused} also by the schema, ${readerOnly} by the reader only, as rule 13 needs the tariff or the calendar)`);
+}
+
+// ---- e. corrections of the draft: the result of an order, the priced result, and the bounds and members of the exchanged documents
+console.log('e. priced result, order, acknowledgement, conditions, agreement, manifest');
+{
+  const copy = (x) => JSON.parse(JSON.stringify(x));
+  const alter = (x, fn) => { const y = copy(x); fn(y); return y; };
+  const { loadTariff, evaluate, evaluateBasket, applyConditions } = await import(path.join(here, '..', '..', '..', 'tools', 'reader', 'src', 'index.js'));
+  const vr = validators.result, vp = validators['priced-result'];
+
+  // a real output of the reader with three layers of conditions, their restrictions and an agreement (as `oqf price`)
+  const dir = 'examples/dealer-conditions';
+  const tariff = loadTariff(path.join(spec, dir, 'tariff.json'));
+  const conditions = ['1-supplier', '2-program', '3-dealer'].map((n) => readJson(`${dir}/conditions/${n}.json`));
+  const agreements = [readJson(`${dir}/agreements/spring-2027.json`)];
+  const date = '2027-03-15';
+  const input = { product: 'pergola', values: { lighting: true } };
+  const restricted = evaluate(tariff, input, { conditions, date });
+  const priced = applyConditions(tariff, restricted, conditions, { agreements, date });
+  const alone = evaluate(tariff, input);
+  check('priced result of the three layers', vp, priced, true);
+  check('priced result of one document, without trace', vp, applyConditions(tariff, restricted, conditions[0], { date }), true);
+  check('result with restrictions only', vp, restricted, true);
+  check('result of the tariff alone, as a result', vr, alone, true);
+  check('result of the tariff alone, as a priced result', vp, alone, true);
+  check('priced result is not a result', vr, priced, false);
+  check('result with restrictions is not a result', vr, restricted, false);
+  for (const [name, fn] of [['purchase on a line', (r) => { r.lines[0].purchase = '1.00'; }], ['sale on a line', (r) => { r.lines[0].sale = '1.00'; }],
+    ['layers on a line', (r) => { r.lines[0].layers = []; }], ['benefits on a line', (r) => { r.lines[0].benefits = []; }],
+    ['purchaseTotal', (r) => { r.purchaseTotal = '1.00'; }], ['agreements', (r) => { r.agreements = []; }],
+    ['restrictions on a property', (r) => { r.properties[0].restrictions = [{ restriction: 'x', mode: 'warn', by: 'dealer' }]; }],
+    ['message restricted', (r) => { r.messages.push({ code: 'restricted', severity: 'warning' }); }]]) {
+    check(`wrong: result of a tariff alone with ${name}`, vr, alter(alone, fn), false);
+  }
+  check('wrong: priced result, unknown member on a line', vp, alter(priced, (r) => { r.lines[0].margin = '1.00'; }), false);
+  check('wrong: priced result, purchase as a number', vp, alter(priced, (r) => { r.lines[0].purchase = 1; }), false);
+  check('wrong: priced result, saleTotal without the others', vp, alter(alone, (r) => { r.saleTotal = '1.00'; }), false);
+  check('wrong: priced result, unknown status of an agreement', vp, alter(priced, (r) => { r.agreements[0].status = 'on'; }), false);
+  check('currency in a result', vr, alter(alone, (r) => { r.currency = 'EUR'; }), true);
+  check('wrong: currency not an ISO 4217 form', vr, alter(alone, (r) => { r.currency = 'euro'; }), false);
+  {
+    const bt = loadTariff(path.join(spec, 'conformance/0.1/valid/basket-lines/tariff.json'));
+    const bc = readJson('conformance/0.1/valid/basket-lines/cases.json').cases.find((c) => Array.isArray(c.input.items) && c.input.items.length);
+    const basket = applyConditions(bt, evaluateBasket(bt, bc.input), { oqf: '0.3', supplier: bt.document.supplier.id, codes: { '*': { discounts: ['10'], coefficient: '2' } } });
+    check('priced basket', sub('priced-result', 'basketResult'), basket, true);
+    check('wrong: priced basket as a basket of the tariff alone', sub('result', 'basketResult'), basket, false);
+  }
+
+  // order and acknowledgement
+  const order = readJson('examples/pergola/order.json');
+  order.oqf = '0.3';
+  order.tariff.contentSha256 = 'a'.repeat(64);
+  order.tariff.currency = 'EUR';
+  check('order with contentSha256 and currency', validators.order, order, true);
+  check('wrong: contentSha256 not 64 hex', validators.order, alter(order, (o) => { o.tariff.contentSha256 = 'abc'; }), false);
+  check('wrong: order currency', validators.order, alter(order, (o) => { o.tariff.currency = 'e'; }), false);
+  check('wrong: order whose result carries a purchase price', validators.order, alter(order, (o) => { o.items[0].result.lines[0].purchase = '1.00'; }), false);
+  check('wrong: order of version 0.4', validators.order, alter(order, (o) => { o.oqf = '0.4'; }), false);
+  const ack = { oqf: '0.3',
+    acknowledgement: { order: 'D-2026-00417', supplierOrder: 'AR-88412', date: '2026-11-13', status: 'accepted-with-changes' },
+    supplier: { id: 'demo' }, dealer: { id: 'FR-80-0042' }, tariff: { id: 'demo_outdoor', version: '2026.1' },
+    items: [{ line: 1, status: 'accepted' }],
+    basket: { lines: [{ id: 'carriage', kind: 'fee', amount: '60.00', discountCode: 'std', visibility: 'customer' }], itemsTotal: '300.00', total: '360.00' } };
+  check('acknowledgement with the basket applied', validators.acknowledgement, ack, true);
+  check('wrong: acknowledgement basket without total', validators.acknowledgement, alter(ack, (a) => { delete a.basket.total; }), false);
+
+  // dealer conditions: bounds of a discount and of a coefficient
+  const cond = { oqf: '0.3', supplier: 'demo', codes: { '*': { discounts: [0, '100', '38.5'], coefficient: '0.5' } } };
+  check('conditions at the bounds', validators.conditions, cond, true);
+  for (const [name, fn] of [['discount 150', (c) => { c.codes['*'].discounts = [150]; }], ['discount "100.5"', (c) => { c.codes['*'].discounts = ['100.5']; }],
+    ['discount -1', (c) => { c.codes['*'].discounts = ['-1']; }], ['coefficient 0', (c) => { c.codes['*'].coefficient = 0; }],
+    ['coefficient "0.00"', (c) => { c.codes['*'].coefficient = '0.00'; }], ['coefficient -2', (c) => { c.codes['*'].coefficient = -2; }]]) {
+    check(`wrong: conditions with ${name}`, validators.conditions, alter(cond, fn), false);
+  }
+
+  check('agreement with a currency', validators.agreement, { ...agreements[0], currency: 'EUR' }, true);
+  check('wrong: agreement currency', validators.agreement, { ...agreements[0], currency: 'Euro' }, false);
+  const manifest = { oqf: '0.3', tariff: { id: 'demo', version: '1' }, files: [{ path: 'tariff.json', sha256: 'a'.repeat(64) }] };
+  check('manifest 0.3', validators.manifest, manifest, true);
+  check('wrong: manifest of version 9.9', validators.manifest, { ...manifest, oqf: '9.9' }, false);
+
+  // the documents of the valid cases of conformance/0.3 match their schemas
+  for (const [kind, file, name] of [['orders', 'order.json', 'order'], ['conditions', 'conditions.json', 'conditions'], ['agreements', 'agreement.json', 'agreement'], ['packages', 'package/manifest.json', 'manifest'], ['orders', 'item.json', 'result']]) {
+    for (const dir of fs.readdirSync(path.join(spec, 'conformance/0.3', kind, 'valid')).sort()) {
+      const rel = `conformance/0.3/${kind}/valid/${dir}/${file}`;
+      if (fs.existsSync(path.join(spec, rel))) check(rel, validators[name], file === 'item.json' ? readJson(rel).result : readJson(rel), true);
+    }
+  }
 }
 
 console.log(`\nsummary: ${okCount} checks passed, ${failures} failed, ${bad.length} wrong documents tried`);

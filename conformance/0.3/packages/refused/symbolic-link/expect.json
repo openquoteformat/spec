@@ -1,0 +1,5 @@
+{
+  "action": "load",
+  "description": "A symbolic link in a package refuses it, even listed with the right hash (Part 1 section 1.1, Part 0 section 8).",
+  "names": "media/link.txt"
+}

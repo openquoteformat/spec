@@ -1,0 +1,4 @@
+{
+  "action": "load",
+  "description": "In 0.2 a file that is not listed and that nothing reads only gives a warning (Part 1 section 1.1)."
+}

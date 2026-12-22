@@ -37,6 +37,7 @@
       "additionalProperties": false
     },
     "tariff": { "$ref": "order.schema.json#/$defs/tariffRef" },
+    "basket": { "description": "Part 2 section 5: the basket the supplier applies.", "$ref": "order.schema.json#/properties/basket" },
     "items": {
       "type": "array",
       "minItems": 1,

@@ -51,13 +51,13 @@ Commencez par les fonctions les moins chères (`product`, `label`, `euros`, `mm`
 `conformance/0.2/print/` contient des paquets complets (partie 3 §15) :
 
 - `valid/…` : un validateur doit les accepter (aucune violation de P1 à P9), et un moteur de rendu doit les construire et les contrôler.
-- `invalid/rule-P*-…` : un paquet par règle, refusé pour la seule raison que dit le nom de son dossier : un montant écrit à la main (P1), un fichier de `print/` absent du manifeste (P3), une bibliothèque dont l'empreinte diffère (P5), une cible qui ne correspond pas au tarif (P7), une fonction appelée sans son droit (P8), un montant imprimé hors d'une marque (P9).
+- `invalid/rule-P*-…` : un paquet par règle, refusé pour la seule raison que dit le nom de son dossier : un montant écrit à la main (P1), un fichier de `print/` absent du manifeste (P3), une bibliothèque dont l'empreinte diffère (P5), une cible qui ne correspond pas au tarif (P7), une fonction appelée sans son droit (P8), un montant imprimé hors d'une marque (P9). `conformance/0.3/print/` ajoute ce que la 0.3 refuse, un tarif qui n'est pas en `EUR` (P7).
 
 Un validateur signale chaque violation avec son numéro de règle. P8 demande un regard statique sur les gabarits : lister les fonctions que chaque modèle appelle et les comparer aux droits qu'il déclare (le catalogue donne les droits de chaque fonction).
 
 ## 5. L'étape PDF
 
-Tout moteur qui met en œuvre CSS Paged Media convient. Il doit lire la taille et les marges dans le CSS, imprimer les fonds, utiliser le média **print**, et **attendre** que `window.oqfReady === true` (partie 3 §10.1). Ne le laissez pas réduire le contenu pour tenir sur un autre papier. L'implémentation de référence pilote Chrome sans interface par le protocole DevTools (`Page.printToPDF` avec `preferCSSPageSize`), et a été testée avec Gotenberg et Paged.js ; le [tableau des moteurs](https://openquoteformat.org/fr/print/#engines) dit ce que chacun fait ou non. Deux points comptent :
+Tout moteur qui met en œuvre CSS Paged Media convient. Il doit lire la taille et les marges dans le CSS, imprimer les fonds, utiliser le média **print**, et **attendre** que `window.oqfReady === true` quand la page porte un script (partie 3 §10.1). Coupez le réseau pendant le rendu et refusez les fichiers hors du dossier du document ; si votre moteur ne le peut pas, refusez un document qui contient un script (partie 3 §2.3). Ne le laissez pas réduire le contenu pour tenir sur un autre papier. L'implémentation de référence pilote Chrome sans interface par le protocole DevTools (`Page.printToPDF` avec `preferCSSPageSize`), et a été testée avec Gotenberg et Paged.js ; le [tableau des moteurs](https://openquoteformat.org/fr/print/#engines) dit ce que chacun fait ou non. Deux points comptent :
 
 - Un **sommaire avec numéros de page** ne peut pas employer `target-counter()` dans Chrome : faites deux passes. Imprimez une fois, lisez la page de chaque cible de lien dans les destinations du PDF, écrivez les numéros dans le HTML, imprimez à nouveau.
 - Une **grille plus large que le papier** est coupée sans avertissement par tous les moteurs. C'est pourquoi le contrôle compte les montants dans le PDF.
@@ -68,7 +68,7 @@ Le contrôle prouve que le document dit ce que dit le tarif (partie 3 §13). Il 
 
 1. **Rejeu** : pour chaque élément portant `data-amount`, rappelez votre lecteur à partir de `data-product` et `data-input`, et comparez au centime. Zéro écart.
 2. **Texte du PDF** : extrayez le texte (`pdftotext`) et trouvez chaque montant imprimé, autant de fois qu'il est imprimé.
-3. Aucun montant hors d'une marque ; 4. les liens ; 5. les pages et leurs tailles ; 6. aucun identifiant brut ; 7. les empreintes de `print/` et aucune adresse réseau ; 8. aucune erreur visible.
+3. Aucun montant hors d'une marque ; 4. les liens ; 5. les pages et leurs tailles ; 6. aucun identifiant brut ; 7. les empreintes de `print/`, aucune adresse réseau et aucune demande bloquée ; 8. aucune erreur visible.
 
 Écrivez le rapport en JSON (partie 3 §13.2) et signalez l'échec par un code de sortie non nul. Un document qui échoue au contrôle ne doit pas être présenté comme un résultat du module.
 

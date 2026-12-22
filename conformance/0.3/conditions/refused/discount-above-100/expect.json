@@ -1,0 +1,5 @@
+{
+  "action": "conditions",
+  "description": "A discount is at most 100 (Part 1 section 13).",
+  "names": "discounts"
+}

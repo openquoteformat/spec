@@ -24,4 +24,4 @@ node bin/oqf.js test ../../examples/bicycle/tariff.json ../../examples/bicycle/c
 node bin/oqf.js order ../../examples/pergola/tariff.json ../../examples/pergola/order.json
 ```
 
-> Les commandes de `factory/examples/` n'ont pas de `tariff.sha256` : ce sont des fichiers du paquet, donc le hash du manifeste devrait contenir la commande qui le contient (une boucle). Ne pas copier l'omission : une commande envoyée à un atelier porte le hash, comme dans les cas de conformité.
+> Les commandes de `factory/examples/` portent `tariff.contentSha256`, le hash de ce qui calcule, et pas de `tariff.sha256` : ce sont des fichiers du paquet, donc le hash du manifeste devrait être écrit dans une commande que ce manifeste hache (une boucle). `contentSha256` ne dépend que de `tariff.json` et des fichiers qu'il inclut : pas de boucle. Une commande envoyée à un atelier DEVRAIT porter les deux (partie 2 §2).

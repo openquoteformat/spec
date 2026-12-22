@@ -1,0 +1,5 @@
+{
+  "action": "check-order",
+  "description": "contentSha256 decides, even when sha256 matches (Part 2 section 4).",
+  "names": "tariff.contentSha256"
+}

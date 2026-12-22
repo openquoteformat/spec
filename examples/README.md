@@ -24,4 +24,6 @@ node ../tools/reader/bin/oqf.js test examples/bicycle/tariff.json examples/bicyc
 node ../tools/reader/bin/oqf.js order examples/pergola/tariff.json examples/pergola/order.json
 ```
 
-> The orders in `factory/examples/` carry no `tariff.sha256`: they are files of the package, so the hash of the package manifest would have to contain the order that contains it (a loop). Do not copy the omission: an order sent to a workshop carries the hash, as the conformance cases do.
+The order of the pergola carries no hash (`tariff.sha256` is optional, and for a package it is that of `manifest.json`): it is accepted against the folder `examples/pergola` as against its `tariff.json`.
+
+> The orders in `factory/examples/` carry `tariff.contentSha256`, the hash of what computes, and no `tariff.sha256`: they are files of the package, so the hash of the package manifest would have to be written in an order that the manifest hashes (a loop). `contentSha256` depends only on `tariff.json` and the files it includes, so it has no loop. An order sent to a workshop SHOULD carry both (Part 2 §2).

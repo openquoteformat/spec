@@ -37,7 +37,8 @@
   },
   "tariff": {
     "id": "demo_windows",
-    "version": "2026.1"
+    "version": "2026.1",
+    "contentSha256": "c163084bd87e493419bb731f2be9fda2db4fc0cc9fa719ee98431dc57d9f5494"
   },
   "items": [
     {

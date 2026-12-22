@@ -1,0 +1,65 @@
+{
+  "input": {
+    "product": "door",
+    "stage": "order",
+    "values": {
+      "sensor": null
+    }
+  },
+  "result": {
+    "oqf": "0.3",
+    "tariff": {
+      "id": "demo_exchange",
+      "version": "2027.1"
+    },
+    "currency": "EUR",
+    "product": "door",
+    "stage": "order",
+    "quantity": 1,
+    "status": "ok",
+    "properties": [
+      {
+        "id": "color",
+        "visible": true,
+        "value": "white",
+        "origin": "default",
+        "allowed": [
+          "white",
+          "grey"
+        ]
+      },
+      {
+        "id": "sensor",
+        "visible": true,
+        "value": null,
+        "origin": "input",
+        "allowed": [
+          "none",
+          "basic"
+        ]
+      }
+    ],
+    "components": [
+      {
+        "id": "screen",
+        "instances": []
+      }
+    ],
+    "messages": [],
+    "lines": [
+      {
+        "id": "base",
+        "kind": "fee",
+        "label": "Door",
+        "amount": "300.00",
+        "discountCode": "std",
+        "visibility": "customer",
+        "taxCategory": "standard"
+      }
+    ],
+    "unitTotal": "300.00",
+    "total": "300.00",
+    "ignored": [],
+    "rejected": []
+  }
+}

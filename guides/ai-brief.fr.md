@@ -48,7 +48,7 @@ my-tariff/
 }
 ```
 
-Ne calcule jamais les empreintes toi-même : `node reference/reader/scripts/make-manifest.js my-tariff demo_shutters 1` écrit `manifest.json`. L'`id` et la `version` doivent être ceux de `tariff.json`. Une version publiée n'est jamais modifiée : une correction est une nouvelle version. Pour un premier essai, `oqf validate tariff.json` accepte un document seul, sans manifeste.
+Ne calcule jamais les empreintes toi-même : `node reference/reader/scripts/make-manifest.js my-tariff demo_shutters 1` écrit `manifest.json`. L'`id` et la `version` doivent être ceux de `tariff.json`. Ce qui calcule dans une version publiée (`tariff.json` et ses fichiers inclus) n'est jamais modifié : le corriger est une nouvelle version. Pour un premier essai, `oqf validate tariff.json` accepte un document seul, sans manifeste.
 
 ## 2. Le squelette minimal complet
 

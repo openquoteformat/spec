@@ -118,7 +118,7 @@ Les fichiers de `print/` sont des fichiers du paquet comme les autres : chacun e
 
 La version du manifeste du paquet et la version du tarif sont indépendantes : un manifeste de paquet de la 0.3 (avec `modules`) PEUT accompagner un tarif dont `oqf` vaut `"0.1"`, et un lecteur de la 0.3 lit ce tarif. `print` dans le manifeste d'impression est la version de la partie 3 seulement.
 
-Conséquence voulue : **un changement dans un gabarit, un style ou une image de `print/` est une nouvelle version du paquet**, car son empreinte change, et son manifeste aussi. Le tarif ne change pas : le nouveau paquet garde `tariff.version` si `tariff.json` est identique octet pour octet, et un programme qui publie des paquets DEVRAIT donner à un tel changement une nouvelle version de paquet dans son propre circuit (une version du module d'impression, le membre `version` du §3.1).
+Conséquence voulue : **une modification d'un gabarit, d'un style ou d'une image de `print/` est une nouvelle version du paquet**, parce que son empreinte change, et donc son manifeste. Le tarif ne change pas : le nouveau paquet garde `tariff.version` quand ce qui calcule est le même (`tariff.json` et les fichiers de son `include`, partie 1 §1.1), une commande qui porte `tariff.contentSha256` passe toujours (partie 2 §2), et un programme qui publie des paquets DEVRAIT donner à une telle modification une nouvelle version de paquet dans son propre canal (une version du module d'impression, le membre `version` du §3.1).
 
 ```json
 {
@@ -139,6 +139,8 @@ Le manifeste du paquet liste `print` dans `modules` (partie 1 §1.1).
 ### 2.3 Chemins, ressources et réseau
 
 Tout chemin de `print/manifest.json`, des réglages et des gabarits est relatif à `print/`, NE DOIT PAS commencer par `/` et NE DOIT PAS contenir `..` (comme la partie 1 §1.1 le dit pour le paquet). Un document fabriqué à partir de `print/` NE DOIT PAS charger une ressource de l'extérieur du paquet : aucune adresse `http:`, `https:`, `ftp:`, `file:` ni relative au protocole (`//`) dans `src`, dans `<link rel="stylesheet">`, dans `url()` ou `@import` d'un style, dans une police, dans un script, et aucun `fetch` ni `XMLHttpRequest` vers une telle adresse (règle P2). Les adresses `data:` d'images et de polices sont permises. Un lien hypertexte (`<a href="https://example.org">`) n'est pas une ressource et PEUT pointer dehors ; le moteur ne le suit pas.
+
+**Scripts et réseau.** Une page PEUT porter un script (un élément `script`, un attribut d'événement `on…`, une bibliothèque de `libs`), comme en 0.2. Les adresses écrites dans les fichiers ne disent pas ce qu'un script demandera ; le moteur de rendu DOIT donc couper le réseau pendant le rendu, pour faire le PDF et pour le contrôler : aucun nom n'est résolu et aucune connexion n'est ouverte, vers une autre machine comme vers celle-ci (`localhost`), par quelque moyen que ce soit (une requête, une WebSocket, WebRTC). Il DOIT aussi refuser de lire un fichier hors du **dossier du document** (le dossier du fichier HTML qu'il rend, avec ses sous-dossiers). Seuls passent : `data:`, `blob:`, `about:` et les fichiers du dossier du document. Une demande bloquée est une erreur visible : le moteur liste son adresse dans `resources.remote` du rapport (§13.2) et le contrôle échoue (règle P2). Un moteur de rendu dont le moteur de PDF ne peut pas couper le réseau (un serveur de conversion qui tourne ailleurs, par exemple) DOIT refuser un document qui contient un script de la page, élément `script` ou attribut d'événement `on…`, et DEVRAIT ajouter au document une politique de sécurité de contenu qui interdit les scripts et les connexions.
 
 ### 2.4 Sans `print/`
 
@@ -776,7 +778,7 @@ Les filtres de mise en forme de l'Annexe A écrivent les nombres avec les sépar
 | `fr` et ses variantes | une espace fine insécable (U+202F) | `,` |
 | toute autre langue | `,` | `.` |
 
-Le symbole de la monnaie suit le nombre après une espace insécable (U+00A0) : `1,027.76 €` en anglais, `1 027,76 €` en français. `euros`, `per_m2`, `per_lm`, `mm`, `m`, `percent` écrivent les unités `€`, `€/m²`, `€/lm` (`€/ml` en français), `mm`, `m`, `%`. `settings.format` remplace le séparateur de milliers et l'espace avant le symbole. Un tarif dont la monnaie n'est pas l'EUR n'est pas imprimable en 0.3 (§16).
+Le symbole de la monnaie suit le nombre après une espace insécable (U+00A0) : `1,027.76 €` en anglais, `1 027,76 €` en français. `euros`, `per_m2`, `per_lm`, `mm`, `m`, `percent` écrivent les unités `€`, `€/m²`, `€/lm` (`€/ml` en français), `mm`, `m`, `%`. `settings.format` remplace le séparateur de milliers et l'espace avant le symbole. Un tarif dont la monnaie (`tariff.currency`) n'est pas `EUR` n'est pas imprimable en 0.3 (§16) : un validateur signale la règle P7, et un moteur de rendu DOIT refuser d'en fabriquer un document, avec ou sans `print/`.
 
 ---
 
@@ -845,7 +847,7 @@ p                    { orphans: 3; widows: 3; }
 
 ### 8.6 Moteurs de PDF
 
-Un moteur de rendu fait le PDF avec un moteur qui met en œuvre CSS Paged Media : un Chromium sans interface, directement ou par un serveur de conversion, ou tout autre. Le moteur DOIT lire la taille et les marges dans le CSS (`preferCSSPageSize`, ou un moteur qui le fait par nature), attendre la fin du rendu (§10.1), imprimer les fonds, et imprimer le média **print** (`emulatedMediaType=print`). Il NE DOIT PAS réduire silencieusement le contenu pour le faire tenir sur un autre papier. Le résultat est le même HTML sur tout moteur qui suit ces règles ; la spécification n'en nomme aucun.
+Un moteur de rendu fait le PDF avec un moteur qui met en œuvre CSS Paged Media : un Chromium sans interface, directement ou par un serveur de conversion, ou tout autre. Le moteur DOIT lire la taille et les marges dans le CSS (`preferCSSPageSize`, ou un moteur qui le fait par nature), attendre la fin du rendu (§10.1), imprimer les fonds, et imprimer le média **print** (`emulatedMediaType=print`). Il rend avec le réseau coupé (§2.3). Il NE DOIT PAS réduire silencieusement le contenu pour le faire tenir sur un autre papier. Le résultat est le même HTML sur tout moteur qui suit ces règles ; la spécification n'en nomme aucun.
 
 **Capacités de trois moteurs testés (informatif).** Une mise en œuvre de référence imprime avec chaque moteur un document qui emploie toutes les capacités, et vérifie le PDF capacité par capacité. Les moteurs libres testés sont un Chrome ou Chromium sans interface (le choix par défaut), Gotenberg (un serveur de conversion au-dessus de Chromium) et Paged.js (une bibliothèque qui pagine dans la page, imprimée ensuite par Chrome).
 
@@ -908,7 +910,7 @@ Rien n'est deviné à partir d'une page d'un autre document. Quand rien ne corre
 
 ### 10.1 `window.oqfReady`
 
-Une page qui construit ses pages par script DOIT mettre `window.oqfReady = true` quand **toutes les pages sont construites et les images chargées**. Un moteur attend cette valeur (`window.oqfReady === true`) avant d'imprimer. Une page construite statiquement la met tout de suite.
+Une page qui construit ses pages par script DOIT mettre `window.oqfReady = true` quand **toutes les pages sont construites et les images chargées**. Un moteur attend cette valeur (`window.oqfReady === true`) avant d'imprimer. Une page construite statiquement qui porte un script la met tout de suite ; une page sans script n'a rien à mettre, et un moteur n'attend pas la valeur.
 
 ```html
 <script>
@@ -1005,7 +1007,7 @@ Le contrôle prouve qu'un document dit ce que dit le tarif. Un moteur d'impressi
 4. **Liens.** Chaque lien interne pointe vers un identifiant du document ; les externes sont listés.
 5. **Pages.** Le nombre de pages et la taille de chaque page s'accordent avec le papier et les pages nommées (`pdfinfo` ou un outil équivalent) : une page dont la taille n'est celle d'aucun des papiers du document (ses règles `@page`, ou les `papers` que donne l'appelant) est listée dans `pages.mismatch`.
 6. **Identifiants bruts.** Aucun identifiant brut du tarif n'est imprimé là où un libellé est attendu (un id de valeur, un id de propriété) : chacun trouvé est listé dans `raw_ids`.
-7. **Empreintes et ressources.** Les fichiers de `print/` sont ceux du manifeste du paquet (§2.2), les bibliothèques ont leurs empreintes (§12), et le document ne charge rien de l'extérieur (§2.3) : tout `src`, `href` de ressource, `url()` et `@import` qui n'est pas local est listé dans `resources.remote`.
+7. **Empreintes et ressources.** Les fichiers de `print/` sont ceux du manifeste du paquet (§2.2), les bibliothèques ont leurs empreintes (§12), et le document ne charge rien de l'extérieur (§2.3) : tout `src`, `href` de ressource, `url()` et `@import` qui n'est pas local, et toute demande bloquée pendant le rendu du document (§2.3), est listé dans `resources.remote`.
 8. **Erreurs et images.** Le nombre d'erreurs visibles (§5.6) est nul ; les images manquantes sont comptées et signalées.
 
 ### 13.2 Le rapport
@@ -1091,16 +1093,16 @@ Un paquet qui porte `print/` est conforme à cette partie quand les documents de
 | # | Règle |
 |---|---|
 | P1 | Aucun gabarit, page Markdown, fichier de réglages ou style ne contient de montant écrit à la main (un nombre avec un symbole ou un code de monnaie) hors d'un `manual` déclaré (§7.4). Un montant écrit dans du code de documentation (`<pre>`, `<code>`, un bloc `{% raw %}`, un bloc Markdown délimité ou du code en ligne) n'est pas un montant écrit à la main |
-| P2 | Aucune ressource, bibliothèque ni style n'est adressé depuis l'extérieur du paquet : aucune adresse `http:`, `https:`, `ftp:`, `file:` ni relative au protocole dans `libs`, `src`, `url()`, `@import` (§2.3, §12) |
+| P2 | Aucune ressource, bibliothèque ni style n'est adressé depuis l'extérieur du paquet : aucune adresse `http:`, `https:`, `ftp:`, `file:` ni relative au protocole dans `libs`, `src`, `url()`, `@import` ; et aucune demande n'est bloquée pendant le rendu du document, réseau coupé (§2.3, §12) |
 | P3 | Chaque fichier de `print/` est listé dans `files` du manifeste du paquet, avec son empreinte (§2.2) |
 | P4 | Le document de tarif ne porte aucune information d'impression : aucun membre `print`, aucun membre dont le nom commence par `x-print` (§1.2) |
 | P5 | L'empreinte de chaque bibliothèque de `libs` est égale à celle listée pour le fichier dans le manifeste du paquet (§12) |
 | P6 | Le manifeste et les réglages sont valides : identifiants de modèle uniques, au plus un `default`, un seul de `template` ou `pages` par modèle, le papier par défaut dans `formats`, chaque jeton de `named` et de `formats` un jeton de papier, aucune boucle dans `extends`, un `paper` hors de `formats` refusé (§3, §4) |
-| P7 | `target.tariff` est le `tariff.id` du paquet, et sa `tariff.version` est dans `target.versions` (§3.1) |
+| P7 | `target.tariff` est le `tariff.id` du paquet, sa `tariff.version` est dans `target.versions`, `target.sha256`, s'il est donné, est le SHA-256 de `tariff.json`, et `tariff.currency` vaut `EUR` (§3.1, §7.7) |
 | P8 | Toute fonction qu'un gabarit d'un modèle appelle a ses droits déclarés dans le `rights` de ce modèle, et ceux-ci figurent dans le `rights` du module (§3.4, Annexe A). Vérifiée par analyse statique ; un appel construit dynamiquement n'est pas couvert |
 | P9 | La sortie n'a aucun montant hors d'un élément marqué, d'un `manual`, d'un code de documentation (comme en P1) ou d'une zone explicative (`oqf-explain`, `oqf-option__form`) (§7.1, §7.5, §13.1) |
 
-Les règles qu'un schéma peut vérifier (P2 pour `libs`, P4, P6 en partie) ont leurs documents faux dans la liste de `schemas/0.3/check.mjs`. Les autres ont des cas d'essai dans `conformance/0.2/print/` (cette suite est inchangée en 0.3) : `valid/` contient des paquets conformes, et `invalid/` un paquet par règle (`rule-P1-…`, `rule-P3-…`, `rule-P5-…`, deux pour P7, `rule-P8-…`, `rule-P9-…`). La règle P8 est vérifiée par analyse statique des gabarits : un appel construit dynamiquement (un nom de balise calculé à l'exécution) n'est pas couvert.
+Les règles qu'un schéma peut vérifier (P2 pour `libs`, P4, P6 en partie) ont leurs documents faux dans la liste de `schemas/0.3/check.mjs`. Les autres ont des cas d'essai dans `conformance/0.2/print/`, que la 0.3 garde, complétée par `conformance/0.3/print/` pour ce que la 0.3 ajoute à P2 et P7. Dans la suite de la 0.2, `valid/` contient des paquets conformes, et `invalid/` un paquet par règle (`rule-P1-…`, `rule-P3-…`, `rule-P5-…`, deux pour P7, `rule-P8-…`, `rule-P9-…`). La règle P8 est vérifiée par analyse statique des gabarits : un appel construit dynamiquement (un nom de balise calculé à l'exécution) n'est pas couvert.
 
 ```json
 { "oqf": "0.3", "tariff": { "id": "demo_shutters", "version": "2026.1" },

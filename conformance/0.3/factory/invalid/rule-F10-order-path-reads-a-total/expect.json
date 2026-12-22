@@ -1,0 +1,5 @@
+{
+  "rule": "F10",
+  "mode": "validate",
+  "why": "The slot customer of window-reno reads basket.total, which is not one of the order paths of Part 4 section 4.2."
+}

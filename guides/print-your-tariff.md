@@ -43,7 +43,7 @@ Open `main.html` in a browser to see the screen version; `oqf print preview <pac
 
 ## 4. Read the verdict
 
-`report.json` and the output of `check` follow Part 3 §13.2. The check passes when these lists are empty: `replay.mismatches` (an amount that the reader no longer gives), `pdf.missing` (an amount that is not in the PDF, for example a grid cut by the engine), `unmarked` (a number with a currency symbol outside a mark), `links.broken`, `hashes.bad` (a file of `print/` that is not the one listed in the package manifest) and `errors` (a visible error in the page).
+`report.json` and the output of `check` follow Part 3 §13.2. The check passes when these lists are empty: `replay.mismatches` (an amount that the reader no longer gives), `pdf.missing` (an amount that is not in the PDF, for example a grid cut by the engine), `unmarked` (a number with a currency symbol outside a mark), `links.broken`, `resources.remote` (an address outside the package, or a request blocked because the network is cut while the document is rendered, Part 3 §2.3), `hashes.bad` (a file of `print/` that is not the one listed in the package manifest) and `errors` (a visible error in the page).
 
 | The check says | Usually |
 |---|---|
@@ -51,6 +51,7 @@ Open `main.html` in a browser to see the screen version; `oqf print preview <pac
 | `missing` | a table is wider than the paper: use landscape, a named A3 page, or the `dense` style (Part 3 §8.5) |
 | `unmarked` | an amount was typed in a template: use `{% price %}` or declare it with `{% manual %}` (Part 3 §7.4) |
 | `hashes.bad` | a file of `print/` changed: list its new `sha256` in the manifest of the package (rule P3) |
+| `resources.remote` | a style, an image or a script asks for something outside the folder of the document: put the file in `print/` |
 
 ## 5. Print everything the package offers
 
@@ -65,7 +66,7 @@ The result is the [gallery](https://openquoteformat.org/print/gallery/) of this 
 ## 6. Print your own tariff
 
 1. Copy the folder `print/` of the closest example into your package, and the model you like best. Pick a look in the [gallery](https://openquoteformat.org/print/gallery/).
-2. In `print/manifest.json`, set `target.tariff` to the id of your tariff and `target.versions` to the versions it accepts (rule P7).
+2. In `print/manifest.json`, set `target.tariff` to the id of your tariff and `target.versions` to the versions it accepts (rule P7). The tariff must be in `EUR`: a print of another currency is refused.
 3. Replace the products named in the templates (`vr_alu37`, …) with yours: the [function reference](https://openquoteformat.org/functions/) says what each tag takes.
 4. Put your logo and fonts under `print/images/` and `print/fonts/`; they are files of the package, never addresses (rule P2).
 5. List every file of `print/` with its `sha256` in `files` of the package manifest, and add `"modules": ["print"]` (Part 1 §1.1).
