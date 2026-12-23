@@ -1,0 +1,7 @@
+{% comment %} order: photo, caption
+  parameters: photo, caption, width (default 100%)
+  A photo with an optional caption. {% endcomment %}
+<figure class="photo" style="--photo-width: {{ width | default: '100%' }}">
+  <img src="{{ photo | img }}" alt="{{ caption }}">
+  {%- if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
+</figure>

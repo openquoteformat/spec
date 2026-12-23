@@ -1,0 +1,82 @@
+{
+  "description": "a logo is never fetched from the network",
+  "rule": "E10",
+  "document": {
+    "oqf": "0.4",
+    "tariff": {
+      "id": "demo_shutters",
+      "version": "2026.1",
+      "products": [
+        "vr_alu37",
+        "vr_alu46"
+      ]
+    },
+    "marks": [
+      {
+        "target": {
+          "product": "vr_alu37"
+        },
+        "uses": [
+          "favorite",
+          "print"
+        ]
+      },
+      {
+        "target": {
+          "property": "operation",
+          "value": [
+            "solar"
+          ]
+        },
+        "uses": [
+          "omit"
+        ]
+      }
+    ],
+    "names": {
+      "en": {
+        "tariff.label": "Comfort collection",
+        "products.vr_alu37.label": "Comfort shutter 37"
+      },
+      "fr": {
+        "products.vr_alu37.label": "Volet Confort 37"
+      }
+    },
+    "identity": {
+      "signature": "dealer",
+      "declaration": {
+        "date": "2026-12-22",
+        "company": "Northern Shutters"
+      },
+      "network": {
+        "name": "Horizon Network",
+        "logo": "https://example.com/logo.png"
+      }
+    },
+    "print": {
+      "model": "price-list",
+      "language": "en",
+      "content": "favorites",
+      "prices": "sale",
+      "options": {
+        "contents": true,
+        "density": "compact",
+        "watermark": "Internal use"
+      },
+      "texts": {
+        "fr": {
+          "watermark": "Usage interne"
+        }
+      },
+      "colors": {
+        "primary": "#1f5a43",
+        "secondary": "#b8862b"
+      }
+    },
+    "locked": [
+      "identity.network",
+      "print.colors",
+      "print.options.density"
+    ]
+  }
+}

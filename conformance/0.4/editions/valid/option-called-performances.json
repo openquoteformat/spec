@@ -1,0 +1,14 @@
+{
+  "description": "an option may be called performances: only the certifications and the performances of a product keep their texts",
+  "document": {
+    "oqf": "0.4",
+    "tariff": {
+      "id": "demo_shutters"
+    },
+    "names": {
+      "en": {
+        "products.vr_alu37.properties.performances.label": "Performance"
+      }
+    }
+  }
+}

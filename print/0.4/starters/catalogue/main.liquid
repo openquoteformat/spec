@@ -1,0 +1,34 @@
+{%- comment -%} Generic style: no brand, no hand-written amount. Every price comes from the tag of the template. {%- endcomment -%}
+{% layout "layouts/flow" %}
+{% block body %}
+{%- if show.cover != false %}
+<section class="oqf-cover">{%- if logo %}<img class="oqf-cover__logo" src="{{ logo }}" alt="">{% endif %}
+<h1 class="oqf-cover__title">{{ tariff.label }}</h1>
+<p class="oqf-cover__sub">{{ tariff.supplier.name }}{% if tariff.version %} · {{ tariff.version }}{% endif %}</p>
+{%- if show.contents != false %}
+<ol class="oqf-toc">
+{%- for g in tariff.ranges %}<li><a href="#g-{{ g.id }}">{{ g.label }}</a><span class="pg"></span><ol>{% for p in g.products %}<li><a href="#p-{{ p.id }}">{{ p.label }}</a><span class="pg"></span></li>{% endfor %}</ol></li>{% endfor %}
+</ol>
+{%- endif %}
+</section>
+{%- endif %}
+{%- if layout.thumbnails and show.images != false %}
+<section class="oqf-thumbs oqf-thumbs--{{ layout.thumbnails }}">
+{%- for g in tariff.ranges %}{% for p in g.products %}
+<a class="thumb" href="#p-{{ p.id }}">{% image product: p.id, class: "thumb__img" %}<span class="thumb__name">{{ p.label }}</span>{% if show.thumbnail_price and p.base %}<span class="thumb__price">{% from product: p.id %}</span>{% endif %}</a>
+{%- endfor %}{% endfor %}
+</section>
+{%- endif %}
+{%- for g in tariff.ranges %}
+<section id="g-{{ g.id }}">
+{%- for p in g.products %}
+<section class="oqf-product" id="p-{{ p.id }}">
+<header class="oqf-product__title"><span class="oqf-product__range">{{ g.label }}</span><h2>{{ p.label }}</h2></header>
+{%- if p.has_grid %}{% grid product: p.id %}{% elsif p.base %}<p>{% from product: p.id %}</p>{% endif %}
+{%- if show.options != false and p.color %}{% swatch p.color, product: p.id %}{% endif %}
+{%- if show.options != false and p.options.size > 0 %}{% options product: p.id, include: p.options %}{% endif %}
+</section>
+{%- endfor %}
+</section>
+{%- endfor %}
+{% endblock %}

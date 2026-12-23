@@ -12,6 +12,7 @@ Non normatifs. La spécification est dans [../spec/0.1/](../spec/0.1/fr/README.f
 | Convertir un tarif existant | [converting-existing-tariffs.fr.md](converting-existing-tariffs.fr.md) | [converting-existing-tariffs.md](converting-existing-tariffs.md) |
 | Écrire un lecteur | [implementing-a-reader.fr.md](implementing-a-reader.fr.md) | [implementing-a-reader.md](implementing-a-reader.md) |
 | Imprimer votre tarif (module d'impression facultatif, 0.3) | [print-your-tariff.fr.md](print-your-tariff.fr.md) | [print-your-tariff.md](print-your-tariff.md) |
+| Faire vos propres documents avec le tarif d'un fournisseur (module d'édition facultatif, brouillon 0.4) | [make-your-own-documents.fr.md](make-your-own-documents.fr.md) | [make-your-own-documents.md](make-your-own-documents.md) |
 | Écrire un modèle d'impression | [write-a-print-model.fr.md](write-a-print-model.fr.md) | [write-a-print-model.md](write-a-print-model.md) |
 | Écrire un moteur de rendu d'impression | [implementing-a-print-renderer.fr.md](implementing-a-print-renderer.fr.md) | [implementing-a-print-renderer.md](implementing-a-print-renderer.md) |
 | Remplir les bons de commande fournisseur (module usine facultatif, brouillon 0.3) | [order-forms.fr.md](order-forms.fr.md) | [order-forms.md](order-forms.md) |

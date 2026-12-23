@@ -1,7 +1,7 @@
 // Renders Annex A (the function reference of Part 3 and, from 0.3, of Part 4) from the catalogue print/<version>/functions.json.
 //
-//   node guides/tools/make-function-reference.mjs [0.2|0.3]            writes spec/<version>/en/annex-a-functions.md and spec/<version>/fr/annex-a-functions.fr.md (default version: 0.2)
-//   node guides/tools/make-function-reference.mjs [0.2|0.3] --check    writes nothing; exits 1 when a file is not what the catalogue gives
+//   node guides/tools/make-function-reference.mjs [0.2|0.3|0.4]            writes spec/<version>/en/annex-a-functions.md and spec/<version>/fr/annex-a-functions.fr.md (default version: 0.2)
+//   node guides/tools/make-function-reference.mjs [0.2|0.3|0.4] --check    writes nothing; exits 1 when a file is not what the catalogue gives
 //
 // The output is deterministic: same catalogue, same bytes. The catalogue is validated by schemas/<version>/functions.schema.json;
 // this script also refuses a function that has no example, no French alias or a text missing in one language.
@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const version = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? '0.2';
-if (!['0.2', '0.3'].includes(version)) { console.error(`unknown version "${version}" (0.2 or 0.3)`); process.exit(2); }
+if (!['0.2', '0.3', '0.4'].includes(version)) { console.error(`unknown version "${version}" (0.2, 0.3 or 0.4)`); process.exit(2); }
 const catalogue = JSON.parse(fs.readFileSync(path.join(root, 'print', version, 'functions.json'), 'utf8'));
 const checkOnly = process.argv.includes('--check');
 

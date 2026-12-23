@@ -1,0 +1,491 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openquoteformat.github.io/spec/schemas/0.4/print-settings.schema.json",
+  "title": "OpenQuote Format 0.4 - print model settings",
+  "description": "Part 3 section 4: settings.json of a print model. The media index of section 9.2 is #/$defs/mediaIndex. The options of section 7 of Part 5 are declared here.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "name": {
+      "$ref": "tariff.schema.json#/$defs/nonEmptyString"
+    },
+    "extends": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!\\\\)(?!.*\\.\\.)(?![A-Za-z][A-Za-z0-9+.-]*:)(?!//).+$"
+    },
+    "css": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?!/)(?!\\\\)(?!.*\\.\\.)(?![A-Za-z][A-Za-z0-9+.-]*:)(?!//).+$"
+      }
+    },
+    "theme": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^--[a-z][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "swatches": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "tariff.schema.json#/$defs/valueId"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "show": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "layout": {
+      "type": "object"
+    },
+    "paper": {
+      "description": "Part 3 section 8.1: a paper token.",
+      "type": "string",
+      "pattern": "^(A[0-6]|B[45]|Letter|Legal|Tabloid)(-(portrait|landscape))?$"
+    },
+    "footer": {
+      "type": "object",
+      "properties": {
+        "left": {
+          "type": "string"
+        },
+        "center": {
+          "type": "string"
+        },
+        "right": {
+          "type": "string"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "logo": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!\\\\)(?!.*\\.\\.)(?![A-Za-z][A-Za-z0-9+.-]*:)(?!//).+$"
+    },
+    "images": {
+      "type": "object",
+      "properties": {
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "product": {
+                "$ref": "tariff.schema.json#/$defs/key"
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "file": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^(?!/)(?!\\\\)(?!.*\\.\\.)(?![A-Za-z][A-Za-z0-9+.-]*:)(?!//).+$"
+              }
+            },
+            "required": [
+              "file"
+            ],
+            "oneOf": [
+              {
+                "required": [
+                  "product"
+                ],
+                "properties": {
+                  "product": {}
+                }
+              },
+              {
+                "required": [
+                  "value"
+                ],
+                "properties": {
+                  "value": {}
+                }
+              }
+            ],
+            "patternProperties": {
+              "^x-": {}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "defaultInput": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "format": {
+      "type": "object",
+      "properties": {
+        "thousands": {
+          "type": "string"
+        },
+        "euroSpace": {
+          "type": "string"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "options": {
+      "description": "Part 5 section 7: what the user of the model may change, declared like variables; a template reads options.<id>.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/option"
+      }
+    },
+    "optionGroups": {
+      "description": "Part 5 section 7: the headings under which a program shows the options.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "tariff.schema.json#/$defs/key"
+          },
+          "label": {
+            "$ref": "tariff.schema.json#/$defs/label"
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "patternProperties": {
+          "^x-": {}
+        },
+        "additionalProperties": false
+      }
+    },
+    "presets": {
+      "description": "Part 5 section 7: named sets of option values, as starting points.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "tariff.schema.json#/$defs/key"
+          },
+          "label": {
+            "$ref": "tariff.schema.json#/$defs/label"
+          },
+          "help": {
+            "$ref": "tariff.schema.json#/$defs/label"
+          },
+          "values": {
+            "$ref": "#/$defs/optionValues"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "values"
+        ],
+        "patternProperties": {
+          "^x-": {}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-": {}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "mediaIndex": {
+      "type": "object",
+      "properties": {
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "file": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^(?!/)(?!\\\\)(?!.*\\.\\.)(?![A-Za-z][A-Za-z0-9+.-]*:)(?!//).+$"
+              },
+              "category": {
+                "type": "string",
+                "minLength": 1
+              },
+              "range": {
+                "type": "string"
+              },
+              "product": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              },
+              "words": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "file"
+            ],
+            "patternProperties": {
+              "^x-": {}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "images"
+      ],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "optionId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "optionValues": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/optionId"
+      },
+      "additionalProperties": {
+        "type": [
+          "string",
+          "boolean"
+        ]
+      }
+    },
+    "option": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/optionId"
+            },
+            "label": {
+              "$ref": "tariff.schema.json#/$defs/label"
+            },
+            "help": {
+              "$ref": "tariff.schema.json#/$defs/label"
+            },
+            "group": {
+              "$ref": "tariff.schema.json#/$defs/key"
+            },
+            "example": {
+              "$ref": "tariff.schema.json#/$defs/label"
+            },
+            "visibleWhen": {
+              "description": "Every option named has one of the values listed.",
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "$ref": "#/$defs/optionId"
+              },
+              "additionalProperties": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              }
+            },
+            "type": {
+              "const": "boolean"
+            },
+            "default": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "label",
+            "default"
+          ],
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/optionId"
+            },
+            "label": {
+              "$ref": "tariff.schema.json#/$defs/label"
+            },
+            "help": {
+              "$ref": "tariff.schema.json#/$defs/label"
+            },
+            "group": {
+              "$ref": "tariff.schema.json#/$defs/key"
+            },
+            "example": {
+              "$ref": "tariff.schema.json#/$defs/label"
+            },
+            "visibleWhen": {
+              "description": "Every option named has one of the values listed.",
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "$ref": "#/$defs/optionId"
+              },
+              "additionalProperties": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              }
+            },
+            "type": {
+              "const": "choice"
+            },
+            "default": {
+              "type": "string"
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "label": {
+                    "$ref": "tariff.schema.json#/$defs/label"
+                  }
+                },
+                "required": [
+                  "id",
+                  "label"
+                ],
+                "patternProperties": {
+                  "^x-": {}
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "label",
+            "default",
+            "values"
+          ],
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/optionId"
+            },
+            "label": {
+              "$ref": "tariff.schema.json#/$defs/label"
+            },
+            "help": {
+              "$ref": "tariff.schema.json#/$defs/label"
+            },
+            "group": {
+              "$ref": "tariff.schema.json#/$defs/key"
+            },
+            "example": {
+              "$ref": "tariff.schema.json#/$defs/label"
+            },
+            "visibleWhen": {
+              "description": "Every option named has one of the values listed.",
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "$ref": "#/$defs/optionId"
+              },
+              "additionalProperties": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": [
+                    "string",
+                    "boolean"
+                  ]
+                }
+              }
+            },
+            "type": {
+              "enum": [
+                "text",
+                "paragraph"
+              ]
+            },
+            "default": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "label"
+          ],
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

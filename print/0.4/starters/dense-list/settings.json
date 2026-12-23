@@ -1,0 +1,33 @@
+{
+  "id": "dense-list",
+  "name": "Dense price list",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "--oqf-size": "7.4pt",
+    "--oqf-small-size": "6.2pt",
+    "--oqf-grid-size": "6.8pt",
+    "--oqf-title-size": "10pt",
+    "--oqf-title-weight": "700",
+    "--oqf-title-rule": "0.6pt solid #222",
+    "--oqf-accent-color": "#222222",
+    "--oqf-title-color": "#111111",
+    "--oqf-text-color": "#111111",
+    "--oqf-footer-color": "#666666",
+    "--oqf-grid-rule": "0.3pt solid #bbbbbb",
+    "--oqf-grid-head-bg": "#eeeeee",
+    "--oqf-margin-top": "11mm",
+    "--oqf-margin-bottom": "13mm",
+    "--oqf-margin-left": "10mm",
+    "--oqf-margin-right": "10mm"
+  },
+  "show": {
+    "cover": false,
+    "contents": true,
+    "options": true,
+    "images": false,
+    "thumbnail_price": false
+  }
+}

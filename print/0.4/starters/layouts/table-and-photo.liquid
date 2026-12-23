@@ -1,0 +1,8 @@
+{% comment %} order: product, choice
+  parameters: product, choice, photo, side (left|right, default right), photo_width (default 55mm)
+  A price table next to a photo. {% endcomment %}
+{%- assign side = side | default: "right" -%}
+<div class="tp tp--{{ side }}" style="--tp-photo: {{ photo_width | default: '55mm' }}">
+  <div class="tp__table">{% if choice %}{% grid product: product, options: choice %}{% else %}{% grid product: product %}{% endif %}</div>
+  {%- if photo %}<figure class="tp__photo"><img src="{{ photo | img }}" alt=""></figure>{% endif %}
+</div>

@@ -1,0 +1,114 @@
+{
+  "description": "Part 5 section 4.2: the text shown for one key, from the label of the tariff and the names of the dealer.",
+  "cases": [
+    {
+      "name": "no name of the dealer: the label of the tariff",
+      "label": {
+        "en": "Alu 37 roller shutter",
+        "fr": "Volet roulant alu 37"
+      },
+      "default": "en",
+      "languages": [
+        "en",
+        "fr",
+        "de"
+      ],
+      "names": {},
+      "language": "fr",
+      "expect": "Volet roulant alu 37"
+    },
+    {
+      "name": "the name in the language asked for",
+      "label": {
+        "en": "Alu 37 roller shutter",
+        "fr": "Volet roulant alu 37"
+      },
+      "default": "en",
+      "languages": [
+        "en",
+        "fr",
+        "de"
+      ],
+      "names": {
+        "fr": "Confort 37",
+        "en": "Comfort 37"
+      },
+      "language": "fr",
+      "expect": "Confort 37"
+    },
+    {
+      "name": "a country falls back on its language",
+      "label": {
+        "en": "Alu 37 roller shutter",
+        "fr": "Volet roulant alu 37"
+      },
+      "default": "en",
+      "languages": [
+        "en",
+        "fr",
+        "de"
+      ],
+      "names": {
+        "fr": "Confort 37"
+      },
+      "language": "fr-BE",
+      "expect": "Confort 37"
+    },
+    {
+      "name": "the country first",
+      "label": {
+        "en": "Alu 37 roller shutter",
+        "fr": "Volet roulant alu 37"
+      },
+      "default": "en",
+      "languages": [
+        "en",
+        "fr",
+        "de"
+      ],
+      "names": {
+        "fr": "Confort 37",
+        "fr-BE": "Confort trente-sept"
+      },
+      "language": "fr-BE",
+      "expect": "Confort trente-sept"
+    },
+    {
+      "name": "no name in this language: another name of the dealer, not the label of the supplier",
+      "label": {
+        "en": "Alu 37 roller shutter",
+        "fr": "Volet roulant alu 37"
+      },
+      "default": "en",
+      "languages": [
+        "en",
+        "fr",
+        "de"
+      ],
+      "names": {
+        "en": "Comfort 37"
+      },
+      "language": "fr",
+      "expect": "Comfort 37"
+    },
+    {
+      "name": "the default language of the tariff before another",
+      "label": {
+        "en": "Alu 37 roller shutter",
+        "fr": "Volet roulant alu 37"
+      },
+      "default": "en",
+      "languages": [
+        "en",
+        "fr",
+        "de"
+      ],
+      "names": {
+        "de": "Komfort 37",
+        "en": "Comfort 37"
+      },
+      "language": "nl",
+      "expect": "Comfort 37"
+    }
+  ]
+}

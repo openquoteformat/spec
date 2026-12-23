@@ -1,0 +1,29 @@
+{
+  "oqf": "0.4",
+  "tariff": {
+    "id": "other"
+  },
+  "names": {
+    "en": {
+      "products.slab.label": "Comfort slab"
+    }
+  },
+  "company": {
+    "name": "Northern Shutters",
+    "activity": {
+      "en": "Shutters and gates",
+      "fr": "Volets et portails"
+    },
+    "address": "12 Workshop Street\nAB1 2CD Exampleton",
+    "phone": "+44 20 7946 0000",
+    "email": "hello@example.com",
+    "website": "example.com",
+    "legal": [
+      {
+        "label": "Company number",
+        "value": "00000000"
+      }
+    ],
+    "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg=="
+  }
+}

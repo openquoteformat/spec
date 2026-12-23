@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openquoteformat.github.io/spec/schemas/0.4/manifest.schema.json",
+  "title": "OpenQuote Format 0.4 - package manifest",
+  "description": "Section 1.1: manifest.json of a package. Every file of the package is listed, the files of print/ and of factory/ included (Part 3 section 2.2, Part 4 section 2.2).",
+  "type": "object",
+  "properties": {
+    "oqf": {
+      "enum": ["0.1", "0.2", "0.3", "0.4"]
+    },
+    "tariff": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "tariff.schema.json#/$defs/key"
+        },
+        "version": {
+          "$ref": "tariff.schema.json#/$defs/tariffVersion"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "modules": {
+      "description": "Part 1 section 1.1: the optional modules the package carries. `print` is Part 3; `factory` is Part 4; `edition` is Part 5.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "print",
+          "factory",
+          "edition"
+        ]
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "$ref": "tariff.schema.json#/$defs/nonEmptyString"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "patternProperties": {
+          "^x-": {}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "oqf",
+    "tariff",
+    "files"
+  ],
+  "patternProperties": {
+    "^x-": {}
+  },
+  "additionalProperties": false
+}

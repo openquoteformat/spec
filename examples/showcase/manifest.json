@@ -17,6 +17,10 @@
       "sha256": "40a21e7e0f624d84fbc4a4efa838830afd18180f895ff485db55e370a64a9085"
     },
     {
+      "path": "media/supplier.svg",
+      "sha256": "4ed88b8caae211dd5dfb7196d72c058a3f206190b2c8d459c7ca3714cc7986f1"
+    },
+    {
       "path": "media/window.svg",
       "sha256": "b4dd2195fdec1073d88dd9715e1cdd9c1d6fd90e7b152678f116b534302b430e"
     },
@@ -210,7 +214,7 @@
     },
     {
       "path": "tariff.json",
-      "sha256": "26957e2297d2147151bceb1b61bf9334bedcd1e8b9c74886d31530e6376370dd"
+      "sha256": "c5529ffadae3f258742446eb7587aa6871d465b0a19efddf4d064f498312556e"
     },
     {
       "path": "translations/de.json",

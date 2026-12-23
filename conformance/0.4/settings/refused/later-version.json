@@ -1,0 +1,135 @@
+{
+  "description": "a later version is refused, never read in part",
+  "rule": "E9",
+  "document": {
+    "oqf": "0.5",
+    "company": {
+      "name": "Northern Shutters",
+      "activity": {
+        "en": "Shutters and gates",
+        "fr": "Volets et portails"
+      },
+      "address": "12 Workshop Street\nAB1 2CD Exampleton",
+      "phone": "+44 20 7946 0000",
+      "email": "hello@example.com",
+      "website": "example.com",
+      "legal": [
+        {
+          "label": "Company number",
+          "value": "00000000"
+        }
+      ],
+      "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg=="
+    },
+    "conditions": {
+      "demo": [
+        {
+          "oqf": "0.3",
+          "layer": "dealer",
+          "supplier": "demo",
+          "codes": {
+            "*": {
+              "discounts": [
+                "40",
+                "5"
+              ],
+              "coefficient": "2.1"
+            }
+          }
+        }
+      ]
+    },
+    "defaults": {
+      "identity": {
+        "signature": "both"
+      },
+      "print": {
+        "prices": "sale",
+        "colors": {
+          "primary": "#1f5a43",
+          "secondary": "#b8862b"
+        }
+      }
+    },
+    "editions": {
+      "demo_shutters": {
+        "oqf": "0.4",
+        "tariff": {
+          "id": "demo_shutters",
+          "version": "2026.1",
+          "products": [
+            "vr_alu37",
+            "vr_alu46"
+          ]
+        },
+        "marks": [
+          {
+            "target": {
+              "product": "vr_alu37"
+            },
+            "uses": [
+              "favorite",
+              "print"
+            ]
+          },
+          {
+            "target": {
+              "property": "operation",
+              "value": [
+                "solar"
+              ]
+            },
+            "uses": [
+              "omit"
+            ]
+          }
+        ],
+        "names": {
+          "en": {
+            "tariff.label": "Comfort collection",
+            "products.vr_alu37.label": "Comfort shutter 37"
+          },
+          "fr": {
+            "products.vr_alu37.label": "Volet Confort 37"
+          }
+        },
+        "identity": {
+          "signature": "dealer",
+          "declaration": {
+            "date": "2026-12-22",
+            "company": "Northern Shutters"
+          },
+          "network": {
+            "name": "Horizon Network",
+            "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg=="
+          }
+        },
+        "print": {
+          "model": "price-list",
+          "language": "en",
+          "content": "favorites",
+          "prices": "sale",
+          "options": {
+            "contents": true,
+            "density": "compact",
+            "watermark": "Internal use"
+          },
+          "texts": {
+            "fr": {
+              "watermark": "Usage interne"
+            }
+          },
+          "colors": {
+            "primary": "#1f5a43",
+            "secondary": "#b8862b"
+          }
+        },
+        "locked": [
+          "identity.network",
+          "print.colors",
+          "print.options.density"
+        ]
+      }
+    }
+  }
+}

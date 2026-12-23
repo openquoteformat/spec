@@ -1,0 +1,36 @@
+{
+  "id": "modern",
+  "name": "Modern price list",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "Inter, Helvetica, Arial, sans-serif",
+    "--oqf-size": "9.5pt",
+    "--oqf-small-size": "7.5pt",
+    "--oqf-grid-size": "8.6pt",
+    "--oqf-title-size": "17pt",
+    "--oqf-title-weight": "700",
+    "--oqf-title-rule": "0",
+    "--oqf-accent-color": "#0b5aa2",
+    "--oqf-title-color": "#0b5aa2",
+    "--oqf-text-color": "#1c2530",
+    "--oqf-footer-color": "#7b8794",
+    "--oqf-grid-rule": "0",
+    "--oqf-grid-head-bg": "#e8f0f8",
+    "--oqf-margin-top": "18mm",
+    "--oqf-margin-bottom": "18mm",
+    "--oqf-margin-left": "22mm",
+    "--oqf-margin-right": "22mm"
+  },
+  "show": {
+    "cover": true,
+    "contents": true,
+    "options": true,
+    "images": true,
+    "thumbnail_price": false
+  },
+  "layout": {
+    "thumbnails": "cards"
+  }
+}

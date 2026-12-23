@@ -1,0 +1,5 @@
+{
+  "action": "load",
+  "description": "a folder edition/ without the module",
+  "rule": "E7"
+}

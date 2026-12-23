@@ -1,0 +1,108 @@
+{
+  "oqf": "0.4",
+  "company": {
+    "name": "Harbour Home (fictitious)",
+    "activity": {
+      "en": "Windows, shutters and shade",
+      "fr": "Fenêtres, volets et protection solaire",
+      "de": "Fenster, Rollläden und Sonnenschutz"
+    },
+    "address": "4 Quay Street\nAB1 2CD Exampleton",
+    "phone": "+44 20 7946 0000",
+    "email": "hello@example.com",
+    "website": "example.com",
+    "legal": [
+      {
+        "label": {
+          "en": "Company number",
+          "fr": "Numéro d’entreprise",
+          "de": "Handelsregisternummer"
+        },
+        "value": "00000000"
+      }
+    ],
+    "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgODAiIHdpZHRoPSIzMDAiIGhlaWdodD0iODAiPjxwYXRoIGQ9Ik02IDc0VjM0TDQwIDhsMzQgMjZ2NDB6IiBmaWxsPSIjMWY1YTQzIi8+PHBhdGggZD0iTTI2IDc0VjQ0aDI4djMweiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNiA1MGgyOE0yNiA1N2gyOE0yNiA2NGgyOCIgc3Ryb2tlPSIjYjg4NjJiIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSI5MCIgeT0iMzkiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMWY1YTQzIj5IYXJib3VyIEhvbWU8L3RleHQ+PHRleHQgeD0iOTAiIHk9IjY1IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzVhNGEyMiI+V2luZG93cyBhbmQgc2hhZGU8L3RleHQ+PC9zdmc+"
+  },
+  "conditions": {
+    "example_openings": [
+      {
+        "oqf": "0.4",
+        "layer": "dealer",
+        "supplier": "example_openings",
+        "codes": {
+          "*": {
+            "discounts": [
+              "40",
+              "5"
+            ],
+            "coefficient": "2.1"
+          }
+        }
+      }
+    ]
+  },
+  "editions": {
+    "showcase": {
+      "oqf": "0.4",
+      "tariff": {
+        "id": "showcase",
+        "version": "1",
+        "products": [
+          "win_basic",
+          "win_comfort",
+          "door_basic",
+          "door_light",
+          "door_premium",
+          "gd_basic",
+          "gd_comfort",
+          "rs_basic",
+          "rs_comfort",
+          "sw_basic",
+          "sw_comfort",
+          "vb_basic",
+          "vb_comfort",
+          "aw_basic",
+          "aw_comfort",
+          "zs_basic",
+          "zs_comfort",
+          "is_basic",
+          "is_comfort",
+          "pg_basic",
+          "pg_bio",
+          "gt_basic",
+          "gt_pedestrian",
+          "gt_complete"
+        ]
+      },
+      "marks": [
+        {
+          "target": {
+            "range": "roller"
+          },
+          "uses": [
+            "favorite"
+          ]
+        },
+        {
+          "target": {
+            "product": [
+              "win_comfort",
+              "aw_comfort"
+            ]
+          },
+          "uses": [
+            "favorite"
+          ]
+        }
+      ],
+      "identity": {
+        "signature": "supplier"
+      },
+      "print": {
+        "content": "favorites",
+        "prices": "list",
+        "language": "en"
+      }
+    }
+  }
+}

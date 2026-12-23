@@ -1,0 +1,323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openquoteformat.github.io/spec/schemas/0.4/edition.schema.json",
+  "title": "OpenQuote Format 0.4 - dealer edition",
+  "description": "Part 5 section 3: what one dealer decides for one tariff: marks, names, who signs, print choices. It carries no price and no condition.",
+  "type": "object",
+  "properties": {
+    "oqf": {
+      "const": "0.4"
+    },
+    "tariff": {
+      "description": "The tariff the edition is for, and the version last seen by the dealer.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "tariff.schema.json#/$defs/key"
+        },
+        "version": {
+          "$ref": "tariff.schema.json#/$defs/tariffVersion"
+        },
+        "contentSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "products": {
+          "description": "The products of that version, to tell what is new in the next one.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "tariff.schema.json#/$defs/identifier"
+          }
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "marks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "$ref": "conditions.schema.json#/$defs/restriction/properties/target"
+          },
+          "uses": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^(favorite|print|omit|x-[a-z0-9-]+)$"
+            }
+          }
+        },
+        "required": [
+          "target",
+          "uses"
+        ],
+        "patternProperties": {
+          "^x-": {}
+        },
+        "additionalProperties": false
+      }
+    },
+    "names": {
+      "description": "Section 4: per locale tag, the keys of a translation catalogue (Part 1 section 2.8) and the text of the dealer.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "tariff.schema.json#/$defs/languageTag"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+        },
+        "propertyNames": {
+          "description": "Section 4.3: the texts of certifications and performances are never renamed.",
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "pattern": "^(supplier|(ranges|products|blocks)\\.[^.]+)\\.(certifications|performances)\\."
+          }
+        }
+      }
+    },
+    "identity": {
+      "$ref": "#/$defs/identity"
+    },
+    "print": {
+      "$ref": "#/$defs/print"
+    },
+    "locked": {
+      "description": "Section 8.3: what a program no longer offers to change.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(marks|names|company|identity(\\.(signature|network))?|print(\\.(model|language|content|prices|colors|texts|options(\\.[a-z][a-z0-9_]{0,63})?))?)$"
+      }
+    },
+    "company": {
+      "description": "Section 8.2: only in an edition given to somebody, inside a package.",
+      "$ref": "#/$defs/company"
+    }
+  },
+  "required": [
+    "oqf",
+    "tariff"
+  ],
+  "patternProperties": {
+    "^x-": {}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "logo": {
+      "type": "string",
+      "description": "The image itself, never a path: a file of settings has nothing beside it.",
+      "pattern": "^data:image/(png|jpeg|webp|svg\\+xml);base64,[A-Za-z0-9+/]+={0,2}$"
+    },
+    "company": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "tariff.schema.json#/$defs/nonEmptyString"
+        },
+        "activity": {
+          "$ref": "tariff.schema.json#/$defs/label"
+        },
+        "address": {
+          "$ref": "tariff.schema.json#/$defs/nonEmptyString"
+        },
+        "phone": {
+          "$ref": "tariff.schema.json#/$defs/nonEmptyString"
+        },
+        "email": {
+          "$ref": "tariff.schema.json#/$defs/nonEmptyString"
+        },
+        "website": {
+          "$ref": "tariff.schema.json#/$defs/nonEmptyString"
+        },
+        "legal": {
+          "description": "What the law asks to print: registration number, VAT number, legal form.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "$ref": "tariff.schema.json#/$defs/label"
+              },
+              "value": {
+                "$ref": "tariff.schema.json#/$defs/nonEmptyString"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "patternProperties": {
+              "^x-": {}
+            },
+            "additionalProperties": false
+          }
+        },
+        "logo": {
+          "$ref": "#/$defs/logo"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "signature": {
+          "enum": [
+            "both",
+            "supplier",
+            "dealer",
+            "neutral"
+          ]
+        },
+        "declaration": {
+          "description": "Section 5.2: the dealer declares that the supplier agreed.",
+          "type": "object",
+          "properties": {
+            "date": {
+              "$ref": "tariff.schema.json#/$defs/isoDate"
+            },
+            "company": {
+              "$ref": "tariff.schema.json#/$defs/nonEmptyString"
+            }
+          },
+          "required": [
+            "date",
+            "company"
+          ],
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false
+        },
+        "network": {
+          "description": "Section 5.4: the brand under which the dealer works.",
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "tariff.schema.json#/$defs/nonEmptyString"
+            },
+            "logo": {
+              "$ref": "#/$defs/logo"
+            },
+            "show": {
+              "type": "boolean"
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {}
+              }
+            },
+            {
+              "required": [
+                "logo"
+              ],
+              "properties": {
+                "logo": {}
+              }
+            }
+          ],
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "print": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "description": "The id of a print model of the package, or of the program.",
+          "$ref": "tariff.schema.json#/$defs/key"
+        },
+        "language": {
+          "$ref": "tariff.schema.json#/$defs/languageTag"
+        },
+        "content": {
+          "enum": [
+            "all",
+            "favorites",
+            "marked"
+          ]
+        },
+        "prices": {
+          "enum": [
+            "sale",
+            "list",
+            "none"
+          ]
+        },
+        "options": {
+          "$ref": "print-settings.schema.json#/$defs/optionValues"
+        },
+        "texts": {
+          "description": "The texts of the options of type text or paragraph, per locale tag.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "tariff.schema.json#/$defs/languageTag"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "print-settings.schema.json#/$defs/optionId"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "colors": {
+          "type": "object",
+          "properties": {
+            "primary": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "secondary": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            }
+          },
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    }
+  }
+}

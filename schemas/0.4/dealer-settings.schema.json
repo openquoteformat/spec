@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openquoteformat.github.io/spec/schemas/0.4/dealer-settings.schema.json",
+  "title": "OpenQuote Format 0.4 - dealer settings file",
+  "description": "Part 5 section 6: the one file of a dealer: company, conditions, habits and one edition per tariff. Private: it holds discounts.",
+  "type": "object",
+  "properties": {
+    "oqf": {
+      "const": "0.4"
+    },
+    "company": {
+      "$ref": "edition.schema.json#/$defs/company"
+    },
+    "conditions": {
+      "description": "Per supplier id, the dealer conditions (Part 1 section 13), in layers.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "tariff.schema.json#/$defs/key"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "conditions.schema.json"
+        }
+      }
+    },
+    "defaults": {
+      "description": "What a tariff opened for the first time starts from.",
+      "type": "object",
+      "properties": {
+        "identity": {
+          "$ref": "edition.schema.json#/$defs/identity"
+        },
+        "print": {
+          "$ref": "edition.schema.json#/$defs/print"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "editions": {
+      "description": "Per tariff id, its edition; the key is the tariff.id of the edition.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "tariff.schema.json#/$defs/key"
+      },
+      "additionalProperties": {
+        "$ref": "edition.schema.json"
+      }
+    }
+  },
+  "required": [
+    "oqf"
+  ],
+  "patternProperties": {
+    "^x-": {}
+  },
+  "additionalProperties": false
+}

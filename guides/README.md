@@ -10,6 +10,7 @@ Not normative. The specification is in [../spec/0.1/](../spec/0.1/).
 | The format in brief | [overview.md](overview.md) |
 | Implementing a reader | [implementing-a-reader.md](implementing-a-reader.md) |
 | Print your tariff (optional print module, 0.3) | [print-your-tariff.md](print-your-tariff.md) |
+| Make your own documents from a supplier's tariff (optional edition module, 0.4 working draft) | [make-your-own-documents.md](make-your-own-documents.md) |
 | Write a print model | [write-a-print-model.md](write-a-print-model.md) |
 | Implementing a print renderer | [implementing-a-print-renderer.md](implementing-a-print-renderer.md) |
 | Fill the supplier order forms (optional factory module, 0.3 working draft) | [order-forms.md](order-forms.md) |

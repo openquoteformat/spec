@@ -1,0 +1,8 @@
+/* The four layouts: neutral rules, to add to the style sheet of a model (css: ["style.css"] imports nothing: copy these lines). */
+.tp { display: grid; grid-template-columns: minmax(0, 1fr) var(--tp-photo, 55mm); gap: 6mm; align-items: start; margin: 4mm 0; }
+.tp--left { grid-template-columns: var(--tp-photo, 55mm) minmax(0, 1fr); } .tp--left .tp__photo { order: -1; }
+.tp__photo, .photo, .pp__photo { margin: 0; } .tp__photo img, .photo img, .pp__photo img { display: block; width: 100%; height: auto; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--two-gap, 8mm); margin: 4mm 0; }
+.photo { width: var(--photo-width, 100%); margin: 4mm auto; } .photo figcaption { font-size: var(--oqf-small-size, 7pt); color: var(--oqf-footer-color, #777); margin-top: 1mm; }
+.pp { margin: 0 0 6mm; } .pp__head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: var(--oqf-title-rule, 1px solid #999); margin-bottom: 3mm; }
+.pp__head h2 { margin: 0; font-size: var(--oqf-title-size, 15pt); color: var(--oqf-title-color, inherit); } .pp__body { display: grid; grid-template-columns: 40mm minmax(0, 1fr); gap: 5mm; align-items: start; }

@@ -1,0 +1,33 @@
+{
+  "oqf": "0.3",
+  "tariff": {
+    "id": "mini",
+    "version": "1",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "defaultDiscountCode": "std"
+  },
+  "discountCodes": [
+    {
+      "id": "std",
+      "label": "Standard"
+    }
+  ],
+  "supplier": {
+    "id": "demo",
+    "name": "Demo (fictitious)"
+  },
+  "products": {
+    "slab": {
+      "label": "Slab",
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Slab",
+          "price": "10.00"
+        }
+      ]
+    }
+  }
+}

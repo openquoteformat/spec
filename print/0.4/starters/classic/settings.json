@@ -1,0 +1,33 @@
+{
+  "id": "classic",
+  "name": "Classic price list",
+  "css": [
+    "style.css"
+  ],
+  "theme": {
+    "--oqf-font": "Georgia, \"Times New Roman\", serif",
+    "--oqf-size": "9.5pt",
+    "--oqf-small-size": "7.5pt",
+    "--oqf-grid-size": "8.6pt",
+    "--oqf-title-size": "15pt",
+    "--oqf-title-weight": "400",
+    "--oqf-title-rule": "1px solid #999",
+    "--oqf-accent-color": "#7a1f1f",
+    "--oqf-title-color": "#7a1f1f",
+    "--oqf-text-color": "#222222",
+    "--oqf-footer-color": "#777777",
+    "--oqf-grid-rule": "0.4pt solid #b9b2a4",
+    "--oqf-grid-head-bg": "#efe9df",
+    "--oqf-margin-top": "20mm",
+    "--oqf-margin-bottom": "22mm",
+    "--oqf-margin-left": "20mm",
+    "--oqf-margin-right": "18mm"
+  },
+  "show": {
+    "cover": true,
+    "contents": true,
+    "options": true,
+    "images": false,
+    "thumbnail_price": false
+  }
+}

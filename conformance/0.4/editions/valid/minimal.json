@@ -1,0 +1,9 @@
+{
+  "description": "an edition needs its version and its tariff, nothing else",
+  "document": {
+    "oqf": "0.4",
+    "tariff": {
+      "id": "demo_shutters"
+    }
+  }
+}

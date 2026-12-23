@@ -1,0 +1,5 @@
+{
+  "action": "load",
+  "description": "the module without its file",
+  "rule": "E7"
+}

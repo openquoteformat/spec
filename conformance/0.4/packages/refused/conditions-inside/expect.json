@@ -1,0 +1,5 @@
+{
+  "action": "load",
+  "description": "a given package holds the discounts of the dealer",
+  "rule": "E7"
+}

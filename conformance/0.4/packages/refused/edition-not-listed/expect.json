@@ -1,0 +1,5 @@
+{
+  "action": "load",
+  "description": "the file of the edition is not in files",
+  "rule": "E7"
+}

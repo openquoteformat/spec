@@ -1,0 +1,16 @@
+{
+  "oqf": "0.3",
+  "tariff": {
+    "id": "mini",
+    "version": "1"
+  },
+  "modules": [
+    "edition"
+  ],
+  "files": [
+    {
+      "path": "tariff.json",
+      "sha256": "e4737e56a018f8b08bdfe5d657d49798fd2dc98eec6c91934c262e8f620181fa"
+    }
+  ]
+}

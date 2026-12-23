@@ -1,0 +1,14 @@
+{
+  "oqf": "0.3",
+  "layer": "dealer",
+  "supplier": "demo",
+  "codes": {
+    "*": {
+      "discounts": [
+        "40",
+        "5"
+      ],
+      "coefficient": "2.1"
+    }
+  }
+}

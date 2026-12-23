@@ -1,0 +1,15 @@
+{
+  "description": "a certification is never renamed",
+  "rule": "E6",
+  "document": {
+    "oqf": "0.4",
+    "tariff": {
+      "id": "demo_shutters"
+    },
+    "names": {
+      "en": {
+        "supplier.certifications.iso_9001.label": "Our certificate"
+      }
+    }
+  }
+}

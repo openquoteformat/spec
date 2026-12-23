@@ -1,0 +1,3 @@
+The starter models of this folder (settings, templates, style sheets, layouts) are released under CC0 1.0 Universal:
+public domain dedication, no right reserved. Copy them, change them, ship them with a tariff, no attribution needed.
+Les modèles de départ de ce dossier sont placés sous CC0 1.0 Universel : dédicace au domaine public, aucun droit réservé.

@@ -1,0 +1,280 @@
+{
+  "description": "Part 5 section 5: the right given by the tariff, by the conditions of the supplier and by the declaration of the dealer, and the signature that applies. `warning`: the program says that the signature asked for was not used.",
+  "cases": [
+    {
+      "name": "dealer: blocked when nobody decided",
+      "company": "Northern Shutters",
+      "signature": "dealer",
+      "expect": {
+        "right": "blocked",
+        "signature": "both",
+        "warning": true
+      }
+    },
+    {
+      "name": "dealer: unblocked by the declaration of this company",
+      "declaration": "Northern Shutters",
+      "company": "Northern Shutters",
+      "signature": "dealer",
+      "expect": {
+        "right": "declared",
+        "signature": "dealer",
+        "warning": false
+      }
+    },
+    {
+      "name": "dealer: a declaration of another company does not count",
+      "declaration": "Other company",
+      "company": "Northern Shutters",
+      "signature": "dealer",
+      "expect": {
+        "right": "blocked",
+        "signature": "both",
+        "warning": true
+      }
+    },
+    {
+      "name": "dealer: allowed by the tariff",
+      "tariff": "allowed",
+      "company": "Northern Shutters",
+      "signature": "dealer",
+      "expect": {
+        "right": "allowed",
+        "signature": "dealer",
+        "warning": false
+      }
+    },
+    {
+      "name": "dealer: forbidden wins over a declaration",
+      "tariff": "forbidden",
+      "declaration": "Northern Shutters",
+      "company": "Northern Shutters",
+      "signature": "dealer",
+      "expect": {
+        "right": "forbidden",
+        "signature": "both",
+        "warning": true
+      }
+    },
+    {
+      "name": "dealer: the conditions of this dealer replace the tariff (allowed)",
+      "tariff": "forbidden",
+      "conditions": "allowed",
+      "company": "Northern Shutters",
+      "signature": "dealer",
+      "expect": {
+        "right": "allowed",
+        "signature": "dealer",
+        "warning": false
+      }
+    },
+    {
+      "name": "dealer: the conditions of this dealer replace the tariff (forbidden)",
+      "tariff": "allowed",
+      "conditions": "forbidden",
+      "company": "Northern Shutters",
+      "signature": "dealer",
+      "expect": {
+        "right": "forbidden",
+        "signature": "both",
+        "warning": true
+      }
+    },
+    {
+      "name": "dealer: required keeps it",
+      "tariff": "required",
+      "company": "Northern Shutters",
+      "signature": "dealer",
+      "expect": {
+        "right": "required",
+        "signature": "dealer",
+        "warning": false
+      }
+    },
+    {
+      "name": "neutral: blocked when nobody decided",
+      "company": "Northern Shutters",
+      "signature": "neutral",
+      "expect": {
+        "right": "blocked",
+        "signature": "both",
+        "warning": true
+      }
+    },
+    {
+      "name": "neutral: unblocked by the declaration of this company",
+      "declaration": "Northern Shutters",
+      "company": "Northern Shutters",
+      "signature": "neutral",
+      "expect": {
+        "right": "declared",
+        "signature": "neutral",
+        "warning": false
+      }
+    },
+    {
+      "name": "neutral: a declaration of another company does not count",
+      "declaration": "Other company",
+      "company": "Northern Shutters",
+      "signature": "neutral",
+      "expect": {
+        "right": "blocked",
+        "signature": "both",
+        "warning": true
+      }
+    },
+    {
+      "name": "neutral: allowed by the tariff",
+      "tariff": "allowed",
+      "company": "Northern Shutters",
+      "signature": "neutral",
+      "expect": {
+        "right": "allowed",
+        "signature": "neutral",
+        "warning": false
+      }
+    },
+    {
+      "name": "neutral: forbidden wins over a declaration",
+      "tariff": "forbidden",
+      "declaration": "Northern Shutters",
+      "company": "Northern Shutters",
+      "signature": "neutral",
+      "expect": {
+        "right": "forbidden",
+        "signature": "both",
+        "warning": true
+      }
+    },
+    {
+      "name": "neutral: the conditions of this dealer replace the tariff (allowed)",
+      "tariff": "forbidden",
+      "conditions": "allowed",
+      "company": "Northern Shutters",
+      "signature": "neutral",
+      "expect": {
+        "right": "allowed",
+        "signature": "neutral",
+        "warning": false
+      }
+    },
+    {
+      "name": "neutral: the conditions of this dealer replace the tariff (forbidden)",
+      "tariff": "allowed",
+      "conditions": "forbidden",
+      "company": "Northern Shutters",
+      "signature": "neutral",
+      "expect": {
+        "right": "forbidden",
+        "signature": "both",
+        "warning": true
+      }
+    },
+    {
+      "name": "neutral: required keeps it",
+      "tariff": "required",
+      "company": "Northern Shutters",
+      "signature": "neutral",
+      "expect": {
+        "right": "required",
+        "signature": "neutral",
+        "warning": false
+      }
+    },
+    {
+      "name": "both: always possible when nobody decided",
+      "company": "Northern Shutters",
+      "signature": "both",
+      "expect": {
+        "right": "blocked",
+        "signature": "both",
+        "warning": false
+      }
+    },
+    {
+      "name": "both: stays the starting point when the supplier allows more",
+      "tariff": "allowed",
+      "company": "Northern Shutters",
+      "signature": "both",
+      "expect": {
+        "right": "allowed",
+        "signature": "both",
+        "warning": false
+      }
+    },
+    {
+      "name": "both: required takes the supplier out whatever is asked",
+      "tariff": "required",
+      "company": "Northern Shutters",
+      "signature": "both",
+      "expect": {
+        "right": "required",
+        "signature": "dealer",
+        "warning": true
+      }
+    },
+    {
+      "name": "supplier: always possible when nobody decided",
+      "company": "Northern Shutters",
+      "signature": "supplier",
+      "expect": {
+        "right": "blocked",
+        "signature": "supplier",
+        "warning": false
+      }
+    },
+    {
+      "name": "supplier: stays the starting point when the supplier allows more",
+      "tariff": "allowed",
+      "company": "Northern Shutters",
+      "signature": "supplier",
+      "expect": {
+        "right": "allowed",
+        "signature": "supplier",
+        "warning": false
+      }
+    },
+    {
+      "name": "supplier: required takes the supplier out whatever is asked",
+      "tariff": "required",
+      "company": "Northern Shutters",
+      "signature": "supplier",
+      "expect": {
+        "right": "required",
+        "signature": "dealer",
+        "warning": true
+      }
+    },
+    {
+      "name": "no signature asked: both",
+      "company": "Northern Shutters",
+      "signature": null,
+      "expect": {
+        "right": "blocked",
+        "signature": "both",
+        "warning": false
+      }
+    },
+    {
+      "name": "no signature asked, required: dealer",
+      "tariff": "required",
+      "company": "Northern Shutters",
+      "signature": null,
+      "expect": {
+        "right": "required",
+        "signature": "dealer",
+        "warning": false
+      }
+    },
+    {
+      "name": "no company name: no declaration can count",
+      "company": "",
+      "signature": "dealer",
+      "expect": {
+        "right": "blocked",
+        "signature": "both",
+        "warning": true
+      }
+    }
+  ]
+}

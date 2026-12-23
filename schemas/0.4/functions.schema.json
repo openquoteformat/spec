@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openquoteformat.github.io/spec/schemas/0.4/functions.schema.json",
+  "title": "OpenQuote Format 0.4 - function catalogue of the print and factory modules",
+  "description": "Annex A of Part 3 and Part 4: print/0.4/functions.json. Every function has English and French texts and at least one example with its expected output.",
+  "type": "object",
+  "properties": {
+    "oqfFunctions": {
+      "const": "0.4"
+    },
+    "license": {
+      "const": "CC0-1.0"
+    },
+    "functions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/function"
+      }
+    },
+    "$schema": {
+      "type": "string"
+    },
+    "description": {
+      "$ref": "#/$defs/i18n"
+    },
+    "formats": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/i18n"
+      }
+    }
+  },
+  "required": [
+    "oqfFunctions",
+    "license",
+    "functions"
+  ],
+  "patternProperties": {
+    "^x-": {}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "i18n": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fr": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "en",
+        "fr"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "title": {
+          "$ref": "#/$defs/i18n"
+        },
+        "package": {
+          "type": "string",
+          "minLength": 1
+        },
+        "template": {
+          "type": "string",
+          "minLength": 1
+        },
+        "output": {
+          "description": "The expected output: one text, or one text per language when the output is words.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/i18n"
+            }
+          ]
+        },
+        "outputContains": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "context": {
+          "type": "object"
+        },
+        "settings": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "package",
+        "template"
+      ],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "output"
+          ],
+          "not": {
+            "required": [
+              "outputContains"
+            ],
+            "properties": {
+              "outputContains": {}
+            }
+          },
+          "properties": {
+            "output": {}
+          }
+        },
+        {
+          "required": [
+            "outputContains"
+          ],
+          "not": {
+            "required": [
+              "output"
+            ],
+            "properties": {
+              "output": {}
+            }
+          },
+          "properties": {
+            "outputContains": {}
+          }
+        }
+      ]
+    },
+    "parameter": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^([a-z][a-z0-9_]*|<[a-z]+>)$"
+        },
+        "aliases": {
+          "type": "object",
+          "properties": {
+            "fr": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "fr"
+          ],
+          "additionalProperties": false
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "default": {},
+        "position": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "summary": {
+          "$ref": "#/$defs/i18n"
+        },
+        "values": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "dependsOn": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "list": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "dynamic": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "summary"
+      ],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "function": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "aliases": {
+          "type": "object",
+          "properties": {
+            "fr": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "fr"
+          ],
+          "additionalProperties": false
+        },
+        "kind": {
+          "enum": [
+            "filter",
+            "tag"
+          ]
+        },
+        "category": {
+          "enum": [
+            "find",
+            "price",
+            "format",
+            "explain",
+            "option",
+            "table",
+            "image",
+            "text",
+            "document",
+            "factory"
+          ]
+        },
+        "summary": {
+          "$ref": "#/$defs/i18n"
+        },
+        "rights": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "tariff.read",
+              "price.compute",
+              "forms.fill",
+              "pdf.script"
+            ]
+          }
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parameter"
+          }
+        },
+        "returns": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "$ref": "#/$defs/i18n"
+            },
+            "classes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^oqf-"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "description"
+          ],
+          "additionalProperties": false
+        },
+        "examples": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/example"
+          }
+        },
+        "short": {
+          "type": "object",
+          "properties": {
+            "order": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "order"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "name",
+        "aliases",
+        "kind",
+        "category",
+        "summary",
+        "rights",
+        "parameters",
+        "returns",
+        "examples"
+      ],
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    }
+  }
+}

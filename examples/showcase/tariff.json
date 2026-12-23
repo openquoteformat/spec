@@ -31,6 +31,12 @@
   "supplier": {
     "id": "example_openings",
     "name": "Example Openings Ltd (fictitious)",
+    "media": [
+      {
+        "path": "media/supplier.svg",
+        "role": "icon"
+      }
+    ],
     "certifications": [
       {
         "id": "iso_9001",

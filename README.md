@@ -36,6 +36,7 @@ Check out `spec`, `tools` and `agent-kit` side by side: the tools and the kit re
 
 | Path | Content |
 |---|---|
+| [spec/0.4/](spec/0.4/) | **The draft of 0.4** (0.3 plus the optional Part 5, Dealer edition), normative in English, with a French mirror ([fr/](spec/0.4/fr/)): [5 Dealer edition](spec/0.4/en/part-5-edition.md), [changes from 0.3](spec/0.4/en/changes-0.3-0.4.md) |
 | [spec/0.3/](spec/0.3/) | **The draft of 0.3** (0.2 plus the optional Part 4, Factory), normative in English, with a French mirror ([fr/](spec/0.3/fr/)): [0 Foundations](spec/0.3/en/part-0-foundations.md), [1 Core](spec/0.3/en/oqf-0.3.md), [2 Order](spec/0.3/en/part-2-order.md), [3 Print](spec/0.3/en/part-3-print.md), [4 Factory](spec/0.3/en/part-4-factory.md), [Changes from 0.2](spec/0.3/en/changes-0.2-0.3.md). [spec/0.2/](spec/0.2/) below is kept unchanged |
 | [spec/0.2/](spec/0.2/) | **The specification**, normative in English, with a French mirror ([fr/](spec/0.2/fr/)): [0 Foundations](spec/0.2/en/part-0-foundations.md), [1 Core](spec/0.2/en/oqf-0.2.md), [2 Order](spec/0.2/en/part-2-order.md), [3 Print](spec/0.2/en/part-3-print.md) (optional), [Annex A: function reference](spec/0.2/en/annex-a-functions.md); Part 4, Factory, is announced for 0.3 ([note](spec/0.2/en/notes/0.3-factory.md)) |
 | [spec/0.1/](spec/0.1/) | The previous draft, unchanged, with its design notes ([spec/0.1/en/notes/](spec/0.1/en/notes/), not normative) |
