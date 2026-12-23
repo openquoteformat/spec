@@ -3933,7 +3933,7 @@
             "fr": "Une case que le plan remplit avec un code."
           },
           "package": "examples/window",
-          "template": "{% slot \"glass\" w: 12 %}",
+          "template": "{% slot \"glass\", w: 12 %}",
           "context": {
             "form": {
               "form": "window-reno",
@@ -4450,7 +4450,7 @@
             "fr": "Une entrée et une ligne vide."
           },
           "package": "examples/window",
-          "template": "{% rows %}<tr class=\"{{ row.class }}\"><td>{% slot \"mark\" w: 30 %}</td></tr>{% endrows %}",
+          "template": "{% rows %}<tr class=\"{{ row.class }}\"><td>{% slot \"mark\", w: 30 %}</td></tr>{% endrows %}",
           "context": {
             "form": {
               "form": "window-reno",

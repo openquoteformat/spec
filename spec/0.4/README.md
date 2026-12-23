@@ -1,6 +1,6 @@
 # OpenQuote Format 0.4 — specification
 
-> Working draft. 0.4 is 0.3 unchanged plus an **optional Part 5, Dealer edition** (the documents and the catalogue that a dealer makes from the tariff of a supplier: favourites, names, logo, sale prices). Part 0 §6 and [changes-0.3-0.4.md](en/changes-0.3-0.4.md) list the changes.
+> **The current version**, a working draft. 0.4 is 0.3 unchanged plus an **optional Part 5, Dealer edition** (the documents and the catalogue that a dealer makes from the tariff of a supplier: favourites, names, logo, sale prices). Part 0 §6 and [changes-0.3-0.4.md](en/changes-0.3-0.4.md) list the changes.
 
 The specification is written in English, in [`en/`](en/). The English text is **normative**. A French mirror is published in [`fr/`](fr/), section by section with the same numbering; where the two differ, the English text prevails.
 
@@ -26,6 +26,6 @@ Beside the specification:
 | The generator of Annex A | [../../guides/tools/make-function-reference.mjs](../../guides/tools/make-function-reference.mjs) |
 | Examples with conformance cases | [../../examples/](../../examples/) |
 | Reference reader | the `reader/` folder of the [tools](https://github.com/openquoteformat/tools) repository |
-| The previous drafts | [../0.3/](../0.3/), [../0.2/](../0.2/) and [../0.1/](../0.1/) (unchanged) |
+| The earlier versions | [../0.3/](../0.3/), [../0.2/](../0.2/) and [../0.1/](../0.1/) (unchanged) |
 
 Reading order for a newcomer: the overview in [../../guides/](../../guides/), then Part 1 §3 to §7 with the pergola example open, then Part 1 §8 to §12. To print: Part 3 §1, §2 and §7, then Annex A. For supplier order forms: Part 4. For the documents of a dealer: Part 5 §1 to §5, then §9.

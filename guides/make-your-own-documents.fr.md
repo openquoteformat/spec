@@ -2,7 +2,7 @@
 
 > English: [make-your-own-documents.md](make-your-own-documents.md)
 
-> Guide, non normatif. Les règles sont dans la [partie 5, Édition du revendeur](../spec/0.4/fr/part-5-edition.fr.md) (brouillon de travail 0.4).
+> Guide, non normatif. Les règles sont dans la [partie 5, Édition du revendeur](../spec/0.4/fr/part-5-edition.fr.md) (version 0.4).
 
 Pour un **revendeur** qui a le tarif OpenQuote Format d'un fournisseur et veut sa propre liste de prix : ses favoris, ses noms, son logo, ses prix de vente. Les fournisseurs et les réseaux trouveront ce qui les concerne aux sections 5 et 8.
 

@@ -1,6 +1,6 @@
 # Remplir les bons de commande fournisseur
 
-> Guide, non normatif. Les règles sont dans la [partie 4, Usine](../spec/0.3/fr/part-4-factory.fr.md) ; les fonctions de gabarit sont dans la [référence des fonctions](../spec/0.3/fr/annex-a-functions.fr.md). La partie 4 est un brouillon de travail de la 0.3.
+> Guide, non normatif. Les règles sont dans la [partie 4, Usine](../spec/0.4/fr/part-4-factory.fr.md) ; les fonctions de gabarit sont dans la [référence des fonctions](../spec/0.4/fr/annex-a-functions.fr.md). La partie 4 est arrivée avec la version 0.3.
 
 Ce guide s'adresse à un fournisseur, un revendeur ou un éditeur de logiciel qui doit donner à un atelier **ses propres bons de commande** (un tableau de fenêtres, une fiche de porte, une fiche de pose) remplis à partir d'une commande qui dit déjà tout. Le revendeur garde les bons qu'il connaît. Le programme écrit dans les cases.
 

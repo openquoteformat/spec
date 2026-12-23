@@ -1531,7 +1531,7 @@ Position: 0: `name`
 Une case que le plan remplit avec un code. (Paquet: `examples/window`)
 
 ```liquid
-{% slot "glass" w: 12 %}
+{% slot "glass", w: 12 %}
 ```
 
 Variables données au gabarit:
@@ -1921,7 +1921,7 @@ Cette fonction n'a aucun paramètre.
 Une entrée et une ligne vide. (Paquet: `examples/window`)
 
 ```liquid
-{% rows %}<tr class="{{ row.class }}"><td>{% slot "mark" w: 30 %}</td></tr>{% endrows %}
+{% rows %}<tr class="{{ row.class }}"><td>{% slot "mark", w: 30 %}</td></tr>{% endrows %}
 ```
 
 Variables données au gabarit:

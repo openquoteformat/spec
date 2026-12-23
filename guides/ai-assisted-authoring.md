@@ -80,7 +80,7 @@ A product placed in a component may itself contain products; there is no limit t
 24. **Weights and eco-contributions.** When the paper gives weights (glass in kg/m², profiles in kg/m, a weight per model), write a `weight` measure (`KGM`). An eco-contribution is a line of kind `eco` with its `scheme` (codes in `profiles/vocabulary.json`, informative), one line per scheme; never leave it mixed into a price, never write a scheme the paper does not name. A VAT category printed on the paper is a `taxCategory` on the line.
 25. **Visual from the profile.** For a product of a known profile, write `visual` with the `type` path and the members the profile recommends, mapped to the tariff's own properties and values. A member the tariff cannot supply is left out, not guessed.
 26. **Ranges are a tree.** Families and sub-families become nested ranges; a range holds products or sub-ranges, never both.
-27. **Version 0.3.** Every document says `"oqf": "0.3"`. Every file of the package is listed in `manifest.json`, or the package is refused; no symbolic link, no ZIP with two entries of the same path, no JSON object with two members of the same name.
+27. **The version.** Every document says `"oqf": "0.3"` (0.4, the current version, adds nothing to a tariff: marked 0.3, it is read by the programs of 0.3 and of 0.4 alike). Every file of the package is listed in `manifest.json`, or the package is refused; no symbolic link, no ZIP with two entries of the same path, no JSON object with two members of the same name.
 28. **Money.** `tariff.currency` is the ISO 4217 code of the amounts of the source; never convert. Dealer discounts and coefficients stay outside the tariff: in a conditions document a discount is from 0 to 100 and a coefficient is greater than 0.
 29. **Versions of the tariff.** Once published, `tariff.json` and its included files are never modified: a correction is a new `tariff.version`. `print/`, `factory/`, media and translation catalogues may change without one.
 
@@ -124,8 +124,8 @@ The work is finished when the validator accepts the package, every case passes, 
 ```
 You are converting a supplier's tariff into an OpenQuote Format 0.3 package.
 
-Read first, completely: the specification (spec/0.3/en/oqf-0.3.md), the JSON Schemas
-(schemas/0.3/), the profile of each product type involved (profiles/), and one complete example
+Read first, completely: the specification (spec/0.4/en/oqf-0.4.md), the JSON Schemas
+(schemas/0.4/), the profile of each product type involved (profiles/), and one complete example
 (examples/pergola/).
 
 Sources, in order of authority:

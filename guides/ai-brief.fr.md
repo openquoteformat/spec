@@ -1,8 +1,8 @@
 # OpenQuote Format en une lecture : le résumé pour un modèle d'IA
 
-> Guide, non normatif. English: [ai-brief.md](ai-brief.md). Le texte normatif est [la spécification](../spec/0.3/en/oqf-0.3.md) ; en cas de différence entre ce résumé et la spécification, la spécification l'emporte.
+> Guide, non normatif. English: [ai-brief.md](ai-brief.md). Le texte normatif est [la spécification](../spec/0.4/en/oqf-0.4.md) ; en cas de différence entre ce résumé et la spécification, la spécification l'emporte.
 
-Ce document est donné à un modèle qui doit **écrire un tarif juste du premier coup**. Il décrit la version 0.3 : tout document écrit dit `"oqf": "0.3"`. Il est court exprès. Chaque exemple JSON qu'il contient est vérifié par le lecteur de référence (`node guides/tools/check-ai-brief.mjs`) : on peut les copier.
+Ce document est donné à un modèle qui doit **écrire un tarif juste du premier coup**. Tout document écrit dit `"oqf": "0.3"` (la 0.4, version courante, n'ajoute rien à un tarif : marqué 0.3, il est lu aussi bien par les programmes de la 0.3 que de la 0.4). Il est court exprès. Chaque exemple JSON qu'il contient est vérifié par le lecteur de référence (`node guides/tools/check-ai-brief.mjs`) : on peut les copier.
 
 Cinq règles avant tout :
 
@@ -1106,4 +1106,4 @@ Disponibles aussi : `oqf test my-tariff` (passe les cas, montre chaque écart av
 
 Le travail est fini quand `oqf verdict` affiche `VERDICT: SUCCESS` et que tu as listé ce que tu as laissé de côté (ce que tu n'as pas compris, chaque `x-assumption`, chaque limite que les sources ne donnent pas).
 
-Pour aller plus loin : [le guide d'écriture](ai-assisted-authoring.fr.md) (sources, méthode, origine des cas), [convertir un tarif existant](converting-existing-tariffs.fr.md), le kit de conversion pour un agent autonome (le dépôt `agent-kit`), [la spécification](../spec/0.3/fr/oqf-0.3.fr.md). Pour donner au tarif une liste de prix imprimée (module facultatif, Partie 3) : [imprimer votre tarif](print-your-tariff.fr.md), [écrire un modèle d'impression](write-a-print-model.fr.md). Pour lui donner des bons de commande fournisseur (module facultatif, Partie 4) : [les bons de commande](order-forms.fr.md).
+Pour aller plus loin : [le guide d'écriture](ai-assisted-authoring.fr.md) (sources, méthode, origine des cas), [convertir un tarif existant](converting-existing-tariffs.fr.md), le kit de conversion pour un agent autonome (le dépôt `agent-kit`), [la spécification](../spec/0.4/fr/oqf-0.4.fr.md). Pour donner au tarif une liste de prix imprimée (module facultatif, Partie 3) : [imprimer votre tarif](print-your-tariff.fr.md), [écrire un modèle d'impression](write-a-print-model.fr.md). Pour lui donner des bons de commande fournisseur (module facultatif, Partie 4) : [les bons de commande](order-forms.fr.md).

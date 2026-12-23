@@ -809,7 +809,7 @@ A variable of the last two rows exists **only** for a form that declares the rig
 It writes the `span` of `field` (Part 3 §11.3) with `data-oqf-field` holding the **derived name** (§10.2), `data-slot` and `data-state`. A cell `todo` gives an empty field with the class `oqf-slot--todo` (a highlight that prints, set by `--oqf-todo-bg`) and a `title` holding the hint; a cell `empty` gives an empty field with no highlight.
 
 ```liquid
-<td>{% slot "glass" w: 12 %}</td>
+<td>{% slot "glass", w: 12 %}</td>
 ```
 
 ### 8.3 `tick`
@@ -834,9 +834,9 @@ It writes the `span` of `field` (Part 3 §11.3) with `data-oqf-field` holding th
   <thead><tr><th>Mark</th><th>Qty</th><th>W</th><th>H</th><th>Colour</th><th>Glass</th></tr></thead>
   <tbody>
   {% rows %}
-    <tr class="{{ row.class }}"><td>{% slot "mark" w: 30 %}</td><td>{% slot "qty" w: 10 %}</td>
-        <td>{% slot "width" w: 14 %}</td><td>{% slot "height" w: 14 %}</td>
-        <td>{% slot "colour" w: 10 %}</td><td>{% slot "glass" w: 10 %}</td></tr>
+    <tr class="{{ row.class }}"><td>{% slot "mark", w: 30 %}</td><td>{% slot "qty", w: 10 %}</td>
+        <td>{% slot "width", w: 14 %}</td><td>{% slot "height", w: 14 %}</td>
+        <td>{% slot "colour", w: 10 %}</td><td>{% slot "glass", w: 10 %}</td></tr>
   {% endrows %}
   </tbody>
 </table>

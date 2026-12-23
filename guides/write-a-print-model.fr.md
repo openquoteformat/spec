@@ -1,6 +1,6 @@
 # Écrire un modèle d'impression
 
-> Guide, non normatif. Les règles sont dans la [partie 3, Impression](../spec/0.3/fr/part-3-print.fr.md) ; chaque balise et chaque filtre est dans la [référence des fonctions](../spec/0.3/fr/annex-a-functions.fr.md).
+> Guide, non normatif. Les règles sont dans la [partie 3, Impression](../spec/0.4/fr/part-3-print.fr.md) ; chaque balise et chaque filtre est dans la [référence des fonctions](../spec/0.4/fr/annex-a-functions.fr.md).
 
 Un **modèle d'impression** est une façon d'imprimer un tarif : une liste de prix, une fiche produit, un catalogue. Ce guide en construit un à partir de rien, avec l'exemple fictif des volets roulants (`spec/examples/roller-shutter`).
 

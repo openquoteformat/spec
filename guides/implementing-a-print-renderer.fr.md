@@ -1,6 +1,6 @@
 # Écrire un moteur de rendu d'impression
 
-> Guide, non normatif. Les règles sont dans la [partie 3, Impression](../spec/0.3/fr/part-3-print.fr.md) (surtout §5, §7, §10 et §13) et dans la [référence des fonctions](../spec/0.3/fr/annex-a-functions.fr.md).
+> Guide, non normatif. Les règles sont dans la [partie 3, Impression](../spec/0.4/fr/part-3-print.fr.md) (surtout §5, §7, §10 et §13) et dans la [référence des fonctions](../spec/0.4/fr/annex-a-functions.fr.md).
 
 Pour un éditeur de logiciel qui veut imprimer des tarifs OpenQuote Format depuis son programme : un outil de devis, un configurateur, une boutique en ligne. L'impression est un **module facultatif** (partie 0 §4.5) : un lecteur qui ignore `print/` reste conforme. Ce guide est un chemin à travers ce que doit faire un **moteur de rendu d'impression** (partie 0 §4.2 : il met en œuvre la partie 3 et l'annexe A, demande chaque montant à un lecteur de niveau 1, marque chaque montant, et offre le contrôle).
 
@@ -20,7 +20,7 @@ paquet ──▶ charger print/ ──▶ gabarits ──▶ HTML (chaque montan
 |---|---|---|
 | Le chargeur de paquet | partie 3 §2, §3 | lit `print/manifest.json`, choisit un modèle, vérifie l'empreinte de chaque fichier de `print/` contre le manifeste du paquet |
 | Le moteur de gabarits | partie 3 §5 | **Liquid** avec mises en page et blocs (LiquidJS dans l'implémentation de référence ; tout moteur qui donne la même sortie sur les exemples de l'annexe A) |
-| Le catalogue de fonctions | annexe A, `print/0.3/functions.json` | les balises et filtres que vous devez fournir, avec leurs alias français |
+| Le catalogue de fonctions | annexe A, `print/0.4/functions.json` | les balises et filtres que vous devez fournir, avec leurs alias français |
 | Le traitement du Markdown | partie 3 §6 | pages avec en-tête, syntaxe courte `[grid …]`, `{price …}`, blocs `:::` |
 | L'étape PDF | partie 3 §8, §10 | papier et marges tirés du CSS, attente de `window.oqfReady`, un moteur qui imprime le média print |
 | Le contrôle | partie 3 §13 | rejoue chaque montant et le cherche dans le PDF |

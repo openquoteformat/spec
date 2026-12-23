@@ -1,8 +1,8 @@
 # OpenQuote Format in one read: the brief for an AI model
 
-> Guide, not normative. The normative text is [the specification](../spec/0.3/en/oqf-0.3.md); where this brief and the specification differ, the specification wins.
+> Guide, not normative. The normative text is [the specification](../spec/0.4/en/oqf-0.4.md); where this brief and the specification differ, the specification wins.
 
-This document is given to a model that must **write a tariff that is right the first time**. It describes version 0.3: every document you write says `"oqf": "0.3"`. It is short on purpose. Every JSON example in it is checked by the reference reader (`node guides/tools/check-ai-brief.mjs`), so you can copy them.
+This document is given to a model that must **write a tariff that is right the first time**. Every document you write says `"oqf": "0.3"` (0.4, the current version, adds nothing to a tariff: marked 0.3, it is read by the programs of 0.3 and of 0.4 alike). It is short on purpose. Every JSON example in it is checked by the reference reader (`node guides/tools/check-ai-brief.mjs`), so you can copy them.
 
 Five rules before anything else:
 
@@ -1106,4 +1106,4 @@ Also available: `oqf test my-tariff` (runs the cases, shows each difference with
 
 The work is finished when `oqf verdict` prints `VERDICT: SUCCESS` and you have listed what you left out (what you did not understand, every `x-assumption`, every limit the sources do not give).
 
-More: [the writing guide](ai-assisted-authoring.md) (sources, method, where cases come from), [converting an existing tariff](converting-existing-tariffs.md), the conversion kit for an autonomous agent (the `agent-kit` repository), [the specification](../spec/0.3/en/oqf-0.3.md). To give the tariff a printed price list (optional module, Part 3): [print your tariff](print-your-tariff.md), [write a print model](write-a-print-model.md). To give it supplier order forms (optional module, Part 4): [order forms](order-forms.md).
+More: [the writing guide](ai-assisted-authoring.md) (sources, method, where cases come from), [converting an existing tariff](converting-existing-tariffs.md), the conversion kit for an autonomous agent (the `agent-kit` repository), [the specification](../spec/0.4/en/oqf-0.4.md). To give the tariff a printed price list (optional module, Part 3): [print your tariff](print-your-tariff.md), [write a print model](write-a-print-model.md). To give it supplier order forms (optional module, Part 4): [order forms](order-forms.md).

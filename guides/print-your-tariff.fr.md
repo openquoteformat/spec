@@ -1,6 +1,6 @@
 # Imprimer votre tarif
 
-> Guide, non normatif. Les règles sont dans la [partie 3, Impression](../spec/0.3/fr/part-3-print.fr.md) et dans la [référence des fonctions](../spec/0.3/fr/annex-a-functions.fr.md).
+> Guide, non normatif. Les règles sont dans la [partie 3, Impression](../spec/0.4/fr/part-3-print.fr.md) et dans la [référence des fonctions](../spec/0.4/fr/annex-a-functions.fr.md).
 
 Pour un fournisseur, un revendeur ou un éditeur de logiciel qui a un tarif OpenQuote Format et veut une **liste de prix, une fiche produit ou un catalogue en PDF**, en une ou plusieurs langues, avec des prix qui ne peuvent pas s'écarter du tarif.
 

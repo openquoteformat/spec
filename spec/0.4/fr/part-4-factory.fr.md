@@ -809,7 +809,7 @@ Une variable des deux dernières lignes n'existe **que** pour un bon qui déclar
 Elle écrit le `span` de `field` (partie 3 §11.3) avec `data-oqf-field` portant le **nom dérivé** (§10.2), `data-slot` et `data-state`. Une cellule `todo` donne un champ vide avec la classe `oqf-slot--todo` (un surlignage qui s'imprime, réglé par `--oqf-todo-bg`) et un `title` portant la consigne ; une cellule `empty` donne un champ vide sans surlignage.
 
 ```liquid
-<td>{% slot "glass" w: 12 %}</td>
+<td>{% slot "glass", w: 12 %}</td>
 ```
 
 ### 8.3 `tick`
@@ -834,9 +834,9 @@ Elle écrit le `span` de `field` (partie 3 §11.3) avec `data-oqf-field` portant
   <thead><tr><th>Mark</th><th>Qty</th><th>W</th><th>H</th><th>Colour</th><th>Glass</th></tr></thead>
   <tbody>
   {% rows %}
-    <tr class="{{ row.class }}"><td>{% slot "mark" w: 30 %}</td><td>{% slot "qty" w: 10 %}</td>
-        <td>{% slot "width" w: 14 %}</td><td>{% slot "height" w: 14 %}</td>
-        <td>{% slot "colour" w: 10 %}</td><td>{% slot "glass" w: 10 %}</td></tr>
+    <tr class="{{ row.class }}"><td>{% slot "mark", w: 30 %}</td><td>{% slot "qty", w: 10 %}</td>
+        <td>{% slot "width", w: 14 %}</td><td>{% slot "height", w: 14 %}</td>
+        <td>{% slot "colour", w: 10 %}</td><td>{% slot "glass", w: 10 %}</td></tr>
   {% endrows %}
   </tbody>
 </table>

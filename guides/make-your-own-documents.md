@@ -1,6 +1,6 @@
 # Make your own documents from a supplier's tariff
 
-> Guide, not normative. The rules are in [Part 5, Dealer edition](../spec/0.4/en/part-5-edition.md) (working draft 0.4).
+> Guide, not normative. The rules are in [Part 5, Dealer edition](../spec/0.4/en/part-5-edition.md) (version 0.4).
 
 For a **dealer** who has the OpenQuote Format tariff of a supplier and wants a price list of its own: its favourites, its names, its logo, its sale prices. Suppliers and networks will find what concerns them in sections 5 and 8.
 

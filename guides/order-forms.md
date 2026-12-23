@@ -1,6 +1,6 @@
 # Fill the supplier order forms
 
-> Guide, not normative. The rules are in [Part 4, Factory](../spec/0.3/en/part-4-factory.md); the template functions are in the [function reference](../spec/0.3/en/annex-a-functions.md). Part 4 is a working draft of 0.3.
+> Guide, not normative. The rules are in [Part 4, Factory](../spec/0.4/en/part-4-factory.md); the template functions are in the [function reference](../spec/0.4/en/annex-a-functions.md). Part 4 came with version 0.3.
 
 This guide is for a supplier, a dealer or a software publisher who must give a workshop **its own order forms** (a table of windows, a sheet for a door, a fitting sheet) filled from an order that already says everything. The dealer keeps the forms they know. The program writes in the boxes.
 

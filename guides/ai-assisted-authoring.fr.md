@@ -80,7 +80,7 @@ Un produit placé dans un composant peut lui-même contenir des produits ; la pr
 24. **Poids et contributions écologiques.** Quand le papier donne des poids (verre en kg/m², profilés en kg/m, un poids par modèle), écrire une mesure `weight` (`KGM`). Une contribution écologique est une ligne de type `eco` avec son `scheme` (codes dans `profiles/vocabulary.json`, indicatif), une ligne par éco-organisme ; ne jamais la laisser mêlée à un prix, ne jamais écrire un éco-organisme que le papier ne nomme pas. Une catégorie de TVA imprimée sur le papier est un `taxCategory` sur la ligne.
 25. **Le visuel vient du profil.** Pour un produit d'un profil connu, écrire `visual` avec le chemin `type` et les membres que le profil recommande, reliés aux propriétés et valeurs du tarif. Un membre que le tarif ne peut pas fournir est omis, pas deviné.
 26. **Les gammes forment un arbre.** Familles et sous-familles deviennent des gammes imbriquées ; une gamme contient des produits ou des sous-gammes, jamais les deux.
-27. **Version 0.3.** Tout document dit `"oqf": "0.3"`. Chaque fichier du paquet est listé dans `manifest.json`, sinon le paquet est refusé ; aucun lien symbolique, aucun ZIP avec deux entrées de même chemin, aucun objet JSON avec deux membres de même nom.
+27. **La version.** Tout document dit `"oqf": "0.3"` (la 0.4, version courante, n'ajoute rien à un tarif : marqué 0.3, il est lu aussi bien par les programmes de la 0.3 que de la 0.4). Chaque fichier du paquet est listé dans `manifest.json`, sinon le paquet est refusé ; aucun lien symbolique, aucun ZIP avec deux entrées de même chemin, aucun objet JSON avec deux membres de même nom.
 28. **Argent.** `tariff.currency` est le code ISO 4217 des montants de la source ; ne convertis jamais. Les remises et coefficients du revendeur restent hors du tarif : dans un document de conditions, une remise va de 0 à 100 et un coefficient est supérieur à 0.
 29. **Versions du tarif.** Une fois publiés, `tariff.json` et ses fichiers inclus ne sont jamais modifiés : une correction est une nouvelle `tariff.version`. `print/`, `factory/`, les médias et les catalogues de traduction peuvent changer sans nouvelle version.
 
@@ -124,8 +124,8 @@ Le travail est terminé quand le valideur accepte le paquet, que chaque cas pass
 ```
 Tu convertis le tarif d'un fournisseur en un paquet OpenQuote Format 0.3.
 
-Lis d'abord, en entier : la spécification (spec/0.3/en/oqf-0.3.md), les schémas JSON
-(schemas/0.3/), le profil de chaque type de produit concerné (profiles/), et un exemple complet
+Lis d'abord, en entier : la spécification (spec/0.4/en/oqf-0.4.md), les schémas JSON
+(schemas/0.4/), le profil de chaque type de produit concerné (profiles/), et un exemple complet
 (examples/pergola/).
 
 Sources, par ordre d'autorité :

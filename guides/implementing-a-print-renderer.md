@@ -1,6 +1,6 @@
 # Implementing a print renderer
 
-> Guide, not normative. The rules are in [Part 3, Print](../spec/0.3/en/part-3-print.md) (especially §5, §7, §10 and §13) and in the [function reference](../spec/0.3/en/annex-a-functions.md).
+> Guide, not normative. The rules are in [Part 3, Print](../spec/0.4/en/part-3-print.md) (especially §5, §7, §10 and §13) and in the [function reference](../spec/0.4/en/annex-a-functions.md).
 
 For a software publisher who wants to print OpenQuote Format tariffs from its own program: a quoting tool, a configurator, a web shop. Printing is an **optional module** (Part 0 §4.5): a reader that ignores `print/` stays conformant. This guide is a route through what a **print renderer** must do (Part 0 §4.2: it implements Part 3 and Annex A, asks every amount of a reader of level 1, marks every amount, and offers the check).
 
@@ -20,7 +20,7 @@ package ──▶ load print/ ──▶ templates ──▶ HTML (every amount m
 |---|---|---|
 | The package loader | Part 3 §2, §3 | reads `print/manifest.json`, chooses a model, checks the hash of every file of `print/` against the package manifest |
 | The template engine | Part 3 §5 | **Liquid** with layouts and blocks (LiquidJS in the reference implementation; any engine that gives the same output on the examples of Annex A) |
-| The catalogue of functions | Annex A, `print/0.3/functions.json` | the tags and filters you must provide, with their French aliases |
+| The catalogue of functions | Annex A, `print/0.4/functions.json` | the tags and filters you must provide, with their French aliases |
 | The Markdown pipeline | Part 3 §6 | pages with front matter, the short syntax `[grid …]`, `{price …}`, `:::` blocks |
 | The PDF step | Part 3 §8, §10 | paper and margins from the CSS, wait for `window.oqfReady`, an engine that prints the print media |
 | The check | Part 3 §13 | replays every amount and looks for it in the PDF |

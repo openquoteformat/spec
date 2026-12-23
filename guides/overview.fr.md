@@ -1,8 +1,8 @@
-# Le format en bref (brouillon de travail 0.2)
+# Le format en bref (version 0.4)
 
 > Guide, non normatif. English: [overview.md](overview.md)
 
-Résumé du texte normatif. La spécification est traduite en français : [oqf-0.2.fr.md](../spec/0.2/fr/oqf-0.2.fr.md). Le texte anglais [oqf-0.2.md](../spec/0.2/en/oqf-0.2.md) fait foi.
+Résumé du texte normatif. La spécification est traduite en français : [oqf-0.4.fr.md](../spec/0.4/fr/oqf-0.4.fr.md). Le texte anglais [oqf-0.4.md](../spec/0.4/en/oqf-0.4.md) fait foi.
 
 ## Ce que contient un tarif
 
@@ -64,8 +64,8 @@ Le même paquet porte aussi ce dont un programme a besoin autour du prix. Rien d
 
 | Élément | Où | État |
 |---|---|---|
-| Texte de la spécification | `spec/0.2/en/oqf-0.2.md` (français : `oqf-0.2.fr.md`) | brouillon de travail 0.2 |
-| Schémas JSON | `schemas/0.2/` | écrits, contrôlés sur les exemples et sur 190 documents faux |
+| Texte de la spécification | `spec/0.4/en/oqf-0.4.md` (français : `oqf-0.4.fr.md`) | version courante, brouillon de travail |
+| Schémas JSON | `schemas/0.4/` | écrits, contrôlés sur les exemples et sur 190 documents faux |
 | Exemple volet roulant | [examples/roller-shutter](../examples/roller-shutter/) | 9 cas calculés à la main |
 | Exemple pergola avec stores | [examples/pergola](../examples/pergola/) | 9 cas calculés à la main |
 | Exemple vélo, trois niveaux | [examples/bicycle](../examples/bicycle/) | 5 cas calculés à la main |
@@ -81,21 +81,21 @@ node ../tools/reader/bin/oqf.js test examples/pergola/tariff.json examples/pergo
 
 Un paquet peut porter un dossier `print/` qui dit comment son tarif s'imprime : listes de prix, fiches produit, catalogues, en HTML et en PDF. Le tarif ne porte rien pour l'impression, et un prix imprimé n'est jamais copié : chaque montant est demandé à un lecteur quand le document est fait, et marqué pour qu'un contrôle puisse le redemander.
 
-![De la copie du paquet au PDF contrôlé](../spec/0.2/assets/build-chain.fr.svg)
+![De la copie du paquet au PDF contrôlé](../spec/0.4/assets/build-chain.fr.svg)
 
 Une liste de prix illustrative de l'exemple des volets roulants, en deux styles :
 
-![Une liste de prix au style classique](../spec/0.2/assets/render-classic.fr.png)
+![Une liste de prix au style classique](../spec/0.4/assets/render-classic.fr.png)
 
-Lire la [partie 3](../spec/0.2/fr/part-3-print.fr.md) (commencer par les §1, §2 et §7), puis la [référence des fonctions](../spec/0.2/fr/annex-a-functions.fr.md). Un lecteur qui ignore `print/` reste conforme.
+Lire la [partie 3](../spec/0.4/fr/part-3-print.fr.md) (commencer par les §1, §2 et §7), puis la [référence des fonctions](../spec/0.4/fr/annex-a-functions.fr.md). Un lecteur qui ignore `print/` reste conforme.
 
-## Bons de commande et documents du revendeur (facultatif, brouillons 0.3 et 0.4)
+## Bons de commande et documents du revendeur (facultatif, à partir de la 0.3 et de la 0.4)
 
-Deux brouillons ajoutent chacun un module facultatif, et ne changent rien au calcul d'un prix :
+Deux autres modules facultatifs ne changent rien au calcul d'un prix :
 
-- **Usine** ([partie 4](../spec/0.3/fr/part-4-factory.fr.md), brouillon 0.3) : le bon de commande du fournisseur, rempli depuis une commande, en PDF à vrais champs. Guide : [bons de commande](order-forms.fr.md).
-- **Édition du revendeur** ([partie 5](../spec/0.4/fr/part-5-edition.fr.md), brouillon 0.4) : un revendeur imprime le tarif d'un fournisseur avec ses favoris, ses noms, son logo et ses prix de vente, sans toucher au tarif. Guide : [faire vos propres documents](make-your-own-documents.fr.md).
+- **Usine** ([partie 4](../spec/0.4/fr/part-4-factory.fr.md)) : le bon de commande du fournisseur, rempli depuis une commande, en PDF à vrais champs. Guide : [bons de commande](order-forms.fr.md).
+- **Édition du revendeur** ([partie 5](../spec/0.4/fr/part-5-edition.fr.md)) : un revendeur imprime le tarif d'un fournisseur avec ses favoris, ses noms, son logo et ses prix de vente, sans toucher au tarif. Guide : [faire vos propres documents](make-your-own-documents.fr.md).
 
 ## Ce qui n'y est pas encore
 
-Voir le §16 de la [partie 3](../spec/0.4/fr/part-3-print.fr.md) pour l'impression, le §13 de la [partie 5](../spec/0.4/fr/part-5-edition.fr.md) pour les documents du revendeur ; pour le noyau, le §16 de la [spécification](../spec/0.2/fr/oqf-0.2.fr.md).
+Voir le §16 de la [partie 3](../spec/0.4/fr/part-3-print.fr.md) pour l'impression, le §13 de la [partie 5](../spec/0.4/fr/part-5-edition.fr.md) pour les documents du revendeur ; pour le noyau, le §16 de la [spécification](../spec/0.4/fr/oqf-0.4.fr.md).

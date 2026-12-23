@@ -1531,7 +1531,7 @@ Position: 0: `name`
 A slot that the plan fills with a code. (Package: `examples/window`)
 
 ```liquid
-{% slot "glass" w: 12 %}
+{% slot "glass", w: 12 %}
 ```
 
 Variables given to the template:
@@ -1921,7 +1921,7 @@ This function has no parameter.
 One entry and one blank line. (Package: `examples/window`)
 
 ```liquid
-{% rows %}<tr class="{{ row.class }}"><td>{% slot "mark" w: 30 %}</td></tr>{% endrows %}
+{% rows %}<tr class="{{ row.class }}"><td>{% slot "mark", w: 30 %}</td></tr>{% endrows %}
 ```
 
 Variables given to the template:

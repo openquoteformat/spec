@@ -4,7 +4,7 @@ Read this first if you are an AI coding agent working in this repository.
 
 ## Purpose
 
-The OpenQuote Format (OQF) specification (current version: working draft 0.2; newest draft: 0.4): an open format for configurable products and their prices. This repository holds the normative text and everything that proves or illustrates it. The code that reads the format lives in the sibling repositories `tools` (reference reader, viewer) and `agent-kit` (conversion kit).
+The OpenQuote Format (OQF) specification (current version: 0.4, working draft): an open format for configurable products and their prices. This repository holds the normative text and everything that proves or illustrates it. The code that reads the format lives in the sibling repositories `tools` (reference reader, viewer) and `agent-kit` (conversion kit).
 
 ## Repository map
 
