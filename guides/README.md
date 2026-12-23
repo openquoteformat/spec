@@ -1,6 +1,6 @@
 # Guides
 
-Not normative. The specification is in [../spec/0.1/](../spec/0.1/).
+Not normative. The specification: the current version is [0.2](../spec/0.2/), the newest draft [0.4](../spec/0.4/).
 
 | Guide | English |
 |---|---|

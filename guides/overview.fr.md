@@ -66,15 +66,15 @@ Le même paquet porte aussi ce dont un programme a besoin autour du prix. Rien d
 |---|---|---|
 | Texte de la spécification | `spec/0.2/en/oqf-0.2.md` (français : `oqf-0.2.fr.md`) | brouillon de travail 0.2 |
 | Schémas JSON | `schemas/0.2/` | écrits, contrôlés sur les exemples et sur 190 documents faux |
-| Exemple volet roulant | [examples/roller-shutter](../examples/roller-shutter/) | 8 cas calculés à la main |
-| Exemple pergola avec stores | [examples/pergola](../examples/pergola/) | 8 cas calculés à la main |
-| Exemple vélo, trois niveaux | [examples/bicycle](../examples/bicycle/) | 4 cas calculés à la main |
-| Lecteur de référence | `reference/reader/` | valide, calcule, rejoue les cas ; tous les cas calculés à la main des exemples et de la suite de conformité passent |
+| Exemple volet roulant | [examples/roller-shutter](../examples/roller-shutter/) | 9 cas calculés à la main |
+| Exemple pergola avec stores | [examples/pergola](../examples/pergola/) | 9 cas calculés à la main |
+| Exemple vélo, trois niveaux | [examples/bicycle](../examples/bicycle/) | 5 cas calculés à la main |
+| Lecteur de référence | le dossier `reader/` du dépôt `tools` | valide, calcule, rejoue les cas ; tous les cas calculés à la main des exemples et de la suite de conformité passent |
 
 Pour essayer :
 
 ```bash
-cd reference/reader && node bin/oqf.js test ../../examples/pergola/tariff.json ../../examples/pergola/cases.json
+node ../tools/reader/bin/oqf.js test examples/pergola/tariff.json examples/pergola/cases.json
 ```
 
 ## Imprimer (facultatif, à partir de la 0.2)
@@ -89,6 +89,13 @@ Une liste de prix illustrative de l'exemple des volets roulants, en deux styles 
 
 Lire la [partie 3](../spec/0.2/fr/part-3-print.fr.md) (commencer par les §1, §2 et §7), puis la [référence des fonctions](../spec/0.2/fr/annex-a-functions.fr.md). Un lecteur qui ignore `print/` reste conforme.
 
+## Bons de commande et documents du revendeur (facultatif, brouillons 0.3 et 0.4)
+
+Deux brouillons ajoutent chacun un module facultatif, et ne changent rien au calcul d'un prix :
+
+- **Usine** ([partie 4](../spec/0.3/fr/part-4-factory.fr.md), brouillon 0.3) : le bon de commande du fournisseur, rempli depuis une commande, en PDF à vrais champs. Guide : [bons de commande](order-forms.fr.md).
+- **Édition du revendeur** ([partie 5](../spec/0.4/fr/part-5-edition.fr.md), brouillon 0.4) : un revendeur imprime le tarif d'un fournisseur avec ses favoris, ses noms, son logo et ses prix de vente, sans toucher au tarif. Guide : [faire vos propres documents](make-your-own-documents.fr.md).
+
 ## Ce qui n'y est pas encore
 
-Voir le §16 de la [Partie 3](../spec/0.2/fr/part-3-print.fr.md) pour l'impression, et la [note sur la 0.3 (Factory)](../spec/0.2/fr/notes/0.3-factory.fr.md) ; pour le noyau, le §16 de la [spécification](../spec/0.2/fr/oqf-0.2.fr.md).
+Voir le §16 de la [partie 3](../spec/0.4/fr/part-3-print.fr.md) pour l'impression, le §13 de la [partie 5](../spec/0.4/fr/part-5-edition.fr.md) pour les documents du revendeur ; pour le noyau, le §16 de la [spécification](../spec/0.2/fr/oqf-0.2.fr.md).

@@ -4,12 +4,12 @@ Read this first if you are an AI coding agent working in this repository.
 
 ## Purpose
 
-The OpenQuote Format (OQF) specification, version 0.1 (working draft): an open format for configurable products and their prices. This repository holds the normative text and everything that proves or illustrates it. The code that reads the format lives in the sibling repositories `tools` (reference reader, viewer) and `agent-kit` (conversion kit).
+The OpenQuote Format (OQF) specification (current version: working draft 0.2; newest draft: 0.4): an open format for configurable products and their prices. This repository holds the normative text and everything that proves or illustrates it. The code that reads the format lives in the sibling repositories `tools` (reference reader, viewer) and `agent-kit` (conversion kit).
 
 ## Repository map
 
-- `spec/0.1/`: the specification, by language. `en/` holds the only normative text, in English: `part-0-foundations.md`, `oqf-0.1.md` (Part 1, core), `part-2-order.md`, and `notes/` (design notes and open issues, not normative). `fr/` holds the private French mirrors. The specification is maintained in English only; another language would be a sibling folder named by language code. `spec/0.1/README.md` = index.
-- `schemas/0.1/`: JSON Schemas (draft 2020-12) of tariff, manifest, conditions, agreement, cases, order, acknowledgement, result; `check.mjs` checks them against the reader and the fixtures.
+- `spec/<version>/`: the specification, one folder per version (`0.1` to `0.4`). `en/` holds the normative text, in English; `fr/` its French mirror, section by section. A published version is not changed: work goes to the newest draft. `spec/<version>/README.md` = index.
+- `schemas/<version>/`: JSON Schemas (draft 2020-12) of tariff, manifest, conditions, agreement, cases, order, acknowledgement, result; `check.mjs` checks them against the reader and the fixtures.
 - `examples/`: `roller-shutter/`, `pergola/` (with `order.json`), `window/` and `entrance-door/` (visuals for the 3D renderer), `bicycle/` (English and German inline), `supplier-agreements/` (agreements, with their scenarios), `kitchen-cabinet/`, `bathroom-vanity/`, `office-bench/`, `fitted-wardrobe/` (furniture made of products, visuals for the 3D renderer), `car/` (a trim to choose first, option packs written in 0.1, visual for the 3D renderer), `showcase/` (a package with a `manifest.json`: one simple and one complete product per product family, English and French inline, catalogues `de` and `fr-BE`; their `README.md` maps each feature to where it is shown). `window/` also carries `translations/` (catalogues `fr-BE`, `nl-BE`) and markets FR and BE. Each has `tariff.json` and hand-computed `cases.json`.
 - `conformance/0.1/`: `valid/` (a reader must accept and evaluate), `invalid/` (a validator must refuse, one reason each, named `rule-N-...`) and `invalid-agreements/` (the same for supplier agreements, rule 12; kept apart because `invalid/` holds tariffs).
 - `profiles/`: per product type profiles (`*.md`) and `vocabulary.json` (shared semantic codes, English and German wording).
@@ -21,10 +21,10 @@ The OpenQuote Format (OQF) specification, version 0.1 (working draft): an open f
 Expected sibling layout: `../tools` (and `../agent-kit`).
 
 ```bash
-(cd ../tools/reader && node --test)                    # 551 pass: unit tests, the whole conformance suite, the examples
-(cd ../tools/viewer && node --test)                    # 23 pass
+(cd ../tools/reader && node --test)                    # 698 pass: unit tests, the whole conformance suite, the examples
+(cd ../tools/viewer && node --test)                    # 26 pass
 node guides/tools/check-ai-brief.mjs                   # "139 examples checked ... 0 problem(s)"
-(cd schemas/0.1 && npm install --no-save ajv@8 && node check.mjs)   # "669 checks passed, 0 failed"
+(cd schemas/0.1 && npm install --no-save ajv@8 && node check.mjs)   # "668 checks passed, 0 failed" (0.4: "1003 checks passed, 0 failed"
 node ../agent-kit/selftest.mjs                         # "all checks pass" (uses the example and the vocabulary)
 ```
 

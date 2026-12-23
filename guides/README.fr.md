@@ -2,7 +2,7 @@
 
 > English: [README.md](README.md)
 
-Non normatifs. La spécification est dans [../spec/0.1/](../spec/0.1/fr/README.fr.md).
+Non normatifs. La spécification : la version courante est la [0.2](../spec/0.2/fr/README.fr.md), le dernier brouillon la [0.4](../spec/0.4/fr/).
 
 | Guide | Français | Anglais |
 |---|---|---|

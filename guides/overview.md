@@ -66,9 +66,9 @@ The same package also carries what a program needs around the price. None of it 
 |---|---|---|
 | Specification text | `spec/0.2/en/oqf-0.2.md` | working draft 0.2 |
 | JSON Schemas | `schemas/0.2/` | written, checked against the examples and 190 faulty documents |
-| Roller shutter example | [examples/roller-shutter](../examples/roller-shutter/) | 8 cases computed by hand |
-| Pergola with screens example | [examples/pergola](../examples/pergola/) | 8 cases computed by hand |
-| Bicycle example, three levels | [examples/bicycle](../examples/bicycle/) | 4 cases computed by hand |
+| Roller shutter example | [examples/roller-shutter](../examples/roller-shutter/) | 9 cases computed by hand |
+| Pergola with screens example | [examples/pergola](../examples/pergola/) | 9 cases computed by hand |
+| Bicycle example, three levels | [examples/bicycle](../examples/bicycle/) | 5 cases computed by hand |
 | Reference reader | the `reader/` folder of the `tools` repository | validates, calculates, replays the cases; all the hand-computed cases of the examples and of the conformance suite pass |
 
 To try it:
@@ -89,6 +89,13 @@ An illustrative price list of the roller-shutter example, in two styles:
 
 Read [Part 3](../spec/0.2/en/part-3-print.md) (start with §1, §2 and §7), then the [function reference](../spec/0.2/en/annex-a-functions.md). A reader that ignores `print/` stays conformant.
 
+## Order forms and documents of a dealer (optional, drafts 0.3 and 0.4)
+
+Two drafts add an optional module each, and change nothing in the way a price is computed:
+
+- **Factory** ([Part 4](../spec/0.3/en/part-4-factory.md), draft 0.3): the order form of the supplier, filled from an order, as a PDF with real fields. Guide: [order forms](order-forms.md).
+- **Dealer edition** ([Part 5](../spec/0.4/en/part-5-edition.md), draft 0.4): a dealer prints the tariff of a supplier with its favourites, its names, its logo and its sale prices, without touching the tariff. Guide: [make your own documents](make-your-own-documents.md).
+
 ## What is not there yet
 
-See §16 of [Part 3](../spec/0.2/en/part-3-print.md) for print, and the [note on 0.3 (Factory)](../spec/0.2/en/notes/0.3-factory.md); for the core, §16 of the [specification](../spec/0.2/en/oqf-0.2.md).
+See §16 of [Part 3](../spec/0.4/en/part-3-print.md) for print, §13 of [Part 5](../spec/0.4/en/part-5-edition.md) for the documents of a dealer; for the core, §16 of the [specification](../spec/0.2/en/oqf-0.2.md).
